@@ -1,0 +1,181 @@
+{
+  "event": "bhopal-gas-disaster",
+  "format": 1,
+  "checked": "2026-12-29",
+  "key_claims_method": "Each main claim was rated from passages in this record's own sources, opened on the checked date. Excerpts are copied word for word. A rating says how strong the opened evidence is for that one claim, not for the whole record.",
+  "key_claims": [
+    {
+      "id": "k1",
+      "claim": "On December 3, 1984, more than 40 tons of methyl isocyanate gas leaked from the Union Carbide plant in Bhopal and killed thousands of people.",
+      "label": "established",
+      "why": "A peer-reviewed review, India's Supreme Court and news reports agree on the leak and on deaths in the thousands.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Broughton, 2005, abstract",
+          "excerpt": "more than 40 tons of methyl isocyanate gas leaked from a pesticide plant in Bhopal, India, immediately killing at least 3,800 people",
+          "shows": "The review."
+        },
+        {
+          "source": "s8",
+          "locator": "Supreme Court of India, March 14, 2023, paragraph 16",
+          "excerpt": "actual figure of death is 5,295 cases",
+          "shows": "The government's count, as the court records it."
+        },
+        {
+          "source": "s4",
+          "locator": "PBS NewsHour, June 7, 2010",
+          "excerpt": "escaped from a pesticide plant run by Union Carbide in Bhopal, India, killing about 4,000 people",
+          "shows": "A news report."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k2",
+      "claim": "The gas went on to kill 15,000 people or more.",
+      "label": "contested",
+      "why": "Only the number is disputed. Estimates of later deaths reach 15,000 to 20,000, and the review calls them reported, not measured. The government's own count before the Supreme Court was 5,295 by 2010.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Broughton, 2005",
+          "excerpt": "with 15,000 to 20,000 premature deaths reportedly occurring in the subsequent two decades",
+          "shows": "The higher estimates."
+        },
+        {
+          "source": "s4",
+          "locator": "PBS NewsHour, June 7, 2010",
+          "excerpt": "According to widely varying estimates, about 15,000 people eventually died due to the gas' lingering effects",
+          "shows": "A news report."
+        }
+      ],
+      "against": [
+        {
+          "source": "s8",
+          "locator": "Supreme Court of India, March 14, 2023, paragraph 16",
+          "excerpt": "Court recorded the estimated number of death cases was 3,000 whereas actual figure of death is 5,295 cases.",
+          "shows": "The government's count."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k3",
+      "claim": "The plant's safety systems were switched off or out of order that night.",
+      "label": "well-documented",
+      "why": "The peer-reviewed review lists them. One source.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Broughton, 2005",
+          "excerpt": "The gas flare safety system was out of action and had been for three months.",
+          "shows": "The flare."
+        },
+        {
+          "source": "s1",
+          "locator": "Broughton, 2005",
+          "excerpt": "had been drained of its coolant for use in another part of the plant",
+          "shows": "The refrigeration unit."
+        },
+        {
+          "source": "s1",
+          "locator": "Broughton, 2005",
+          "excerpt": "had been turned off three weeks prior",
+          "shows": "The vent-gas scrubber."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k4",
+      "claim": "Union Carbide's claim that the leak was caused by deliberate sabotage.",
+      "label": "unproven",
+      "why": "The company said so from the start and still did in 2005. What is missing is any evidence for it in the sources opened: no saboteur was identified in them, no court found sabotage, and the review says independent sources rejected the theory.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Broughton, 2005",
+          "excerpt": "still states on its website that the Bhopal disaster was \"cause by deliberate sabotage\"",
+          "shows": "The company's claim, as the review quotes it."
+        },
+        {
+          "source": "s1",
+          "locator": "Broughton, 2005",
+          "excerpt": "this theory was impugned by numerous independent sources",
+          "shows": "The review's judgment."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k5",
+      "claim": "Union Carbide paid $470 million in 1989 to settle all claims.",
+      "label": "established",
+      "why": "India's Supreme Court sets out the settlement in its 2023 judgment, and the review and news reports give the same sum.",
+      "evidence": [
+        {
+          "source": "s8",
+          "locator": "Supreme Court of India, March 14, 2023",
+          "excerpt": "UCC agreed to pay a sum of US $ 470 million to the Union of India in settlement of all claims, rights, and liabilities relating to and arising out of the Bhopal Gas disaster",
+          "shows": "The court."
+        },
+        {
+          "source": "s1",
+          "locator": "Broughton, 2005",
+          "excerpt": "agreed to pay $470 million to the Indian government to be distributed to claimants as a full and final settlement",
+          "shows": "The review."
+        },
+        {
+          "source": "s4",
+          "locator": "PBS NewsHour, June 7, 2010",
+          "excerpt": "Union Carbide paid $470 million to settle with the victims",
+          "shows": "A news report."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k6",
+      "claim": "In 2023 India's Supreme Court refused the government's request for more compensation from the company.",
+      "label": "well-documented",
+      "why": "The judgment itself says so. One source, the court.",
+      "evidence": [
+        {
+          "source": "s8",
+          "locator": "Supreme Court of India, March 14, 2023, paragraph 51",
+          "excerpt": "the curative petitions cannot be entertained and we thus dismiss it",
+          "shows": "The decision."
+        },
+        {
+          "source": "s8",
+          "locator": "Supreme Court of India, March 14, 2023, paragraph 47",
+          "excerpt": "Union of India’s claim for a ‘top up’ has no foundations in any known legal principle.",
+          "shows": "The reason."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k7",
+      "claim": "In 2010 an Indian court convicted seven former executives of the company's Indian subsidiary of causing death by negligence and gave them two years.",
+      "label": "well-documented",
+      "why": "PBS reported the verdict that day. One source.",
+      "evidence": [
+        {
+          "source": "s4",
+          "locator": "PBS NewsHour, June 7, 2010",
+          "excerpt": "has convicted seven former executives of a Union Carbide subsidiary of \"causing death by negligence\"",
+          "shows": "The verdict."
+        },
+        {
+          "source": "s4",
+          "locator": "PBS NewsHour, June 7, 2010",
+          "excerpt": "were sentenced to two years in prison and fined 100,000 rupees, or about $2,175",
+          "shows": "The sentence."
+        }
+      ],
+      "checked": "2026-12-29"
+    }
+  ]
+}

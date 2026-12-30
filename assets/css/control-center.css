@@ -1,0 +1,235 @@
+/* The main pages in the header, the Control Center that opens beside them, and the line icons used on every page.
+   research.css, institution.css and site-header.css import this file. The HTML is written by scripts/build_control_center.py.
+   How it works: docs/control-center.md. */
+:root{--cc-ground:#121110;--cc-raised:#1d1b18;--cc-line:#37322a;--cc-gold:#deb363;--cc-bright:#f2d9a6;--cc-text:#f1ebdf;--cc-soft:#b3aa9b;--cc-font:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;--cc-serif:"CC Serif","Source Serif 4",Georgia,serif}
+@font-face{font-family:"CC Serif";src:url(../fonts/source-serif-4-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+.ico{display:inline-block;flex:none;width:20px;height:20px;overflow:visible;color:inherit}
+
+/* The header itself */
+:is(.site-header,.oa-institution .topbar){background:linear-gradient(180deg,#1a1815,#100f0e)!important;border-bottom:1px solid var(--cc-line)!important}
+:is(.site-nav,.oa-institution-nav){display:flex;align-items:center;gap:4px;margin-left:auto;min-width:0;white-space:nowrap;font-family:var(--cc-font)}
+.cc-link{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:0 9px;border-radius:7px;color:var(--cc-text);font-size:13.5px;font-weight:600;line-height:1;text-decoration:none;transition:color .15s,background-color .15s}
+.cc-link .ico{display:none;width:18px;height:18px}
+.cc-link:hover{color:var(--cc-bright);background:#ffffff0c}
+.cc-link:active{background:#ffffff14}
+.cc-link[aria-current]{color:var(--cc-bright);background:#deb3631c;box-shadow:inset 0 -2px 0 var(--cc-gold)}
+:is(.cc-link,.cc-launch,.cc-tile,.cc a,.cc button,.cc input):focus-visible{outline:2px solid var(--cc-bright);outline-offset:2px}
+
+/* The launcher: the sculpted emblem of four panels around an open center. As the Control Center opens, the emblem turns and its panels step apart, and the gaps between them come to rest as a cross. */
+.cc{position:relative;flex:none}
+.cc-launch{display:inline-flex;align-items:center;gap:9px;min-height:38px;padding:0 12px 0 6px;border-radius:8px;color:var(--cc-text);font-size:13px;font-weight:600;line-height:1;cursor:pointer;list-style:none;user-select:none;-webkit-tap-highlight-color:transparent;transition:color .15s,background-color .15s}
+.cc-launch::-webkit-details-marker{display:none}.cc-launch::marker{content:""}
+.cc-launch:hover,.cc[open] .cc-launch{background:#deb3631c;color:var(--cc-bright)}
+.cc-launch:active{background:#deb3632e}
+.cc:has(:is(.cc-tile:not(.cc-copy),.cc-less a)[aria-current]) .cc-launch{color:var(--cc-bright);background:#deb3631c;box-shadow:inset 0 -2px 0 var(--cc-gold)}
+.cc-symbol{position:relative;flex:none;width:32px;height:32px;transition:transform .45s cubic-bezier(.2,.8,.3,1),filter .2s}.cc-launch:hover .cc-symbol{filter:brightness(1.12)}
+.cc-symbol img{position:absolute;inset:0;width:32px;height:32px;transition:transform .45s cubic-bezier(.2,.8,.3,1)}
+.cc-symbol img:nth-child(1){clip-path:inset(0 50% 50% 0);--out:-1.5px,-1.5px}.cc-symbol img:nth-child(2){clip-path:inset(0 0 50% 50%);--out:1.5px,-1.5px}
+.cc-symbol img:nth-child(3){clip-path:inset(50% 0 0 50%);--out:1.5px,1.5px}.cc-symbol img:nth-child(4){clip-path:inset(50% 50% 0 0);--out:-1.5px,1.5px}
+.cc[open] .cc-symbol{transform:rotate(135deg) scale(.94)}.cc[open] .cc-symbol img{transform:translate(var(--out))}
+.cc-narrow{display:none}
+/* While it is open the button says Close. The words share one cell, so nothing beside them moves. */
+.cc-word{display:inline-grid;align-items:center}.cc-word>*{grid-area:1/1}
+.cc-shut,.cc[open] :is(.cc-wide,.cc-narrow){visibility:hidden}.cc[open] .cc-shut{visibility:visible}
+
+/* The panel */
+.cc-panel{position:absolute;z-index:5;top:calc(100% + 14px);right:0;width:min(900px,calc(94vw - 66px));max-height:calc(100dvh - 96px);display:flex;flex-direction:column;box-sizing:border-box;background:var(--cc-ground);border:1px solid var(--cc-line);border-radius:14px;box-shadow:0 24px 60px #000c;color:var(--cc-text);font:500 13px/1.3 var(--cc-font);letter-spacing:0;white-space:normal;text-align:left;overflow:hidden}
+.cc[open] .cc-panel{animation:cc-in .16s ease-out}
+@keyframes cc-in{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.site-header:has(.cc[open]),.oa-institution .topbar:has(.cc[open]){z-index:10000}
+.cc-panel *{box-sizing:border-box}
+.cc-panel [hidden]{display:none!important}
+.cc-panel a{color:inherit;text-decoration:none}
+.cc-panel button{margin:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer}
+.cc-ask{flex:none;display:flex;align-items:center;gap:13px;margin:0;padding:0 18px;border-bottom:1px solid var(--cc-line)}
+.cc-ask .theia-eye{position:static;translate:none}
+.cc-ask input{flex:1;min-width:0;height:54px;padding:0;border:0;border-radius:0;background:none;color:var(--cc-text);font:500 16px/1.2 var(--cc-font);box-shadow:none;-webkit-appearance:none;appearance:none}
+.cc-ask input:focus-visible{outline:none}
+.cc-ask:focus-within{box-shadow:inset 0 -2px 0 var(--cc-gold)}
+.cc-ask input::placeholder{color:var(--cc-soft);opacity:1}
+.cc-ask kbd{flex:none;color:var(--cc-soft);font:500 12px/1 var(--cc-font)}
+.cc-body{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:14px 12px 10px;scrollbar-width:thin;scrollbar-color:#4a4338 transparent}
+.cc-h{margin:0;padding:0 8px 7px;color:var(--cc-soft);font:600 12px/1.3 var(--cc-font)}
+
+/* The four groups, one for each panel of the launcher. Their names are set in the serif of the site's headings, over a line of gold that fades. */
+.cc-groups{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 4px}
+.cc-group{display:flex;flex-direction:column;gap:2px;min-width:0}
+.cc-group .cc-h{margin:0 8px 6px;padding:0 0 8px;color:var(--cc-bright);font:600 21px/1.2 var(--cc-serif);border-bottom:1px solid;border-image:linear-gradient(90deg,#deb363,#deb36300) 1}
+/* The four titles are lit from above, like the emblems under them. */
+@supports (-webkit-background-clip:text) or (background-clip:text){@media(forced-colors:none){.cc-group .cc-h,.cc-group .cc-fold b{background:linear-gradient(#fbeccb,#e8c37a 60%,#cf9c48) text;-webkit-background-clip:text;-webkit-text-fill-color:transparent}.cc-group .cc-h:has(.cc-fold){background:none}}}
+.cc-tile{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:8px;min-height:86px;padding:12px 6px 8px;border-radius:10px;color:var(--cc-text);font-weight:500;text-align:center;overflow-wrap:break-word;transition:background-color .15s,color .15s}
+.cc-tile .ico{width:30px;height:30px;color:var(--cc-gold);transition:color .15s}
+/* The sculpted emblem, or the line icon in the compact size. */
+.cc-gem{width:52px;height:52px;transition:filter .15s}.cc-tile .cc-gem+.ico,.cc-compact .cc-gem{display:none}.cc-compact .cc-tile .cc-gem+.ico{display:block}
+.cc-tile:hover .cc-gem{filter:brightness(1.12)}.cc-tile:active .cc-gem{filter:brightness(.92)}
+.cc-tile:hover{background:var(--cc-raised)}
+.cc-tile:hover .ico{color:var(--cc-bright)}
+.cc-tile:active{background:#2a2620}
+.cc-tile[aria-current]{background:#deb3631c;color:var(--cc-bright)}
+/* A few words on what the place is, on computers only. */
+.cc-tile{gap:0}.cc-tile>span{margin-top:8px}
+.cc-tile small{display:none;margin-top:3px;color:var(--cc-soft);font-size:12px;font-weight:400;line-height:1.35;text-wrap:balance}
+@media(min-width:1000px){
+ .cc-panel:not(.cc-compact,.cc-icons){--cc-show:grid}.cc-panel:not(.cc-compact,.cc-icons) .cc-group .cc-tile{display:grid}
+ .cc-panel:not(.cc-compact,.cc-icons) .cc-tile{grid-template-columns:46px minmax(0,1fr);grid-template-rows:auto auto;align-content:center;gap:2px 11px;min-height:58px;padding:5px 8px;text-align:left}
+ .cc-panel:not(.cc-compact,.cc-icons) .cc-tile :is(.cc-gem,.ico){grid-row:1/3;align-self:center;width:46px;height:46px}
+ .cc-panel:not(.cc-compact,.cc-icons) .cc-tile>span{margin:0;align-self:end;font-weight:600;line-height:1.25}
+ .cc-panel:not(.cc-compact,.cc-icons) .cc-tile small{display:block;margin:0;line-height:1.3;text-wrap:pretty}
+ .cc-panel:not(.cc-compact,.cc-icons) .cc-top{grid-template-columns:58px minmax(0,1fr);min-height:80px;padding:10px 14px}
+ .cc-panel:not(.cc-compact,.cc-icons) .cc-top .cc-gem{width:58px;height:58px}.cc-top>span{font-size:15px}
+}
+/* How we work: Methodology and Transparency, side by side under the groups. They stand outside the part that scrolls, so a low window shows them too. */
+.cc-how{flex:none;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 20px 12px;border-top:1px solid var(--cc-line)}
+.cc-panel .cc-trust{display:grid;grid-template-columns:28px minmax(0,1fr);align-content:center;align-items:center;gap:1px 12px;min-height:54px;padding:8px 14px;background:var(--cc-raised);box-shadow:inset 0 0 0 1px #6b553066;text-align:left}
+.cc-panel .cc-trust .ico{grid-row:1/3;width:26px;height:26px}.cc-panel .cc-trust>span{margin:0;font-weight:600}.cc-panel .cc-trust small{margin:0}
+.cc-panel .cc-trust:hover{background:#2a2620}
+/* Three places lead where the header has no room for them. */
+.cc-main{display:none;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid var(--cc-line)}
+.cc-copy{display:none;grid-column:span 4}
+.cc-top{background:linear-gradient(180deg,#2a241a,#1b1814);box-shadow:inset 0 0 0 1px #6b5530;font-weight:600}
+.cc-top .cc-gem{width:64px;height:64px}.cc-top:hover{background:linear-gradient(180deg,#352c1e,#211d17)}
+/* Pages built before December 29, 2026 may still hold the questions to try, which the owner had removed. */
+.cc-asks{display:none}
+/* Press and hold to pin */
+.cc a[data-cc]{-webkit-touch-callout:none;-webkit-user-drag:none;-webkit-user-select:none;user-select:none}
+.cc-held{background:#deb3632e}
+.cc-hint{display:flex;align-items:center;gap:7px;margin:0;padding:0 7px;font-size:12.5px}.cc-hint .ico{width:16px;height:16px;color:var(--cc-gold)}
+.cc-told-at{position:sticky;bottom:0;flex:none;height:0;z-index:3}
+.cc-told{position:absolute;left:12px;right:12px;bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;width:max-content;max-width:calc(100% - 24px);min-height:44px;margin:auto;padding:0 8px 0 16px;border-radius:10px;background:#f1ebdf;color:#17130b;font-weight:600;box-shadow:0 8px 24px #000a}
+.cc-panel .cc-told button{min-height:40px;padding:0 10px;color:#6b4a0c;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.cc-grip{display:none}
+
+/* What is personal: pinned places, what to pick up again, and this page's own tools */
+.cc-own{margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid var(--cc-line);display:grid;gap:12px}
+.cc-line{display:flex;flex-wrap:wrap;gap:6px;padding:0 6px}
+.cc-chip{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 12px 0 10px;border-radius:8px;background:var(--cc-raised);font-weight:500;line-height:1.2;transition:background-color .15s,color .15s}
+.cc-panel button.cc-chip{background:var(--cc-raised)}
+.cc-chip .ico{color:var(--cc-gold)}
+.cc-chip:hover,.cc-panel button.cc-chip:hover{background:#2a2620;color:var(--cc-bright)}
+.cc-quick{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.cc-go{display:flex;align-items:center;gap:12px;min-height:50px;padding:7px 10px;border-radius:10px;min-width:0;transition:background-color .15s}
+.cc-go .ico{width:26px;height:26px;color:var(--cc-gold)}
+.cc-go>span{display:grid;gap:2px;min-width:0}
+.cc-go b{font-weight:600}
+.cc-go small{color:var(--cc-soft);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cc-go:hover{background:var(--cc-raised)}
+
+/* The foot */
+.cc-less{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:0 4px;padding:7px 12px;border-top:1px solid var(--cc-line);color:var(--cc-soft);font-size:12.5px}
+.cc-less :is(a,button){display:inline-flex;align-items:center;gap:7px;min-height:32px;padding:0 7px;border-radius:6px}
+.cc-less :is(a,button):hover,.cc-less a[aria-current]{color:var(--cc-bright)}
+.cc-tools{display:flex;gap:4px;margin-left:auto}
+.cc-tools .ico{width:17px;height:17px}
+
+/* What Theia finds */
+.cc-found{display:grid;gap:2px}
+.cc-found .cc-h{padding-top:8px}
+.cc-found [role=option]{display:flex;align-items:center;gap:12px;min-height:44px;padding:6px 10px;border-radius:9px;cursor:pointer}
+.cc-found [role=option] .ico{width:22px;height:22px;color:var(--cc-gold)}
+.cc-found [role=option]>span{min-width:0;display:grid;gap:1px}
+.cc-found small{color:var(--cc-soft);font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cc-found [role=option]:hover{background:var(--cc-raised)}
+.cc-found [aria-selected=true],.cc-found [aria-selected=true]:hover{background:#deb36324;color:var(--cc-bright);box-shadow:inset 2px 0 0 var(--cc-gold)}
+.cc-note{margin:0;padding:8px 10px;color:var(--cc-soft)}
+
+/* Making it your own */
+.cc-mine{display:grid;gap:18px;padding:0 6px}
+.cc-mine-top{display:flex;align-items:center;gap:8px}
+.cc-mine-top h2{margin:0;font:600 17px/1.2 var(--cc-font);letter-spacing:0;color:var(--cc-text)}
+.cc-mine-top button{display:grid;place-items:center;width:36px;height:36px;border-radius:8px}
+.cc-mine fieldset{margin:0;padding:0;border:0;min-width:0}
+.cc-mine legend{padding:0 0 8px;color:var(--cc-soft);font-weight:600}
+.cc-pick{display:flex;flex-wrap:wrap;gap:6px}
+.cc-pick label{position:relative;display:inline-flex;align-items:center;min-height:36px;padding:0 13px;border-radius:8px;background:var(--cc-raised);cursor:pointer}
+.cc-pick input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.cc-pick label:hover{background:#2a2620}
+.cc-pick label:has(:checked){background:var(--cc-gold);color:#17130b;font-weight:600}
+.cc-pick label:has(:focus-visible){outline:2px solid var(--cc-bright);outline-offset:2px}
+.cc-pins{display:grid;gap:4px;margin:0 0 10px;padding:0;list-style:none}
+.cc-pins li{display:flex;align-items:center;gap:10px;margin:0;min-height:44px;padding:0 4px 0 12px;border-radius:9px;background:var(--cc-raised)}
+.cc-pins li>span{flex:1;min-width:0}
+.cc-pins .ico{color:var(--cc-gold)}
+.cc-pins button{display:grid;place-items:center;width:38px;height:38px;border-radius:7px}
+.cc-pins button:hover .ico{color:var(--cc-bright)}
+.cc-pins button:disabled{opacity:.3;cursor:default}
+.cc-pins button .ico{width:18px;height:18px}
+.cc-check{display:flex;align-items:center;gap:10px;min-height:40px;cursor:pointer}
+.cc-check input{flex:none;width:18px;height:18px;margin:0;accent-color:var(--cc-gold)}
+.cc-check small{display:block;color:var(--cc-soft);font-size:12.5px}
+
+/* Compact, and icons without words. The words stay for screen readers, and show on hover. */
+.cc-compact .cc-tile{flex-direction:row;justify-content:flex-start;gap:10px;min-height:42px;padding:5px 8px;text-align:left}
+.cc-compact .cc-tile .ico{width:21px;height:21px}
+.cc-compact .cc-go{min-height:42px}
+.cc-icons .cc-tile{min-height:52px;padding:10px;align-items:center;justify-content:center}
+.cc-icons .cc-chip{padding:0 10px}
+.cc-icons :is(.cc-tile:not(.cc-trust),.cc-chip)>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* Room in the header. The widths leave space for a wide system font, since not everyone has Inter, and for the settings button on record pages.
+   Icons stand beside the names only where there is plenty. */
+@media(min-width:1760px){.site-header:not(:has(#settings-slot)) .site-nav:not(.nav-es) .cc-link .ico{display:inline-block}}
+@media(min-width:2200px){.oa-institution-nav .cc-link .ico{display:inline-block}}
+/* Less room: the launcher says Menu, then the three main pages move into it. The Atlas needs its room sooner, for its own search. */
+@media(max-width:1099px){.cc-wide{display:none}.cc-narrow{display:inline}}
+@media(max-width:799px){.site-nav .cc-link{display:none}.site-nav .cc-main{display:grid}.site-nav .cc-copy{display:var(--cc-show,flex)}}
+@media(max-width:859px){.site-header:has(#settings-slot) .site-nav .cc-link{display:none}.site-header:has(#settings-slot) .site-nav .cc-main{display:grid}.site-header:has(#settings-slot) .site-nav .cc-copy{display:var(--cc-show,flex)}}
+@media(max-width:939px){.site-nav.nav-es .cc-link{display:none}.site-nav.nav-es .cc-main{display:grid}.site-nav.nav-es .cc-copy{display:var(--cc-show,flex)}}
+@media(max-width:1279px){.site-header:has(#settings-slot) .site-nav.nav-es .cc-link{display:none}.site-header:has(#settings-slot) .site-nav.nav-es .cc-main{display:grid}.site-header:has(#settings-slot) .site-nav.nav-es .cc-copy{display:var(--cc-show,flex)}}
+@media(max-width:1259px){.oa-institution-nav .cc-link{display:none}.oa-institution-nav .cc-main{display:grid}.oa-institution-nav .cc-copy{display:var(--cc-show,flex)}}
+@media(max-width:1599px){.oa-institution-nav.nav-es .cc-link{display:none}.oa-institution-nav.nav-es .cc-main{display:grid}.oa-institution-nav.nav-es .cc-copy{display:var(--cc-show,flex)}}
+@media(max-width:339px){.site-header:has(#settings-slot) .nav-es .cc-word{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+
+/* Phones: a sheet across the whole screen, below the header. */
+@media(max-width:650px){
+ .cc-launch{min-height:44px;padding:0 10px 0 5px;gap:7px}
+ /* The Atlas header also holds Theia and the settings, so the symbol stands alone there. Its name is still read out. */
+ .oa-institution-nav .cc-launch{padding:0 6px;min-width:44px;justify-content:center;gap:0}html[lang=es] .theia-toggle-text{display:none}.oa-institution-nav{flex:none}.oa-institution-nav .cc-word{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .cc-panel{position:fixed;top:var(--cc-top,62px);left:0;right:0;bottom:0;width:auto;max-height:none;border:0;border-top:1px solid var(--cc-line);border-radius:0;box-shadow:none}
+ .cc-body{padding:10px 10px 0}
+ .cc-ask kbd{display:none}
+ .cc-main,.cc-groups{grid-template-columns:1fr}
+ .cc-main{grid-template-columns:repeat(12,minmax(0,1fr));margin-bottom:8px;padding-bottom:8px}
+ /* Two folded groups to a row. What is in an open one takes the full width under its row. */
+ .cc-folds .cc-groups{grid-template-columns:1fr 1fr;gap:6px}.cc-folds .cc-group{display:contents}
+ .cc-group:nth-child(-n+2)>.cc-h{order:1}.cc-group:nth-child(-n+2)>a{order:2}.cc-group:nth-child(n+3)>.cc-h{order:3}.cc-group:nth-child(n+3)>a{order:4}
+ .cc-groups{gap:8px}
+ .cc-own{gap:6px;margin-bottom:8px;padding-bottom:8px}.cc-own>:only-child:has(.cc-quick)>.cc-h{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.cc-ask input{height:48px}
+ .cc-panel .cc-fold{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:44px;padding:0 13px;border-radius:9px;background:var(--cc-raised);text-align:left}
+ .cc-fold b{color:var(--cc-text);font-size:14px;font-weight:600}.cc-group .cc-fold b{font:600 18px/1.2 var(--cc-serif)}
+ .cc-fold::after{content:"";flex:none;width:7px;height:7px;margin-top:-4px;border:solid var(--cc-gold);border-width:0 2px 2px 0;transform:rotate(45deg)}
+ .cc-panel .cc-fold[aria-expanded=true]{background:#deb3631c}.cc-fold[aria-expanded=true] b{color:var(--cc-bright)}.cc-fold[aria-expanded=true]::after{transform:rotate(225deg);margin-top:4px}
+ .cc-folds :is(.cc-groups,.cc-less) .cc-h{padding:0;grid-column:auto}.cc-folds .cc-go:nth-child(n+3){display:none}
+ /* The foot is one row: More, the language and Customize. */
+ .cc-panel.cc-folds .cc-less{display:flex;padding:8px 10px max(8px,env(safe-area-inset-bottom));gap:0 6px;margin-top:10px}
+ .cc-folds .cc-less .cc-h{order:1}.cc-folds .cc-less .cc-fold{width:auto}.cc-folds .cc-less .cc-tools{order:2;width:auto;flex:1;border:0}
+ .cc-folds .cc-less>a{order:3}.cc-folds .cc-hint{order:4;width:100%;justify-content:center;min-height:36px}
+ .cc-folds :is(.cc-group,.cc-less):not(.cc-shown)>a{display:none}
+ .cc-group{display:grid;grid-template-columns:1fr 1fr;gap:2px 4px}
+ .cc-group .cc-h{grid-column:1/-1}.cc-folds .cc-group .cc-h{margin:0;border:0}
+ .cc-how{gap:6px;padding:6px 10px 0;border:0}.cc-panel .cc-trust{grid-template-columns:22px minmax(0,1fr);gap:0 10px;min-height:46px;padding:6px 12px}.cc-panel .cc-trust .ico{grid-row:auto;width:22px;height:22px}
+ .cc-panel :is(.cc-tile,.cc-compact .cc-tile){flex-direction:row;justify-content:flex-start;gap:11px;min-height:50px;padding:6px 8px;font-size:14px;text-align:left}
+ .cc-tile>span{margin-top:0}
+ .cc-panel :is(.cc-copy,.cc-compact .cc-copy){flex-direction:column;justify-content:center;gap:4px;min-height:70px;padding:5px 3px;font-size:12.5px;line-height:1.2;text-align:center}
+ .cc-panel :is(.cc-top,.cc-compact .cc-top){min-height:100px;padding:8px 6px;font-size:14px}
+ .cc-tile .ico,.cc-compact .cc-tile .ico{width:25px;height:25px}
+ .cc-gem{width:40px;height:40px}.cc-copy .cc-gem{width:36px;height:36px}.cc-top .cc-gem{width:54px;height:54px}
+ .cc-compact .cc-tile{min-height:44px}
+ .cc-icons .cc-group{grid-template-columns:repeat(4,1fr)}.cc-panel.cc-icons .cc-tile{justify-content:center}
+ .cc-chip,.cc-pick label{min-height:44px}
+ .cc-quick{grid-template-columns:1fr}
+ .cc-less{padding:6px 10px max(8px,env(safe-area-inset-bottom));gap:0}
+ .cc-less :is(a,button){min-height:40px;font-size:13px}
+ .cc-grip{display:block;width:38px;height:4px;margin:7px auto 0;border-radius:2px;background:#5a5143}
+ .cc-tools{width:100%;margin:0;border-top:1px solid var(--cc-line);justify-content:space-between}
+ .cc-body::after{content:"";display:block}
+ /* Only html: with the body locked too, the header would stop sticking and the sheet would open far above a page that has been scrolled. */
+ html.cc-lock{overflow:hidden!important}
+ /* The foot scrolls with the rest, so a small phone keeps its room for the pages. */
+ .cc-panel{display:block;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+ .cc-body{overflow:visible}.cc-ask{position:sticky;top:0;z-index:2;background:var(--cc-ground)}
+}
+@media(prefers-reduced-motion:reduce){.cc[open] .cc-panel{animation:none}.cc *{transition:none!important}}
+.oa-reduce-motion .cc[open] .cc-panel{animation:none}.oa-reduce-motion :is(.cc-symbol,.cc-symbol img){transition:none}
+.oa-contrast{--cc-line:#8f8778;--cc-soft:#ece6da;--cc-gold:#ffda94}
+@media(forced-colors:active){.cc-panel{border:1px solid CanvasText}.cc-found [aria-selected=true]{outline:2px solid Highlight}}
+@media print{.cc,.main-row{display:none!important}}

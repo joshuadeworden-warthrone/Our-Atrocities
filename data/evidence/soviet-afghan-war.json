@@ -1,0 +1,98 @@
+{
+  "event": "soviet-afghan-war",
+  "format": 1,
+  "checked": "2026-12-29",
+  "key_claims_method": "Each main claim was rated from passages in this record's own sources, opened on the checked date. Excerpts are copied word for word. A rating says how strong the opened evidence is for that one claim, not for the whole record.",
+  "key_claims": [
+    {
+      "id": "k1",
+      "claim": "The Soviet Union sent its army into Afghanistan at the end of December 1979 and took control of Kabul.",
+      "label": "established",
+      "why": "The United States State Department's historians and the United Nations refugee agency both record it.",
+      "evidence": [
+        {
+          "source": "s3",
+          "locator": "Office of the Historian",
+          "excerpt": "At the end of December 1979, the Soviet Union sent thousands of troops into Afghanistan and immediately assumed complete military and political control of Kabul and large portions of the country.",
+          "shows": "The State Department's historians."
+        },
+        {
+          "source": "s2",
+          "locator": "UNHCR briefing, February 12, 1999",
+          "excerpt": "the year the Soviet army entered Afghanistan in support of the communist regime which had seized power the previous year",
+          "shows": "The United Nations refugee agency."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k2",
+      "claim": "Millions of Afghans fled the country: 6.2 million were refugees in Pakistan and Iran by February 1989.",
+      "label": "established",
+      "why": "The figure is the United Nations refugee agency's, and the General Assembly had already written of millions fleeing by 1986.",
+      "evidence": [
+        {
+          "source": "s2",
+          "locator": "UNHCR briefing, February 12, 1999",
+          "excerpt": "By 15 February 1989, the number had risen to a staggering 6.2 million, split almost equally between the two neighbouring countries",
+          "shows": "The refugee agency's count."
+        },
+        {
+          "source": "s2",
+          "locator": "UNHCR briefing, February 12, 1999",
+          "excerpt": "it was the Soviet invasion and occupation of Afghanistan that caused the majority of the refugees to flee",
+          "shows": "The cause it gives."
+        },
+        {
+          "source": "s6",
+          "locator": "General Assembly resolution 41/158, paragraph 9",
+          "excerpt": "have already caused millions of people to flee their homes and country",
+          "shows": "The General Assembly in December 1986."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k3",
+      "claim": "The Afghan authorities, backed by Soviet troops, tortured and executed opponents, and villages were bombed without regard for civilians.",
+      "label": "well-documented",
+      "why": "The General Assembly said so in 1986 after examining its special rapporteur's report, by 89 votes to 24 with 36 abstentions. The rapporteur was not allowed into Afghanistan, so his evidence came from outside the country. One source.",
+      "evidence": [
+        {
+          "source": "s6",
+          "locator": "General Assembly resolution 41/158, paragraph 6",
+          "excerpt": "the commonplace practice of torture and summary executions of the opponents of the régime",
+          "shows": "Torture and executions."
+        },
+        {
+          "source": "s6",
+          "locator": "General Assembly resolution 41/158, paragraph 4",
+          "excerpt": "the severe consequences for the civilian population of indiscriminate bombardments and military operations primarily targeted on villages",
+          "shows": "The bombing."
+        },
+        {
+          "source": "s6",
+          "locator": "General Assembly resolution 41/158, paragraph 2",
+          "excerpt": "the Afghan authorities, with heavy support from foreign troops, are acting with great severity against their opponents",
+          "shows": "Who was responsible, in the resolution's words."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k4",
+      "claim": "The Afghan authorities would not let the United Nations investigator into the country.",
+      "label": "well-documented",
+      "why": "The same resolution asks them to. One source.",
+      "evidence": [
+        {
+          "source": "s6",
+          "locator": "General Assembly resolution 41/158, paragraph 11",
+          "excerpt": "Urges the authorities in Afghanistan to co-operate with the Commission on Human Rights and its Special Rapporteur, in particular by allowing him to visit Afghanistan",
+          "shows": "The General Assembly's request."
+        }
+      ],
+      "checked": "2026-12-29"
+    }
+  ]
+}

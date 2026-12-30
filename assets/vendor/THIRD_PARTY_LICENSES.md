@@ -93,3 +93,20 @@ OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER
 TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF
 THIS SOFTWARE.
 U.S. state shapes: U.S. Census Bureau cartographic boundaries (public domain), via us-atlas.
+
+## qrcode-generator 2.0.4
+MIT License. Copyright (c) 2009 Kazuhiko Arase. https://github.com/kazuhikoarase/qrcode-generator
+
+Same permission notice and disclaimer as globe.gl above.
+
+## Source Serif 4 and Inter (assets/fonts, used on share cards)
+SIL Open Font License 1.1. Full texts: assets/fonts/LICENSE-SourceSerif4.txt and assets/fonts/LICENSE-Inter.txt
+
+## Symbol outlines (assets/js/sanctuary/symbols.js)
+Outlines of single characters, scaled. No font file is included.
+Noto Sans Symbols, Noto Sans Symbols 2 and Noto Sans Devanagari: Copyright 2022 The Noto Project Authors (https://github.com/notofonts), SIL Open Font License 1.1 (https://openfontlicense.org).
+The ankh: DejaVu Sans, from Bitstream Vera, Copyright (c) 2003 Bitstream, Inc., with changes in the public domain (https://dejavu-fonts.github.io/License.html).
+
+## Borders by year (assets/borders)
+Up to 1945: Cliopatria, Seshat Global History Databank, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Bennett et al., Scientific Data 12, 247 (2025), https://doi.org/10.1038/s41597-025-04516-9. Changed here: simplified, some names corrected, split into one file per period.
+From 1946: shapes from Natural Earth (public domain); dates from the CIA World Factbook (public domain) and the sources in data/borders/notes.json.

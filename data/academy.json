@@ -1,0 +1,168 @@
+{
+  "about": "The Historical Literacy Academy: its lessons in order. A lesson marked open has its own file in data/academy/ and its own page in academy/. A planned lesson is only named here, and the page says it is not written yet. scripts/build_academy.py writes the pages and checks every quotation. How it works: docs/academy.md.",
+  "skills_source": {
+    "title": "Historical Thinking Chart",
+    "who": "Digital Inquiry Group",
+    "url": "https://www.inquirygroup.org/history-lessons/historical-thinking-chart",
+    "read": "2026-12-28",
+    "for": {
+      "en": "names the four reading skills historians use: sourcing, corroboration, contextualization and close reading",
+      "es": "nombra las cuatro destrezas de lectura de los historiadores: origen de la fuente, corroboración, contextualización y lectura atenta"
+    }
+  },
+  "lessons": [
+    {
+      "id": "who-is-speaking",
+      "state": "open",
+      "minutes": 12,
+      "title": {
+        "en": "Who is speaking?",
+        "es": "¿Quién habla?"
+      },
+      "skill": {
+        "en": "Sourcing",
+        "es": "Origen de la fuente"
+      },
+      "learn": {
+        "en": "Before you believe a document, ask who made it, how they know, and what they stand to gain or lose.",
+        "es": "Antes de creer un documento, pregunta quién lo hizo, cómo lo sabe y qué puede ganar o perder."
+      }
+    },
+    {
+      "id": "do-the-accounts-agree",
+      "state": "open",
+      "title": {
+        "en": "Do the accounts agree?",
+        "es": "¿Coinciden los relatos?"
+      },
+      "skill": {
+        "en": "Corroboration",
+        "es": "Corroboración"
+      },
+      "learn": {
+        "en": "Set accounts side by side. Check that they mean the same thing, found out separately, and who agrees from the other side.",
+        "es": "Pon los relatos uno junto a otro. Comprueba que hablan de lo mismo, que lo averiguaron por separado y quién coincide desde el otro lado."
+      },
+      "minutes": 12
+    },
+    {
+      "id": "what-else-was-happening",
+      "state": "open",
+      "title": {
+        "en": "What else was happening?",
+        "es": "¿Qué más estaba pasando?"
+      },
+      "skill": {
+        "en": "Context",
+        "es": "Contexto"
+      },
+      "learn": {
+        "en": "Ask what people believed and feared at the time, whether that still held, and what their own day thought was right.",
+        "es": "Pregunta qué creía y temía la gente de entonces, si eso seguía siendo así y qué consideraba correcto su propia época."
+      },
+      "minutes": 12
+    },
+    {
+      "id": "read-the-exact-words",
+      "state": "open",
+      "title": {
+        "en": "Read the exact words",
+        "es": "Lee las palabras exactas"
+      },
+      "skill": {
+        "en": "Close reading",
+        "es": "Lectura atenta"
+      },
+      "learn": {
+        "en": "Notice soft words for hard things, sentences with no one doing the deed, and what is left unsaid.",
+        "es": "Fíjate en las palabras suaves para cosas duras, en las frases donde nadie hace nada y en lo que se calla."
+      },
+      "minutes": 12
+    },
+    {
+      "id": "whose-voice-is-missing",
+      "state": "open",
+      "title": {
+        "en": "Whose voice is missing?",
+        "es": "¿Qué voz falta?"
+      },
+      "skill": {
+        "en": "Bias and silence",
+        "es": "Sesgo y silencio"
+      },
+      "learn": {
+        "en": "Ask who kept the records, who could not, and how that tilts what survives.",
+        "es": "Pregunta quién guardó los registros, quién no pudo y cómo eso inclina lo que ha llegado hasta hoy."
+      },
+      "minutes": 12
+    },
+    {
+      "id": "how-propaganda-works",
+      "state": "open",
+      "title": {
+        "en": "How propaganda works",
+        "es": "Cómo funciona la propaganda"
+      },
+      "skill": {
+        "en": "Propaganda",
+        "es": "Propaganda"
+      },
+      "learn": {
+        "en": "See how a false picture is built: what is staged, what is removed, who is told what to say, and who it is for.",
+        "es": "Mira cómo se construye una imagen falsa: qué se monta, qué se quita, a quién le dicen qué decir y para quién es."
+      },
+      "minutes": 12
+    },
+    {
+      "id": "how-hatred-is-taught",
+      "state": "open",
+      "title": {
+        "en": "How hatred is taught",
+        "es": "Cómo se enseña el odio"
+      },
+      "skill": {
+        "en": "Hate propaganda",
+        "es": "Propaganda de odio"
+      },
+      "learn": {
+        "en": "See how people are turned against their neighbors: a name that shuts them out, a fear, a duty, and no one allowed to answer.",
+        "es": "Mira cómo se vuelve a unas personas contra sus vecinos: un nombre que los deja fuera, un miedo, un deber, y nadie a quien se deje responder."
+      },
+      "minutes": 12
+    },
+    {
+      "id": "how-a-false-story-spreads",
+      "state": "open",
+      "title": {
+        "en": "How a false story spreads",
+        "es": "Cómo se difunde una historia falsa"
+      },
+      "skill": {
+        "en": "Misinformation",
+        "es": "Desinformación"
+      },
+      "learn": {
+        "en": "Trace a claim back to where it began, watch it harden as it is repeated, and see what finally exposed it.",
+        "es": "Sigue una afirmación hasta su origen, mira cómo se endurece al repetirse y qué la desmontó al final."
+      },
+      "minutes": 12
+    },
+    {
+      "id": "how-sure-can-we-be",
+      "state": "open",
+      "title": {
+        "en": "How sure can we be?",
+        "es": "¿Qué tan seguros podemos estar?"
+      },
+      "skill": {
+        "en": "Reaching a conclusion",
+        "es": "Llegar a una conclusión"
+      },
+      "learn": {
+        "en": "Rate claims yourself with this archive's five ratings, say what would change your mind, and compare.",
+        "es": "Califica afirmaciones con las cinco calificaciones de este archivo, di qué te haría cambiar de opinión y compara."
+      },
+      "minutes": 12
+    }
+  ]
+}

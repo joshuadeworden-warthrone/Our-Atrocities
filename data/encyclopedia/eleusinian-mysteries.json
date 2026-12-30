@@ -1,0 +1,199 @@
+{
+ "id": "eleusinian-mysteries",
+ "sort": "ritual",
+ "group": "initiation",
+ "title": [
+  "The Mysteries of Eleusis",
+  "Los misterios de Eleusis"
+ ],
+ "line": [
+  "For some nine hundred years people were shown something at Eleusis, and almost nobody told.",
+  "Durante unos novecientos años se mostró algo en Eleusis, y casi nadie lo contó."
+ ],
+ "also": [
+  {
+   "name": "μυστήρια",
+   "lang": "grc",
+   "means": [
+    "mystḗria, from the word for those who were initiated",
+    "mystḗria, de la palabra para quienes se iniciaban"
+   ]
+  }
+ ],
+ "where": [
+  "Athens and Eleusis, Greece",
+  "Atenas y Eleusis, Grecia"
+ ],
+ "when": [
+  "Known from the 6th century BCE; ended about 395 CE",
+  "Conocidos desde el siglo VI a. C.; terminaron hacia el 395 d. C."
+ ],
+ "year": -550,
+ "claims": {
+  "first": [
+   {
+    "proof": "found",
+    "text": [
+     "A night rite was added to the festival in the early 6th century BCE [1]. The myth behind it, how Hades carried off Persephone and Demeter searched for her, is told in the Homeric Hymn to Demeter [1][2].",
+     "A principios del siglo VI a. C. se añadió a la fiesta un rito nocturno [1]. El mito que hay detrás, cómo Hades raptó a Perséfone y Deméter la buscó, se cuenta en el Himno homérico a Deméter [1][2]."
+    ]
+   }
+  ],
+  "grew": [
+   {
+    "proof": "found",
+    "text": [
+     "Men and women, enslaved and free, Athenians and foreigners could be initiated. Left out were those who had killed and those who could not speak Greek [1][2].",
+     "Podían iniciarse hombres y mujeres, personas esclavas y libres, atenienses y extranjeros. Quedaban fuera quienes habían matado y quienes no hablaban griego [1][2]."
+    ]
+   },
+   {
+    "proof": "scholar",
+    "text": [
+     "It cost money and time. Jan Bremmer thinks that this kept most of the poor away [2].",
+     "Costaba dinero y tiempo. Jan Bremmer cree que eso dejaba fuera a la mayoría de los pobres [2]."
+    ]
+   }
+  ],
+  "done": [
+   {
+    "proof": "found",
+    "text": [
+     "In the autumn the initiates washed in the sea, and walked some 15 miles from Athens to Eleusis in a great procession. That part was public [1][2].",
+     "En otoño los iniciados se lavaban en el mar y caminaban unos 24 kilómetros de Atenas a Eleusis en una gran procesión. Esa parte era pública [1][2]."
+    ]
+   },
+   {
+    "proof": "scholar",
+    "text": [
+     "Bremmer reconstructs two nights in the great hall: on the first the story of Persephone, on the second darkness and fear, then light, and an ear of wheat held up in silence [2].",
+     "Bremmer reconstruye dos noches en la gran sala: en la primera, la historia de Perséfone; en la segunda, oscuridad y miedo, luego luz, y una espiga de trigo alzada en silencio [2]."
+    ]
+   }
+  ],
+  "aim": [
+   {
+    "proof": "scholar",
+    "text": [
+     "For Bremmer the rite was about grain and wealth, and hope for a better lot after death came in through the teaching around it [2].",
+     "Para Bremmer el rito trataba del grano y la riqueza, y la esperanza de una suerte mejor tras la muerte llegaba con la enseñanza que lo rodeaba [2]."
+    ]
+   },
+   {
+    "proof": "belief",
+    "text": [
+     "The Athenians believed that Demeter had given grain to them first of all people [1].",
+     "Los atenienses creían que Deméter les había dado el grano a ellos antes que a nadie [1]."
+    ]
+   }
+  ],
+  "people": [
+   {
+    "proof": "found",
+    "text": [
+     "Initiates kept the clothes that they had worn. They were thought to bring luck, and served as blankets [2].",
+     "Los iniciados guardaban la ropa que habían llevado. Se creía que daba suerte y servía de manta [2]."
+    ]
+   }
+  ],
+  "power": [
+   {
+    "proof": "found",
+    "text": [
+     "About 395 CE the Goths destroyed the sanctuary, and it was never rebuilt [1].",
+     "Hacia el 395 d. C. los godos destruyeron el santuario, que nunca se reconstruyó [1]."
+    ]
+   }
+  ],
+  "today": [
+   {
+    "proof": "found",
+    "text": [
+     "By the 5th century CE the mysteries were gone [1]. What is done under their name today is new.",
+     "En el siglo V d. C. los misterios habían desaparecido [1]. Lo que hoy se hace con su nombre es nuevo."
+    ]
+   }
+  ],
+  "care": [
+   {
+    "proof": "found",
+    "text": [
+     "Anyone who sells you the true secret of Eleusis is selling a guess.",
+     "Quien te venda el verdadero secreto de Eleusis te vende una suposición."
+    ]
+   }
+  ],
+  "limits": [
+   {
+    "proof": "disputed",
+    "text": [
+     "Most of the details come from Christian writers such as Clement and Hippolytus, who wanted to make the rites look foolish. Scholars use them with care and check them against older texts [2].",
+     "La mayoría de los detalles vienen de autores cristianos como Clemente e Hipólito, que querían ridiculizar los ritos. Los especialistas los usan con cuidado y los comparan con textos más antiguos [2]."
+    ]
+   },
+   {
+    "proof": "unknown",
+    "text": [
+     "What was said in the hall was secret, and has remained so.",
+     "Lo que se decía en la sala era secreto, y lo sigue siendo."
+    ]
+   }
+  ]
+ },
+ "sources": [
+  {
+   "title": "Mystery Cults in the Greek and Roman World",
+   "who": "The Metropolitan Museum of Art",
+   "url": "https://www.metmuseum.org/essays/mystery-cults-in-the-greek-and-roman-world",
+   "kind": "museum",
+   "read": "2026-12-29",
+   "for": [
+    "the myth, who could take part, and the end",
+    "el mito, quién podía participar y el final"
+   ]
+  },
+  {
+   "title": "Initiation into the Eleusinian Mysteries",
+   "who": "Jan N. Bremmer, course text at the University of Athens",
+   "url": "https://opencourses.uoa.gr/modules/document/file.php/PHIL5/%CE%94%CE%B9%CE%B4%CE%B1%CE%BA%CF%84%CE%B9%CE%BA%CF%8C%20%CF%80%CE%B1%CE%BA%CE%AD%CF%84%CE%BF/%CE%A3%CE%B7%CE%BC%CE%B5%CE%B9%CF%8E%CF%83%CE%B5%CE%B9%CF%82/%CE%95%CE%BD%CF%8C%CF%84%CE%B7%CF%84%CE%B1%20%CE%93_5.EleusinianMysteries%20Bremmer.pdf",
+   "kind": "study",
+   "read": "2026-12-29",
+   "for": [
+    "the days, the two nights, and how far to trust the witnesses",
+    "los días, las dos noches y cuánto fiarse de los testigos"
+   ]
+  }
+ ],
+ "refs": [
+  "lesson:where-the-sun-is-not-seen",
+  "about:seeds"
+ ],
+ "practices": [],
+ "links": [],
+ "history": [
+  {
+   "date": "2026-12-29",
+   "what": [
+    "Written",
+    "Escrito"
+   ]
+  }
+ ],
+ "picture": {
+  "src": "assets/sanctuary/encyclopedia/eleusinian-mysteries.webp",
+  "small": "assets/sanctuary/encyclopedia/eleusinian-mysteries-small.webp",
+  "w": 633,
+  "h": 920,
+  "alt": [
+   "A marble relief of two robed women on either side of a naked boy",
+   "Relieve de mármol con dos mujeres con túnica a ambos lados de un muchacho desnudo"
+  ],
+  "text": [
+   "Demeter with a scepter, Persephone, and between them a boy who is thought to be Triptolemos. A Roman copy, about 27 BCE to 14 CE, of a Greek relief found at Eleusis. It shows the myth, not the secret rite.",
+   "Deméter con un cetro, Perséfone y, entre ellas, un muchacho que se cree que es Triptólemo. Copia romana, hacia 27 a. C. a 14 d. C., de un relieve griego hallado en Eleusis. Muestra el mito, no el rito secreto."
+  ],
+  "link": "https://www.metmuseum.org/art/collection/search/248899",
+  "credit": "The Metropolitan Museum of Art, New York",
+  "license": "CC0"
+ }
+}

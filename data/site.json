@@ -1,4 +1,6 @@
 {
   "base_url": "https://joshuadeworden-warthrone.github.io/Our-Atrocities/",
-  "_note": "Change base_url to the custom domain (e.g. https://ouratrocities.org/) and run python3 scripts/build_pages.py. Also add a CNAME file with the bare domain."
+  "_note": "Change base_url to the custom domain (e.g. https://ouratrocities.org/) and run python3 scripts/build_pages.py. Also add a CNAME file with the bare domain.",
+  "moving_to": "",
+  "_moving_note": "Weeks before the site moves, put the new address here and rebuild. The Sanctuary, the Research Workspace and the teachers' page then ask visitors to save a copy of their work, because a browser does not take saved things to a new address. See docs/custom-domain.md."
 }

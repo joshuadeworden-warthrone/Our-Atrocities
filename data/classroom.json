@@ -1,0 +1,978 @@
+{
+ "_note": "Teacher guides for the lessons in data/tours.json, read by assets/js/classroom.js. core = the records a class should read, all of them published. scripts/test_classroom.mjs checks that every record and standard named here exists. standards: text = the published wording, checked word for word on 2026-12-23; g9 = the grade 9 to 10 wording; plain and look are ours. Each guide and caseStandards say where in the lesson the skill is practiced. A standard with no g9 is left out for grades 9 to 10, because the lessons do not practice that version. look9 = what to look for in those grades. caseSteps and caseAt draw the skill map for the cases: which steps practice which standard. hero and cover = pictures on teachers.html; never one that shows someone being harmed or dead.",
+ "standardsLinks": {
+  "C3": "https://history.appstate.edu/sites/history.appstate.edu/files/c3_framework_-_dimension_2_-_all_social_studies.pdf",
+  "RH": "https://www.thecorestandards.org/ELA-Literacy/RH/11-12/",
+  "RH9": "https://www.thecorestandards.org/ELA-Literacy/RH/9-10/",
+  "WHST": "https://www.thecorestandards.org/ELA-Literacy/WHST/11-12/",
+  "WHST9": "https://www.thecorestandards.org/ELA-Literacy/WHST/9-10/"
+ },
+ "standards": {
+  "D2.His.1.9-12": {
+   "plain": "See how events were shaped by their time and place",
+   "text": "Evaluate how historical events and developments were shaped by unique circumstances of time and place as well as broader historical contexts.",
+   "look": "The student explains why it happened then and there, not only what happened."
+  },
+  "D2.His.4.9-12": {
+   "plain": "Analyze what shaped people’s views in different eras",
+   "text": "Analyze complex and interacting factors that influenced the perspectives of people during different historical eras.",
+   "look": "The student explains why people at the time saw it as they did, without excusing it."
+  },
+  "D2.His.5.9-12": {
+   "plain": "Analyze how historical context still shapes views today",
+   "text": "Analyze how historical contexts shaped and continue to shape people’s perspectives.",
+   "look": "The student links a view held today to what happened then."
+  },
+  "D2.His.10.9-12": {
+   "plain": "Find the limits of different kinds of evidence",
+   "text": "Detect possible limitations in various kinds of historical evidence and differing secondary interpretations.",
+   "look": "The student names something a source cannot tell us, and why."
+  },
+  "D2.His.11.9-12": {
+   "plain": "Judge a source by its maker, date, origin, audience and purpose",
+   "text": "Critique the usefulness of historical sources for a specific historical inquiry based on their maker, date, place of origin, intended audience, and purpose.",
+   "look": "The student says who made a source, when and for whom, and how that changes its value for this question."
+  },
+  "D2.His.14.9-12": {
+   "plain": "Analyze the many causes and effects of an event",
+   "text": "Analyze multiple and complex causes and effects of events in the past.",
+   "look": "The student gives more than one cause or effect and ranks or connects them."
+  },
+  "D2.His.16.9-12": {
+   "plain": "Build a reasoned argument from several sources",
+   "text": "Integrate evidence from multiple relevant historical sources and interpretations into a reasoned argument about the past.",
+   "look": "The student’s claim rests on at least two sources that are explained, not listed."
+  },
+  "D2.Civ.5.9-12": {
+   "plain": "Judge how well citizens and institutions deal with problems",
+   "text": "Evaluate citizens’ and institutions’ effectiveness in addressing social and political problems at the local, state, tribal, national, and/or international level.",
+   "look": "The student judges how well a court, Congress, agency or the press did its job, with evidence."
+  },
+  "D2.Civ.12.9-12": {
+   "plain": "Analyze how people use and challenge laws",
+   "text": "Analyze how people use and challenge local, state, national, and international laws to address a variety of public issues.",
+   "look": "The student names a law or right, who used or challenged it, and what came of it."
+  },
+  "D2.Civ.13.9-12": {
+   "plain": "Judge public policies by their intended and unintended results",
+   "text": "Evaluate public policies in terms of intended and unintended outcomes, and related consequences.",
+   "look": "The student separates what a policy was meant to do from what it did."
+  },
+  "D2.Civ.14.9-12": {
+   "plain": "Analyze how people change societies and protect rights",
+   "text": "Analyze historical, contemporary, and emerging means of changing societies, promoting the common good, and protecting rights.",
+   "look": "The student explains how a change was won and what it left undone."
+  },
+  "RH.11-12.1": {
+   "plain": "Support analysis with specific evidence from the text",
+   "text": "Cite specific textual evidence to support analysis of primary and secondary sources, connecting insights gained from specific details to an understanding of the text as a whole.",
+   "look": "Every point has a sentence or quote behind it, with its source.",
+   "g9": "Cite specific textual evidence to support analysis of primary and secondary sources, attending to such features as the date and origin of the information.",
+   "look9": "Every point has a sentence or quote behind it, and the student notes when and by whom it was written."
+  },
+  "RH.11-12.3": {
+   "plain": "Weigh explanations and say what stays uncertain",
+   "text": "Evaluate various explanations for actions or events and determine which explanation best accords with textual evidence, acknowledging where the text leaves matters uncertain.",
+   "look": "The student weighs two explanations and says what is still uncertain."
+  },
+  "RH.11-12.6": {
+   "plain": "Compare authors’ views by their claims, reasoning and evidence",
+   "text": "Evaluate authors’ differing points of view on the same historical event or issue by assessing the authors’ claims, reasoning, and evidence.",
+   "look": "The student compares two accounts by their evidence, not by which one they prefer.",
+   "g9": "Compare the point of view of two or more authors for how they treat the same or similar topics, including which details they include and emphasize in their respective accounts.",
+   "look9": "The student compares two accounts and says which details each one includes or leaves out."
+  },
+  "RH.11-12.8": {
+   "plain": "Test an author’s claims against other information",
+   "text": "Evaluate an author’s premises, claims, and evidence by corroborating or challenging them with other information.",
+   "look": "The student checks a claim against a second source.",
+   "g9": "Assess the extent to which the reasoning and evidence in a text support the author’s claims.",
+   "look9": "The student says how well the evidence in a text supports what it claims."
+  },
+  "RH.11-12.9": {
+   "plain": "Combine primary and secondary sources and note where they differ",
+   "text": "Integrate information from diverse sources, both primary and secondary, into a coherent understanding of an idea or event, noting discrepancies among sources.",
+   "look": "The student combines sources and points out where they disagree.",
+   "g9": "Compare and contrast treatments of the same topic in several primary and secondary sources.",
+   "look9": "The student compares how two sources treat the same event."
+  },
+  "WHST.11-12.1": {
+   "plain": "Write an argument about history",
+   "text": "Write arguments focused on discipline-specific content.",
+   "look": "The writing makes a claim, supports it, and answers the strongest objection.",
+   "g9": "Write arguments focused on discipline-specific content."
+  },
+  "WHST.11-12.9": {
+   "plain": "Use evidence from reading in writing",
+   "text": "Draw evidence from informational texts to support analysis, reflection, and research.",
+   "look": "The writing uses evidence from the records and cites it.",
+   "g9": "Draw evidence from informational texts to support analysis, reflection, and research."
+  }
+ },
+ "care": {
+  "title": "Teaching hard history with care",
+  "points": [
+   "Read every record yourself first. Many describe killing, torture or sexual violence in plain, factual language.",
+   "Tell students and families what is coming, and offer another record without asking a student to explain why.",
+   "Do not act it out. The U.S. Holocaust Memorial Museum advises against simulations and says to use primary sources and survivor testimony instead.",
+   "Put people before numbers. Pair a record with a personal story from Human Cost.",
+   "Use graphic images only when the lesson needs them.",
+   "Some students may belong to a community in the record. Never ask them to speak for it.",
+   "Leave time at the end to talk, and know who at school a student can go to."
+  ],
+  "link": "https://www.ushmm.org/learn/for-educators/guidelines-for-teaching-the-holocaust",
+  "linkText": "Museum guidelines for teaching about the Holocaust"
+ },
+ "guides": {
+  "us": {
+   "question": "When the government caused harm, how did the truth come out, and what changed?",
+   "periods": 3,
+   "core": [
+    "trail-of-tears",
+    "tulsa-race-massacre",
+    "japanese-american-incarceration",
+    "my-lai-massacre",
+    "abu-ghraib"
+   ],
+   "aims": [
+    "Explain how five events happened and who was responsible",
+    "Compare what officials said with what the records show",
+    "Argue, with evidence, what it took for each event to be admitted"
+   ],
+   "content": "Mass killing, forced removal, racial violence and the abuse of prisoners. The My Lai record mentions rape, and the Abu Ghraib record describes sexual humiliation.",
+   "plan": [
+    [
+     "Day 1",
+     "Open",
+     10,
+     "Ask: how would you find out if your own government had done something wrong? List the ways. Keep the list for Day 3."
+    ],
+    [
+     "Day 1",
+     "Read",
+     25,
+     "Groups each take one record. They fill in the key facts, then mark one sentence that shows how the event became known."
+    ],
+    [
+     "Day 1",
+     "Share",
+     10,
+     "Each group reports in one minute: what happened, who was responsible, how we know."
+    ],
+    [
+     "Day 2",
+     "Compare",
+     30,
+     "Use the “They said, the records show” handout with Trail of Tears, My Lai or Japanese American incarceration."
+    ],
+    [
+     "Day 2",
+     "Discuss",
+     15,
+     "Which official statement was hardest to check at the time? Why?"
+    ],
+    [
+     "Day 3",
+     "Build",
+     30,
+     "Students fill their evidence boards for the big question and turn them into an outline."
+    ],
+    [
+     "Day 3",
+     "Close",
+     15,
+     "Return to the Day 1 list. What would students add or cross out?"
+    ]
+   ],
+   "discuss": [
+    "Who had the power to stop each event, and what did they do?",
+    "Which event took longest to be admitted? What explains the delay?",
+    "What does an apology change, and what does it not change?",
+    "Whose words are missing from these records?"
+   ],
+   "assess": "Write one page answering the big question with evidence from at least two records. Cite both records and one original source.",
+   "extend": "Follow one event on the Historical Web and explain one of its links in your own words.",
+   "standards": {
+    "D2.His.14.9-12": "Day 1, Read and Share; discussion question 1",
+    "D2.His.16.9-12": "Day 3, Build; final task",
+    "D2.Civ.5.9-12": "Day 1, Open; discussion questions 1 and 2",
+    "RH.11-12.1": "Day 1, Read; final task",
+    "RH.11-12.8": "Day 2, Compare",
+    "WHST.11-12.1": "Final task"
+   },
+   "cover": {
+    "src": "assets/photos/14738v-289dc2.webp",
+    "alt": "Burned ruins of buildings in the Greenwood district of Tulsa",
+    "caption": "Ruins after the massacre, Tulsa, Oklahoma, June 1921.",
+    "credit": "American National Red Cross collection, Library of Congress, no known restrictions",
+    "link": "https://www.loc.gov/item/2017679760/",
+    "at": "50% 55%",
+    "zoom": 1.12
+   },
+   "onSlide": [
+    "How would you find out if your own government had done something wrong? List every way you can think of.",
+    "Read your group’s record. Fill in the key facts. Then mark one sentence that shows how the event became known.",
+    "One minute for each group: what happened, who was responsible, and how do we know?",
+    "Read what officials said. Then use the record to find what the evidence shows.",
+    "Which official statement was hardest to check at the time? Why?",
+    "Sort your evidence for the big question. Then turn it into an outline.",
+    "Look back at our list from Day 1. What would you add? What would you cross out?"
+   ]
+  },
+  "native-nations": {
+   "question": "How did law, war and settlement work together to take Native land?",
+   "periods": 2,
+   "core": [
+    "trail-of-tears",
+    "california-genocide",
+    "bear-river-massacre",
+    "sand-creek-massacre",
+    "wounded-knee-massacre"
+   ],
+   "aims": [
+    "Explain the part that laws, treaties and armed force each played",
+    "Judge why a killing is called a battle in one source and a massacre in another",
+    "Use evidence about Native resistance as well as loss"
+   ],
+   "content": "Mass killing, including the killing of women and children, starvation and enslavement.",
+   "plan": [
+    [
+     "Day 1",
+     "Open",
+     10,
+     "Look at the words “battle”, “removal” and “massacre”. What does each one make a reader expect?"
+    ],
+    [
+     "Day 1",
+     "Read",
+     25,
+     "Pairs read Trail of Tears, then one of the four other records."
+    ],
+    [
+     "Day 1",
+     "Sort",
+     10,
+     "As a class, sort what happened under three headings: law, force, settlement."
+    ],
+    [
+     "Day 2",
+     "Investigate",
+     25,
+     "Read “What is disputed” in Bear River and Wounded Knee. Who disagrees, and what evidence does each side have?"
+    ],
+    [
+     "Day 2",
+     "Close",
+     20,
+     "Students write a claim, two pieces of evidence and one doubt."
+    ]
+   ],
+   "discuss": [
+    "What did the Treaty of New Echota claim to do, and who had agreed to it?",
+    "How does calling Bear River a battle change the story?",
+    "Should the Wounded Knee Medals of Honor stand? What evidence matters most?",
+    "Where in these records do you see Native people acting, deciding and resisting?"
+   ],
+   "assess": "Write a museum label of 120 words for one event. Choose each word with care and be ready to defend it with a source.",
+   "extend": "Find out whose land your school stands on, using that nation's own website as one of your sources.",
+   "standards": {
+    "D2.His.4.9-12": "Day 1, Open; discussion question 2",
+    "D2.His.5.9-12": "Discussion question 3",
+    "D2.Civ.13.9-12": "Day 1, Sort; discussion question 1",
+    "RH.11-12.6": "Day 2, Investigate",
+    "RH.11-12.9": "Day 2, Investigate and Close",
+    "WHST.11-12.9": "Final task"
+   },
+   "cover": {
+    "src": "assets/photos/bond-of-the-state-of-california-for-war-indebted-0bdc0a.webp",
+    "alt": "A printed California state war bond certificate from 1854",
+    "caption": "A California war bond signed by Governor John Bigler on March 31, 1854, issued to pay for \"Expeditions against the Indians.\" The state borrowed money to fund the militia campaigns. Oakland Museum of California.",
+    "credit": "Photo by Daderot via Wikimedia Commons, CC0",
+    "link": "https://commons.wikimedia.org/wiki/File:Bond_of_the_State_of_California_for_War_Indebtedness%2C_used_to_pay_for_%22Expeditions_against_the_Indians%22%2C_signed_by_Governor_John_Bigler%2C_the_State_Comptroller_and_State_Treasurer_on_31_March_1854%2C_DSC05145_%28cropped%29.JPG",
+    "at": "50% 40%"
+   },
+   "onSlide": [
+    "Look at three words: battle, removal, massacre. What does each one make a reader expect?",
+    "With your partner, read Trail of Tears. Then read one of the four other records.",
+    "Sort what happened under three headings: law, force, settlement.",
+    "Read “What is disputed” in Bear River and Wounded Knee. Who disagrees? What evidence does each side have?",
+    "Write one claim, two pieces of evidence and one doubt."
+   ]
+  },
+  "slavery-race": {
+   "question": "What ended with slavery, and what continued in other forms?",
+   "periods": 3,
+   "core": [
+    "slavery-united-states",
+    "american-civil-war",
+    "tulsa-race-massacre",
+    "tuskegee-syphilis-study",
+    "cointelpro"
+   ],
+   "aims": [
+    "Explain how law protected slavery",
+    "Trace what changed and what continued after 1865",
+    "Support a claim about continuity with evidence from different periods"
+   ],
+   "content": "Enslavement, racial violence and medical abuse. The COINTELPRO record mentions suicide. Tell students that some original sources use racist language of their time.",
+   "plan": [
+    [
+     "Day 1",
+     "Open",
+     10,
+     "Write “ended” and “continued” on the board. Students guess what belongs under each for 1865."
+    ],
+    [
+     "Day 1",
+     "Read",
+     35,
+     "Read Slavery in the United States, then what the seceding states said in the American Civil War record."
+    ],
+    [
+     "Day 2",
+     "Read",
+     30,
+     "Groups take Tulsa, Tuskegee or COINTELPRO and find who was harmed, who was responsible and who knew."
+    ],
+    [
+     "Day 2",
+     "Share",
+     15,
+     "Build a class timeline from 1619 to 1971."
+    ],
+    [
+     "Day 3",
+     "Build",
+     30,
+     "Students choose one form of harm and follow it across two records on an evidence board."
+    ],
+    [
+     "Day 3",
+     "Close",
+     15,
+     "Return to the two columns. What moved?"
+    ]
+   ],
+   "discuss": [
+    "What did Mississippi itself say it was fighting for?",
+    "Why might Tulsa have been left out of history lessons for so long?",
+    "What did the men in the Tuskegee study have a right to know?",
+    "What is the difference between one person's prejudice and a policy?"
+   ],
+   "assess": "Write a paragraph that begins “One thing that did not end in 1865 was…”, with evidence from two records.",
+   "extend": "Read a personal story from Human Cost connected to one of these events. What does it add that the record cannot?",
+   "standards": {
+    "D2.His.1.9-12": "Day 1, Open and Read",
+    "D2.His.14.9-12": "Day 2, Share; Day 3, Close",
+    "D2.His.16.9-12": "Day 3, Build; final task",
+    "RH.11-12.1": "Day 1, Read; discussion question 1",
+    "RH.11-12.3": "Discussion question 2",
+    "WHST.11-12.9": "Final task"
+   },
+   "cover": {
+    "src": "assets/photos/a-slave-coffle-passing-the-capitol-lccn98510280-59be53.webp",
+    "alt": "Engraving of enslaved people in chains marched past the U.S. Capitol",
+    "caption": "'A slave-coffle passing the Capitol': enslaved people marched in chains through Washington, D.C. (Library of Congress).",
+    "credit": "Library of Congress via Wikimedia Commons, public domain",
+    "link": "https://commons.wikimedia.org/wiki/File:A_slave-coffle_passing_the_Capitol_LCCN98510280.jpg",
+    "at": "52% 45%",
+    "zoom": 1.5
+   },
+   "onSlide": [
+    "Two columns: “ended” and “continued”. What belongs under each one for 1865?",
+    "Read Slavery in the United States. Then read what the seceding states said in the American Civil War record.",
+    "Read your group’s record. Who was harmed, who was responsible, and who knew?",
+    "Build a class timeline from 1619 to 1971.",
+    "Choose one form of harm. Follow it across two records.",
+    "Go back to the two columns. What moved?"
+   ]
+  },
+  "empire-abroad": {
+   "question": "How should a country judge what its own forces do in war?",
+   "periods": 2,
+   "core": [
+    "philippine-american-war",
+    "hiroshima-nagasaki",
+    "no-gun-ri-massacre",
+    "my-lai-massacre",
+    "abu-ghraib"
+   ],
+   "aims": [
+    "Separate what is established from what is disputed",
+    "Compare how each event was investigated",
+    "Weigh two sides of a real disagreement fairly"
+   ],
+   "content": "Mass killing of civilians, torture and the abuse of prisoners. The My Lai record mentions rape, and the Abu Ghraib record describes sexual humiliation.",
+   "plan": [
+    [
+     "Day 1",
+     "Open",
+     10,
+     "Ask: who should investigate when soldiers are accused of a crime? Take three answers and the problem with each."
+    ],
+    [
+     "Day 1",
+     "Read",
+     35,
+     "Pairs read No Gun Ri and My Lai. How did each become public? Who investigated?"
+    ],
+    [
+     "Day 2",
+     "Weigh",
+     30,
+     "Read “What is disputed” in the Hiroshima and Nagasaki record. Students state the strongest form of each position before giving their own view."
+    ],
+    [
+     "Day 2",
+     "Close",
+     15,
+     "Exit slip: what evidence would change your mind?"
+    ]
+   ],
+   "discuss": [
+    "Were soldiers ordered to fire at No Gun Ri? What do the sources agree on?",
+    "Was Abu Ghraib the work of a few soldiers or the result of policy?",
+    "Who was punished in each case, and who was not?",
+    "Does the word “war” or “insurrection” change what happened in the Philippines?"
+   ],
+   "assess": "Write a one-page finding on one event: what is established, what is disputed, and what record you would still want to see.",
+   "extend": "Compare how a newspaper of the time and a later official report described the same event.",
+   "standards": {
+    "D2.His.10.9-12": "Day 2, Close; final task",
+    "D2.His.11.9-12": "Day 1, Read; discussion question 1",
+    "D2.Civ.5.9-12": "Day 1, Open; discussion question 3",
+    "RH.11-12.3": "Discussion questions 1 and 2; final task",
+    "RH.11-12.6": "Day 2, Weigh",
+    "WHST.11-12.9": "Final task"
+   },
+   "cover": {
+    "src": "assets/photos/no-gun-ri-bullet-marks-dbddbc.webp",
+    "alt": "Bullet marks on the concrete of the No Gun Ri bridge",
+    "caption": "Investigators' white paint marks bullet strikes from U.S. Army gunfire on the No Gun Ri railroad bridge (photo 2008).",
+    "credit": "Cjthanley via Wikimedia Commons, CC BY-SA 3.0",
+    "link": "https://commons.wikimedia.org/wiki/File:No_Gun_Ri_bullet_marks.jpg",
+    "at": "45% 45%"
+   },
+   "onSlide": [
+    "Who should investigate when soldiers are accused of a crime? Give an answer, and the problem with it.",
+    "With your partner, read No Gun Ri and My Lai. How did each become public? Who investigated?",
+    "Read “What is disputed” in the Hiroshima and Nagasaki record. State the strongest form of each position before you give your own.",
+    "Before you leave: what evidence would change your mind?"
+   ]
+  },
+  "secrets": {
+   "question": "When a government says “trust us” about a threat, how can the public check?",
+   "periods": 2,
+   "core": [
+    "gulf-of-tonkin-incident",
+    "operation-northwoods",
+    "watergate-cover-up",
+    "iran-contra-affair",
+    "iraq-wmd-claims"
+   ],
+   "aims": [
+    "Compare public statements with later records",
+    "Tell the difference between a lie, a mistake and a doubt left unsaid",
+    "Explain how courts, Congress and the press uncovered each secret"
+   ],
+   "content": "Little graphic detail. The records discuss war, plans for staged attacks and political crime.",
+   "plan": [
+    [
+     "Day 1",
+     "Open",
+     10,
+     "Show Johnson's August 4, 1964 statement from the Gulf of Tonkin record. Ask what a listener could have checked that night."
+    ],
+    [
+     "Day 1",
+     "Compare",
+     25,
+     "Use the “They said, the records show” handout with Gulf of Tonkin and Iraq weapons claims."
+    ],
+    [
+     "Day 1",
+     "Discuss",
+     10,
+     "Did officials lie, or believe something false? What evidence would prove it either way?"
+    ],
+    [
+     "Day 2",
+     "Read",
+     25,
+     "Groups take Northwoods, Watergate or Iran-Contra and trace how it came out."
+    ],
+    [
+     "Day 2",
+     "Close",
+     20,
+     "Each student writes three rules for checking a claim about a threat."
+    ]
+   ],
+   "discuss": [
+    "Operation Northwoods was proposed. Was it carried out? Why does the difference matter?",
+    "What did Congress know when it voted in 1964?",
+    "What is a fair reason for a government to keep a secret?",
+    "Why is a proven secret program not proof of every conspiracy theory?"
+   ],
+   "assess": "Choose one official statement. Write what was said, what was known at the time and what the records show, with a source for each.",
+   "extend": "Pick a record in the Claims Observatory and explain why it is marked unproven or disproven.",
+   "standards": {
+    "D2.His.10.9-12": "Day 1, Discuss",
+    "D2.His.11.9-12": "Day 1, Open",
+    "D2.Civ.5.9-12": "Day 2, Read; discussion question 3",
+    "RH.11-12.3": "Day 1, Discuss",
+    "RH.11-12.8": "Day 1, Compare; final task",
+    "WHST.11-12.9": "Final task"
+   },
+   "cover": {
+    "src": "assets/photos/northwoodsmemorandum-57dd3c.webp",
+    "alt": "First page of a typed Joint Chiefs of Staff memorandum stamped top secret",
+    "caption": "First page of the Operation Northwoods memorandum to the Secretary of Defense, March 13, 1962, titled \"Justification for U.S. Military Intervention in Cuba.\" Declassified in 1997.",
+    "credit": "U.S. Joint Chiefs of Staff, via National Security Archive and Wikimedia Commons, public domain",
+    "link": "https://commons.wikimedia.org/wiki/File:NorthwoodsMemorandum.jpg",
+    "at": "40% 0%"
+   },
+   "onSlide": [
+    "Read what the president said on August 4, 1964. What could a listener have checked that night?",
+    "Read what officials said about the Gulf of Tonkin and about Iraq. What do the records show?",
+    "Did officials lie, or believe something false? What evidence would prove it either way?",
+    "Read your group’s record. Trace how the secret came out.",
+    "Write three rules for checking a claim about a threat."
+   ]
+  },
+  "genocide-world": {
+   "question": "What did people know while each genocide was happening, and what did they do?",
+   "periods": 3,
+   "core": [
+    "armenian-genocide",
+    "holocaust",
+    "cambodia-khmer-rouge",
+    "rwanda-genocide-tutsi",
+    "srebrenica-genocide"
+   ],
+   "aims": [
+    "Explain how each genocide was organized",
+    "Find warning signs without treating events as the same",
+    "Weigh how courts and governments responded"
+   ],
+   "content": "Mass killing throughout. The records also describe rape (Rwanda), starvation and forced labor. Preview each record and do not assign all five to one student.",
+   "plan": [
+    [
+     "Day 1",
+     "Open",
+     15,
+     "Read the care notes with the class and agree on how to talk about this. Introduce the 1948 legal meaning of genocide."
+    ],
+    [
+     "Day 1",
+     "Read",
+     30,
+     "Groups take one record each and find who planned it, how it was carried out and who was warned."
+    ],
+    [
+     "Day 2",
+     "Share",
+     25,
+     "Mixed groups teach one another. Each student names one thing that was different about their case."
+    ],
+    [
+     "Day 2",
+     "Meet",
+     20,
+     "Read one survivor's story from Human Cost in silence. Write, then talk."
+    ],
+    [
+     "Day 3",
+     "Build",
+     30,
+     "Students use the evidence board to answer the big question for two cases."
+    ],
+    [
+     "Day 3",
+     "Close",
+     15,
+     "Quiet writing: what stays with you, and what do you still want to know?"
+    ]
+   ],
+   "discuss": [
+    "What role did radio play in Rwanda?",
+    "What did the words “safe area” promise at Srebrenica?",
+    "Why do some governments still refuse the word genocide?",
+    "What do we lose if we only compare numbers?"
+   ],
+   "assess": "Write one page on what was known, by whom and when, for two cases. Say what the evidence does not show.",
+   "extend": "Read “What is disputed” in the Cambodia record. Why do lawyers and historians use the word differently?",
+   "standards": {
+    "D2.His.1.9-12": "Day 1, Read; Day 2, Share",
+    "D2.His.14.9-12": "Day 1, Read; discussion question 1",
+    "D2.Civ.12.9-12": "Day 1, Open; discussion question 3",
+    "RH.11-12.1": "Day 1, Read; final task",
+    "RH.11-12.9": "Day 3, Build; final task",
+    "WHST.11-12.9": "Final task"
+   },
+   "cover": {
+    "src": "assets/photos/armeense-genocide-sfa002028271-3370b8.webp",
+    "alt": "A large crowd of Armenian refugees",
+    "caption": "A large group of Armenian refugees during the genocide.",
+    "credit": "Spaarnestad Photo, Nationaal Archief via Wikimedia Commons, public domain",
+    "link": "https://commons.wikimedia.org/wiki/File:Armeense_genocide%2C_SFA002028271.jpg",
+    "at": "50% 40%"
+   },
+   "onSlide": [
+    "First, agree on how we will talk about this. Then read the 1948 legal meaning of genocide.",
+    "Read your group’s record. Who planned it, how was it carried out, and who was warned?",
+    "Teach your new group about your case. Name one thing that was different about it.",
+    "Read one survivor’s story in silence. Write first. Then we talk.",
+    "Answer the big question for two cases, with evidence for each.",
+    "Write quietly: what stays with you, and what do you still want to know?"
+   ]
+  },
+  "secret-programs-home": {
+   "question": "How can a free country keep watch on its own secret agencies?",
+   "periods": 2,
+   "core": [
+    "cointelpro",
+    "mkultra",
+    "operation-chaos-shamrock-minaret",
+    "church-committee-and-fisa",
+    "nsa-mass-surveillance-2013"
+   ],
+   "aims": [
+    "Explain what each program did and to whom",
+    "Trace who exposed it",
+    "Judge whether the reforms of the 1970s worked"
+   ],
+   "content": "Experiments on people without consent and drug use. The COINTELPRO and MKUltra records mention suicide.",
+   "plan": [
+    [
+     "Day 1",
+     "Open",
+     10,
+     "Ask: what should the government need before it can read your messages?"
+    ],
+    [
+     "Day 1",
+     "Read",
+     35,
+     "Groups take COINTELPRO, MKUltra or the CHAOS, SHAMROCK and MINARET record."
+    ],
+    [
+     "Day 2",
+     "Test",
+     25,
+     "Read the Church Committee and NSA records. Which problem did the 1978 law try to fix? What happened later?"
+    ],
+    [
+     "Day 2",
+     "Close",
+     20,
+     "Students write one rule they would give an agency, and how anyone would know if it was broken."
+    ]
+   ],
+   "discuss": [
+    "Who was watched, and for what?",
+    "What did it take to find each program: a leak, a break-in, a hearing, a lawsuit?",
+    "What is still unknown about MKUltra, and why?",
+    "Can a secret court protect the public?"
+   ],
+   "assess": "Write a one-page memo to a member of Congress: one risk, one piece of evidence, one safeguard.",
+   "extend": "Open one declassified document from the source list. Describe what is blacked out and what you can still learn.",
+   "standards": {
+    "D2.Civ.5.9-12": "Day 2, Test and Close",
+    "D2.Civ.13.9-12": "Day 2, Test",
+    "D2.His.14.9-12": "Day 2, Test; discussion question 2",
+    "RH.11-12.1": "Day 1, Read; discussion question 1",
+    "RH.11-12.8": "Day 2, Test",
+    "WHST.11-12.1": "Final task"
+   },
+   "cover": {
+    "src": "assets/photos/room-641a-exterior-64bc3e.webp",
+    "alt": "A plain door inside an office building",
+    "caption": "The door of Room 641A, photographed by AT&T technician Mark Klein.",
+    "credit": "Mark Klein, CC BY-SA 3.0, via Wikimedia Commons",
+    "link": "https://commons.wikimedia.org/wiki/File:Room_641A_exterior.jpg",
+    "at": "60% 50%"
+   },
+   "onSlide": [
+    "What should the government need before it can read your messages?",
+    "Read your group’s record. What did the program do, and to whom?",
+    "Read the Church Committee and NSA records. Which problem did the 1978 law try to fix? What happened later?",
+    "Write one rule you would give an agency. How would anyone know if it was broken?"
+   ]
+  },
+  "whistleblowers": {
+   "question": "What do we owe people who tell the truth about their own side?",
+   "periods": 2,
+   "core": [
+    "tuskegee-syphilis-study",
+    "my-lai-massacre",
+    "pentagon-papers",
+    "big-tobacco-concealment",
+    "inspector-general-and-whistleblower-acts"
+   ],
+   "aims": [
+    "Explain what each person knew and the choices they had",
+    "Trace what happened to them and to the wrong they reported",
+    "Judge the protections in law today"
+   ],
+   "content": "Medical abuse and mass killing. The My Lai record mentions rape.",
+   "plan": [
+    [
+     "Day 1",
+     "Open",
+     10,
+     "Ask: what would stop someone from speaking up at work? List the reasons."
+    ],
+    [
+     "Day 1",
+     "Read",
+     35,
+     "Pairs read “Who exposed it” in My Lai, then the Tuskegee record. Mark each time someone was warned."
+    ],
+    [
+     "Day 2",
+     "Read",
+     20,
+     "Read the Pentagon Papers record. What did the Supreme Court decide, and what did it leave open?"
+    ],
+    [
+     "Day 2",
+     "Discuss",
+     25,
+     "Hold a discussion on the big question. Every speaker must point to a record."
+    ]
+   ],
+   "discuss": [
+    "Peter Buxtun protested inside the agency first. Should people have to?",
+    "How was Hugh Thompson treated, and when was he honored?",
+    "Is there a difference between telling Congress and telling a reporter?",
+    "Who can use the 1989 law, and who might be left out?"
+   ],
+   "assess": "Write a letter to one person in these records. Explain what their choice changed, with evidence.",
+   "extend": "Read one of the lesson's other stops and compare that person's treatment with the people above.",
+   "standards": {
+    "D2.Civ.12.9-12": "Day 2, Read; discussion question 4",
+    "D2.Civ.14.9-12": "Final task; discussion question 3",
+    "D2.His.4.9-12": "Day 1, Open; discussion question 2",
+    "RH.11-12.1": "Day 1, Read; Day 2, Discuss",
+    "RH.11-12.6": "Day 2, Read",
+    "WHST.11-12.9": "Final task"
+   },
+   "cover": {
+    "src": "assets/photos/daniel-ellsberg-d47dc3.webp",
+    "alt": "An elderly man with white hair",
+    "caption": "Daniel Ellsberg in 2018. He died in 2023.",
+    "credit": "Kushal Das, CC BY-SA 4.0, via Wikimedia Commons",
+    "link": "https://commons.wikimedia.org/wiki/File:Daniel_Ellsberg.jpg",
+    "at": "50% 18%"
+   },
+   "onSlide": [
+    "What would stop someone from speaking up at work? List the reasons.",
+    "Read “Who exposed it” in My Lai, then in Tuskegee. Mark each time someone was warned.",
+    "Read the Pentagon Papers record. What did the Supreme Court decide, and what did it leave open?",
+    "Discuss the big question. Point to a record every time you speak."
+   ]
+  },
+  "genocide-law": {
+   "question": "Can a new word and a new law change what the world allows?",
+   "periods": 2,
+   "core": [
+    "armenian-genocide",
+    "holocaust",
+    "nuremberg-trials",
+    "universal-declaration-of-human-rights",
+    "ictr"
+   ],
+   "aims": [
+    "Explain why Raphael Lemkin created the word genocide",
+    "Describe what Nuremberg did and did not decide",
+    "Judge what the law has achieved since 1948"
+   ],
+   "content": "Mass killing. The legal records have little graphic detail.",
+   "plan": [
+    [
+     "Day 1",
+     "Open",
+     10,
+     "Ask: in 1921, what law stopped a government from destroying its own people?"
+    ],
+    [
+     "Day 1",
+     "Follow",
+     35,
+     "Take the interactive lesson as a class up to Nuremberg, stopping at Lemkin's proposals."
+    ],
+    [
+     "Day 2",
+     "Read",
+     25,
+     "Groups read Nuremberg, the Universal Declaration or the Rwanda tribunal: what was new, and what was its limit?"
+    ],
+    [
+     "Day 2",
+     "Close",
+     20,
+     "Students take a position on the big question and share the best evidence against themselves."
+    ]
+   ],
+   "discuss": [
+    "Why did Lemkin think old laws were not enough?",
+    "Is it fair to try people under a law written after the crime? How did Nuremberg answer that?",
+    "What does a verdict do for survivors? What can it not do?",
+    "Eight countries abstained on the Universal Declaration. Why might that matter?"
+   ],
+   "assess": "Write one page: has the law on genocide worked? Use one success and one failure.",
+   "extend": "Choose a case now before an international court in the “Now” section and list what is still undecided.",
+   "standards": {
+    "D2.His.5.9-12": "Day 1, Open; discussion question 2",
+    "D2.Civ.12.9-12": "Day 2, Read",
+    "D2.Civ.14.9-12": "Day 1, Follow; Day 2, Close",
+    "RH.11-12.3": "Day 2, Close; discussion question 2",
+    "RH.11-12.9": "Day 2, Read; final task",
+    "WHST.11-12.1": "Final task"
+   },
+   "cover": {
+    "src": "assets/photos/eleanor-roosevelt-and-united-nations-universal-d-c55aca.webp",
+    "alt": "Eleanor Roosevelt holding a large poster of the Declaration",
+    "caption": "Eleanor Roosevelt with a poster of the Universal Declaration of Human Rights, Lake Success, New York, November 1949.",
+    "credit": "U.S. National Archives via Wikimedia Commons, public domain",
+    "link": "https://commons.wikimedia.org/wiki/File:Eleanor_Roosevelt_and_United_Nations_Universal_Declaration_of_Human_Rights%2C_Lake_Success%2C_New_York_-_DPLA_-_88c8658b95a92d79f8450045936d5683.jpg",
+    "at": "30% 30%",
+    "zoom": 1.12
+   },
+   "onSlide": [
+    "In 1921, what law stopped a government from destroying its own people?",
+    "Follow the interactive lesson as a class, up to Nuremberg. Stop at Lemkin’s proposals.",
+    "Read your group’s record. What was new, and what was its limit?",
+    "Take a position on the big question. Then share the best evidence against yourself."
+   ]
+  }
+ },
+ "caseStandards": {
+  "D2.His.10.9-12": "Naming what is missing from the file",
+  "D2.His.11.9-12": "The trust check on every document",
+  "D2.His.16.9-12": "The final answer and its key documents",
+  "RH.11-12.1": "The reasons written for each document",
+  "RH.11-12.3": "The first answer, the changes of mind and the final answer",
+  "RH.11-12.8": "Testing Folder 1 against Folder 2",
+  "WHST.11-12.1": "The case report"
+ },
+ "caseSteps": [
+  "Folder 1",
+  "First answer",
+  "Folder 2",
+  "What is missing",
+  "Final answer",
+  "Case report"
+ ],
+ "caseAt": {
+  "D2.His.10.9-12": [
+   3
+  ],
+  "D2.His.11.9-12": [
+   0,
+   2
+  ],
+  "D2.His.16.9-12": [
+   4
+  ],
+  "RH.11-12.1": [
+   0,
+   2
+  ],
+  "RH.11-12.3": [
+   1,
+   2,
+   4
+  ],
+  "RH.11-12.8": [
+   2
+  ],
+  "WHST.11-12.1": [
+   5
+  ]
+ },
+ "hero": {
+  "src": "assets/photos/manzanar-biology-class-1943.webp",
+  "alt": "Three teenage girls sit at school desks with open books. One is writing and two look toward the front of the room.",
+  "caption": "A biology class at Manzanar, California, in 1943. The U.S. government was holding these students because of their Japanese ancestry.",
+  "credit": "Ansel Adams, Library of Congress, no known restrictions",
+  "link": "https://www.loc.gov/item/2002697880/"
+ },
+ "slides": {
+  "_note": "scripts/build_slides.mjs makes assets/slides/*.pptx. noPhoto = records whose picture shows someone harmed or dead, so their slide has none.",
+  "noPhoto": [
+   "abu-ghraib",
+   "my-lai-massacre",
+   "cambodia-khmer-rouge",
+   "rwanda-genocide-tutsi",
+   "srebrenica-genocide",
+   "wounded-knee-massacre",
+   "holocaust",
+   "philippine-american-war",
+   "cointelpro",
+   "tuskegee-syphilis-study",
+   "slavery-united-states",
+   "japanese-american-incarceration"
+  ]
+ },
+ "start": {
+  "case": "treatment",
+  "title": "Special free treatment",
+  "lead": "One class about the Tuskegee study. Students read the real letter, weigh eight documents and decide who knew.",
+  "prep": [
+   [
+    4,
+    "Read the answer",
+    "Open the paper version and read the last page. You will know more than the letter says."
+   ],
+   [
+    2,
+    "Read the content note",
+    "It covers medical abuse, racism and deaths, and names a sexually transmitted disease. Decide who may need another reading."
+   ],
+   [
+    4,
+    "Pick one way to run it",
+    "On screens, open the student link. Without screens, print one paper version for each pair."
+   ]
+  ],
+  "class": [
+   [
+    5,
+    "Open",
+    "Show the letter. Ask: what is this promising, and what does it not say?"
+   ],
+   [
+    8,
+    "Judge the first two",
+    "In pairs, students decide how far to trust each document. Then everyone gives a first answer to the question."
+   ],
+   [
+    20,
+    "Follow the paper trail",
+    "Six more documents, one at a time. After each, ask who has moved, and why."
+   ],
+   [
+    7,
+    "Make the case",
+    "Each pair writes an answer and names the document they lean on most."
+   ],
+   [
+    5,
+    "See what the records show",
+    "Show the answer. End with the men themselves, and with the question nobody asked."
+   ]
+  ],
+  "say": [
+   "Today we read real documents about real people. Some of it is upsetting.",
+   "You can step out or ask for another reading at any time. You do not have to say why.",
+   "I will not mark whether you got the answer. I will look at how you used the evidence."
+  ]
+ },
+ "feedback": {
+  "_note": "The form at the end of teachers.html. Same delivery as report.html; the key only lets the form send to us, so it is public. Show no teacher's words on the site without the permission box, and never a name or an email.",
+  "action": "https://api.web3forms.com/submit",
+  "key": "87e59d97-a599-4224-acb9-d3b17282cb43"
+ }
+}

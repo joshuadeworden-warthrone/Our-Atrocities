@@ -1,0 +1,256 @@
+{
+ "_note": "The Research Workspace's own content. Questions name published records only. The boxes in read.notes are left, top, width and height as percentages of the scan. Test: scripts/test_workspace.mjs.",
+ "questions": [
+  {
+   "id": "counts",
+   "q": "Why do death counts disagree?",
+   "q_es": "¿Por qué no coinciden las cifras de muertes?",
+   "look": "Who counted, when they counted, and who was left out.",
+   "look_es": "Quién contó, cuándo contó y a quién se dejó fuera.",
+   "records": [
+    "tulsa-race-massacre",
+    "nanjing-massacre",
+    "trail-of-tears",
+    "rwanda-genocide-tutsi"
+   ],
+   "photo": {
+    "src": "assets/photos/14738v-289dc2.webp",
+    "alt": "Burned ruins of buildings in the Greenwood district of Tulsa",
+    "caption": "Ruins after the massacre, Tulsa, Oklahoma, June 1921.",
+    "zoom": 1.13,
+    "credit": "American National Red Cross collection, Library of Congress, no known restrictions",
+    "link": "https://www.loc.gov/item/2017679760/"
+   }
+  },
+  {
+   "id": "secret",
+   "q": "How does a secret get out?",
+   "q_es": "¿Cómo sale a la luz un secreto?",
+   "look": "Who had the papers, what they risked, and how long the harm went on first.",
+   "look_es": "Quién tenía los papeles, qué arriesgó y cuánto duró antes el daño.",
+   "records": [
+    "cointelpro",
+    "pentagon-papers",
+    "tuskegee-syphilis-study",
+    "nsa-mass-surveillance-2013"
+   ],
+   "photo": {
+    "src": "assets/photos/frankchurch-2a23c1.webp",
+    "alt": "Portrait of Senator Frank Church",
+    "caption": "Senator Frank Church of Idaho, who chaired the Senate committee that documented the CIA assassination plots in 1975.",
+    "credit": "U.S. Senate via Wikimedia Commons, public domain",
+    "link": "https://commons.wikimedia.org/wiki/File:FrankChurch.jpg",
+    "at": "50% 22%"
+   }
+  },
+  {
+   "id": "company",
+   "q": "When did the company know, and when did it say so?",
+   "q_es": "¿Cuándo lo supo la empresa y cuándo lo dijo?",
+   "look": "The gap between the first inside warning and the first public one.",
+   "look_es": "El tiempo entre el primer aviso interno y el primer aviso público.",
+   "records": [
+    "big-tobacco-concealment",
+    "dupont-pfoa",
+    "volkswagen-dieselgate",
+    "purdue-pharma-oxycontin"
+   ],
+   "photo": {
+    "src": "assets/photos/1954-tobacco-industry-research-committee-ad-04c347.webp",
+    "alt": "Newspaper advertisement headed A Frank Statement to Cigarette Smokers",
+    "caption": "\"A Frank Statement to Cigarette Smokers,\" the tobacco companies' joint advertisement, as printed in the Los Angeles Daily News on January 4, 1954.",
+    "credit": "Tobacco Industry Research Committee via Wikimedia Commons, public domain",
+    "link": "https://commons.wikimedia.org/wiki/File:1954_Tobacco_Industry_Research_Committee_ad.jpg",
+    "at": "50% 12%"
+   }
+  },
+  {
+   "id": "famine",
+   "q": "Was it the weather, or was it policy?",
+   "q_es": "¿Fue el clima o fue la política?",
+   "look": "What food existed, who controlled it, and what officials were told.",
+   "look_es": "Qué alimentos había, quién los controlaba y qué se informó a las autoridades.",
+   "records": [
+    "great-irish-famine",
+    "great-famine-1876-1878",
+    "bengal-famine-1943",
+    "great-leap-forward-famine"
+   ],
+   "photo": {
+    "src": "assets/photos/madras-famine-1877-dd4538.webp",
+    "alt": "Engraving of famine relief being handed out",
+    "caption": "Distribution of famine relief in the Madras Presidency, from the Illustrated London News, May 26, 1877.",
+    "credit": "Unknown photographer via Wikimedia Commons, public domain",
+    "link": "https://commons.wikimedia.org/wiki/File:Madras_famine_1877.jpg"
+   }
+  },
+  {
+   "id": "word",
+   "q": "Was it a battle or a massacre?",
+   "q_es": "¿Fue una batalla o una masacre?",
+   "look": "Who chose the word, and who among the dead could fight back.",
+   "look_es": "Quién eligió la palabra y quiénes de los muertos podían defenderse.",
+   "records": [
+    "sand-creek-massacre",
+    "bear-river-massacre",
+    "wounded-knee-massacre",
+    "bud-dajo-massacre"
+   ],
+   "photo": {
+    "src": "assets/photos/sand-creek-battle-ground-marker-840bb9.webp",
+    "alt": "Stone marker on Monument Hill at Sand Creek",
+    "caption": "Marker on Monument Hill at the Sand Creek Massacre National Historic Site, Colorado.",
+    "credit": "Triceratops88 via Wikimedia Commons, CC BY-SA 4.0",
+    "link": "https://commons.wikimedia.org/wiki/File:Sand_Creek_Battle_Ground_marker.jpg"
+   }
+  },
+  {
+   "id": "apology",
+   "q": "What should come with an apology?",
+   "q_es": "¿Qué debería acompañar a una disculpa?",
+   "look": "What was admitted, what was paid or returned, and who was still alive to hear it.",
+   "look_es": "Qué se admitió, qué se pagó o devolvió y quién vivía aún para oírlo.",
+   "records": [
+    "overthrow-of-hawaii",
+    "japanese-american-incarceration",
+    "tuskegee-settlement-and-apology",
+    "australia-national-apology-2008"
+   ],
+   "photo": {
+    "src": "assets/photos/liliuokalani-c-1891-0a4152.webp",
+    "alt": "Portrait of Queen Liliʻuokalani",
+    "caption": "Queen Liliʻuokalani, the last monarch of Hawaii, about 1891.",
+    "credit": "James J. Williams, Library of Congress, via Wikimedia Commons, public domain",
+    "link": "https://commons.wikimedia.org/wiki/File:Liliuokalani%2C_c._1891.jpg",
+    "at": "50% 18%"
+   }
+  }
+ ],
+ "starters": [
+  "tuskegee-syphilis-study",
+  "operation-northwoods",
+  "tulsa-race-massacre"
+ ],
+ "read": {
+  "record": "operation-northwoods",
+  "photo": {
+   "src": "assets/photos/northwoodsmemorandum-57dd3c.webp",
+   "alt": "First page of a typed Joint Chiefs of Staff memorandum stamped top secret",
+   "caption": "First page of the Operation Northwoods memorandum to the Secretary of Defense, March 13, 1962, titled \"Justification for U.S. Military Intervention in Cuba.\" Declassified in 1997.",
+   "credit": "U.S. Joint Chiefs of Staff, via National Security Archive and Wikimedia Commons, public domain",
+   "link": "https://commons.wikimedia.org/wiki/File:NorthwoodsMemorandum.jpg"
+  },
+  "notes": [
+   {
+    "box": [
+     10.5,
+     1,
+     85.5,
+     4.8
+    ],
+    "ask": "Who was meant to read it?",
+    "ask_es": "¿Quién debía leerlo?",
+    "see": "The crossed-out stamp says TOP SECRET and NOFORN, which means no foreign readers. This was written for a few insiders, not to win over the public.",
+    "see_es": "El sello tachado dice TOP SECRET y NOFORN, es decir, sin lectores extranjeros. Se escribió para unos pocos, no para convencer al público."
+   },
+   {
+    "box": [
+     68.5,
+     14,
+     20.5,
+     3.6
+    ],
+    "ask": "When was it made?",
+    "ask_es": "¿Cuándo se hizo?",
+    "see": "March 13, 1962. A paper made at the time shows what people thought then, not how they explained it later.",
+    "see_es": "13 de marzo de 1962. Un papel de la época muestra lo que se pensaba entonces, no cómo se explicó después."
+   },
+   {
+    "box": [
+     14.8,
+     33.6,
+     79.5,
+     5.4
+    ],
+    "ask": "What are the exact words?",
+    "ask_es": "¿Cuáles son las palabras exactas?",
+    "see": "The office had asked for “pretexts which would provide justification for US military intervention in Cuba.” Copy the words themselves before you sum them up.",
+    "see_es": "La oficina había pedido “pretexts which would provide justification for US military intervention in Cuba” (pretextos que justificaran una intervención militar). Copie las palabras antes de resumirlas."
+   },
+   {
+    "box": [
+     52,
+     65.8,
+     32,
+     13
+    ],
+    "ask": "Who stands behind it?",
+    "ask_es": "¿Quién lo respalda?",
+    "see": "L. L. Lemnitzer, Chairman of the Joint Chiefs of Staff, signed it. A signature tells you whose view this is, and how high it went.",
+    "see_es": "Lo firmó L. L. Lemnitzer, presidente del Estado Mayor Conjunto. La firma dice de quién es la opinión y hasta dónde llegó."
+   },
+   {
+    "box": [
+     8.4,
+     67.2,
+     35,
+     7.6
+    ],
+    "ask": "What happened to the paper itself?",
+    "ask_es": "¿Qué pasó con el propio papel?",
+    "see": "Reviewers looked at it in 1984 and kept it secret: “classification continued.” Ask why, and who found it later.",
+    "see_es": "En 1984 lo revisaron y lo mantuvieron en secreto: “classification continued”. Pregunte por qué y quién lo encontró después."
+   },
+   {
+    "box": [
+     15.8,
+     78.8,
+     58.5,
+     4
+    ],
+    "ask": "What is missing from this page?",
+    "ask_es": "¿Qué falta en esta página?",
+    "see": "“1 Enclosure.” The plans are in the pages attached to this one. And no page here says what came next: none of the proposals was carried out.",
+    "see_es": "“1 Enclosure” (un anexo). Los planes están en las páginas adjuntas. Y nada aquí dice qué pasó después: ninguna propuesta se llevó a cabo."
+   }
+  ]
+ },
+ "cards": {
+  "president": {
+   "src": "assets/photos/government-exhibit-133-chapstick-tubes-with-hidd-48938e.webp",
+   "alt": "Two lip balm tubes with hidden microphones",
+   "caption": "Government Exhibit 133: lip balm tubes with hidden microphones used by the Watergate team (National Archives).",
+   "credit": "U.S. National Archives via Wikimedia Commons, public domain",
+   "link": "https://commons.wikimedia.org/wiki/File:Government_Exhibit_133%2C_Chapstick_Tubes_with_Hidden_Microphones_-_NARA_-_304967.jpg"
+  },
+  "removal": {
+   "src": "assets/photos/trail-of-tears-map-nps-d215e3.webp",
+   "alt": "Map of the routes of the Cherokee removal from the Southeast to Indian Territory",
+   "caption": "Routes of the Cherokee removal, 1838 to 1839, from the National Park Service.",
+   "credit": "U.S. National Park Service via Wikimedia Commons, public domain",
+   "link": "https://commons.wikimedia.org/wiki/File:Trail_of_tears_map_NPS.jpg"
+  },
+  "tonkin": {
+   "src": "assets/photos/uss-maddox-dd-731-is-refueled-in-the-south-china-96a2e2.webp",
+   "alt": "A U.S. Navy destroyer refueling at sea",
+   "caption": "The destroyer USS Maddox refuels in the South China Sea, 1964.",
+   "credit": "U.S. Navy via Wikimedia Commons, public domain",
+   "link": "https://commons.wikimedia.org/wiki/File:USS_Maddox_%28DD-731%29_is_refueled_in_the_South_China_Sea_in_1964.jpg"
+  },
+  "weapons": {
+   "src": "assets/photos/colin-powell-anthrax-vial-5-feb-2003-at-the-un-8fb6a3.webp",
+   "alt": "Secretary of State Colin Powell holding up a small vial at the UN Security Council",
+   "caption": "Secretary of State Colin Powell holds up a model vial of anthrax while presenting the case against Iraq to the UN Security Council, February 5, 2003.",
+   "credit": "The White House via Wikimedia Commons, public domain",
+   "link": "https://commons.wikimedia.org/wiki/File:Colin_Powell_anthrax_vial._5_Feb_2003_at_the_UN.jpg",
+   "at": "50% 30%"
+  },
+  "necessity": {
+   "src": "assets/photos/manzanar-biology-class-1943.webp",
+   "alt": "Three teenage girls sit at school desks with open books. One is writing and two look toward the front of the room.",
+   "caption": "A biology class at Manzanar, California, in 1943. The U.S. government was holding these students because of their Japanese ancestry.",
+   "credit": "Ansel Adams, Library of Congress, no known restrictions",
+   "link": "https://www.loc.gov/item/2002697880/"
+  }
+ }
+}

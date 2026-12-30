@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en" class="oa-institution">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atlas of Humanity | Our Atrocities</title>
+<meta name="description" content="A free public map of documented atrocities, war crimes, repression and protest. Every event shows what the records say, what those responsible said, what is disputed, and where to check for yourself.">
+<link rel="icon" href="assets/img/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="assets/img/favicon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<!-- seo:start -->
+<link rel="canonical" href="https://joshuadeworden-warthrone.github.io/Our-Atrocities/atlas.html">
+<meta name="oa-site" content="https://joshuadeworden-warthrone.github.io/Our-Atrocities/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Our Atrocities">
+<meta property="og:title" content="Atlas of Humanity: a documented world map">
+<meta property="og:description" content="A free public 3D globe of documented atrocities, war crimes, covert programs and the good governments did, with every claim linked to its source.">
+<meta property="og:url" content="https://joshuadeworden-warthrone.github.io/Our-Atrocities/atlas.html">
+<meta property="og:image" content="https://joshuadeworden-warthrone.github.io/Our-Atrocities/assets/og/site.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Atlas of Humanity: a documented world map">
+<meta name="twitter:description" content="A free public 3D globe of documented atrocities, war crimes, covert programs and the good governments did, with every claim linked to its source.">
+<meta name="twitter:image" content="https://joshuadeworden-warthrone.github.io/Our-Atrocities/assets/og/site.jpg">
+<!-- seo:end -->
+<link rel="stylesheet" href="assets/css/site.css?v=20270307a">
+<link rel="stylesheet" href="assets/css/theia.css?v=20270307a">
+<link rel="stylesheet" href="assets/css/institution.css?v=20270307a">
+<link rel="stylesheet" href="assets/css/accountability.css?v=20270307a">
+<link rel="stylesheet" href="assets/css/atlas-history.css?v=20270307a">
+<link rel="stylesheet" href="assets/css/atlas-motion.css?v=20270307a">
+<link rel="stylesheet" href="assets/css/atlas-dock.css?v=20270307a">
+<link rel="modulepreload" href="assets/vendor/three/three.module.min.js">
+<link rel="modulepreload" href="assets/vendor/three/three.core.min.js">
+<link rel="preload" href="assets/vendor/globe.gl.min.js" as="script">
+<link rel="preload" href="assets/vendor/topojson-client.min.js" as="script">
+<link rel="preload" href="assets/img/earth-blue-marble-lite.webp" as="image" crossorigin>
+<link rel="preload" href="data/good.json" as="fetch" crossorigin>
+<link rel="preload" href="data/people.json" as="fetch" crossorigin>
+<link rel="preload" href="data/tours.json" as="fetch" crossorigin>
+<link rel="preload" href="data/map-places.json" as="fetch" crossorigin>
+<link rel="preload" href="data/places.json" as="fetch" crossorigin>
+<link rel="preload" href="data/map-admin.json" as="fetch" crossorigin>
+<link rel="preload" href="data/learning.json" as="fetch" crossorigin>
+<link rel="preload" href="data/current-patches.json" as="fetch" crossorigin>
+<link rel="preload" href="data/portraits.json" as="fetch" crossorigin>
+<link rel="preload" href="data/expansion.json" as="fetch" crossorigin>
+<link rel="preload" href="assets/vendor/countries-110m.json" as="fetch" crossorigin>
+<link rel="preload" href="assets/vendor/us-states-10m.json" as="fetch" crossorigin>
+<script>
+/* Runs before anything is drawn, so the first paint is already the right view. */
+(function(){
+/* The map needs only the light list of records. A link that opens a record or a lesson needs the whole archive (app.js). */
+window.OA_TRAVEL=(/[#&]travel=([\w-]+)/.exec(location.hash)||[])[1]||'';   /* a link to one place, seen from close up (atlas-motion.js) */
+window.OA_WHOLE=!!window.OA_START||/[#&](event|person|lesson|lessons|ask|q)\b/.test(location.hash);
+var d=document.createElement('link');d.rel='preload';d.as='fetch';d.crossOrigin='anonymous';d.href=window.OA_WHOLE?'data/events.json':'data/events-list.json';document.head.appendChild(d);
+var h=document.documentElement,n=(window.performance&&performance.getEntriesByType&&performance.getEntriesByType('navigation')[0])||{};
+h.classList.add('oa-js');
+if(/[?&]view=text\b/.test(location.search))h.classList.add('text-view');
+else if(n.type==='reload')h.classList.add('oa-fresh');   /* a refresh returns to the globe (app.js), so keep the story from flashing up first */
+/* The scripts did not arrive. Say so, keep any story readable, and offer a way on. */
+window.OAFail=function(){var l=document.getElementById('oa-atlas-loading');if(window.OAAtlasReady||!l||h.classList.contains('oa-failed'))return;
+h.classList.add('oa-failed');h.classList.remove('oa-fresh');var es=h.lang==='es';
+l.innerHTML='<h2>'+(es?'El Atlas no está disponible':'Atlas unavailable')+'</h2><p>'+(es?'El globo no terminó de cargar. Puedes volver a intentarlo o seguir con los registros.':'The globe did not finish loading. You can try again or carry on with the records.')+'</p><a href="'+location.pathname+location.search+location.hash+'" onclick="location.reload();return false">'+(es?'Reintentar':'Try again')+'</a><a href="index.html">'+(es?'Abrir la Bóveda de evidencias':'Open the Evidence Vault')+'</a><a href="events/index.html">'+(es?'Lista de todos los eventos':'List of every event')+'</a>';};})();
+</script>
+<script src="assets/js/prefs.js?v=20270307a"></script>
+</head>
+<body>
+<a class="skip-link" id="skip-records" href="events/index.html">Skip to the list of records</a>
+<a class="skip-link" href="index.html">Skip to the Evidence Vault</a>
+<header class="topbar">
+  <a class="oa-brand-link" href="index.html" aria-label="Our Atrocities home"><div class="brand">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <div>
+      <h1>Our <span>Atrocities</span></h1>
+      <p>History, documented through evidence.</p>
+    </div>
+  </div></a>
+  <div id="theia" class="theia" role="search">
+    <button type="button" id="theia-toggle" class="theia-toggle" aria-label="Search the globe with Theia"><span class="theia-eye" aria-hidden="true"></span><span class="theia-toggle-text">Ask Theia</span></button>
+    <form id="theia-form" class="theia-form" autocomplete="off">
+      <span class="theia-eye" aria-hidden="true"></span>
+      <label for="theia-q" class="sr-only">Search the globe with Theia</label>
+      <input type="search" id="theia-q" placeholder="Search the globe…" enterkeyhint="search">
+      <kbd class="theia-kbd" aria-hidden="true">/</kbd>
+    </form>
+  </div>
+  <!-- nav:start --><nav class="oa-institution-nav" aria-label="Research navigation"><a class="cc-link" href="index.html" data-cc="vault" title="Every record, with its sources" data-es-title="Cada registro, con sus fuentes"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg?v=caa99830#vault"/></svg><span data-es="Bóveda de evidencias">Evidence Vault</span></a><a class="cc-link" href="atlas.html" data-cc="atlas" aria-current="page" title="The records on a globe" data-es-title="Los registros en un globo"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg?v=caa99830#atlas"/></svg><span data-es="Atlas de la Humanidad">Atlas of Humanity</span></a><a class="cc-link" href="people/index.html" data-cc="people" title="The stories of the people harmed" data-es-title="Las historias de quienes sufrieron"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg?v=caa99830#people"/></svg><span data-es="El costo humano">Human Cost</span></a><details class="cc"><summary class="cc-launch"><span class="cc-symbol"><img src="assets/img/emblems/control-96.webp?v=d74fbe02" alt="" width="32" height="32"><img src="assets/img/emblems/control-96.webp?v=d74fbe02" alt="" width="32" height="32"><img src="assets/img/emblems/control-96.webp?v=d74fbe02" alt="" width="32" height="32"><img src="assets/img/emblems/control-96.webp?v=d74fbe02" alt="" width="32" height="32"></span><span class="cc-word"><span class="cc-wide" data-es="Centro de control">Control Center</span><span class="cc-narrow" data-es="Menú">Menu</span><span class="cc-shut" data-es="Cerrar">Close</span></span></summary><div class="cc-panel"><i class="cc-grip" aria-hidden="true"></i><form class="cc-ask" role="search" action="index.html"><span class="theia-eye" aria-hidden="true"></span><input type="search" name="q" autocomplete="off" enterkeyhint="search" placeholder="Ask Theia" data-es-hint="Pregunta a Theia" aria-label="Ask Theia, or name a page to open" data-es-label="Pregunta a Theia, o nombra una página"></form><div class="cc-body"><div class="cc-main"><a class="cc-tile cc-copy cc-top" href="index.html" data-cc="vault"><img class="cc-gem" src="assets/img/emblems/vault-96.webp?v=d74fbe02" alt="" width="48" height="48" loading="lazy" decoding="async"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg?v=caa99830#vault"/></svg><span data-es="Bóveda de evidencias">Evidence Vault</span><small data-es="Cada registro, con sus fuentes">Every record, with its sources</small></a><a class="cc-tile cc-copy cc-top" href="atlas.html" data-cc="atlas" aria-current="page"><img class="cc-gem" src="assets/img/emblems/atlas-96.webp?v=d74fbe02" alt="" width="48" height="48" loading="lazy" decoding="async"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg?v=caa99830#atlas"/></svg><span data-es="Atlas de la Humanidad">Atlas of Humanity</span><small data-es="Los registros en un globo">The records on a globe</small></a><a class="cc-tile cc-copy cc-top" href="people/index.html" data-cc="people"><img class="cc-gem" src="assets/img/emblems/people-96.webp?v=d74fbe02" alt="" width="48" height="48" loading="lazy" decoding="async"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg?v=caa99830#people"/></svg><span data-es="El costo humano">Human Cost</span><small data-es="Las historias de quienes sufrieron">The stories of the people harmed</small></a></div><div class="cc-own" hidden></div><div class="cc-groups"><div class="cc-group" role="group" aria-label="Research" data-es-label="Investigar"><p class="cc-h" data-es="Investigar">Research</p><a class="cc-tile" href="workspace.html" data-cc="workspace"><img class="cc-gem" src="assets/img/emblems/workspace-96.webp?v=d74fbe02" alt="" width="48" height="48" loading="lazy" decoding="async"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg?v=caa99830#workspace"/></svg><span data-es="Espacio de investigación">Research workspace</span><small data-es="Tus registros y notas">Your saved records and notes</small></a><a class="cc-tile" href="research.html" data-cc="sources"><img class="cc-gem" src="assets/img/emblems/sources-96.webp?v=d74fbe02" alt="" width="48" height="48" loading="lazy" decoding="async"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg?v=caa99830#sources"/></svg><span data-es="Fuentes">Research sources</span><small data-es="De dónde vienen las pruebas">Where the evidence comes from</small></a><a class="cc-tile" href="index.html?category=claims" data-cc="claims"><img class="cc-gem" src="assets/img/emblems/claims-96.webp?v=d74fbe02" alt="" width="48" height="48" loading="lazy" decoding="async"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg?v=caa99830#claims"/></svg><span data-es="Observatorio de afirmaciones">Claims Observatory</span><small data-es="Teorías frente a las pruebas">Theories checked against evidence</small></a><a class="cc-tile" href="index.html?category=covert" data-cc="secrets"><img class="cc-gem" src="assets/img/emblems/secrets-96.webp?v=d74fbe02" alt="" width="48" height="48" loading="lazy" decoding="async"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg?v=caa99830#secrets"/></svg><span data-es="Secretos revelados">Secrets Exposed</span><small data-es="Encubrimientos y cómo se supieron">Cover-ups, and how they came out</small></a><a class="cc-tile" href="now.html" data-cc="now"><img class="cc-gem" src="assets/img/emblems/now-96.webp?v=d74fbe02" alt="" width="48" height="48" loading="lazy" decoding="async"><svg class="ico ico-now" aria-hidden="true"><use href="assets/img/icons.svg?v=caa99830#now"/></svg><span data-es="Ahora">Now</span><small data-es="Lo que sigue ocurriendo">What is still unfolding</small></a></div><div class="cc-group" role="group" aria-label="Education" data-es-label="Aprender"><p class="cc-h" data-es="Aprender">Education</p><a class="cc-tile" href="teachers.html" data-cc="teachers"><img class="cc-gem" src="assets/img/emblems/education-96.webp?v=d74fbe02" alt="" width="48" height="48" loading="lazy" decoding="async"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg?v=caa99830#education"/></svg><span data-es="Enseñar esta historia">Teach This History</span><small data-es="Lecciones para la clase">Lessons for the classroom</small></a><a class="cc-tile" href="history/index.html" data-cc="histories"><img class="cc-gem" src="assets/img/emblems/histories-96.webp?v=d74fbe02" alt="" width="48" height="48" loading="lazy" decoding="async"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg?v=caa99830#histories"/></svg><span data-es="Historias por país">Country histories</span><small data-es="País por país">One country at a time</small></a><a class="cc-tile" href="web.html" data-cc="web"><img class="cc-gem" src="assets/img/emblems/web-96.webp?v=d74fbe02" alt="" width="48" height="48" loading="lazy" decoding="async"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg?v=caa99830#web"/></svg><span data-es="Red histórica">Historical Web</span><small data-es="Cómo se conectan los hechos">How events connect</small></a><a class="cc-tile" href="index.html#themes" data-cc="collections"><img class="cc-gem" src="assets/img/emblems/collections-96.webp?v=d74fbe02" alt="" width="48" height="48" loading="lazy" decoding="async"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg?v=caa99830#collections"/></svg><span data-es="Colecciones temáticas">Thematic collections</span><small data-es="Registros por tema">Records grouped by theme</small></a><a class="cc-tile" href="power.html" data-cc="accountability"><img class="cc-gem" src="assets/img/emblems/accountability-96.webp?v=d74fbe02" alt="" width="48" height="48" loading="lazy" decoding="async"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg?v=caa99830#accountability"/></svg><span data-es="Poder y rendición de cuentas">Power and Accountability</span><small data-es="Lo que hicieron los líderes">What leaders did and answered for</small></a></div><div class="cc-group" role="group" aria-label="Exploration" data-es-label="Explorar"><p class="cc-h" data-es="Explorar">Exploration</p><a class="cc-tile" href="observatory.html" data-cc="observatory"><img class="cc-gem" src="assets/img/emblems/observatory-96.webp?v=d74fbe02" alt="" width="48" height="48" loading="lazy" decoding="async"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg?v=caa99830#observatory"/></svg><span data-es="Observatorio celeste">Celestial Observatory</span><small data-es="El cielo real, ayer y hoy">The real sky, past and present</small></a><a class="cc-tile" href="sanctuary.html" data-cc="sanctuary"><img class="cc-gem" src="assets/img/emblems/sanctuary-96.webp?v=d74fbe02" alt="" width="48" height="48" loading="lazy" decoding="async"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg?v=caa99830#sanctuary"/></svg><span data-es="Santuario">Sanctuary</span><small data-es="Un lugar privado para reflexionar">A private place to reflect</small></a><a class="cc-tile" href="museum.html" data-cc="museum"><img class="cc-gem" src="assets/img/emblems/museum-96.webp?v=d74fbe02" alt="" width="48" height="48" loading="lazy" decoding="async"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg?v=caa99830#museum"/></svg><span data-es="Museo Virtual">Virtual Museum</span><small data-es="Documentales para explorar">Documentaries to explore</small></a><a class="cc-tile" href="belief.html" data-cc="belief"><img class="cc-gem" src="assets/img/emblems/belief-96.webp?v=d74fbe02" alt="" width="48" height="48" loading="lazy" decoding="async"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg?v=caa99830#belief"/></svg><span data-es="Creencia y poder">Belief &amp; Power</span><small data-es="Las religiones y su poder">Faiths and the power they held</small></a></div><div class="cc-group" role="group" aria-label="Remembrance" data-es-label="Recordar"><p class="cc-h" data-es="Recordar">Remembrance</p><a class="cc-tile" href="sanctuary.html#flame" data-cc="flame"><img class="cc-gem" src="assets/img/emblems/flame-96.webp?v=d74fbe02" alt="" width="48" height="48" loading="lazy" decoding="async"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg?v=caa99830#flame"/></svg><span data-es="Llama eterna">Eternal Flame</span><small data-es="Enciende una vela para recordar">Light a candle to remember</small></a><a class="cc-tile" href="serial-killers.html" data-cc="stolen"><img class="cc-gem" src="assets/img/emblems/stolen-96.webp?v=d74fbe02" alt="" width="48" height="48" loading="lazy" decoding="async"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg?v=caa99830#stolen"/></svg><span data-es="Vidas robadas">Stolen Lives</span><small data-es="Víctimas de asesinos en serie">The victims of serial killers</small></a><a class="cc-tile" href="progress.html" data-cc="humanity"><img class="cc-gem" src="assets/img/emblems/humanity-96.webp?v=d74fbe02" alt="" width="48" height="48" loading="lazy" decoding="async"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg?v=caa99830#humanity"/></svg><span data-es="Actos de humanidad">Acts of Humanity</span><small data-es="Rescate, reparación y progreso">Rescue, repair and progress</small></a><a class="cc-tile" href="about.html" data-cc="about"><img class="cc-gem" src="assets/img/emblems/mission-96.webp?v=d74fbe02" alt="" width="48" height="48" loading="lazy" decoding="async"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg?v=caa99830#mission"/></svg><span data-es="Nuestra misión">Our Mission</span><small data-es="Por qué existimos y cómo ayudar">Why we exist, and how to help</small></a></div></div></div><div class="cc-how" role="group" aria-label="How we work" data-es-label="Cómo trabajamos"><a class="cc-tile cc-trust" href="methodology.html" data-cc="methodology"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg?v=caa99830#classification"/></svg><span data-es="Metodología">Methodology</span><small data-es="La norma que cumple todo registro">The standard every record must meet</small></a><a class="cc-tile cc-trust" href="transparency.html" data-cc="transparency"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg?v=caa99830#lens"/></svg><span data-es="Transparencia">Transparency</span><small data-es="Qué se ha comprobado y qué falta">What is checked, and what is missing</small></a></div><div class="cc-less"><a href="start.html" data-cc="start" data-es="Empiece aquí">Start Here</a><a href="gaza-timeline.html" data-cc="gaza" data-es="Cronología de Gaza">Gaza timeline</a><a href="glossary.html" data-cc="glossary" data-es="Glosario">Glossary</a><a href="corrections.html" data-cc="corrections" data-es="Correcciones">Corrections</a><a href="report.html" data-cc="report" data-es="Informar de un error">Report a mistake</a></div></div></details></nav><!-- nav:end -->
+  <button type="button" id="open-settings" class="action-btn settings-btn" aria-label="Settings" title="Settings"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg?v=caa99830#settings"/></svg></button>
+</header>
+<!-- row:start --><nav class="main-row" aria-label="Main pages"><div><a href="index.html" data-cc="vault"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg?v=caa99830#vault"/></svg><span data-es="Bóveda de evidencias">Evidence Vault</span></a><a href="atlas.html" data-cc="atlas" aria-current="page"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg?v=caa99830#atlas"/></svg><span data-es="Atlas de la Humanidad">Atlas of Humanity</span></a><a href="people/index.html" data-cc="people"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg?v=caa99830#people"/></svg><span data-es="El costo humano">Human Cost</span></a><a href="web.html" data-cc="web"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg?v=caa99830#web"/></svg><span data-es="Red histórica">Historical Web</span></a><a href="museum.html" data-cc="museum"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg?v=caa99830#museum"/></svg><span data-es="Museo Virtual">Virtual Museum</span></a><a href="sanctuary.html" data-cc="sanctuary"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg?v=caa99830#sanctuary"/></svg><span data-es="Santuario">Sanctuary</span></a><a href="now.html" data-cc="now"><svg class="ico ico-now" aria-hidden="true"><use href="assets/img/icons.svg?v=caa99830#now"/></svg><span data-es="Ahora">Now</span></a></div></nav><script>(function(n){var r=n.firstChild,c=r.querySelector("[aria-current]"),w=0;function f(){var m=r.scrollWidth-r.clientWidth;n.classList.toggle("more-left",r.scrollLeft>4);n.classList.toggle("more-right",r.scrollLeft<m-4)}function s(){if(c&&r.clientWidth!==w)r.scrollLeft=c.offsetLeft-(r.clientWidth-c.offsetWidth)/2;w=r.clientWidth;f()}s();r.addEventListener("scroll",f,{passive:true});addEventListener("resize",s)})(document.currentScript.previousElementSibling)</script><!-- row:end -->
+<div id="oa-mapbar" class="oa-mapbar">
+  <nav class="views" aria-label="Explore the Atlas">
+    <div class="tabs" role="group" aria-label="Ways into the Atlas">
+    <button type="button" id="discover-subject" data-discover="subject" aria-expanded="false" aria-controls="discover"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg?v=caa99830#collections"/></svg><span>Subject</span><small></small></button>
+    <button type="button" id="discover-place" data-discover="place" aria-expanded="false" aria-controls="discover"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg?v=caa99830#place"/></svg><span>Place</span><small></small></button>
+    <button type="button" id="discover-journeys" data-discover="journeys" aria-expanded="false" aria-controls="discover"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg?v=caa99830#globe"/></svg><span>Journeys</span></button>
+    <button type="button" id="discover-period" data-discover="period" aria-expanded="false" aria-controls="timeline"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg?v=caa99830#timeline"/></svg><span>Period</span><small></small></button>
+    </div>
+    <button type="button" id="toggle-filters" aria-expanded="false" aria-controls="filters"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg?v=caa99830#filter"/></svg><span class="research-word">Research</span> <span id="filter-count"></span></button>
+    <div id="more-menu" class="more-menu">
+    <button type="button" id="share-view" class="action-btn" title="Copy a link to this place, date range, record and map settings">Share view</button>
+    <button type="button" id="open-about" class="action-btn" title="About the atlas">About</button>
+    <span class="dock-links"><a href="methodology.html">Methodology</a><a href="transparency.html">Transparency</a><a href="research.html">Research sources</a><a href="support.html">Donate</a><a href="report.html">Report a mistake</a><a href="https://github.com/joshuadeworden-warthrone/Our-Atrocities/issues/new?template=suggest-event.yml" target="_blank" rel="noopener">Suggest an event</a></span>
+    </div>
+    <button type="button" id="more-btn" class="more-btn" aria-expanded="false" aria-controls="more-menu" aria-label="More: share this view, about the Atlas">&#8943;</button>
+  </nav>
+</div>
+<script>
+/* An address without a filter opens a clean Earth (app.js, state.quiet). Drop the space kept for a story when a refresh is about to close it. */
+(function(){if(/[#&]from=none/.test(location.hash)||!/[#&](from|to|at|group|view|q|ask|section|type|state|us|status|region|country|theme|subject|conduct|party|body|who|evidence|checked|has|out|legal|outcome|inquiry|killed)=/.test(location.hash))document.body.classList.add('atlas-quiet','atlas-empty');
+if(document.documentElement.classList.contains('oa-fresh'))document.body.classList.remove('story-open');})();
+/* The buttons are here before the script that answers them. The last one pressed until then is kept, and app.js presses it again when it is ready. */
+window.OAEarly={of:null,keep:function(e){var b=e.target.closest&&e.target.closest('[data-discover],#toggle-filters,#oa-atlas-status-open');if(b)window.OAEarly.of=b;}};document.addEventListener('click',window.OAEarly.keep,true);
+</script>
+
+<section id="discover" class="discover" hidden aria-label="Ways into the Atlas">
+  <button type="button" class="icon discover-close" data-discover-close aria-label="Close">&times;</button>
+  <div data-way="subject" hidden>
+    <h2>Choose a subject</h2>
+    <div class="subject-cards">
+      <button type="button" id="toggle-facts" class="section-btn" data-section="" aria-pressed="false"><img src="assets/img/emblems/histories-96.webp" alt="" width="64" height="64" loading="lazy"><b>History</b><span>Atrocities, wars and repression in the documented record</span></button>
+      <button type="button" id="toggle-covert" class="section-btn" data-section="covert" aria-pressed="false"><img src="assets/img/emblems/secrets-96.webp" alt="" width="64" height="64" loading="lazy"><b>Secrets Exposed</b><span>Covert operations and cover-ups</span></button>
+      <button type="button" id="toggle-claims" class="section-btn" data-section="claims" aria-pressed="false"><img src="assets/img/emblems/claims-96.webp" alt="" width="64" height="64" loading="lazy"><b>Claims Observatory</b><span>Claims checked against the evidence</span></button>
+      <button type="button" id="toggle-good" class="section-btn" data-section="good" aria-pressed="false"><img src="assets/img/emblems/humanity-96.webp" alt="" width="64" height="64" loading="lazy"><b>Acts of Humanity</b><span>Justice, reform, rescue and repair</span></button>
+      <button type="button" id="toggle-now" class="section-btn" data-section="now" aria-pressed="false"><img src="assets/img/emblems/now-96.webp" alt="" width="64" height="64" loading="lazy"><b>Now</b><span>Current events and cases in court</span></button>
+    </div>
+    <div id="discover-themes"></div>
+  </div>
+  <div data-way="place" hidden>
+    <h2>Choose a place</h2>
+    <div id="discover-places" class="shelf-places"><p class="notes">You can also turn the Earth and choose a country on it.</p></div>
+  </div>
+  <div data-way="journeys" hidden>
+    <h2>Follow a guided journey</h2>
+    <div class="cover-row"><h3>Expeditions</h3><button type="button" id="open-expeditions">See all</button><div id="shelf-expeditions" class="covers"></div></div>
+    <div class="cover-row"><h3>Lessons</h3><button type="button" id="start-tour-top">See all</button><div id="shelf-lessons" class="covers"></div></div>
+    <div id="discover-otd"></div>
+  </div>
+  <div data-way="narrow" id="shelf-narrow" hidden></div>
+</section>
+
+<aside id="filters" class="filters research" aria-label="Research filters and records">
+  <div class="filters-head">
+    <h2 id="filters-title">Research the archive</h2>
+    <button type="button" id="close-filters" class="icon" aria-label="Close research">&times;</button>
+  </div>
+  <div id="research-body"><p class="notes" role="status">Loading the filters…</p></div>
+  <div id="research-records" hidden></div>
+</aside>
+
+<main>
+  <div id="globe" role="img" aria-label="Globe showing event locations. Every event also has a text page, listed at events/index.html."></div>
+  <div id="legend" class="legend" aria-hidden="true"></div>
+  <section id="timeline" class="timeline is-loading" aria-label="Timeline">
+    <h2 class="shelf-h">Choose a period</h2><div class="t-head"><span class="t-range"><b id="t-from-label"></b> &ndash; <b id="t-to-label"></b></span><span id="t-count" class="t-count"></span><button type="button" id="t-all" class="t-all">All years</button><button type="button" id="t-borders" class="t-all t-borders-btn" aria-pressed="false" aria-controls="t-borders-row">Borders by year</button><button type="button" id="t-next" class="t-all t-next" hidden>Next: choose a place</button><button type="button" id="t-close" class="t-all t-close" aria-label="Close the timeline">&times;</button></div>
+    <div class="t-track">
+      <div id="histogram" class="histogram" aria-hidden="true"></div>
+      <div id="t-sel" class="t-sel" aria-hidden="true"></div>
+      <div class="slider">
+        <input type="range" id="t-from" aria-label="Earliest year">
+        <input type="range" id="t-to" aria-label="Latest year">
+      </div>
+    </div>
+    <div id="t-eras" class="t-eras" role="group" aria-label="Eras: choose one to show it"></div>
+    <div id="t-borders-row" class="t-borders-row" hidden>
+      <div class="t-borders-line">
+        <label class="t-borders-year"><span>Borders in</span><input type="text" id="b-year" inputmode="text" autocomplete="off" title="Type a year, such as 1914 or 200 BCE"></label>
+        <button type="button" id="b-prev" aria-label="Go back to the previous border change" title="Previous border change">&#8249;</button>
+        <input type="range" id="b-slide" aria-label="Year of the borders">
+        <button type="button" id="b-next" aria-label="Go to the next border change" title="Next border change">&#8250;</button>
+        <button type="button" id="b-play" class="b-play" aria-pressed="false" aria-label="Play through time" title="Play through time"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="is-play" d="M8 5l11 7-11 7z"/><path class="is-pause" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
+        <button type="button" id="b-recon" class="b-recon" aria-expanded="false" aria-controls="oa-recon" aria-label="Historical Reconstruction"><span class="is-long">Historical Reconstruction</span><span class="is-short">Reconstruction</span></button>
+        <label class="t-borders-only"><input type="checkbox" id="b-only"> Only records from this year</label>
+      </div>
+      <details class="t-borders-about"><summary>This map shows who controlled the land, not who had a right to it.</summary><p>It shows 1 January of the year you choose. Striped land was under military occupation or in dispute. Borders were often vague, and no map settles a dispute.</p><p id="b-status" role="status"></p></details>
+    </div>
+  </section>
+  <div id="oa-borders-now" class="oa-borders-now" hidden><span>Borders in <b id="oa-borders-now-year"></b></span><button type="button" id="b-off">Show today’s</button></div>
+</main>
+<div id="oa-canvas-tools" class="oa-canvas-tools"><div class="oa-view-switch" role="group" aria-label="View mode"><button data-view="globe" aria-pressed="true">3D</button><button data-view="map" aria-pressed="false">2D</button></div><div class="oa-map-control" role="group" aria-label="Map controls"><button data-map-action="plus" aria-label="Zoom in" title="Zoom in"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg?v=caa99830#add"/></svg></button><button data-map-action="minus" aria-label="Zoom out" title="Zoom out"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg?v=caa99830#remove"/></svg></button><button data-map-action="home" aria-label="Reset map" title="Reset map"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg?v=caa99830#reset"/></svg></button></div><details class="oa-layer-panel" id="oa-layer-panel"><summary aria-label="Atlas layers"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg?v=caa99830#layers"/></svg><span>Layers</span></summary><div class="oa-layer-content"><div class="oa-layer-heading"><h3>Atlas layers</h3><button type="button" id="oa-layer-close" aria-label="Close atlas layers">×</button></div><div id="oal-panel"><h3>What the map shows</h3><p class="oa-layer-hint">Loading the layers…</p></div><h3>Map appearance</h3><div class="oa-look" role="group" aria-label="Map appearance"><button data-map-action="labels" aria-label="Toggle geographic labels" title="Toggle geographic labels" aria-pressed="true"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg?v=caa99830#labels"/></svg><span>Place names</span></button><button data-map-action="borders" aria-label="Toggle present-day borders" title="Toggle present-day borders" aria-pressed="true"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg?v=caa99830#borders"/></svg><span>Present-day borders</span></button><button data-map-action="markers" aria-label="Switch between symbols and 3D icons" title="Toggle 3D marker icons" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg?v=caa99830#place"/></svg><span>3D marker icons</span></button><button data-map-action="rotate" aria-label="Toggle globe rotation" title="Toggle globe rotation" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg?v=caa99830#rotate"/></svg><span>Slow rotation</span></button></div><label>Color markers by<select id="f-color"><option value="type">Type of event</option><option value="party">Responsible party</option></select></label><label>Marker density<select id="oa-layer-density"><option value="balanced">Balanced</option><option value="detailed">Detailed</option><option value="compact">Grouped</option></select></label><label>Place names<select id="oa-layer-names"><option value="balanced">Balanced</option><option value="more">More</option><option value="fewer">Fewer</option></select></label><label>Earth surface<select id="oa-layer-base"><option value="photo">Photographic</option><option value="terrain">Terrain</option></select></label><label class="oa-layer-check"><input type="checkbox" id="oa-layer-precision" checked> Indicate geographic uncertainty</label><p class="oa-layer-hint">From far away a group holds up to 10 records from one country. Closer in, it holds records from one state or area. Laws, worldwide events and subjects with no place of their own get one marker for each country.</p><p class="oa-layer-hint">A solid line is an exact spot. A dashed line is a town or region, a dotted line stands for a wider place, and a dashed line with a halo is approximate. The map does not claim how close a marker is.</p><h3>Your own boundary layer</h3><p class="oa-layer-hint">For borders in a given year, press “Borders by year” above the timeline. To add a map of your own, load a polygon GeoJSON file here. If it has startdate and enddate fields, choose a date (YYYY-MM-DD) to see only matching outlines. Files stay on this device.</p><label>Layer date / year<input id="oa-layer-date" type="text" maxlength="50" placeholder="e.g. 1950-01-01"></label><label>Source / attribution<input id="oa-layer-credit" type="text" maxlength="200" placeholder="Dataset and source"></label><label>GeoJSON file<input id="oa-layer-file" type="file" accept=".json,.geojson,application/json,application/geo+json"></label><div class="oa-layer-actions"><button id="oa-layer-import" type="button">Load outline</button><button id="oa-layer-remove" type="button" disabled>Remove layer</button></div><p id="oa-layer-status" role="status">No layer of your own is loaded.</p></div></details></div>
+<div id="oa-atlas-status" class="oa-atlas-status"><button type="button" id="oa-atlas-status-open" aria-controls="filters"><span class="oa-status-dot"></span><span id="oa-atlas-status-text" role="status">Preparing the atlas…</span></button><button type="button" id="oa-show-all" hidden></button></div>
+<div id="oa-atlas-loading" class="oa-loader" role="status"><span class="oa-loader-ring" aria-hidden="true"></span><h2>Loading the Atlas of Humanity</h2><p>Preparing the globe and its records.</p><a href="index.html">Open the Evidence Vault instead</a></div>
+
+<aside id="topics" class="topics" hidden aria-label="Topics">
+  <div class="topics-head">
+    <div>
+      <span class="eyebrow" id="topics-eyebrow">Covert programs &amp; theories</span>
+      <h2 id="topics-title">Choose a topic to dive into</h2>
+      <p class="notes" id="topics-sub">Documented secret programs, and popular theories checked against the record.</p>
+    </div>
+    <button type="button" id="topics-close" class="icon" aria-label="Hide topics">&times;</button>
+  </div>
+  <div id="topics-body"></div>
+</aside>
+<button type="button" id="topics-open" class="topics-pill" hidden>Browse topics</button>
+
+<div id="lessons" class="lessons" hidden role="dialog" aria-modal="true" aria-labelledby="lessons-title">
+  <div class="lessons-card">
+    <div class="lessons-head">
+      <div>
+        <span class="eyebrow">Lessons</span>
+        <h2 id="lessons-title">Pick a Collection to Learn</h2>
+        <p class="notes">Each collection is a guided path across the globe. Your progress stays on this device.</p>
+      </div>
+      <button type="button" id="lessons-close" class="icon" aria-label="Close lessons">&times;</button>
+    </div>
+    <div id="lessons-body" class="lesson-grid"></div>
+  </div>
+</div>
+
+<article id="story" class="story" hidden aria-live="polite" tabindex="-1"></article>
+
+<section id="tour" class="tour" hidden aria-label="Guided tour">
+  <div id="tour-dots" class="tour-dots" role="tablist" aria-label="Tour stops"></div>
+  <div class="tour-head"><p id="tour-step" class="tour-step"></p><button type="button" id="tour-exit" class="link">Exit lesson</button></div>
+  <h2 id="tour-title"></h2>
+  <div id="tour-body" aria-live="polite"></div>
+  <p id="tour-map" class="tour-map"><span id="tour-map-note"></span> <button type="button" id="tour-all" class="link" aria-pressed="false">Show other events</button></p>
+  <div class="tour-actions">
+    <button type="button" id="tour-back">&larr; Back</button>
+    <button type="button" id="tour-next" class="primary">Next &rarr;</button>
+    <button type="button" id="tour-read">Read the full story</button>
+  </div>
+</section>
+
+<div id="about" class="about" hidden role="dialog" aria-modal="true" aria-labelledby="about-title">
+  <div class="about-card">
+    <h2 id="about-title">A map of what the records show</h2>
+    <p>Each marker is a documented atrocity, war crime, act of repression, or protest. Open one to read what happened, who was affected, what the records show, what those responsible said, and what is still disputed.</p>
+    <p>Every claim links to its source. Primary records such as court files, government archives and official inquiries come first. Wikipedia is never cited.</p>
+    <p>Our mission is to make the documented record of what people have done to one another easy to find and impossible to quietly forget, and to honor those who exposed it.</p>
+    <p class="notes">This is a pre-release. Every event is still being checked, and you can report errors from any event.</p>
+    <div class="about-actions">
+      <button type="button" id="about-tour" class="primary">Browse the lessons</button>
+      <button type="button" id="about-start">Explore on my own</button>
+      <a href="about.html">Our mission</a>
+      <a href="support.html" class="donate-link">Support the research</a>
+      <a href="methodology.html" target="_blank" rel="noopener">Read the evidence standard</a>
+    </div>
+  </div>
+</div>
+
+<footer class="foot">
+  <a href="methodology.html">Methodology</a> ·
+  <a href="about.html">About</a> ·
+  <a href="transparency.html">Transparency</a> ·
+  <a href="research.html">Research sources</a> ·
+  <a href="support.html" class="donate-link">Donate</a> ·
+  <a href="report.html">Report a mistake</a> ·
+  <a href="https://github.com/joshuadeworden-warthrone/Our-Atrocities/issues/new?template=suggest-event.yml" target="_blank" rel="noopener">Suggest an event</a> ·
+  <span>Pre-release: entries marked draft are still being checked against their sources.</span>
+</footer>
+
+<noscript>
+  <style>.oa-loader,.oa-canvas-tools,.oa-atlas-status,.oa-mapbar,.timeline{display:none!important}</style>
+  <p class="noscript">The interactive map needs JavaScript. Every event also has its own page: see <a href="events/">the event index</a>.</p>
+</noscript>
+
+<script>setTimeout(function(){OAFail();},25000);</script>
+<script type="module" src="assets/js/boot.mjs?v=20270307a" onerror="OAFail()"></script>
+<script nomodule>document.documentElement.className+=' oa-basic';</script>
+<script nomodule src="assets/vendor/globe.gl.min.js?v=20270307a"></script>
+<script nomodule src="assets/vendor/topojson-client.min.js?v=20270307a"></script>
+<script nomodule src="assets/js/map-places.js?v=20270307a"></script>
+<script nomodule src="assets/js/type-icons.js?v=20270307a"></script>
+<script nomodule src="assets/js/borders.js?v=20270307a"></script>
+<script nomodule src="assets/js/textures.js?v=20270307a"></script>
+<script nomodule src="assets/js/atlas-motion.js?v=20270307a"></script>
+<script nomodule src="assets/js/claim-evidence.js?v=20270307a"></script>
+<script nomodule src="assets/js/lesson-lab.js?v=20270307a"></script>
+<script nomodule src="assets/js/share-cards.js?v=20270307a"></script>
+<script nomodule src="assets/js/web-kinds.js?v=20270307a"></script>
+<script nomodule src="assets/js/event-web.js?v=20270307a"></script>
+<script nomodule src="assets/js/lesson-web.js?v=20270307a"></script>
+<script nomodule src="assets/js/classification.js?v=20270307a"></script>
+<script nomodule src="assets/js/story.js?v=20270307a"></script>
+<script nomodule src="assets/js/atlas-facets.js?v=20270307a"></script>
+<script nomodule src="assets/js/app.js?v=20270307a"></script>
+<script nomodule src="assets/js/theia.js?v=20270307a"></script>
+</body>
+</html>

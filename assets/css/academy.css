@@ -1,0 +1,154 @@
+/* The Historical Literacy Academy: academy.html and academy/*.html, written by scripts/build_academy.py. Loaded after research.css. */
+.aca{--edge:max(5vw,calc(50% - 620px));--read:46rem;--paper:#14120f;--rule:#3a342b;--right:#8fb89d;--off:#d99a8f;padding-inline:var(--edge);overflow:clip}
+.aca p{margin:0;line-height:1.6;text-wrap:pretty}
+.aca h1,.aca h2,.aca h3{text-wrap:balance}
+.aca ol,.aca ul{list-style:none;margin:0;padding:0}
+.aca li{margin:0}
+.aca .aca-kicker{font:600 12px/1.4 var(--sans);letter-spacing:.11em;text-transform:uppercase;color:var(--accent)}
+.aca .aca-lead{font:500 clamp(21px,2vw,29px)/1.35 var(--serif);color:var(--text);max-width:30em}
+.aca .aca-small,.aca .aca-content{font-size:14px;color:var(--muted)}
+.aca .btn{min-height:48px;padding:12px 22px;font-size:15px}
+.aca-language{display:inline-flex;align-items:center;gap:10px;font-size:14px;color:var(--muted)}
+.aca-language select{min-height:44px;padding:0 10px;border:1px solid #4d473e;border-radius:7px;background:#11100f;color:var(--text)}
+.aca .aca-foot{display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px;margin-top:44px}
+
+/* The front page */
+.aca-hero{padding-block:clamp(56px,8vw,128px) clamp(40px,5vw,72px);border-bottom:1px solid var(--rule)}
+.aca-hero h1{font-size:clamp(42px,6.4vw,96px);line-height:1;letter-spacing:-.04em;margin:14px 0 26px;max-width:12em}
+.aca-hero .aca-sub{margin-top:16px;max-width:36em;font-size:17px;color:var(--muted)}
+.aca .aca-go{margin-top:30px}
+.aca-home>section{padding-block:clamp(44px,5.5vw,88px);border-bottom:1px solid var(--rule)}
+.aca-home>section:last-child{border-bottom:0}
+.aca-home h2{font-size:clamp(28px,3vw,42px);letter-spacing:-.025em;margin-bottom:12px}
+.aca .aca-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(28px,4vw,72px);margin-top:28px}
+.aca-card{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 20px;padding:26px 0;border-top:1px solid var(--rule)}
+.aca-card>div{min-width:0}
+.aca .aca-kicker{overflow-wrap:anywhere}
+.aca-card.is-open{grid-column:1/-1;padding-block:34px}
+.aca-n{font:500 clamp(40px,4vw,62px)/.9 var(--serif);color:#6b6152;font-variant-numeric:tabular-nums;min-width:1.1em}
+.aca-card.is-open .aca-n{color:var(--accent)}
+.aca-card h3{font-size:clamp(22px,2vw,28px);margin:8px 0 8px}
+.aca-card.is-open h3{font-size:clamp(30px,3.4vw,48px);letter-spacing:-.025em}
+.aca-card div>p:not([class]){color:var(--muted);max-width:34em}
+.aca-card.is-open div>p:not([class]){font-size:18px;color:#dcd4c9}
+.aca .aca-cardgo{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:16px;font-size:14px;color:var(--muted)}
+.aca-wait{padding:3px 9px;border:1px solid #554f45;border-radius:4px;font-size:12px}
+.aca .aca-how dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px clamp(20px,3vw,44px);margin:26px 0 34px}
+.aca-how dt{font:500 21px/1.2 var(--serif);padding-top:14px;border-top:1px solid var(--accent)}
+.aca-how dd{margin:8px 0 0;color:var(--muted);font-size:15px;line-height:1.55}
+.aca-how>p{max-width:var(--read);color:#dcd4c9}
+.aca-how>p+p{margin-top:12px;color:var(--muted)}
+.aca .aca-next{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:22px}
+.aca-next a{display:block;height:100%;padding:18px 20px;border:1px solid var(--rule);border-radius:8px;background:var(--paper);color:var(--muted);text-decoration:none;font-size:15px;line-height:1.5}
+.aca-next a:hover{border-color:var(--accent);color:var(--text)}
+.aca-next b{display:block;margin-bottom:4px;font:500 20px/1.25 var(--serif);color:var(--text)}
+
+/* A lesson: its head */
+.aca-top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px clamp(28px,5vw,80px);align-items:end;padding-block:clamp(34px,4.5vw,72px) clamp(28px,3vw,48px);border-bottom:1px solid var(--rule)}
+.aca-top.no-photo{grid-template-columns:minmax(0,1fr)}
+.aca .aca-crumb{font-size:14px;margin-bottom:22px}
+.aca-crumb a{display:inline-block;padding:6px 0;color:var(--muted)}
+.aca-top h1{font-size:clamp(44px,6vw,92px);line-height:1;letter-spacing:-.04em;margin:12px 0 20px}
+.aca-photo{margin:0}
+.aca-photo img{display:block;width:100%;height:auto;max-height:420px;object-fit:cover;border-radius:6px;filter:grayscale(1) contrast(1.04)}
+.aca-photo figcaption{margin-top:9px;font-size:13px;line-height:1.45;color:var(--muted)}
+.aca-photo a{color:inherit}
+.aca-lesson>section,.aca-steps,.aca-rail,.aca-row,.aca-end{max-width:var(--read)}
+.aca-scene{padding-block:clamp(30px,4vw,56px)}
+.aca-lesson h2{font-size:clamp(26px,2.6vw,36px);letter-spacing:-.02em;margin-bottom:16px}
+.aca-scene>p:not([class]){font-size:19px;color:#e4ddd2}
+.aca-scene>p+p{margin-top:12px}
+.aca .aca-three{counter-reset:three;display:grid;gap:10px;margin-block:26px}
+.aca-three li{counter-increment:three;display:grid;grid-template-columns:2.1em minmax(0,1fr);align-items:baseline;font:500 clamp(21px,2vw,26px)/1.25 var(--serif)}
+.aca-three li::before{content:counter(three);font:600 14px/1 var(--sans);color:var(--accent)}
+
+/* The steps */
+.aca-rail{display:flex;align-items:center;gap:16px;padding-top:26px;scroll-margin-top:118px}
+.aca-rail p{font:600 12px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.aca-dots{display:flex;gap:5px;flex:1}
+.aca-dots li{flex:1;height:4px;border-radius:2px;background:#3b352c}
+.aca-dots li.is-done{background:#8a744c}
+.aca-dots li.is-on{background:var(--accent)}
+.aca-step{padding-block:30px 8px}
+.aca-step+.aca-step{border-top:1px solid var(--rule)}
+.aca .aca-q{font:600 13px/1.4 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+.aca .aca-say{font-size:18px;color:#e4ddd2}
+.aca-doc{margin:22px 0 0;padding:22px 24px 18px;border-left:3px solid var(--accent);background:var(--paper);border-radius:0 6px 6px 0}
+.aca-doc blockquote{margin:0}
+.aca .aca-words{font:400 clamp(20px,1.9vw,24px)/1.5 var(--serif);color:var(--text)}
+.aca-gap{color:var(--muted);margin-inline:.2em}
+.aca .aca-orig{margin-top:12px;font-size:14px;color:var(--muted)}
+.aca-doc figcaption{margin-top:14px;font-size:13px;line-height:1.5;color:var(--muted)}
+.aca-doc figcaption a{display:inline-block;padding:4px 0;margin-left:6px;white-space:nowrap}
+.aca .aca-note{margin-top:8px;font-size:13px;color:var(--muted)}
+.aca-lesson .aca-ask{font-size:clamp(24px,2.4vw,32px);margin:30px 0 16px;scroll-margin-top:130px}
+.aca-ask:focus{outline:0}
+.aca-options{display:grid;gap:10px}
+.aca-weigh{grid-template-columns:repeat(3,minmax(0,1fr))}
+.aca-opt{display:block;width:100%;min-height:52px;padding:13px 18px;border:1px solid #554d40;border-radius:8px;background:#161412;color:var(--text);font:500 16px/1.4 var(--sans);text-align:left}
+.aca-weigh .aca-opt{text-align:center}
+.aca-opt:hover{border-color:var(--accent)}
+.aca-opt[aria-pressed=true]{background:#1d1a15}
+.aca-opt.is-right{border-color:var(--right);box-shadow:inset 0 0 0 1px var(--right)}
+.aca-opt.is-off{border-color:var(--off);color:#cfc6b9}
+.aca-opt.is-right>span::before{content:"✓  ";color:var(--right)}
+.aca-weigh .aca-opt.is-right>span::before{content:none}
+.aca-step[data-kind=mark] .aca-ask{margin-top:22px}
+.aca-opt.is-off>span::before{content:"×  ";color:var(--off)}
+.aca-part{display:inline;margin:0;padding:2px 1px;border:0;border-bottom:1px dashed #8a744c;border-radius:0;background:none;color:inherit;font:inherit;text-align:left;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.aca-part:hover{background:#c9a46a22}
+.aca-part.is-off{border-bottom-color:var(--off);color:#cfc6b9}
+.aca-part.is-right{background:#c9a46a38;border-bottom:2px solid var(--accent)}
+.aca-step.is-done .aca-part:not(.is-right){border-bottom-color:transparent;cursor:default}
+.aca .aca-reply,.aca .aca-said{margin-top:10px;padding:14px 18px;border-radius:8px;background:#1b1916;font-size:16px;color:#e4ddd2}
+.aca .aca-said{margin-top:16px;border-left:3px solid var(--off)}
+.aca .aca-said.is-right{border-left-color:var(--right)}
+.aca .aca-then-now{margin-top:14px}
+.aca .aca-after{margin-top:16px;font-size:17px;color:#e4ddd2}
+.aca .aca-see{margin-top:14px;font-size:15px}
+.aca-see a{display:inline-block;padding:6px 0}
+.aca-row{display:flex;justify-content:space-between;gap:12px;padding-block:26px 60px}
+.aca-row .btn{min-width:120px}
+
+/* The end */
+.aca-end>section{padding-top:clamp(34px,4vw,56px)}
+.aca .aca-learned{display:grid;gap:14px;margin-top:8px}
+.aca-learned li{padding-top:14px;border-top:1px solid var(--rule);color:var(--muted)}
+.aca-learned b{display:block;font:500 21px/1.25 var(--serif);color:var(--text);margin-bottom:3px}
+.aca-doubt{display:grid;gap:10px}
+.aca-doubt li{padding-left:18px;border-left:2px solid #6b6152;color:#dcd4c9}
+.aca-sources{display:grid;gap:10px;font-size:15px;color:var(--muted)}
+.aca-sources+p{margin-top:14px}
+.aca .aca-end .aca-next{grid-template-columns:1fr}
+
+/* With scripts, one step at a time. Without them everything above is simply shown, and the best answer is marked. */
+.aca-js .aca-step:not(.is-on){display:none}
+.aca-js .aca-step{border-top:0;padding-top:22px}
+.aca-js .aca-reply{display:none}
+.aca-js .aca-step:not(.is-done) .aca-more{display:none}
+.aca-js .aca-lesson:not([data-at]) .aca-end,.aca-js .aca-lesson[data-at=step] .aca-photo,.aca-js .aca-lesson[data-at=step] .aca-lead,.aca-js .aca-lesson[data-at=step] .aca-crumb{display:none}
+.aca-js .aca-lesson[data-at=step] .aca-top{display:block;padding-block:22px 18px}
+.aca-js .aca-lesson[data-at=step] .aca-top h1{font-size:clamp(26px,2.6vw,34px);letter-spacing:-.02em;margin:6px 0 0}
+html:not(.aca-js) .aca-opt[data-right]>span::after{content:"  ✓";color:var(--right)}
+html:not(.aca-js) .aca-said{display:none}
+
+@media(max-width:900px){
+  .aca-top{grid-template-columns:1fr;align-items:start}
+  .aca .aca-how dl{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .aca .aca-cards{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+  .aca .aca-how dl{grid-template-columns:1fr}
+  .aca-card{gap:0 14px}
+  .aca-doc{padding:18px 16px 14px}
+  .aca-weigh{grid-template-columns:1fr}
+  .aca-row .btn{flex:1}
+  .aca-rail{scroll-margin-top:150px}
+  .aca-lesson .aca-ask{scroll-margin-top:170px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .aca-opt,.aca-part{transition:border-color .15s,background-color .15s}
+  .aca-js .aca-step.is-on{animation:aca-in .28s ease-out}
+  @keyframes aca-in{from{opacity:0;transform:translateY(6px)}}
+}
+@media print{.aca-rail,.aca-row,.aca-language,#aca-begin{display:none!important}}

@@ -1,0 +1,63 @@
+/* Historical Expeditions: the panel, the line of the journey and its numbered stops. Loaded with expeditions.js. */
+.oax{position:fixed;left:25px;top:106px;bottom:44px;z-index:41;width:min(430px,calc(100vw - 24px));display:flex;flex-direction:column;background:#151310f7;border:1px solid #6b5b42;border-radius:4px 14px 14px 4px;border-left:3px solid #e0a458;color:#ece5d8;box-shadow:0 18px 60px #0009;overflow:hidden}
+.oax[hidden]{display:none}
+.oax-top{display:flex;align-items:center;gap:8px;padding:10px 10px 8px 20px}
+.oax p{margin:0}.oax .oax-kicker{flex:1;display:flex;align-items:center;gap:9px;font:600 13px/1.3 var(--oa-sans);color:#e9c98f}
+.oax-kicker svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7}
+.oax button,.oax footer a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;font:500 15px/1.3 var(--oa-sans);color:#f1ebdf;background:#26221d;border:1px solid #554b3d;border-radius:7px;text-decoration:none;cursor:pointer}
+.oax button:hover,.oax footer a:hover{background:#363029}
+.oax :is(button,a):focus-visible{outline:3px solid #fff;outline-offset:-1px}
+.oax button.oax-x{width:44px;padding:0;font-size:23px;background:none;border-color:transparent}
+.oax button.oax-min{display:none;min-height:38px;padding:5px 14px}
+.oax-strip{list-style:none;display:flex;margin:0;padding:0 16px 10px}
+.oax-strip li{flex:1;position:relative;display:grid;place-items:center}
+.oax-strip li+li::before{content:"";position:absolute;right:50%;left:-50%;top:50%;height:2px;background:#4b4337}
+.oax-strip li:has(.is-seen,[aria-current])+li:has(.is-seen,[aria-current])::before,.oax-strip li:has(.is-seen)+li:has([aria-current])::before{background:#a87b3e}
+.oax .oax-strip button{position:relative;z-index:1;width:100%;min-height:40px;padding:0;background:none;border:0}
+.oax-strip span{display:grid;place-items:center;width:25px;height:25px;border-radius:50%;border:1.5px solid #6f6454;background:#151310;font:600 13px/1 var(--oa-sans);color:#cfc5b5}
+.oax-strip .is-seen span{border-color:#a87b3e;color:#f3d9a8}.oax-strip [aria-current] span{background:#e0a458;border-color:#e0a458;color:#17120a}
+.oax-strip button:hover span{border-color:#f3d9a8}
+.oax-body{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:8px 20px 20px;border-top:1px solid #3a342b;font:400 16px/1.6 var(--oa-sans)}
+.oax-body>*+*{margin-top:12px!important}
+.oax h2{margin:0;font:600 30px/1.12 var(--oa-serif);letter-spacing:-.015em;color:#f8f1e4;text-wrap:balance}.oax h2:focus{outline:0}
+.oax h3{margin:0;font:600 19px/1.3 var(--oa-serif);color:#f3d9a8}
+.oax-when+h2{margin-top:2px!important}.oax h2+.oax-place{margin-top:3px!important}
+.oax .oax-when{font:600 14px/1.4 var(--oa-sans);color:#e9c98f;font-variant-numeric:tabular-nums}.oax .oax-place{font-size:14.5px;color:#cfc5b5}
+.oax .oax-lead{font:400 18px/1.5 var(--oa-serif);color:#f1ebdf}.oax .oax-ask{padding-left:14px;border-left:2px solid #e0a458;font:italic 400 18px/1.45 var(--oa-serif);color:#f3d9a8}
+.oax .oax-from{padding-bottom:12px;border-bottom:1px solid #3a342b;font:italic 400 16.5px/1.5 var(--oa-serif);color:#dfd5c4}
+.oax .oax-small,.oax .oax-gap{font-size:14px;line-height:1.5;color:#bdb4a6}.oax .oax-gap{padding:11px 13px;border:1px dashed #6b5b42;border-radius:6px}
+.oax sup{margin-left:2px;font:600 11px/1 var(--oa-sans);color:#e0a458}
+.oax figure{margin:0}.oax figure a{color:#e9c98f}.oax figure img{display:block;width:100%;height:auto;max-height:330px;object-fit:contain;background:#0d0c0b;border-radius:4px}.oax figcaption{margin-top:7px;font-size:14px;line-height:1.5;color:#cfc5b5}
+.oax-links{display:grid;gap:8px}.oax .oax-links :is(a,button){display:grid;justify-content:stretch;justify-items:start;gap:1px;padding:10px 14px;font:400 15px/1.4 var(--oa-sans);color:#dcd4c6;background:#221e19;border:1px solid #4b4337;border-radius:7px;text-align:left;text-decoration:none}
+.oax .oax-links :is(a,button):hover{background:#302a22}.oax-links b{font-weight:600;color:#f3d9a8}
+.oax-src{font-size:14px;line-height:1.5;color:#cfc5b5}.oax-src summary{min-height:32px;cursor:pointer;color:#e9c98f}.oax-src ol{margin:6px 0;padding-left:22px}.oax-src li{margin:5px 0;overflow-wrap:anywhere}.oax-src a{color:#e9c98f}
+.oax-list{list-style:none;margin:0;padding:0}.oax .oax-list button{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:8px;width:100%;min-height:42px;padding:6px 4px;background:none;border:0;border-top:1px solid #322c24;border-radius:0;text-align:left}
+.oax .oax-list button:hover{background:#26211a}.oax-list i{font:600 14px/1 var(--oa-sans);color:#e0a458}.oax-list b{font-weight:600}.oax-list span{max-width:170px;font-size:13.5px;color:#bdb4a6;text-align:right}
+.oax .oax-pick{display:grid;justify-items:start;gap:4px;width:100%;text-align:left}
+.oax .oax-link{display:inline;min-height:0;padding:0;background:none;border:0;font:inherit;color:#e9c98f;text-decoration:underline}
+.oax footer{display:flex;gap:10px;padding:12px 20px;border-top:1px solid #3a342b;background:#1b1814}.oax footer .is-main{flex:1;background:#e0a458;border-color:#e0a458;color:#17120a;font-weight:650}.oax footer .is-main:hover{background:#efb96f}
+
+.oax-way{position:fixed;inset:0;width:100%;height:100%;z-index:10;pointer-events:none;overflow:hidden}.oax-way path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.oax-way .oax-ahead{stroke:#fff;stroke-width:1.4;stroke-dasharray:1 7;opacity:.75}.oax-way .oax-under{stroke:#17120a;stroke-width:6;opacity:.5}.oax-way .oax-done{stroke:#f0b25e;stroke-width:2.8}
+.oax-pins{position:fixed;inset:0;z-index:11;pointer-events:none;overflow:hidden}.oax-pins[hidden]{display:none}
+.oax-pins button{position:absolute;left:0;top:0;width:0;height:0;padding:0;border:0;background:none;cursor:pointer}
+.oax-pins i{position:absolute;left:-12px;top:-12px;width:24px;height:24px;display:grid;place-items:center;border-radius:50%;background:#1b1814;border:2px solid #e9d7b4;color:#f6efe2;font:650 12.5px/1 var(--oa-sans);pointer-events:auto}
+.oax-pins span{position:absolute;left:17px;top:-10px;width:max-content;font:600 14px/20px var(--oa-sans);color:#fff;text-shadow:0 0 3px #000,0 0 7px #000,0 1px 2px #000}
+.oax-pins .is-past i{background:#7a5626;border-color:#f0b25e}.oax-pins .is-here{z-index:3}.oax-pins .is-here i{left:-15px;top:-15px;width:30px;height:30px;background:#e0a458;border-color:#17120a;color:#17120a;box-shadow:0 0 0 2px #f8e7c5}.oax-pins .is-here span{left:21px;font-size:16px}
+.oax-way .oax-pair{stroke:#9fd4ff;stroke-width:2.6;stroke-dasharray:9 6}.oax-pins .is-here.is-flip span{left:auto;right:21px}.oax-way .oax-went{stroke:#ffcf8a;stroke-width:2.8;stroke-dasharray:8 6}.oax-twin{position:absolute;left:0;top:0}.oax-pins .oax-twin.is-left span{left:auto;right:17px}
+.oax-year{position:fixed;z-index:12;margin:0;padding:7px 16px;transform:translateX(-50%);background:#14110de8;border:1px solid #c89a52;border-radius:20px;font:600 16px/1.4 var(--oa-sans);color:#f8e7c5;pointer-events:none;white-space:nowrap}.oax-year[hidden]{display:none}@media(max-width:900px){.oax-year{transform:none;padding:5px 12px;font-size:14px}}
+.oax-years{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.oax-years b{font:600 14px/1.4 var(--oa-sans)}.oax .oax-years button{min-height:38px;padding:6px 14px;font-variant-numeric:tabular-nums}.oax .oax-years [aria-pressed=true]{background:#e0a458;border-color:#e0a458;color:#17120a}.oax .oax-again{justify-self:start;min-height:36px}.oax-pins .oax-twin i{left:-8px;top:-8px;width:16px;height:16px;background:#9fd4ff;border-color:#10202c}.oax-pins .oax-twin span{padding:4px 9px;top:-14px;background:#10151ae0;border-radius:6px;text-shadow:none}.oax-twin small{display:block;font:500 13px/17px var(--oa-sans);color:#cfe8fb}
+.oax-pins .is-away,.oax-pins .is-under{visibility:hidden}.oax-pins .is-mute:not(:hover) span{display:none}
+.oam-travel :is(.oax-way,.oax-pins,.oax-year),.oam-looking :is(.oax,.oax-way,.oax-pins,.oax-year),.text-view .oax{visibility:hidden}
+
+/* What makes room while an expedition is open. */
+body.oax-open :is(#timeline,#legend,.otd-btn,.topics-pill,.topics,.oam-ladder,.oam-hint,.oam-places,.oam-year,.oa-layer-panel,.oal,.oal-ways,.oal-card,.first-hint,.foot,.oa-atlas-status){display:none!important}
+@media(min-width:701px){body.oax-open .oam-dock{left:calc(50% + 228px);width:min(720px,calc(100vw - 500px));bottom:44px}}
+@media(max-width:700px){
+ .oax{left:0;right:0;top:auto;bottom:0;width:auto;max-height:58dvh;border-radius:14px 14px 0 0;border:0;border-top:3px solid #e0a458}
+ .oax-top{padding:6px 8px 4px 16px}.oax-strip{padding:0 8px 6px}.oax-body{padding:10px 16px 16px}.oax h2{font-size:26px}.oax footer{padding:10px 14px max(10px,env(safe-area-inset-bottom))}
+ .oax button.oax-min{display:inline-flex}.oax.is-small :is(.oax-body,.oax-strip){display:none}
+ body.oax-open .oam-dock{bottom:calc(120px + env(safe-area-inset-bottom))}body.oax-open:not(:has(.oax.is-small)) .oam-dock{display:none}
+ .oax-list span{max-width:120px}
+ body.oax-open:not(:has(.oax.is-small)) .oa-map-control{display:none!important}
+}

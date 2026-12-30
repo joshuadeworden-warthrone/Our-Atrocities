@@ -1,0 +1,140 @@
+{
+  "event": "cointelpro",
+  "format": 1,
+  "checked": "2026-12-29",
+  "key_claims_method": "Each main claim was rated from passages in this record's own sources, opened on the checked date. Excerpts are copied word for word. A rating says how strong the opened evidence is for that one claim, not for the whole record.",
+  "key_claims": [
+    {
+      "id": "k1",
+      "claim": "From 1956 to 1971 the FBI ran secret programs that went beyond gathering intelligence to disrupting lawful domestic groups.",
+      "label": "established",
+      "why": "A Senate committee found it from more than 20,000 pages of FBI documents, and the Justice Department's own inspector general repeats the finding.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Church Committee, Book III, 1976, introduction",
+          "excerpt": "the Bureau went beyond the collection of intelligence to secret action designed to “disrupt” and “neutralize” target groups and individuals",
+          "shows": "The Senate committee. The printed page breaks the word designed across two lines."
+        },
+        {
+          "source": "s1",
+          "locator": "Church Committee, Book III, 1976, introduction",
+          "excerpt": "COINTELPRO began in 1956",
+          "shows": "When it began."
+        },
+        {
+          "source": "s6",
+          "locator": "Justice Department Inspector General, 2005",
+          "excerpt": "the FBI went beyond investigation and employed COINTELPRO operations to disrupt groups and discredit or harass individuals",
+          "shows": "The inspector general."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k2",
+      "claim": "The FBI approved more than 2,000 separate actions.",
+      "label": "established",
+      "why": "The Senate committee counted 2,370, and the inspector general gives more than 2,000.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Church Committee, Book III, 1976",
+          "excerpt": "The Bureau approved 2,370 separate counterintelligence actions.",
+          "shows": "The committee's count."
+        },
+        {
+          "source": "s6",
+          "locator": "Justice Department Inspector General, 2005",
+          "excerpt": "the FBI conducted more than 2,000 COINTELPRO operations before the program was discontinued in April 1971",
+          "shows": "The inspector general."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k3",
+      "claim": "A 1967 FBI directive told field offices to expose, disrupt, misdirect, discredit or otherwise neutralize Black nationalist groups and their leaders.",
+      "label": "well-documented",
+      "why": "The Senate committee quotes the directive. One source.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Church Committee, Book III, 1976",
+          "excerpt": "to expose, disrupt, misdirect, discredit, or otherwise neutralize the activities of black nationalist, hate-type organizations and groupings, their leadership, spokesmen, membership, and supporters",
+          "shows": "The directive of August 25, 1967."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k4",
+      "claim": "The FBI worked to discredit Martin Luther King Jr., and sent him an anonymous letter.",
+      "label": "established",
+      "why": "The inspector general summarizes the Senate committee's findings on the campaign against King, and a historian who found the full letter in the National Archives describes how it was sent.",
+      "evidence": [
+        {
+          "source": "s6",
+          "locator": "Justice Department Inspector General, 2005",
+          "excerpt": "specifically targeted Dr. Martin Luther King, Jr. in attempts to neutralize his public appeal",
+          "shows": "The campaign."
+        },
+        {
+          "source": "s6",
+          "locator": "Justice Department Inspector General, 2005",
+          "excerpt": "the efforts to discredit Dr. King included efforts to cut off SCLC's funding sources, disrupt his marriage, undermine his efforts with foreign heads of state",
+          "shows": "What it included."
+        },
+        {
+          "source": "s3",
+          "locator": "NPR, November 13, 2014",
+          "excerpt": "Sullivan is believed to have sent the letter anonymously",
+          "shows": "The letter, according to the historian Beverly Gage."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k5",
+      "claim": "The Senate committee concluded that the FBI had run a vigilante operation against rights protected by the First Amendment.",
+      "label": "well-documented",
+      "why": "These are the committee's own words. One source.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Church Committee, Book III, 1976, introduction",
+          "excerpt": "the Bureau conducted a sophisticated vigilante operation aimed squarely at preventing the exercise of First Amendment rights of speech and association",
+          "shows": "The conclusion."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k6",
+      "claim": "An FBI informant drew the floor plan of the apartment where Chicago police killed Fred Hampton in 1969.",
+      "label": "well-documented",
+      "why": "Chicago's public television station reports it and the later settlement. Whether the FBI meant Hampton to be killed is left unrated: the station says investigations suggest it, and no court decided it. One source.",
+      "evidence": [
+        {
+          "source": "s5",
+          "locator": "WTTW, December 4, 2019",
+          "excerpt": "the Panther William O’Neal was an FBI informant and had drawn up a floor plan of the apartment where Hampton and Clark were killed",
+          "shows": "The informant."
+        },
+        {
+          "source": "s5",
+          "locator": "WTTW, December 4, 2019",
+          "excerpt": "a ballistics expert concluded that the police had fired 99 bullets while the Panthers had fired one",
+          "shows": "The federal grand jury's evidence."
+        },
+        {
+          "source": "s5",
+          "locator": "WTTW, December 4, 2019",
+          "excerpt": "paid Clark and Hampton’s survivors a $1.85 million settlement",
+          "shows": "The settlement."
+        }
+      ],
+      "checked": "2026-12-29"
+    }
+  ]
+}

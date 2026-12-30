@@ -1,0 +1,439 @@
+{
+ "id": "bellarmine",
+ "order": 4,
+ "status": "review",
+ "checked": "2026-12-28",
+ "kind": "person",
+ "name": {
+  "en": "Robert Bellarmine",
+  "es": "Roberto Belarmino"
+ },
+ "short": {
+  "en": "Bellarmine",
+  "es": "Belarmino"
+ },
+ "also": [
+  "bellarmine",
+  "belarmino",
+  "roberto bellarmino",
+  "robert bellarmine",
+  "cardinal bellarmine",
+  "cardenal belarmino"
+ ],
+ "dates": {
+  "en": "1542 to 1621",
+  "es": "1542 a 1621"
+ },
+ "lead": {
+  "en": "The cardinal who told Galileo to give up the moving Earth. He judged books and people for the Roman Inquisition, and the Catholic Church honors him as a saint.",
+  "es": "El cardenal que dijo a Galileo que abandonara la idea de la Tierra en movimiento. Juzgó libros y personas para la Inquisición romana, y la Iglesia católica lo venera como santo."
+ },
+ "picture": "subject:bellarmine/portrait",
+ "caption": {
+  "en": "Painted in 1622 or 1623, just after his death, by an unknown artist. Museum Plantin-Moretus, Antwerp.",
+  "es": "Pintado en 1622 o 1623, poco después de su muerte, por un artista desconocido. Museo Plantin-Moretus, Amberes."
+ },
+ "pictures": {
+  "portrait": {
+   "alt": {
+    "en": "A painted portrait of a man with a beard turning white, in the red cap and cape of a cardinal.",
+    "es": "Retrato pintado de un hombre de barba entrecana, con el birrete y la capa rojos de cardenal."
+   },
+   "credit": "Unknown artist, 1622 or 1623. Museum Plantin-Moretus, Antwerp",
+   "license": "CC0",
+   "link": "https://commons.wikimedia.org/wiki/File:Portret_van_kardinaal_Robertus_Bellarminus,_onbekend,_schilderij,_Museum_Plantin-Moretus_(Antwerpen)_-_MPM_V_IV_110_(cropped).jpg",
+   "files": [
+    [
+     "assets/img/network/bellarmine-960.webp",
+     960,
+     1246
+    ],
+    [
+     "assets/img/network/bellarmine-320.webp",
+     320,
+     415
+    ]
+   ]
+  }
+ },
+ "sources": {
+  "treccani": {
+   "title": "Roberto Bellarmino, santo",
+   "publisher": "Dizionario Biografico degli Italiani, Treccani",
+   "url": "https://www.treccani.it/enciclopedia/santo-roberto-bellarmino_(Dizionario-Biografico)/",
+   "kind": "Museum, university or heritage body",
+   "author": "Franco Motta",
+   "year": 2016
+  },
+  "vatican": {
+   "title": "St. Robert Bellarmine, cardinal, bishop and doctor of the Church",
+   "publisher": "Vatican News",
+   "url": "https://www.vaticannews.va/en/saints/09/17/st---robert-bellarmine--cardinal--bishop-and-doctor-of-the-churc.html",
+   "kind": "Museum, university or heritage body"
+  },
+  "bruno": {
+   "title": "Giordano Bruno",
+   "publisher": "Stanford Encyclopedia of Philosophy",
+   "url": "https://plato.stanford.edu/entries/bruno/",
+   "kind": "Museum, university or heritage body"
+  },
+  "foscarini": {
+   "title": "Letter on Galileo’s Theories",
+   "publisher": "Fordham University Modern History Sourcebook",
+   "url": "https://sourcebooks.fordham.edu/mod/1615bellarmine-letter.asp",
+   "kind": "Primary source",
+   "year": 1615,
+   "author": "Robert Bellarmine",
+   "primary": true
+  },
+  "laymen": {
+   "title": "On Temporal and Spiritual Authority: On Laymen or Secular People",
+   "publisher": "Liberty Fund",
+   "url": "https://oll-resources.s3.us-east-2.amazonaws.com/oll3/store/titles/2788/Bellarmine_1607.html",
+   "kind": "Primary source",
+   "author": "Robert Bellarmine",
+   "primary": true
+  }
+ },
+ "life": [
+  {
+   "when": {
+    "en": "1542",
+    "es": "1542"
+   },
+   "text": {
+    "en": "Born in Montepulciano on October 4. His mother, Cinzia Cervini, was a half-sister of the future Pope Marcellus II.",
+    "es": "Nace en Montepulciano el 4 de octubre. Su madre, Cinzia Cervini, era media hermana del futuro papa Marcelo II."
+   },
+   "src": [
+    "treccani"
+   ]
+  },
+  {
+   "when": {
+    "en": "1560 to 1567",
+    "es": "1560 a 1567"
+   },
+   "text": {
+    "en": "Joined the Jesuits in Rome, then taught in Florence and Mondovì. Mathematics was one of his subjects.",
+    "es": "Ingresa en los jesuitas en Roma y después enseña en Florencia y Mondovì. Las matemáticas eran una de sus materias."
+   },
+   "src": [
+    "treccani"
+   ]
+  },
+  {
+   "when": {
+    "en": "1569 to 1576",
+    "es": "1569 a 1576"
+   },
+   "text": {
+    "en": "Taught in Louvain and was ordained a priest. He already held that the heavens are fluid, not a set of solid spheres.",
+    "es": "Enseña en Lovaina y se ordena sacerdote. Ya entonces sostenía que los cielos son fluidos y no un conjunto de esferas sólidas."
+   },
+   "src": [
+    "treccani",
+    "vatican"
+   ]
+  },
+  {
+   "when": {
+    "en": "1586 and 1592",
+    "es": "1586 y 1592"
+   },
+   "text": {
+    "en": "Published the Controversies, his great defense of Catholic teaching against the Protestants, and became head of the Roman College.",
+    "es": "Publica las Controversias, su gran defensa de la doctrina católica frente a los protestantes, y pasa a dirigir el Colegio Romano."
+   },
+   "src": [
+    "vatican"
+   ]
+  },
+  {
+   "when": {
+    "en": "1597 to 1600",
+    "es": "1597 a 1600"
+   },
+   "text": {
+    "en": "Became an adviser to the Inquisition. In January 1599 he helped draw up eight statements for the philosopher Giordano Bruno to renounce. Bruno gave way on some points, then said that he had nothing to recant. He was burned alive in Rome on February 17, 1600.",
+    "es": "Pasa a ser asesor de la Inquisición. En enero de 1599 ayuda a redactar ocho proposiciones de las que el filósofo Giordano Bruno debía renegar. Bruno cedió en algunos puntos y luego dijo que no tenía nada de qué retractarse. Fue quemado vivo en Roma el 17 de febrero de 1600."
+   },
+   "src": [
+    "treccani",
+    "vatican",
+    "bruno"
+   ],
+   "see": [
+    "power:bruno"
+   ]
+  },
+  {
+   "when": {
+    "en": "1599 to 1605",
+    "es": "1599 a 1605"
+   },
+   "text": {
+    "en": "Made a cardinal in 1599 and archbishop of Capua in 1602. A new pope, Paul V, kept him in Rome from 1605.",
+    "es": "Es nombrado cardenal en 1599 y arzobispo de Capua en 1602. Un nuevo papa, Paulo V, lo retiene en Roma desde 1605."
+   },
+   "src": [
+    "vatican"
+   ]
+  },
+  {
+   "when": {
+    "en": "1611",
+    "es": "1611"
+   },
+   "text": {
+    "en": "Asked the astronomers of the Roman College whether what Galileo reported was real. They confirmed what he had seen.",
+    "es": "Pregunta a los astrónomos del Colegio Romano si era real lo que contaba Galileo. Ellos confirman lo que había visto."
+   },
+   "src": [
+    "treccani",
+    "film:galileo/jesuits"
+   ]
+  },
+  {
+   "when": {
+    "en": "February to May 1616",
+    "es": "Febrero a mayo de 1616"
+   },
+   "text": {
+    "en": "On the pope’s orders he told Galileo to give up the moving Earth. In May he wrote him a certificate that he had not been punished.",
+    "es": "Por orden del papa, dice a Galileo que abandone la idea de la Tierra en movimiento. En mayo le escribe un certificado de que no había sido castigado."
+   },
+   "src": [
+    "subject:galileo/prohibition",
+    "film:galileo/fantoli"
+   ],
+   "see": [
+    "scene:galileo/decree",
+    "subject:galileo"
+   ]
+  },
+  {
+   "when": {
+    "en": "1621",
+    "es": "1621"
+   },
+   "text": {
+    "en": "Died in Rome on September 17, twelve years before Galileo’s trial.",
+    "es": "Muere en Roma el 17 de septiembre, doce años antes del juicio de Galileo."
+   },
+   "src": [
+    "treccani"
+   ]
+  },
+  {
+   "when": {
+    "en": "1930 and 1931",
+    "es": "1930 y 1931"
+   },
+   "text": {
+    "en": "Declared a saint and a Doctor of the Church. The process had been delayed for a long time, in part by quarrels over his views on the pope’s power.",
+    "es": "Es declarado santo y doctor de la Iglesia. El proceso se había retrasado mucho tiempo, en parte por las disputas sobre sus ideas acerca del poder del papa."
+   },
+   "src": [
+    "treccani"
+   ]
+  }
+ ],
+ "documents": [
+  {
+   "id": "laymen",
+   "when": {
+    "en": "From the Controversies",
+    "es": "De las Controversias"
+   },
+   "title": {
+    "en": "On punishing heretics",
+    "es": "Sobre el castigo a los herejes"
+   },
+   "by": {
+    "en": "Robert Bellarmine",
+    "es": "Roberto Belarmino"
+   },
+   "excerpt": {
+    "en": "can and must be rejected by the Church and punished by the secular authorities with temporal punishments and even with death",
+    "es": "pueden y deben ser rechazados por la Iglesia y castigados por las autoridades seculares con penas temporales e incluso con la muerte"
+   },
+   "shows": {
+    "en": "The sentence is about “incorrigible heretics and especially the relapsed.” It shows what he thought an office like his was for.",
+    "es": "La frase habla de los «herejes incorregibles y sobre todo los relapsos». Muestra para qué creía que servía un cargo como el suyo."
+   },
+   "src": [
+    "laymen"
+   ]
+  },
+  {
+   "id": "foscarini",
+   "when": {
+    "en": "April 12, 1615",
+    "es": "12 de abril de 1615"
+   },
+   "title": {
+    "en": "Letter to Paolo Antonio Foscarini",
+    "es": "Carta a Paolo Antonio Foscarini"
+   },
+   "by": {
+    "en": "Robert Bellarmine",
+    "es": "Roberto Belarmino"
+   },
+   "excerpt": {
+    "en": "if there were a true demonstration that the sun was in the center of the universe",
+    "es": "si hubiera una verdadera demostración de que el Sol está en el centro del universo"
+   },
+   "shows": {
+    "en": "If there were such a proof, he goes on, the Bible would have to be explained with great caution, and “we would rather have to say that we did not understand” the passages. He adds that no proof had been shown to him. To state the moving Earth as fact he calls “a very dangerous thing.”",
+    "es": "Si existiera esa prueba, continúa, habría que explicar la Biblia con gran cautela, y «más bien tendríamos que decir que no entendimos» los pasajes. Añade que nadie le había mostrado una prueba. Afirmar como un hecho que la Tierra se mueve lo llama «algo muy peligroso»."
+   },
+   "careful": {
+    "en": "Some readers see an open mind in this letter, others a closed door. Read all three of its points. The web page adds a modern comment that argues for an Earth at rest, which is wrong.",
+    "es": "Algunos lectores ven en esta carta una mente abierta, y otros una puerta cerrada. Lee sus tres puntos. La página añade un comentario moderno a favor de una Tierra en reposo, que es un error."
+   },
+   "src": [
+    "foscarini"
+   ]
+  },
+  {
+   "from": "galileo/injunction"
+  },
+  {
+   "from": "galileo/index-1616"
+  },
+  {
+   "from": "galileo/certificate"
+  }
+ ],
+ "headings": {
+  "power": {
+   "title": {
+    "en": "Who may decide what is true?",
+    "es": "¿Quién decide lo que es verdad?"
+   },
+   "say": {
+    "en": "He held an office that could forbid a book and hand over a person.",
+    "es": "Tuvo un cargo que podía prohibir un libro y entregar a una persona."
+   }
+  }
+ },
+ "claims": {
+  "power": [
+   "claim:galileo/decree/0",
+   "claim:galileo/decree/1",
+   "claim:galileo/who-decides/1"
+  ]
+ },
+ "power": [
+  {
+   "ref": "power:bruno",
+   "say": {
+    "en": "The case of Giordano Bruno: what the record shows, and what is disputed about why he died.",
+    "es": "El caso de Giordano Bruno: lo que muestra el registro y lo que se discute sobre por qué murió."
+   }
+  },
+  {
+   "ref": "scene:galileo/decree",
+   "say": {
+    "en": "The film’s scene on 1616, with the paper that nobody signed.",
+    "es": "La escena de la película sobre 1616, con el papel que nadie firmó."
+   }
+  },
+  {
+   "ref": "belief:christianity/Did the Church punish Galileo for science?",
+   "es": "¿Castigó la Iglesia a Galileo por la ciencia?",
+   "say": {
+    "en": "What followed in 1633, as our page on Christianity answers it.",
+    "es": "Lo que siguió en 1633, tal como lo responde nuestra página sobre el cristianismo."
+   }
+  }
+ ],
+ "people": [
+  {
+   "ref": "subject:galileo",
+   "say": {
+    "en": "Kept the cardinal’s certificate and showed it at his trial.",
+    "es": "Guardó el certificado del cardenal y lo presentó en su juicio."
+   }
+  },
+  {
+   "ref": "subject:copernicus",
+   "say": {
+    "en": "Wrote the book that was suspended in 1616.",
+    "es": "Escribió el libro que se suspendió en 1616."
+   }
+  }
+ ],
+ "facts": [
+  {
+   "what": {
+    "en": "The strictest order said to have been given to Galileo is on a paper that is not signed.",
+    "es": "La orden más estricta que se habría dado a Galileo está en un papel sin firma."
+   },
+   "told": [
+    {
+     "ref": "scene:galileo/decree",
+     "words": {
+      "en": "It is not signed",
+      "es": "No está firmado"
+     }
+    },
+    {
+     "ref": "subject:galileo",
+     "words": {
+      "en": "The paper is not signed",
+      "es": "El papel no está firmado"
+     }
+    }
+   ]
+  },
+  {
+   "what": {
+    "en": "In 1616 Rome suspended the book of Copernicus until it was corrected.",
+    "es": "En 1616 Roma suspendió el libro de Copérnico hasta que se corrigiera."
+   },
+   "told": [
+    {
+     "ref": "scene:galileo/decree",
+     "words": {
+      "en": "suspended until it was corrected",
+      "es": "suspendido hasta que se corrigiera"
+     }
+    },
+    {
+     "ref": "subject:galileo",
+     "words": {
+      "en": "Suspends the book of Copernicus until it is corrected",
+      "es": "Suspende el libro de Copérnico hasta que se corrija"
+     }
+    },
+    {
+     "ref": "power:copernicus",
+     "words": {
+      "en": "suspended until it is corrected",
+      "es": "suspendido hasta que se corrija"
+     }
+    }
+   ]
+  }
+ ],
+ "missing": [
+  {
+   "en": "Giordano Bruno has a case in The Sky and Power but no page of his own here yet. The list of eight statements is lost. Some historians think that the moving Earth was probably on it, and others say that Copernicus had nothing to do with his death.",
+   "es": "Giordano Bruno tiene un caso en El cielo y el poder, pero aún no una página propia aquí. La lista de las ocho proposiciones se ha perdido. Algunos historiadores creen que probablemente incluía la Tierra en movimiento, y otros dicen que Copérnico no tuvo nada que ver con su muerte."
+  },
+  {
+   "en": "What he did in other cases of the Inquisition is not told here.",
+   "es": "Aquí no se cuenta lo que hizo en otros casos de la Inquisición."
+  },
+  {
+   "en": "The documents are short excerpts with a link to the full text. You cannot yet read or enlarge the originals here.",
+   "es": "Los documentos son extractos breves con un enlace al texto completo. Aún no se pueden leer ni ampliar aquí los originales."
+  },
+  {
+   "en": "No historian has reviewed this page. The Spanish, including the quotations, is our own translation.",
+   "es": "Ningún historiador ha revisado esta página. El español, incluidas las citas, es traducción nuestra."
+  }
+ ]
+}

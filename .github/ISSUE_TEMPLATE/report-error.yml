@@ -3,6 +3,10 @@ description: Something on the site is wrong, missing, out of date, or badly sour
 title: "Correction: "
 labels: ["correction"]
 body:
+  - type: markdown
+    attributes:
+      value: |
+        **Inside knowledge?** This form is public. If you work or worked inside an agency, unit or company, don't post insider details here; they can identify you. See [If you have inside knowledge](https://joshuadeworden-warthrone.github.io/our-atrocities/about.html#speak-up) and talk to the [Government Accountability Project](https://whistleblower.org/) first.
   - type: input
     id: page
     attributes: { label: Which event or story?, description: The title or the link to its page. }

@@ -1,26 +1,26 @@
+import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
 const base='http://127.0.0.1:8765/';
 const browser=await chromium.launch({headless:true,...(process.env.OA_CHROMIUM?{executablePath:process.env.OA_CHROMIUM}:{}),args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
 const page=await browser.newPage({viewport:{width:1440,height:960},reducedMotion:'reduce'});
 const errors=[];page.on('pageerror',e=>errors.push(e.message));
+// What the browser is still waiting for, printed if a step stops, so a stalled page load names the file.
+const waiting=new Map();page.on('request',r=>waiting.set(r,Date.now()));page.on('requestfinished',r=>waiting.delete(r));page.on('requestfailed',r=>waiting.delete(r));
 const open=async(path)=>{await page.goto(base+path,{waitUntil:'domcontentloaded'});};
 const visible=async(s)=>page.locator(s).first().waitFor({state:'visible',timeout:45000});
 try{
- await open('about.html');await visible('.mission-hero h1');
- assert.ok(await page.locator('.mission-statement').textContent().then(t=>t.includes("regardless of who's responsible")));
- assert.equal(await page.locator('.mission-article>section').count(),8);
- assert.ok(await page.locator('.mission-sidebar a[href="#support"]').count());
+ await open('about.html');await visible('.abt-hero h1');
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'About desktop no horizontal overflow');
- await open('index.html');
+ await open('atlas.html#from=1992');
  await visible('#oa-atlas-status-text');
  await page.waitForFunction(()=>document.querySelectorAll('.oa-cluster-anchor:not(.behind) .oa-cluster-button').length>0,{},{timeout:45000});
  await page.locator('#oa-atlas-loading').waitFor({state:'hidden',timeout:45000});
  assert.equal(await page.locator('.oa-map-scope').count(),0,'ornamental Explore label removed');
  await page.locator('#toggle-filters').click();await visible('#filters');
- assert.equal(await page.locator('#filters input[type=search]').count(),0,'no duplicate atlas search input');
+ assert.equal(await page.locator('#filters .oa-theia-search').count(),1,'one search in the panel, of the records in it');
  await visible('#theia-q');await page.locator('#close-filters').click();
- await visible('#otd-btn');await page.locator('#otd-btn').click();await visible('#otd');
+ await page.locator('#discover-journeys').click();await visible('#otd-btn');await page.locator('#otd-btn').click();await visible('#otd');
  if(await page.locator('#otd [data-share-day]').count()){
  await visible('#otd [data-share-day]');
  assert.ok(await page.evaluate(()=>{const panel=document.querySelector('#otd').getBoundingClientRect(),button=document.querySelector('#otd [data-share-day]').getBoundingClientRect();return button.width<panel.width&&button.right<=panel.right&&button.left>=panel.left&&button.height>=36;}),'On This Day share action is compact and fully contained');
@@ -28,12 +28,11 @@ try{
  assert.equal(await page.locator('#otd-btn').getAttribute('aria-expanded'),'true');
  await page.locator('#otd [data-close]').click();
  assert.equal(await page.locator('#otd-btn').getAttribute('aria-expanded'),'false');
- assert.ok(await page.locator('.oa-nav-more summary').evaluate(el=>parseFloat(getComputedStyle(el,'::after').width)<parseFloat(getComputedStyle(el).fontSize)*.65),'atlas More chevron proportional');
  // History document cards expose a single-line summary.
- await page.locator('#topics-open').click();await visible('.topic-card .teaser');
+ await page.locator('#toggle-filters').click();await page.locator('#research-tab-records').click();await page.locator('#topics-open').click();await visible('.topic-card .teaser');
  assert.ok(await page.locator('.topic-card .teaser').first().evaluate(el=>el.textContent.endsWith('.')&&getComputedStyle(el).whiteSpace==='nowrap'),'history teaser is one line');
  await page.locator('#topics-close').click();
- console.log('Passed single-search atlas, document summaries, proportional More chevron and On This Day share layout.');
+ console.log('Passed single-search atlas, document summaries, On This Day share layout.');
  // A visible cluster must win against the underlying polygon/3D object, without any second click.
  const candidates=page.locator('.oa-cluster-anchor:not(.behind) .oa-cluster-button');
  let marker=null;
@@ -50,7 +49,7 @@ try{
  },{deltaY,ctrlKey});
  const zoomCss=()=>page.locator('#globe').evaluate(el=>el.style.getPropertyValue('--zoom'));
  const initialZoom=await zoomCss();
- assert.ok(await wheelOn(page.locator('[data-map-action=labels]'),-120,true),'pinch on side controls is captured');
+ assert.ok(await wheelOn(page.locator('[data-map-action=plus]'),-120,true),'pinch on side controls is captured');
  await page.waitForFunction(initial=>document.querySelector('#globe').style.getPropertyValue('--zoom')!==initial,initialZoom);
  const afterSide=await zoomCss();
  const single=page.locator('.node-anchor:not(.behind) .node').first();
@@ -81,11 +80,20 @@ try{
  await page.locator('#oa-cluster-query').fill('');
  await page.locator('#oa-cluster-zoom').click();
  await page.locator('#oa-close-cluster').click();
+ // Every marker and every row of the map key uses our own drawn icons, and the 3D icons can be switched on and off.
+ assert.ok(await page.locator('.node-anchor .node').evaluateAll(n=>n.length>0&&n.every(b=>b.querySelector('.oa-node-symbol svg.oa-type-icon path'))),'every marker has a drawn icon');
+ assert.ok(await page.locator('.legend .lg-row[data-type]').evaluateAll(n=>n.length>0&&n.every(b=>b.querySelector('.glyph svg'))),'every type in the map key has a drawn icon');
+ const icons3d=page.locator('[data-map-action=markers]');await page.locator('#oa-layer-panel summary').click();
+ await icons3d.click();assert.equal(await icons3d.getAttribute('aria-pressed'),'true');
+ await page.waitForFunction(()=>!document.querySelector('#globe .node'));
+ await icons3d.click();assert.equal(await icons3d.getAttribute('aria-pressed'),'false');
+ await page.waitForFunction(()=>document.querySelector('#globe .node'));await page.locator('#oa-layer-close').click();
  await page.locator('[data-view=map]').click();await visible('#oa-flat-map');
  await page.waitForFunction(()=>document.querySelector('#oa-flat-world [data-place-kind=state]'));
  assert.ok(await page.locator('#oa-flat-markers [data-cluster-size]').evaluateAll(nodes=>nodes.every(n=>Number(n.dataset.clusterSize)<=10||n.dataset.colocated==='true')),'2D local cluster cap');
  const mapSvg=page.locator('#oa-map-svg'),view=()=>mapSvg.getAttribute('viewBox');
- const initialView=await view();
+ // The flat map opens where the globe was, so go home first to know the whole world's frame.
+ await page.locator('[data-map-action=home]').click();await page.waitForFunction(()=>document.querySelector('#oa-map-svg').getAttribute('viewBox')==='0 0 1000 500');const initialView=await view();
  const mapBox=await mapSvg.boundingBox();
  await page.mouse.move(mapBox.x+mapBox.width*.52,mapBox.y+mapBox.height*.55);
  await page.mouse.wheel(0,-400);await page.waitForTimeout(250);
@@ -96,13 +104,12 @@ try{
  const draggedView=await view();
  await mapSvg.focus();await page.keyboard.press('ArrowRight');
  assert.notEqual(await view(),draggedView,'keyboard panning');
- assert.ok(await wheelOn(page.locator('[data-map-action=labels]'),-100,true),'2D pinch over side control is captured');
+ assert.ok(await wheelOn(page.locator('[data-map-action=plus]'),-100,true),'2D pinch over side control is captured');
  await page.locator('[data-map-action=home]').click();
  assert.equal(await view(),initialView,'2D reset fits world');
- await page.locator('[data-map-action=borders]').click();
+ await page.locator('#oa-layer-panel summary').click();await page.locator('[data-map-action=borders]').click();
  assert.equal(await page.locator('#oa-flat-world').evaluate(e=>e.classList.contains('oa-hide-borders')),true);
  // Synthetic test geometry, not a claim about any historical boundary.
- await page.locator('#oa-layer-panel summary').click();
  await page.locator('#oa-layer-date').fill('Test fixture');
  await page.locator('#oa-layer-credit').fill('Synthetic regression fixture');
  await page.locator('#oa-layer-file').setInputFiles({name:'fixture.geojson',mimeType:'application/geo+json',buffer:Buffer.from(JSON.stringify({type:'FeatureCollection',features:[{type:'Feature',geometry:{type:'Polygon',coordinates:[[[0,0],[10,0],[10,10],[0,0]]]},properties:{}}]}))});
@@ -115,7 +122,8 @@ try{
  await page.locator('#oa-layer-remove').click();
  assert.equal(await page.locator('#oa-flat-historical path').count(),0);
  await page.locator('#oa-layer-close').click();
- await page.locator('[data-view=list]').click();await visible('#oa-atlas-list');
+ assert.equal(await page.locator('[data-view=list]').count(),0,'the list is part of the research panel');
+ await page.locator('#oa-atlas-status-open').click();await visible('#oa-atlas-list');
  await visible('#oa-atlas-list .oa-record-row');
  await visible('#oa-list-query');
  await page.locator('#oa-list-query').fill('zzzzzzzzzzzzzz');
@@ -123,7 +131,7 @@ try{
  await page.locator('#oa-list-query').fill('');
  await visible('#oa-atlas-list .oa-record-row');
  console.log('Cluster filter, 2D map and list search passed.');
- await open('library.html');
+ await open('index.html');
  await visible('.record-card');
  async function checkLibraryControls(){
   const result=await page.evaluate(()=>{
@@ -135,14 +143,15 @@ try{
  }
  await checkLibraryControls();
  await visible('.record-card .record-summary');
- assert.ok(await page.locator('.record-card .record-summary').first().evaluate(el=>el.textContent.endsWith('.')&&getComputedStyle(el).whiteSpace==='nowrap'),'single-line catalogue description');
- assert.ok(await page.locator('.site-nav .nav-more summary').evaluate(el=>parseFloat(getComputedStyle(el,'::after').width)<parseFloat(getComputedStyle(el).fontSize)*.65),'research More chevron proportional');
+ assert.ok(await page.locator('.record-card .record-summary').first().evaluate(el=>/[.!?…]$/.test(el.textContent)&&el.clientHeight>0&&el.clientHeight<=4*parseFloat(getComputedStyle(el).lineHeight)+2),'catalogue description: a sentence from the record, at most four lines');
  assert.ok(await page.locator('#library-filters').isHidden(),'filter dialog starts closed');
  await page.locator('#mobile-filters').click();await visible('#library-filters');
  assert.equal(await page.locator('#mobile-filters').getAttribute('aria-expanded'),'true');
  await page.keyboard.press('Escape');await page.locator('#library-filters').waitFor({state:'hidden'});
  await page.waitForFunction(()=>document.querySelector('#mobile-filters').getAttribute('aria-expanded')==='false');
  assert.ok(await page.locator('.record-media').count()>0,'record cards include media or explicit fallback');
+ await page.locator('#library-query').fill('Inspector General Act');
+ await page.waitForFunction(()=>Array.from(document.querySelectorAll('.record-card h3')).some(el=>el.textContent.toLowerCase().includes('inspector general act')));
  assert.ok(await page.locator('.record-media-missing').count()>0,'uncatalogued media is labelled');
  await page.locator('#library-query').fill('Civil Rights Act of 1964');
  await page.waitForFunction(()=>document.querySelector('#library-count')?.textContent?.includes('record')&&Array.from(document.querySelectorAll('.record-card h3')).some(el=>el.textContent.toLowerCase().includes('civil rights act')));
@@ -161,22 +170,18 @@ try{
  assert.ok(await page.evaluate(title=>window.__oaCopied.includes(title)&&window.__oaCopied.includes('Our Atrocities.')&&window.__oaCopied.includes('/events/'),selectedTitle),'Cite copies the full citation and record URL');
  await page.locator('#library-table').click();
  await page.waitForFunction(()=>document.querySelector('#library-results').classList.contains('table-view'));
- await page.goto(base+'library.html');await visible('.record-card');
+ await page.goto(base+'index.html');await visible('.record-card');
  await page.locator('#library-query').fill('Christopher Columbus');
  await page.waitForFunction(()=>document.querySelector('.record-media img')&&Array.from(document.querySelectorAll('.record-card h3')).some(el=>el.textContent.toLowerCase().includes('columbus')));
  assert.ok(await page.locator('.record-media figcaption a').first().getAttribute('href'),'image attribution visible');
  console.log('Library query, filter dialog, image attribution and save passed.');
- await open('collections.html');await visible('.collection');
  async function checkCollectionEye(){
   await visible('.collection-search .theia-eye');assert.ok(await page.evaluate(()=>{const input=document.querySelector('#collection-query').getBoundingClientRect(),eye=document.querySelector('.collection-search .theia-eye').getBoundingClientRect();return eye.width>0&&eye.left>=input.left&&eye.right<=input.right&&eye.top>=input.top&&eye.bottom<=input.bottom;}),'golden Theia eye inside collection input');
  }
- await checkCollectionEye();
- await page.locator('.collection-tabs button[data-collection-group=rights]').click();
- await page.waitForFunction(()=>document.querySelectorAll('.collection-group').length===1);
- await page.locator('.collection').first().click();await visible('#collection-detail');
+ await open('collections.html?collection=rights');await visible('#collection-detail');
  await visible('#exhibition-timeline');
  await visible('#exhibition-context');
- await visible('#exhibition-records');await checkCollectionEye();console.log('Passed Theia eye placement on the Collections overview and exhibition.');
+ await visible('#exhibition-records');await checkCollectionEye();console.log('Passed Theia eye placement on a theme page.');
  await visible('#exhibition-sources');
  await page.locator('#collection-detail [data-oa-save=collection]').click();
  assert.equal(await page.locator('#collection-detail [data-oa-save=collection]').getAttribute('aria-pressed'),'true');
@@ -206,39 +211,51 @@ try{
  await page.locator('#glossary-query').fill('fuente primaria');await page.waitForFunction(()=>document.querySelector('#glossary-results')?.innerText.includes('Fuente primaria'));
  await page.locator('#desk-language').selectOption('en');await page.waitForFunction(()=>document.documentElement.lang==='en');
  console.log('Exhibitions, primary-source viewer, timeline, saved workspace, citation download and bilingual glossary passed.');
+ // Human Cost: survivors and victims come first, no office holders. The ten sections are tested in test_people.mjs.
+ const readData=n=>JSON.parse(fs.readFileSync('data/'+n+'.json','utf8')),stories=readData('people').people,allLeaders=readData('leaders').leaders,voices=allLeaders.filter(l=>l.spoke_up);
  await open('people/index.html');await visible('.person');
- assert.equal(await page.evaluate(()=>{const n=document.querySelector('.site-nav');const primary=Array.from(n.children).filter(e=>e.tagName==='A'&&getComputedStyle(e).display!=='none').map(e=>e.href);return Array.from(n.querySelectorAll('details a')).filter(e=>primary.includes(e.href)).length;}),0,'More has no visible primary-link duplicates');
- assert.equal(await page.locator('.person-portrait img').count(),3);
- await page.locator('#people-filter').selectOption('portrait');
- assert.equal(await page.locator('.person').count(),3);
+ assert.equal(await page.locator('#people-grid > section').first().getAttribute('id'),'survivors');
+ const exposers=readData('events').flatMap(e=>e.exposed_by||[]);
+ while(await page.locator('[data-show-section]').count())await page.locator('[data-show-section]').first().click();
+ assert.equal(await page.locator('.person').count(),stories.length+voices.length+exposers.length);
+ // Find a story: one person to begin with, another on request, and a map that filters like the list.
+ const begin=await page.locator('#find-preview h3').innerText();await page.locator('[data-another]').click();
+ assert.notEqual(await page.locator('#find-preview h3').innerText(),begin);
+ await page.locator('.find-dot[data-value="Japan"]').click();assert.ok(page.url().includes('place=Japan'));
+ assert.equal(await page.locator('.facet-chip[data-value="Japan"]').getAttribute('aria-pressed'),'true');
+ await page.locator('#people-clear').click();
+ await page.locator('[data-facet="theme"][data-value="genocide"]').click();
+ assert.equal(await page.locator('.person').count(),[...stories,...exposers].filter(p=>p.themes.includes('genocide')).length);
+ assert.ok(page.url().includes('theme=genocide'));
+ assert.equal(await page.evaluate(()=>{const n=document.querySelector('.site-nav'),shown=e=>getComputedStyle(e).display!=='none',primary=Array.from(n.children).filter(e=>e.tagName==='A'&&shown(e)).map(e=>e.href);return Array.from(n.querySelectorAll('details a')).filter(e=>shown(e)&&primary.includes(e.href)).length;}),0,'the Control Center has no visible primary-link duplicates');
+ // Links made before the split still open the right people, with their filters.
+ for(const [old,want] of [['#presidents','#presidents'],['?role=president,world&sort=bad','role=president%2Cworld'],['?filter=justices','role=justice'],['?has=portrait','has=portrait']]){
+  await open('people/index.html'+old);await page.waitForURL(u=>u.pathname.endsWith('/power.html'));await visible('.now-card:not([hidden])');assert.ok(page.url().includes(want),old+' became '+page.url());
+ }
+ await open('people/index.html?role=survivors');await visible('.person');assert.ok(page.url().includes('people/index.html'));
  // Profile must contain the cited real portrait (network availability of the external image is independent).
- await open('people/fred-korematsu.html?view=text');
- await visible('#story h2');
- const warning=page.locator('#ack');if(await warning.isVisible())await warning.click();
- await visible('.oa-person-portrait');
- assert.ok((await page.locator('.oa-person-portrait img').getAttribute('src')).includes('Fred_Korematsu.jpg'));
- await open('events/civil-rights-act-1964.html?view=text');await visible('#story h2');
+ await open('people/fred-korematsu.html?view=text');await visible('.pf-portrait img');
+ assert.ok((await page.locator('.pf-portrait img').getAttribute('src')).startsWith('assets/photos/fred-korematsu-'));
+ await open('events/civil-rights-act-1964.html?view=text');await visible('#story h1');
  const ack=page.locator('#ack');if(await ack.isVisible())await ack.click();
  await visible('.oa-reading-progress');await visible('.oa-citation-coverage summary');
  assert.ok(await page.locator('.oa-reading-progress').getAttribute('aria-valuenow')!==null);
  await page.locator('.oa-citation-coverage summary').click();assert.ok(await page.locator('.oa-citation-coverage p').isVisible());
  await open('transparency.html');await visible('#transparency-content');await page.getByText('Catalogue completeness',{exact:true}).waitFor();
- await open('now.html');await visible('.record-card');
- assert.equal(await page.locator('#filter-category').inputValue(),'now');
- await open('progress.html');await visible('.record-card');
- assert.equal(await page.locator('#filter-category').inputValue(),'good');
+ await open('now.html');await visible('.now-card');
+ await open('progress.html');await visible('.now-card');
  await page.setViewportSize({width:390,height:844});
- for (const route of ['about.html','library.html','collections.html','collections.html?collection=rights','people/index.html','now.html','progress.html','workspace.html','glossary.html']){
+ for (const route of ['about.html','index.html','collections.html?collection=rights','people/index.html','power.html','now.html','progress.html','workspace.html','glossary.html']){
   await open(route);await page.waitForFunction(()=>document.querySelector('main')&&document.querySelector('main').innerText.length>30);
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),route+' has horizontal overflow');
  }
- await open('library.html');await visible('.record-card');await checkLibraryControls();
- await open('index.html');await visible('#oa-atlas-status-text');
- await page.locator('[data-view=list]').click();await visible('#oa-atlas-list');
+ await open('index.html');await visible('.record-card');await checkLibraryControls();
+ await open('atlas.html');await visible('#oa-atlas-status-text');
+ await page.locator('#oa-atlas-status-open').click();await visible('#oa-atlas-list .oa-record-row');
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'mobile atlas overflow');
  await page.evaluate(()=>{location.hash='q=Civil%20Rights%20Act&from=all';});
  await page.waitForFunction(()=>document.querySelector('#ask-chip .ask-q')?.textContent.includes('Civil Rights Act'));
- assert.equal(await page.locator('#filters input[type=search]').count(),0);
+ assert.equal(await page.locator('#filters .oa-theia-search').count(),1);
  assert.deepEqual(errors,[],'no uncaught page errors');
  console.log('Passed desktop 3D cluster click, 2D and list fallback, research filtering, saving, collections, portraits, dedicated views and mobile width checks.');
-} catch(error){ console.error('Browser smoke test failed at '+page.url()+': '+error.message);console.error('Uncaught page errors:',errors);throw error; } finally {await browser.close();}
+} catch(error){ console.error('Browser smoke test failed at '+page.url()+': '+error.message);console.error('Uncaught page errors:',errors);console.error('Still waiting for:',[...waiting].map(([r,t])=>`${r.url()} (${Date.now()-t} ms, ${r.timing().responseStart<0?'no answer yet':'answer started'})`));throw error; } finally {await browser.close();}

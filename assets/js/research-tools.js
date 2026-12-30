@@ -13,7 +13,7 @@
  function setNote(id,value){var n=Object.assign(Object.create(null),notes());n[id]=String(value).slice(0,100000);if(!n[id])delete n[id];return write(keys.notes,n);}
  function sourceId(record,source){return String(record)+':'+String(source);}
  function sourceURL(record,source){return 'source.html?record='+encodeURIComponent(record)+'&source='+encodeURIComponent(source);}
- function recordURL(id){return 'events/'+encodeURIComponent(id)+'.html?view=text';}
+ function recordURL(id){return 'events/'+encodeURIComponent(id)+'.html';}
  function safeURL(raw){try{var u=new URL(raw);return ['https:','http:'].includes(u.protocol)?u.href:'';}catch(e){return '';}}
  function precision(e){
   var p=String((e.location||{}).precision||'').toLowerCase(),labels={exact:'Recorded as exact',city:'City-level location',region:'Regional location',regional:'Regional location',representative:'Representative location',approximate:'Approximate location'};
@@ -24,6 +24,11 @@
  var recordTopics={
   'genocide':'Examines persecution, group destruction and historical documentation',
   'massacre':'Examines collective violence, affected communities and accountability',
+  'war':'Examines the course of a war, its human cost and the abuses recorded within it',
+  'concealment':'Examines what was hidden or misstated, and how it came to light',
+  'industrial-disaster':'Examines a disaster, its causes and its lasting harm to health',
+  'criminal-case':'Examines a crime, the investigation and what the courts decided',
+  'claim':'Examines an allegation and what the available evidence supports',
   'war-crime':'Examines wartime abuses and the evidence concerning responsibility',
   'torture-detention':'Examines abuses in detention and their human consequences',
   'forced-removal':'Examines forced displacement and its consequences for communities',
@@ -196,6 +201,20 @@
   var area=String((e.location||{}).country||'').split(';').map(function(x){return x.trim();}).filter(Boolean);
   return scope+(area.length===1&&area[0].length<38?' in '+area[0]:area.length>1?' across multiple countries or territories':'')+'.';
  }
+ // One or two sentences from the record itself, so a card or a row says what happened and no two read the same.
+ var summaries={};
+ function summaryLine(e){
+  if(summaries[e.id])return summaries[e.id];
+  var claim=(e.theory||{}).claim,text=String(claim||(e.sections||{}).what_happened||'').replace(/\s*\[s?\d+(?:\s*,\s*s?\d+)*\]/g,'').replace(/[*_]{1,2}/g,'').replace(/\s+/g,' ').trim();
+  if(!text)return summaries[e.id]=describeRecord(e);
+  var max=claim?150:175,out='',parts=[],from=0,end=/[.!?]["”’']?\s+(?=[A-Z0-9"“‘])/g,m;
+  while((m=end.exec(text)))if(!/(?:^|[\s(."“])(?:[A-Z]|Dr|Mr|Mrs|Ms|St|No|Gen|Lt|Col|Sgt|Capt|Maj|Gov|Sen|Rep|Jr|Sr|vs|c|ca|Inc|Co|Corp|Jan|Feb|Mar|Apr|Aug|Sept|Oct|Nov|Dec)\.$/.test(text.slice(0,m.index+1))){parts.push(text.slice(from,m.index+m[0].length).trim());from=m.index+m[0].length;}
+  parts.push(text.slice(from));
+  parts.some(function(p){if(out&&(out+' '+p).length>max)return true;out+=(out?' ':'')+p;return out.length>max*.6;});
+  if(out.length>max)out=out.slice(0,max).replace(/[\s,;:(–-]+\S*$/,'')+'…';
+  if(claim)out=tr('The claim: ','La afirmación: ')+out;
+  return summaries[e.id]=out;
+ }
  function hasSpecificDescription(e){return Object.prototype.hasOwnProperty.call(specificDescriptions,e.id)&&!['unproven','disproven','contested'].includes(e.evidence_strength);}
  function startYear(e){var m=String((e.date||{}).start||'').match(/^-?\d+/);return m?Number(m[0]):null;}
  function endYear(e){var m=String((e.date||{}).end||'').match(/^-?\d+/);return m?Number(m[0]):startYear(e);}
@@ -226,10 +245,63 @@
    document.querySelectorAll('[data-oa-save]').forEach(function(a){if(a.dataset.oaSave===kind&&a.dataset.saveKey===id){a.setAttribute('aria-pressed',String(on));a.textContent=on?tr('Saved ✓','Guardado ✓'):tr('Save to workspace','Guardar');}});
    document.dispatchEvent(new CustomEvent('oa-workspace-change',{detail:{kind:kind,id:id,on:on}}));
   });}
-  document.querySelectorAll('.site-header .nav-more>div,.oa-nav-more>div').forEach(function(m){
-   [['workspace.html',tr('Research workspace','Espacio de investigación')],['glossary.html',tr('Historical glossary','Glosario histórico')]].forEach(function(item){if(!Array.from(m.querySelectorAll('a')).some(function(a){return a.getAttribute('href')===item[0];})){var a=document.createElement('a');a.href=item[0];a.textContent=item[1];m.prepend(a);}});
-  });
  }
- globalThis.OAResearch={esc:esc,read:read,write:write,ids:ids,saved:saved,toggle:toggle,notes:notes,setNote:setNote,sourceId:sourceId,sourceURL:sourceURL,recordURL:recordURL,safeURL:safeURL,precision:precision,describeRecord:describeRecord,hasSpecificDescription:hasSpecificDescription,startYear:startYear,endYear:endYear,periods:periods,inPeriod:inPeriod,sourceItem:sourceItem,recordItem:recordItem,cite:cite,download:download,copy:copy,saveButton:saveButton,lang:lang,tr:tr,keys:keys,bind:bind};
+ // How a secret came out. Each tag on a record carries a sentence from that record (came_out in data/events.json, checked by build_pages.py).
+ var cameOut=[
+  ['declassified',tr('Declassified','Desclasificado'),tr('A government opened its own files','Un gobierno abrió sus propios archivos')],
+  ['leaked',tr('Leaked','Filtrado'),tr('Someone gave out papers that were meant to stay hidden','Alguien entregó documentos que debían seguir ocultos')],
+  ['press',tr('Exposed by reporters','Revelado por periodistas'),tr('News reporting made it public','El periodismo lo hizo público')],
+  ['inquiry',tr('Official inquiry','Investigación oficial'),tr('Congress, a commission, a regulator or prosecutors laid it out','El Congreso, una comisión, un regulador o la fiscalía lo expusieron')],
+  ['court',tr('Proven in court','Probado en los tribunales'),tr('A conviction, a guilty plea or a court finding','Una condena, una admisión de culpabilidad o un fallo')]
+ ];
+ function outTags(e,root){return (e.came_out||[]).map(function(t){var x=cameOut.filter(function(k){return k[0]===t.how;})[0];return x?'<a class="oa-out is-'+x[0]+'" href="'+(root||'')+'index.html?category=covert&amp;out='+x[0]+'" title="'+esc(x[2]+'. '+tr('From the record','Del registro')+': “'+t.quote+'”')+'">'+esc(x[1])+'</a>':'';}).join('');}
+ // The five ratings, in one sentence each.
+ var ratings={established:[tr('Established','Establecido'),tr('Supported by strong and converging evidence.','Respaldado por pruebas sólidas y coincidentes.')],'well-documented':[tr('Well documented','Bien documentado'),tr('Credible documentation supports the finding.','Documentación creíble respalda la conclusión.')],contested:[tr('Contested','En disputa'),tr('Significant disagreement remains about the interpretation or facts.','Persiste un desacuerdo importante sobre la interpretación o los hechos.')],unproven:[tr('Unproven','Sin pruebas'),tr('Insufficient evidence to establish the claim.','No hay pruebas suficientes para establecer la afirmación.')],disproven:[tr('Disproven','Refutado'),tr('Reliable evidence contradicts the claim.','Pruebas fiables contradicen la afirmación.')]};
+ // The sources a statement stands on, each opening in the source viewer. A statement without a marked source says so.
+ function citeList(list,record,silent){
+  if(!list||!list.length)return silent?'':'<p class="theia-cites">'+tr('The record does not mark which source this rests on.','El registro no indica en qué fuente se apoya esto.')+' <a href="'+recordURL(record)+'#check-for-yourself">'+tr('See all its sources','Ver todas sus fuentes')+'</a></p>';
+  return '<p class="theia-cites">'+(list.length>1?tr('Sources','Fuentes'):tr('Source','Fuente'))+': '+list.map(function(c){return '<a href="'+esc(sourceURL(c.record,c.id))+'">'+esc(c.title)+'</a>'+(c.publisher?', '+esc(c.publisher):'')+(c.tier===1?' ('+tr('primary','primaria')+')':'');}).join('; ')+'</p>';
+ }
+ function fromRecord(x){return '<p class="theia-fact-from">'+tr('From the record','Del registro')+' <a href="'+recordURL(x.id)+'">'+esc(x.title)+'</a>'+(x.status==='published'?'':'. <span class="is-review">'+tr('This record is still under review.','Este registro aún está en revisión.')+'</span>')+(x.strength==='contested'?'. <span class="is-review">'+tr('Its evidence is contested.','Su evidencia está en disputa.')+'</span>':x.strength==='unproven'||x.strength==='disproven'?'. <span class="is-review">'+tr('This record is about a claim rated','Este registro trata de una afirmación calificada como')+': '+ratings[x.strength][0]+'.</span>':'')+'</p>';}
+ // An exact search in words: “my lai” and calley, without war.
+ function treeWords(n,inner){
+  var names={title:tr('title','título'),place:tr('place','lugar'),source:tr('source','fuente'),who:tr('responsible','responsable'),types:tr('kind','tipo'),status:tr('status','estado'),evidence:tr('evidence','evidencia')};
+  if(!n)return '';if(n.not)return tr('without','sin')+' '+treeWords(n.not,true);if(n.phrase)return '“'+n.phrase+'”';if(n.field)return names[n.field]+': '+n.text;if(n.run!=null)return n.run;
+  var many=n.and||n.or,s=many.map(function(x){return treeWords(x,true);}).join(n.and?tr(' and ',' y '):tr(' or ',' o '));return inner?'('+s+')':s;
+ }
+ // How Theia read a search, and its answer to a plain question, in words. Used by the Evidence Vault and the Research Workspace.
+ function answer(a){
+ var lines=[],x=a&&a.fact,html='';
+ if(a){
+  if(a.corrected)lines.push(tr('Showing results for','Resultados para')+' <b>'+esc(a.corrected)+'</b>.');
+  if(a.ids.length&&a.missing.length)lines.push(tr('Nothing here matched','Nada coincidió aquí con')+' <b>'+a.missing.map(esc).join(', ')+'</b>. '+tr('These records match the rest of your search.','Estos registros coinciden con el resto de su búsqueda.'));
+  if(a.logic)lines.push(tr('Exact search for','Búsqueda exacta de')+' <b>'+esc(treeWords(a.logic.tree))+'</b>.');
+  if(a.also&&a.also.length&&a.ids.length)lines.push(tr('Also searched as','También se buscó como')+' <b>'+a.also.slice(0,6).map(esc).join(', ')+'</b>.');
+  if(a.reading.length&&a.ids.length)lines.push(tr('Read as','Leído como')+' <b>'+a.reading.map(esc).join(' · ')+'</b>.');
+  if(a.order)lines.push({deadliest:tr('The highest recorded death tolls come first. Records without a count are left out.','Primero las cifras de muertes más altas. Se omiten los registros sin cifra.'),newest:tr('Newest first.','Primero los más recientes.'),oldest:tr('Oldest first.','Primero los más antiguos.')}[a.order]);
+ }
+ if(x&&x.kind==='rating'){
+  html='<div class="theia-fact"><p class="theia-fact-q">'+tr('How this archive rates the evidence','Cómo califica la evidencia este archivo')+'</p><p class="theia-fact-a is-killed">'+ratings[x.strength][0]+'</p><p class="theia-fact-note">'+ratings[x.strength][1]+(x.claim?' '+tr('The claim','La afirmación')+': '+esc(x.claim):'')+' '+tr('This rates the record as a whole. Read it for what is and is not supported.','Esta calificación es del registro completo. Léalo para ver qué está respaldado y qué no.')+'</p><p class="theia-fact-from">'+tr('From the record','Del registro')+' <a href="'+recordURL(x.id)+'">'+esc(x.title)+'</a></p></div>';
+ }else if(x&&x.kind==='exposed'){
+  html='<div class="theia-fact"><p class="theia-fact-q">'+tr('Who brought it to light','Quién lo sacó a la luz')+'</p>'+x.told.map(function(b){return '<p class="theia-fact-a is-what"><b>'+esc(b.name)+'</b>'+(b.role?', '+esc(b.role):'')+'. '+esc(b.text)+'</p>'+citeList(b.cites,x.id);}).join('')+fromRecord(x)+'</div>';
+ }else if(x){
+  var n=function(v){return Number(v).toLocaleString(tr('en-US','es'));},asked={killed:tr('People killed','Personas muertas'),when:tr('When','Cuándo'),where:tr('Where','Dónde'),who:tr('Who the record holds responsible','A quién responsabiliza el registro'),what:tr('What happened','Qué ocurrió')}[x.kind];
+  html='<div class="theia-fact"><p class="theia-fact-q">'+asked+'</p><p class="theia-fact-a is-'+x.kind+'">'+(x.kind==='killed'?n(x.low)+(x.high&&x.high!==x.low?tr(' to ',' a ')+n(x.high):''):esc(x.text))+'</p>'+(x.note?'<p class="theia-fact-note">'+esc(x.note)+'</p>':'')+(x.cites?citeList(x.cites,x.id,x.kind!=='killed'&&x.kind!=='what'):'')+fromRecord(x)+'</div>';
+ }
+ var asked=a&&a.question;
+ if(asked&&asked.quotes.length)html='<div class="theia-fact"><p class="theia-fact-q">'+tr('What the records say','Lo que dicen los registros')+'</p>'+asked.quotes.map(function(q){return '<blockquote class="theia-quote"><p>'+q.parts.map(function(w){return w.hit?'<mark>'+esc(w.text)+'</mark>':esc(w.text);}).join('')+'</p>'+citeList(q.cites,q.record.id)+fromRecord(q.record)+'</blockquote>';}).join('')+'<p class="theia-fact-note">'+tr('These sentences are quoted from the records that hold the words of your question. Theia adds nothing of her own.','Estas frases se citan de los registros que contienen las palabras de su pregunta. Theia no añade nada propio.')+'</p></div>';
+ if(asked&&asked.short==='near')html='<div class="theia-fact"><p class="theia-fact-q">'+tr('No single sentence in the archive answers this. The nearest record begins:','Ninguna frase del archivo responde a esto por sí sola. El registro más cercano empieza así:')+'</p>'+asked.near.told.map(function(t){return '<blockquote class="theia-quote"><p>'+esc(t.text)+'</p>'+citeList(t.cites,asked.near.record.id)+'</blockquote>';}).join('')+fromRecord(asked.near.record)+'<p class="theia-fact-note">'+tr('Read the whole record before drawing a conclusion. Theia will not guess at causes the record does not state.','Lea el registro completo antes de sacar una conclusión. Theia no adivina causas que el registro no declara.')+'</p></div>';
+ else if(asked&&asked.short&&a.ids.length)html='<div class="theia-fact is-short"><p class="theia-fact-q">'+tr('The archive does not have enough evidence to answer this','El archivo no tiene evidencia suficiente para responder')+'</p><p class="theia-fact-note">'+(asked.short==='count'?tr('The record','El registro')+' <a href="'+recordURL(asked.about.id)+'">'+esc(asked.about.title)+'</a> '+tr('gives no number of deaths.','no da una cifra de muertes.'):tr('No sentence in its records holds everything you asked. The records below come closest, and Theia will not guess.','Ninguna frase de sus registros contiene todo lo que preguntó. Los registros de abajo son los más cercanos, y Theia no adivina.'))+'</p></div>';
+  return {fact:html,lines:lines};
+ }
+ function passage(p){return p?'<p class="record-summary record-passage">'+(p.cut?'… ':'')+p.parts.map(function(x){return x.hit?'<mark>'+esc(x.text)+'</mark>':esc(x.text);}).join('').trim()+(p.more?' …':'')+'</p>':'';}
+ // Why a record is in the results, in a few words.
+ function why(list){
+  var say={title:tr('its title','su título'),text:tr('its text','su texto'),more:tr('its timeline, quotes or disputes','su cronología, citas o disputas')},named={place:tr('Place','Lugar'),who:tr('Responsible','Responsable'),kind:tr('Kind','Tipo'),date:tr('Date','Fecha'),source:tr('Named in a source','Nombrado en una fuente')};
+  var found=(list||[]).filter(function(x){return say[x.in];}).map(function(x){return say[x.in];}),out=found.length?[tr('Found in ','Encontrado en ')+found.join(tr(' and ',' y '))]:[];
+  (list||[]).forEach(function(x){if(named[x.in]&&x.text)out.push(named[x.in]+': '+(x.text.length>90?x.text.slice(0,88).trim()+' …':x.text));});
+  return out.length?'<p class="record-why">'+out.map(esc).join(' · ')+'</p>':'';
+ }
+ globalThis.OAResearch={why:why,ratings:ratings,treeWords:treeWords,answer:answer,passage:passage,cameOut:cameOut,outTags:outTags,esc:esc,read:read,write:write,ids:ids,saved:saved,toggle:toggle,notes:notes,setNote:setNote,sourceId:sourceId,sourceURL:sourceURL,recordURL:recordURL,safeURL:safeURL,precision:precision,describeRecord:describeRecord,summaryLine:summaryLine,hasSpecificDescription:hasSpecificDescription,startYear:startYear,endYear:endYear,periods:periods,inPeriod:inPeriod,sourceItem:sourceItem,recordItem:recordItem,cite:cite,download:download,copy:copy,saveButton:saveButton,lang:lang,tr:tr,keys:keys,bind:bind};
  if(typeof document!=='undefined'){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bind,{once:true});else bind();}
 })();

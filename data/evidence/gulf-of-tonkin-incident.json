@@ -1,0 +1,144 @@
+{
+  "event": "gulf-of-tonkin-incident",
+  "format": 1,
+  "checked": "2026-12-28",
+  "key_claims_method": "Each main claim was rated from passages in this record's own sources, opened on the checked date. Excerpts are copied word for word. A rating says how strong the opened evidence is for that one claim, not for the whole record.",
+  "key_claims": [
+    {
+      "id": "k1",
+      "claim": "On August 2, 1964, North Vietnamese torpedo boats attacked the destroyer USS Maddox.",
+      "label": "established",
+      "why": "The National Security Agency's own history and an independent naval history agree, and no source in this record doubts it.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Introduction, the first of the two findings",
+          "excerpt": "In truth, Hanoi's navy was engaged in nothing that night but the salvage of two of the boats damaged on 2 August.",
+          "shows": "The agency's history treats the August 2 fight, in which North Vietnamese boats were damaged, as fact."
+        },
+        {
+          "source": "s4",
+          "locator": "Opening paragraph",
+          "excerpt": "On 2 August 1964, North Vietnamese patrol torpedo boats attacked the USS Maddox (DD-731) while the destroyer was in international waters in the Gulf of Tonkin. There is no doubting that fact.",
+          "find": "There is no doubting that fact",
+          "shows": "A naval historian states it without qualification."
+        },
+        {
+          "source": "s2",
+          "locator": "Paragraph on Hanyok's article",
+          "excerpt": "Using this evidence, Hanyok argues that the SIGINT confirms that North Vietnamese torpedo boats attacked a U.S. destroyer, the USS Maddox, on August 2, 1964, although under questionable circumstances.",
+          "shows": "The intercepted signals confirm the attack."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k2",
+      "claim": "The second attack, reported on the night of August 4, 1964, did not happen.",
+      "label": "established",
+      "why": "The agency that supplied the evidence for the attack concluded in its own history that there was none, and independent historians reached the same conclusion from the released records.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Introduction, the first of the two findings",
+          "excerpt": "First, it is not simply that there is a different story as to what happened; it is that no attack happened that night.",
+          "shows": "The agency's own historian: no attack on August 4."
+        },
+        {
+          "source": "s4",
+          "locator": "Section on the documents released in 2005",
+          "excerpt": "These new documents and tapes reveal what historians could not prove: There was not a second attack on U.S. Navy ships in the Tonkin Gulf in early August 1964.",
+          "find": "There was not a second attack on U.S. Navy ships",
+          "shows": "An independent naval history reaches the same conclusion."
+        },
+        {
+          "source": "s2",
+          "locator": "Opening paragraph",
+          "excerpt": "Included in the release is a controversial article by Agency historian Robert J. Hanyok on SIGINT and the Tonkin Gulf which confirms what historians have long argued: that there was no second attack on U.S. ships in Tonkin on August 4, 1964.",
+          "shows": "Historians had argued this before the agency's history was released."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k3",
+      "claim": "Officials were given only the intercepted signals that pointed to an attack; nearly 90 percent of the relevant intercepts were left out.",
+      "label": "well-documented",
+      "why": "This rests on one study, written inside the agency from its own files. The other sources here repeat that study and did not count the intercepts themselves.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Introduction, the second of the two findings",
+          "excerpt": "Instead, only SIGINT that supported the claim that the communists had attacked the two destroyers was given to administration officials.",
+          "shows": "Only supporting signals intelligence reached officials."
+        },
+        {
+          "source": "s1",
+          "locator": "Introduction, after the two findings",
+          "excerpt": "The withheld information constituted nearly 90 percent of all available SIGINT.",
+          "shows": "The share that was left out."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k4",
+      "claim": "Congress passed the Gulf of Tonkin Resolution on August 7, 1964, with only two senators voting against it.",
+      "label": "established",
+      "why": "The National Archives holds the resolution and the Senate tally sheet, and a second source gives the same date.",
+      "evidence": [
+        {
+          "source": "s3",
+          "locator": "Introduction, paragraph 3",
+          "excerpt": "There was little debate in Congress, and the joint resolution \"to promote the maintenance of international peace and security in southeast Asia\" passed on August 7, with only two Senators (Wayne Morse and Ernest Gruening) dissenting.",
+          "find": "with only two Senators (Wayne Morse and Ernest Gruening) dissenting",
+          "shows": "The date and the two votes against."
+        },
+        {
+          "source": "s7",
+          "locator": "Opening section",
+          "excerpt": "On August 7, 1964, Congress approved a resolution that soon became the legal rationalization for the Vietnam War.",
+          "shows": "The same date, from a second source."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k5",
+      "claim": "Officials knowingly deceived Congress about the August 4 attack.",
+      "label": "contested",
+      "why": "Sources that read the same released records disagree. A naval historian finds a deliberate attempt by the Secretary of Defense to mislead Congress. The agency's history finds its own staff skewed the intelligence, and the National Security Archive's summary of it says senior officials did not know of the gaps.",
+      "evidence": [
+        {
+          "source": "s4",
+          "locator": "Section on the documents released in 2005",
+          "excerpt": "Furthermore, the evidence suggests a disturbing and deliberate attempt by Secretary of Defense McNamara to distort the evidence and mislead Congress.",
+          "find": "deliberate attempt by Secretary of Defense McNamara",
+          "shows": "A naval historian's reading of the released documents and tapes."
+        },
+        {
+          "source": "s4",
+          "locator": "Section on the August 6 testimony",
+          "excerpt": "Subsequently, Secretary McNamara intentionally misled Congress and the public about his knowledge of and the nature of the 34A operations, which surely would have been perceived as the actual cause for the 2 August attack on the Maddox and the apparent attack on the 4th.",
+          "shows": "The same historian on what McNamara told Congress about the raids that came before the attacks."
+        }
+      ],
+      "against": [
+        {
+          "source": "s1",
+          "locator": "Introduction, after the second finding",
+          "excerpt": "This mishandling of the SIGINT was not done in a manner that can be construed as conspiratorial, that is, with manufactured evidence and collusion at all levels.",
+          "shows": "The agency's history does not find a conspiracy or invented evidence."
+        },
+        {
+          "source": "s2",
+          "locator": "Paragraph on Hanyok's conclusions",
+          "excerpt": "Senior officials at the Agency, the Pentagon, and the White House were none the wiser about the gaps in the intelligence.",
+          "find": "were none the wiser about the gaps in the intelligence",
+          "shows": "By this summary of the agency's history, senior officials did not know what had been left out."
+        }
+      ],
+      "checked": "2026-12-28"
+    }
+  ]
+}

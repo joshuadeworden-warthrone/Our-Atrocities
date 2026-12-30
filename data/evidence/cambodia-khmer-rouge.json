@@ -1,0 +1,154 @@
+{
+  "event": "cambodia-khmer-rouge",
+  "format": 1,
+  "checked": "2026-12-29",
+  "key_claims_method": "Each main claim was rated from passages in this record's own sources, opened on the checked date. Excerpts are copied word for word. A rating says how strong the opened evidence is for that one claim, not for the whole record.",
+  "key_claims": [
+    {
+      "id": "k1",
+      "claim": "Under the Khmer Rouge, people were forced to work in cooperatives and on worksites, and many died of hunger, overwork and untreated sickness.",
+      "label": "established",
+      "why": "The United Nations-backed court in Cambodia found it after hearing the evidence, and the United Nations describes the same causes of death.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Summary of Judgement, November 16, 2018, paragraph 15",
+          "excerpt": "the Chamber finds that people were deliberately forced to work in a climate of control, threats, fear, hunger and discrimination",
+          "shows": "The court's finding on one district's cooperatives."
+        },
+        {
+          "source": "s1",
+          "locator": "Summary of Judgement, November 16, 2018, paragraph 15",
+          "excerpt": "Various people died from malnutrition, overwork and sickness.",
+          "shows": "How people died there."
+        },
+        {
+          "source": "s11",
+          "locator": "UN News, September 22, 2022",
+          "excerpt": "an estimated 1.7 million Cambodians died from execution, torture, starvation and neglect",
+          "shows": "The United Nations."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k2",
+      "claim": "About 1.7 million people died, roughly a fifth of the population.",
+      "label": "well-documented",
+      "why": "Yale's Cambodian Genocide Program and the United Nations both give 1.7 million. It is an estimate: the United Nations report adds that the court put the possible total as high as three million, and one news report among the sources says two million.",
+      "evidence": [
+        {
+          "source": "s2",
+          "locator": "Yale Cambodian Genocide Program",
+          "excerpt": "approximately 1.7 million people lost their lives (21% of the country’s population)",
+          "shows": "The Yale estimate."
+        },
+        {
+          "source": "s11",
+          "locator": "UN News, September 22, 2022",
+          "excerpt": "Up to three million may have died overall during the reign of terror, according to the ECCC.",
+          "shows": "The higher figure."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k3",
+      "claim": "Thousands of prisoners were tortured and executed at the S-21 prison in Phnom Penh.",
+      "label": "established",
+      "why": "The court found at least 11,742 executions from the prison's own lists. The United Nations gives a higher number of inmates, so the exact total is not settled.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Summary of Judgement, November 16, 2018, paragraph 21",
+          "excerpt": "at the very least, 11,742 prisoners were executed at or in the vicinity of S-21 and Choeung Ek",
+          "shows": "The court's minimum."
+        },
+        {
+          "source": "s1",
+          "locator": "Summary of Judgement, November 16, 2018, paragraph 21",
+          "excerpt": "almost all were interrogated using different forms of mistreatment methods, and then executed",
+          "shows": "What happened to prisoners."
+        },
+        {
+          "source": "s11",
+          "locator": "UN News, September 22, 2022",
+          "excerpt": "where all but 12 of its 20,000 inmates perished",
+          "shows": "The United Nations' description."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k4",
+      "claim": "A court convicted the two most senior surviving leaders of genocide, against the Vietnamese and, for Nuon Chea, the Cham.",
+      "label": "established",
+      "why": "The court's own summary, Yale's program and the United Nations all record the convictions, and the appeal court upheld Khieu Samphan's in 2022.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Summary of Judgement, November 16, 2018, paragraph 30",
+          "excerpt": "the crime of genocide and the crimes against humanity of murder, extermination, imprisonment, torture, persecution on political and religious grounds",
+          "shows": "The finding on the Cham."
+        },
+        {
+          "source": "s2",
+          "locator": "Yale Cambodian Genocide Program",
+          "excerpt": "of genocide of the ethnic Vietnamese minority of Cambodia, and also convicted Nuon Chea of genocide of the country’s Cham Muslim minority",
+          "shows": "Who was convicted of what."
+        },
+        {
+          "source": "s11",
+          "locator": "UN News, September 22, 2022",
+          "excerpt": "has had his 2018 conviction upheld for genocide and crimes against humanity",
+          "shows": "The appeal."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k5",
+      "claim": "The court did not hold Khieu Samphan responsible for genocide against the Cham.",
+      "label": "well-documented",
+      "why": "The court's summary says so in terms. One source, the court itself.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Summary of Judgement, November 16, 2018",
+          "excerpt": "finds that KHIEU Samphan is not responsible for the crime of genocide by killing members of the Cham ethnic and religious group",
+          "shows": "The court's words."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k6",
+      "claim": "Khieu Samphan's statement that he never committed the crimes.",
+      "label": "disproven",
+      "why": "He said it at his appeal in 2021. The trial court had sentenced him to life for genocide and crimes against humanity, and the appeal court upheld the conviction in 2022.",
+      "evidence": [
+        {
+          "source": "s10",
+          "locator": "Al Jazeera, August 19, 2021",
+          "excerpt": "“I categorically refuse the accusation that I had the intention to commit the crimes,” Khieu Samphan said",
+          "shows": "His denial."
+        }
+      ],
+      "against": [
+        {
+          "source": "s1",
+          "locator": "Summary of Judgement, November 16, 2018, paragraph 76",
+          "excerpt": "The Chamber sentences the Accused, KHIEU Samphan, to LIFE IMPRISONMENT.",
+          "shows": "The trial court."
+        },
+        {
+          "source": "s11",
+          "locator": "UN News, September 22, 2022",
+          "excerpt": "The court upheld his sentence of life imprisonment.",
+          "shows": "The appeal court."
+        }
+      ],
+      "checked": "2026-12-29"
+    }
+  ]
+}

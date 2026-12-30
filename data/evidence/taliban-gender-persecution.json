@@ -1,0 +1,104 @@
+{
+  "event": "taliban-gender-persecution",
+  "format": 1,
+  "checked": "2026-12-29",
+  "key_claims_method": "Each main claim was rated from passages in this record's own sources, opened on the checked date. Excerpts are copied word for word. A rating says how strong the opened evidence is for that one claim, not for the whole record.",
+  "key_claims": [
+    {
+      "id": "k1",
+      "claim": "Since taking power in August 2021 the Taliban have, by decree, stripped women and girls of basic rights, among them education and free movement.",
+      "label": "established",
+      "why": "Judges of the International Criminal Court found it when they issued arrest warrants, and the United Nations has counted the girls shut out of school.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "ICC statement, July 8, 2025",
+          "excerpt": "the Taliban severely deprived, through decrees and edicts, girls and women of the rights to education, privacy and family life and the freedoms of movement, expression, thought, conscience and religion",
+          "shows": "The judges' finding."
+        },
+        {
+          "source": "s1",
+          "locator": "ICC statement, July 8, 2025",
+          "excerpt": "they have specifically targeted girls and women by reason of their gender, depriving them of fundamental rights and freedoms",
+          "shows": "Why the judges call it targeting."
+        },
+        {
+          "source": "s5",
+          "locator": "Al Jazeera, July 8, 2025",
+          "excerpt": "the United Nations accused the Taliban government of barring at least 1.4 million girls from their right to an education during its time in power",
+          "shows": "The United Nations count."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k2",
+      "claim": "At least 1.4 million girls have been barred from school.",
+      "label": "well-documented",
+      "why": "The figure is the United Nations', carried in a news report. The United Nations paper itself is not among the sources opened.",
+      "evidence": [
+        {
+          "source": "s5",
+          "locator": "Al Jazeera, July 8, 2025",
+          "excerpt": "barring at least 1.4 million girls from their right to an education",
+          "shows": "The figure."
+        },
+        {
+          "source": "s5",
+          "locator": "Al Jazeera, July 8, 2025",
+          "excerpt": "the UN said 80 percent of Afghan school-age girls – a total of 2.5 million – were being denied their right to an education",
+          "shows": "The wider count, including girls already out of school."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k3",
+      "claim": "The Taliban have also restricted women's work and barred women from parks, gyms and long-distance travel without a male chaperone.",
+      "label": "well-documented",
+      "why": "A news report lists the rules. One source.",
+      "evidence": [
+        {
+          "source": "s5",
+          "locator": "Al Jazeera, July 8, 2025",
+          "excerpt": "Authorities also imposed restrictions on women working for nongovernmental groups and other jobs.",
+          "shows": "Work."
+        },
+        {
+          "source": "s5",
+          "locator": "Al Jazeera, July 8, 2025",
+          "excerpt": "Beauty salons have been closed and women blocked from visiting public parks and gyms as well as travelling long distances without a male chaperone.",
+          "shows": "Public life and travel."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k4",
+      "claim": "Judges of the International Criminal Court found reasonable grounds to believe that Taliban leaders committed the crime against humanity of persecution on gender grounds, and issued warrants for their arrest.",
+      "label": "established",
+      "why": "The court announced the first two warrants in July 2025 and the United Nations reported four unsealed in October 2026. A warrant is not a verdict: none of the four has been arrested or tried, and whether they are guilty is not rated here.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "ICC statement, July 8, 2025",
+          "excerpt": "there are reasonable grounds to believe that Mr Haibatullah Akhundzada and Mr Abdul Hakim Haqqani have committed by ordering, inducing or soliciting the crime against humanity of persecution",
+          "shows": "The judges' finding."
+        },
+        {
+          "source": "s3",
+          "locator": "UN News, October 5, 2026",
+          "excerpt": "judges unsealed warrants for Taliban Supreme Leader Haibatullah Akhundzada and Chief Justice Abdul Hakim Haqqani, whose existence was announced in July 2025, and for two further suspects, Habibullah Agha and Neda Mohammad Nadim",
+          "shows": "The four warrants."
+        },
+        {
+          "source": "s5",
+          "locator": "Al Jazeera, July 8, 2025",
+          "excerpt": "The Taliban was quick to reject the warrants as “baseless rhetoric”, saying that it does not recognise the ICC’s authority",
+          "shows": "The Taliban's answer."
+        }
+      ],
+      "checked": "2026-12-29"
+    }
+  ]
+}

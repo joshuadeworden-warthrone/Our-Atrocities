@@ -1,0 +1,131 @@
+{
+  "event": "mkultra",
+  "format": 1,
+  "checked": "2026-12-28",
+  "key_claims_method": "Each main claim was rated from passages in this record's own sources, opened on the checked date. Excerpts are copied word for word. A rating says how strong the opened evidence is for that one claim, not for the whole record.",
+  "key_claims": [
+    {
+      "id": "k1",
+      "claim": "The CIA ran a secret program, MKUltra, that researched drugs and behavior control and gave drugs to people without their knowledge.",
+      "label": "established",
+      "why": "The Director of Central Intelligence described the program to the Senate in 1977, and an independent account agrees.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Prepared statement of Admiral Stansfield Turner, opening paragraph",
+          "excerpt": "As you may recall, MKULTRA was an \"umbrella project\" under which certain sensitive subprojects were funded, involving among other things research on drugs and behavioral modification.",
+          "shows": "The CIA director's own description of the program."
+        },
+        {
+          "source": "s1",
+          "locator": "Prepared statement of Admiral Stansfield Turner, opening paragraph",
+          "excerpt": "As a result of that report's recommendations, unwitting testing of drugs on U.S. citizens was subsequently discontinued.",
+          "shows": "Drugs had been tested on U.S. citizens who did not know."
+        },
+        {
+          "source": "s3",
+          "locator": "Section before \"Details become public\"",
+          "excerpt": "That these experiments were dangerous, unethical and illegal was acknowledged within the agency. The response was to cloak them in secrecy.",
+          "find": "The response was to cloak them in secrecy",
+          "shows": "An independent account of the secrecy."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k2",
+      "claim": "In November 1953 Frank Olson was given LSD without his knowledge at a CIA meeting, and he died about a week later.",
+      "label": "established",
+      "why": "The CIA director told the Senate so, the Senate's own account gives the dose and the dates, and an independent account agrees.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Prepared statement of Admiral Stansfield Turner, opening paragraph",
+          "excerpt": "In 1953 Dr. Olson, a civilian employee of the Army at Fort Detrick, leaped to his death from a hotel room window in New York City about a week after having unwittingly consumed LSD administered to him as an experiment at a meeting of LSD researchers called by CIA.",
+          "shows": "The CIA director's account."
+        },
+        {
+          "source": "s1",
+          "locator": "Appendix section \"Frank Olson\"",
+          "excerpt": "As part of this experiment, Olson unwittingly received approximately 70 micrograms of LSD in a glass of Cointreau he drank on November 19, 1953.",
+          "shows": "The dose and the date."
+        },
+        {
+          "source": "s3",
+          "locator": "Paragraph on the Deep Creek Lake meeting",
+          "excerpt": "There, Lashbrook—without warning—served an after-dinner liqueur spiked with lysergic acid diethylamide: LSD.",
+          "find": "served an after-dinner liqueur spiked with lysergic acid diethylamide",
+          "shows": "An independent account of the dosing."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k3",
+      "claim": "Frank Olson's death was a suicide.",
+      "label": "contested",
+      "why": "The CIA's account to the Senate was that he leaped to his death. His family believes he was killed. A news report of the 2013 court ruling says prosecutors had changed the cause of death from suicide to unknown, and the court dismissed the family's case as too late without deciding how he died.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Prepared statement of Admiral Stansfield Turner, opening paragraph",
+          "excerpt": "In 1953 Dr. Olson, a civilian employee of the Army at Fort Detrick, leaped to his death from a hotel room window in New York City about a week after having unwittingly consumed LSD administered to him as an experiment at a meeting of LSD researchers called by CIA.",
+          "shows": "The official account in 1977: he leaped."
+        }
+      ],
+      "against": [
+        {
+          "source": "s6",
+          "locator": "Report of the ruling, on the exhumation",
+          "excerpt": "After prosecutors reclassified Olson’s cause of death from suicide to “unknown,” the family has pressured the CIA to reveal more and ultimately filed suit in November 2012.",
+          "find": "reclassified Olson’s cause of death from suicide to “unknown,”",
+          "shows": "The cause of death was changed from suicide to unknown."
+        },
+        {
+          "source": "s3",
+          "locator": "Section \"Details become public\"",
+          "excerpt": "And members of the Olson family, who no longer believed Olson died by suicide, announced a decision to file a lawsuit against the agency to force their own inquiry into its simplistic account of Olson’s plunge.",
+          "shows": "The family rejected the suicide account."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k4",
+      "claim": "Most MKUltra files were destroyed in 1973 on the order of the departing head of the office that ran the program.",
+      "label": "established",
+      "why": "The CIA director told the Senate so, and an independent account names the official.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Prepared statement of Admiral Stansfield Turner, opening paragraph",
+          "excerpt": "Until the recent discovery, it was believed that all of the MKULTRA files dealing with behavioral modification had been destroyed in 1973 on the orders of the then retiring Chief of the Office of Technical Service, with the authorization of the then DCI, as has been previously reported.",
+          "shows": "The destruction, the year, who ordered it and who authorized it."
+        },
+        {
+          "source": "s3",
+          "locator": "Section \"Details become public\"",
+          "excerpt": "The Church investigation also revealed that Gottlieb, upon leaving the CIA in 1973, had destroyed nearly all the agency records involving MK-ULTRA.",
+          "find": "had destroyed nearly all the agency records involving MK-ULTRA",
+          "shows": "An independent account names Sidney Gottlieb."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k5",
+      "claim": "The records that survived name 149 subprojects, 80 institutions and 185 outside researchers.",
+      "label": "well-documented",
+      "why": "These are the CIA director's own figures from the surviving financial files, given to the Senate. No one outside the agency has counted them in a source opened here.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Prepared statement of Admiral Stansfield Turner",
+          "excerpt": "We are now in possession of the names of 185 non-government researchers and assistants who are identified in the recovered material dealing with the 149 subprojects. The names of 80 institutions where work was done or with which these people were affiliated are also mentioned.",
+          "shows": "The three figures."
+        }
+      ],
+      "checked": "2026-12-28"
+    }
+  ]
+}

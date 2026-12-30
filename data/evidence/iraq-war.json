@@ -1,0 +1,158 @@
+{
+  "event": "iraq-war",
+  "format": 1,
+  "checked": "2026-12-29",
+  "key_claims_method": "Each main claim was rated from passages in this record's own sources, opened on the checked date. Excerpts are copied word for word. A rating says how strong the opened evidence is for that one claim, not for the whole record.",
+  "key_claims": [
+    {
+      "id": "k1",
+      "claim": "Britain joined the invasion of Iraq before peaceful options had been exhausted.",
+      "label": "established",
+      "why": "Britain's official Iraq Inquiry found it in 2016, and the prime minister reported the finding to Parliament the same day. The finding is about Britain's decision; no comparable official inquiry into the American decision is among this record's sources.",
+      "evidence": [
+        {
+          "source": "s10",
+          "locator": "Statement to the House of Commons, section on legality",
+          "excerpt": "Sir John also finds that the diplomatic options had not at that stage been exhausted and that: “Military action was therefore not a last resort.”",
+          "shows": "The prime minister reporting the inquiry's finding."
+        },
+        {
+          "source": "s11",
+          "locator": "Key points",
+          "excerpt": "The UK chose to join the invasion of Iraq before “peaceful options for disarmament had been exhausted” and “military action at that time was not a last resort”.",
+          "shows": "The same finding in a summary of the report."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k2",
+      "claim": "The case for war rested on a belief about Iraq's weapons that was no longer true, and it was presented with more certainty than the intelligence supported.",
+      "label": "established",
+      "why": "The inquiry found both, and the prime minister accepted both before Parliament. The inquiry did not find that anyone set out to deceive.",
+      "evidence": [
+        {
+          "source": "s10",
+          "locator": "Statement to the House of Commons, section on the premise for war",
+          "excerpt": "However, as we now know, by 2003 this long-held belief no longer reflected the reality.",
+          "shows": "The prime minister on the belief that Iraq had these weapons."
+        },
+        {
+          "source": "s10",
+          "locator": "Statement to the House of Commons, section on the premise for war",
+          "excerpt": "had not established beyond doubt either that Saddam Hussein had continued to produce chemical and biological weapons or that efforts to develop nuclear weapons continued",
+          "shows": "The inquiry on what the intelligence showed."
+        },
+        {
+          "source": "s11",
+          "locator": "Key points",
+          "excerpt": "made judgments that “were presented with a certainty that was not justified”",
+          "shows": "The inquiry on the September 2002 statement and dossier."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k3",
+      "claim": "The governments that invaded had not prepared for what came after, although the risks had been pointed out beforehand.",
+      "label": "established",
+      "why": "The British inquiry found its government's planning inadequate and said the problems could be foreseen. A United States Senate committee report showed that American intelligence agencies had warned of sectarian violence months before the invasion.",
+      "evidence": [
+        {
+          "source": "s10",
+          "locator": "Statement to the House of Commons, section on the aftermath",
+          "excerpt": "when the invasion began, the UK government was not in a position to conclude that satisfactory plans had been drawn up and preparations made to meet known post-conflict challenges and risks in Iraq",
+          "shows": "The inquiry's finding."
+        },
+        {
+          "source": "s11",
+          "locator": "Key points",
+          "excerpt": "planning and preparation for after the overthrow of Saddam were “wholly inadequate”",
+          "shows": "The inquiry's words."
+        },
+        {
+          "source": "s7",
+          "locator": "Report of May 2007",
+          "excerpt": "Months before the invasion of Iraq, U.S. intelligence agencies predicted that it would be likely to spark violent sectarian divides and provide al-Qaeda with new opportunities in Iraq and Afghanistan",
+          "shows": "The American warnings, from a Senate committee report."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k4",
+      "claim": "More than 200,000 Iraqi civilians have been killed by violence since the invasion.",
+      "label": "well-documented",
+      "why": "Iraq Body Count records each death from cross-checked reports, so its total is a floor and not an estimate. It says its own highest total may miss many deaths. A wider estimate, which also counts fighters and covers Syria, is more than twice as high.",
+      "evidence": [
+        {
+          "source": "s4",
+          "locator": "Iraq Body Count, front page, read December 29, 2026",
+          "excerpt": "200,065 – 226,628",
+          "shows": "The documented count of civilian deaths from violence."
+        },
+        {
+          "source": "s4",
+          "locator": "Database page",
+          "excerpt": "Gaps in recording and reporting suggest that even our highest totals to date may be missing many civilian deaths from violence.",
+          "shows": "The limit the project states."
+        },
+        {
+          "source": "s1",
+          "locator": "Summary of the paper",
+          "excerpt": "between 550,000-580,000 people have been killed in Iraq and Syria",
+          "shows": "A wider estimate, for both countries and all people killed."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k5",
+      "claim": "Blackwater guards working for the United States killed 14 unarmed civilians at Nisur Square in Baghdad in 2007. Four were convicted, and all four were pardoned in 2020.",
+      "label": "established",
+      "why": "The Justice Department reported the verdicts and sentences, and the Associated Press reported the pardons.",
+      "evidence": [
+        {
+          "source": "s5",
+          "locator": "Statement of April 13, 2015",
+          "excerpt": "for their roles in the Sept. 16, 2007, shooting at Nisur Square in Baghdad, that resulted in the killing of 14 unarmed civilians and the wounding of numerous others",
+          "shows": "The shooting and the sentences."
+        },
+        {
+          "source": "s5",
+          "locator": "Statement of April 13, 2015",
+          "excerpt": "All were found guilty by a jury on Oct. 22, 2014, following a two and one-half-month trial.",
+          "shows": "The convictions."
+        },
+        {
+          "source": "s3",
+          "locator": "Associated Press, December 23, 2020",
+          "excerpt": "came to an abrupt end Tuesday when President Donald Trump pardoned the convicted contractors",
+          "shows": "The pardons."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k6",
+      "claim": "United States Marines killed 24 Iraqi civilians in Haditha in 2005, and no Marine went to prison for it.",
+      "label": "well-documented",
+      "why": "A news report of the squad leader's sentencing carries both facts. The court-martial record itself is not among the sources opened.",
+      "evidence": [
+        {
+          "source": "s2",
+          "locator": "Frontline, January 24, 2012",
+          "excerpt": "Wuterich led a squad of Marines who killed 24 Iraqi civilians in one of the most infamous episodes of the war.",
+          "shows": "The killings."
+        },
+        {
+          "source": "s2",
+          "locator": "Frontline, January 24, 2012",
+          "excerpt": "The sentence means none of the Marines accused in the incident will face time in prison.",
+          "shows": "The outcome."
+        }
+      ],
+      "checked": "2026-12-29"
+    }
+  ]
+}

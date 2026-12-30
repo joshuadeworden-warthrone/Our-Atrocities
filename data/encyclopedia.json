@@ -1,0 +1,441 @@
+{
+ "_note": "The Sanctuary's encyclopedia: what its front page says, its sorts (rituals, objects, symbols), the kinds of each, and the order of the entries. Each entry is data/encyclopedia/<id>.json. How to write one: docs/encyclopedia.md.",
+ "name": [
+  "Encyclopedia",
+  "Enciclopedia"
+ ],
+ "line": [
+  "What people have done, the things they did it with and the signs they drew, why they say they did it, and how we know. Each sentence says what it rests on.",
+  "Qué ha hecho la gente, con qué cosas y qué signos ha dibujado, por qué dice que lo hizo y cómo lo sabemos. Cada frase dice en qué se apoya."
+ ],
+ "proof": {
+  "found": [
+   "Documented",
+   "Documentado",
+   "An object, a text of the time or a reliable report shows it.",
+   "Lo muestran un objeto, un texto de la época o un informe fiable."
+  ],
+  "scholar": [
+   "Scholars’ reading",
+   "Lectura de especialistas",
+   "A conclusion that people who study it have drawn. Others may draw another.",
+   "Una conclusión de quienes lo estudian. Otros pueden sacar otra."
+  ],
+  "belief": [
+   "What its people say",
+   "Lo que dice su gente",
+   "A belief or a meaning, told as theirs. That it is believed does not prove it.",
+   "Una creencia o un significado, contado como suyo. Que se crea no lo prueba."
+  ],
+  "disputed": [
+   "Disputed",
+   "En disputa",
+   "The sources or the scholars disagree.",
+   "Las fuentes o los especialistas no coinciden."
+  ],
+  "unknown": [
+   "Not known",
+   "No se sabe",
+   "Nobody can say, and we do not guess.",
+   "Nadie puede decirlo, y no lo adivinamos."
+  ]
+ },
+ "kinds": {
+  "study": [
+   "Study",
+   "Estudio"
+  ],
+  "dig": [
+   "Archaeology",
+   "Arqueología"
+  ],
+  "object": [
+   "An object",
+   "Un objeto"
+  ],
+  "museum": [
+   "Museum",
+   "Museo"
+  ],
+  "community": [
+   "The community itself",
+   "La propia comunidad"
+  ],
+  "reference": [
+   "Reference work",
+   "Obra de consulta"
+  ],
+  "press": [
+   "News report",
+   "Prensa"
+  ]
+ },
+ "sorts": [
+  {
+   "id": "ritual",
+   "name": [
+    "Rituals",
+    "Rituales"
+   ],
+   "all": [
+    "All rituals",
+    "Todos los rituales"
+   ]
+  },
+  {
+   "id": "object",
+   "name": [
+    "Objects",
+    "Objetos"
+   ],
+   "all": [
+    "All objects",
+    "Todos los objetos"
+   ]
+  },
+  {
+   "id": "symbol",
+   "name": [
+    "Symbols",
+    "Símbolos"
+   ],
+   "all": [
+    "All symbols",
+    "Todos los símbolos"
+   ]
+  }
+ ],
+ "groups": [
+  {
+   "id": "prayer",
+   "sort": "ritual",
+   "name": [
+    "Prayer",
+    "Oración"
+   ],
+   "practices": [
+    "simran",
+    "dhikr",
+    "morning"
+   ]
+  },
+  {
+   "id": "worship",
+   "sort": "ritual",
+   "name": [
+    "Worship",
+    "Culto"
+   ],
+   "practices": []
+  },
+  {
+   "id": "remembrance",
+   "sort": "ritual",
+   "name": [
+    "Remembrance",
+    "Recuerdo"
+   ],
+   "practices": [
+    "yahrzeit",
+    "samhain",
+    "someone"
+   ]
+  },
+  {
+   "id": "purification",
+   "sort": "ritual",
+   "name": [
+    "Purification",
+    "Purificación"
+   ],
+   "practices": []
+  },
+  {
+   "id": "divination",
+   "sort": "ritual",
+   "name": [
+    "Divination",
+    "Adivinación"
+   ],
+   "practices": []
+  },
+  {
+   "id": "meditation",
+   "sort": "ritual",
+   "name": [
+    "Meditation",
+    "Meditación"
+   ],
+   "practices": [
+    "metta",
+    "sitting",
+    "still"
+   ]
+  },
+  {
+   "id": "pilgrimage",
+   "sort": "ritual",
+   "name": [
+    "Pilgrimage",
+    "Peregrinación"
+   ],
+   "practices": []
+  },
+  {
+   "id": "initiation",
+   "sort": "ritual",
+   "name": [
+    "Initiation",
+    "Iniciación"
+   ],
+   "practices": []
+  },
+  {
+   "id": "funeral",
+   "sort": "ritual",
+   "name": [
+    "Funeral customs",
+    "Costumbres funerarias"
+   ],
+   "practices": []
+  },
+  {
+   "id": "ceremony",
+   "sort": "ritual",
+   "name": [
+    "Ceremonies of a community",
+    "Ceremonias de una comunidad"
+   ],
+   "practices": []
+  },
+  {
+   "id": "season",
+   "sort": "ritual",
+   "name": [
+    "Feasts of the year",
+    "Fiestas del año"
+   ],
+   "practices": [
+    "wheel-yule",
+    "wheel-imbolc",
+    "wheel-ostara",
+    "wheel-beltane",
+    "wheel-litha",
+    "wheel-lughnasadh",
+    "wheel-mabon"
+   ]
+  },
+  {
+   "id": "offering",
+   "sort": "ritual",
+   "name": [
+    "Offerings",
+    "Ofrendas"
+   ],
+   "practices": [
+    "puja"
+   ]
+  },
+  {
+   "id": "lamps",
+   "sort": "object",
+   "name": [
+    "Candles and lamps",
+    "Velas y lámparas"
+   ],
+   "practices": []
+  },
+  {
+   "id": "vessels",
+   "sort": "object",
+   "name": [
+    "Vessels",
+    "Recipientes"
+   ],
+   "practices": []
+  },
+  {
+   "id": "chalices",
+   "sort": "object",
+   "name": [
+    "Chalices",
+    "Cálices"
+   ],
+   "practices": []
+  },
+  {
+   "id": "censers",
+   "sort": "object",
+   "name": [
+    "Censers",
+    "Incensarios"
+   ],
+   "practices": []
+  },
+  {
+   "id": "bells",
+   "sort": "object",
+   "name": [
+    "Bells",
+    "Campanas"
+   ],
+   "practices": []
+  },
+  {
+   "id": "beads",
+   "sort": "object",
+   "name": [
+    "Prayer beads",
+    "Cuentas de oración"
+   ],
+   "practices": []
+  },
+  {
+   "id": "textiles",
+   "sort": "object",
+   "name": [
+    "Textiles",
+    "Tejidos"
+   ],
+   "practices": []
+  },
+  {
+   "id": "bowls",
+   "sort": "object",
+   "name": [
+    "Ceremonial bowls",
+    "Cuencos ceremoniales"
+   ],
+   "practices": []
+  },
+  {
+   "id": "manuscripts",
+   "sort": "object",
+   "name": [
+    "Manuscripts",
+    "Manuscritos"
+   ],
+   "practices": []
+  },
+  {
+   "id": "statues",
+   "sort": "object",
+   "name": [
+    "Statues",
+    "Estatuas"
+   ],
+   "practices": []
+  },
+  {
+   "id": "instruments",
+   "sort": "object",
+   "name": [
+    "Instruments",
+    "Instrumentos"
+   ],
+   "practices": []
+  },
+  {
+   "id": "personal",
+   "sort": "object",
+   "name": [
+    "Personal devotion",
+    "Devoción personal"
+   ],
+   "practices": []
+  },
+  {
+   "id": "artifacts",
+   "sort": "object",
+   "name": [
+    "Finds from the ground",
+    "Hallazgos de la tierra"
+   ],
+   "practices": []
+  },
+  {
+   "id": "faith",
+   "sort": "symbol",
+   "name": [
+    "Signs of a faith",
+    "Signos de una fe"
+   ],
+   "practices": []
+  },
+  {
+   "id": "life",
+   "sort": "symbol",
+   "name": [
+    "Life, time and the whole",
+    "La vida, el tiempo y el todo"
+   ],
+   "practices": []
+  },
+  {
+   "id": "protection",
+   "sort": "symbol",
+   "name": [
+    "Signs that protect",
+    "Signos que protegen"
+   ],
+   "practices": []
+  },
+  {
+   "id": "magic",
+   "sort": "symbol",
+   "name": [
+    "Signs of magic",
+    "Signos de la magia"
+   ],
+   "practices": []
+  },
+  {
+   "id": "older",
+   "sort": "symbol",
+   "name": [
+    "Older than their stories",
+    "Más antiguos que sus relatos"
+   ],
+   "practices": []
+  }
+ ],
+ "entries": [
+  "rosary",
+  "candomble",
+  "dia-de-muertos",
+  "mikveh",
+  "oracle-bones",
+  "mindfulness-of-breathing",
+  "hajj",
+  "eleusinian-mysteries",
+  "opening-of-the-mouth",
+  "potlatch",
+  "nowruz",
+  "capacocha",
+  "oil-lamp",
+  "phiale",
+  "chalice",
+  "censer",
+  "bells",
+  "prayer-beads",
+  "prayer-rug",
+  "incantation-bowl",
+  "torah-scroll",
+  "benin-heads",
+  "sami-drum",
+  "pilgrim-badge",
+  "nebra-disc",
+  "cross",
+  "star-of-david",
+  "crescent",
+  "dharma-wheel",
+  "ankh",
+  "yin-yang",
+  "ouroboros",
+  "wedjat",
+  "hamsa",
+  "pentagram",
+  "triple-spiral",
+  "thors-hammer"
+ ]
+}

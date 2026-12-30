@@ -1,0 +1,517 @@
+{
+ "id": "copernicus",
+ "order": 2,
+ "status": "review",
+ "checked": "2026-12-28",
+ "kind": "person",
+ "name": {
+  "en": "Nicolaus Copernicus",
+  "es": "Nicolás Copérnico"
+ },
+ "short": {
+  "en": "Copernicus",
+  "es": "Copérnico"
+ },
+ "also": [
+  "copernicus",
+  "copérnico",
+  "nicolaus copernicus",
+  "nicolás copérnico",
+  "kopernik",
+  "kopernikus"
+ ],
+ "dates": {
+  "en": "1473 to 1543",
+  "es": "1473 a 1543"
+ },
+ "lead": {
+  "en": "He made the Earth a planet. He waited some thirty years to print the idea, and died as the book came out. Rome suspended it seventy-three years later.",
+  "es": "Hizo de la Tierra un planeta. Tardó unos treinta años en imprimir la idea y murió cuando salía el libro. Roma lo suspendió setenta y tres años después."
+ },
+ "picture": "subject:copernicus/portrait",
+ "caption": {
+  "en": "Painted about 1580, after his death, by an artist whose name is lost. District Museum, Toruń.",
+  "es": "Pintado hacia 1580, después de su muerte, por un artista cuyo nombre se ha perdido. Museo de Distrito, Toruń."
+ },
+ "pictures": {
+  "portrait": {
+   "alt": {
+    "en": "A painted portrait of a young man with dark shoulder-length hair and a red garment.",
+    "es": "Retrato pintado de un hombre joven de pelo oscuro hasta los hombros y prenda roja."
+   },
+   "credit": "Unknown artist, about 1580. District Museum, Toruń",
+   "license": "Public domain",
+   "link": "https://commons.wikimedia.org/wiki/File:Nikolaus_Kopernikus.jpg",
+   "files": [
+    [
+     "assets/img/network/copernicus-960.webp",
+     960,
+     938
+    ],
+    [
+     "assets/img/network/copernicus-320.webp",
+     320,
+     313
+    ]
+   ]
+  }
+ },
+ "sources": {
+  "revolutions": {
+   "title": "On the Revolutions: title page, Osiander’s foreword, Schönberg’s letter and the preface to Pope Paul III, translated by Edward Rosen",
+   "publisher": "Dartmouth College",
+   "url": "https://math.dartmouth.edu/%7Ematc/Readers/renaissance.astro/1.1.Revol.html",
+   "kind": "Primary source",
+   "year": 1543,
+   "author": "Nicolaus Copernicus and others",
+   "primary": true
+  },
+  "excerpt": {
+   "title": "The Revolutions of the Heavenly Bodies, excerpt",
+   "publisher": "Fordham University Modern History Sourcebook",
+   "url": "https://sourcebooks.fordham.edu/mod/1543copernicus2.asp",
+   "kind": "Primary source",
+   "year": 1543,
+   "author": "Nicolaus Copernicus",
+   "primary": true
+  }
+ },
+ "life": [
+  {
+   "when": {
+    "en": "1473",
+    "es": "1473"
+   },
+   "text": {
+    "en": "Born in Toruń on February 19, the youngest of four children of a merchant and Barbara Watzenrode.",
+    "es": "Nace en Toruń el 19 de febrero, el menor de los cuatro hijos de un comerciante y de Barbara Watzenrode."
+   },
+   "src": [
+    "film:galileo/sep-copernicus"
+   ]
+  },
+  {
+   "when": {
+    "en": "1483",
+    "es": "1483"
+   },
+   "text": {
+    "en": "His father died. His mother’s brother Lucas Watzenrode, later bishop of Warmia, took charge of him.",
+    "es": "Muere su padre. Lucas Watzenrode, hermano de su madre y más tarde obispo de Varmia, se hace cargo de él."
+   },
+   "src": [
+    "film:galileo/sep-copernicus"
+   ]
+  },
+  {
+   "when": {
+    "en": "1491",
+    "es": "1491"
+   },
+   "text": {
+    "en": "Began to study at the University of Kraków.",
+    "es": "Empieza a estudiar en la Universidad de Cracovia."
+   },
+   "src": [
+    "film:galileo/sep-copernicus"
+   ]
+  },
+  {
+   "when": {
+    "en": "1495 and after",
+    "es": "Desde 1495"
+   },
+   "text": {
+    "en": "His uncle arranged his election as a canon of the cathedral at Frombork, a church post that gave him a living for life. He went to Italy: canon law at Bologna, medicine at Padua, a doctorate at Ferrara. In Bologna he lived with an astronomer and made his first observations.",
+    "es": "Su tío consigue que lo elijan canónigo de la catedral de Frombork, un cargo eclesiástico que le asegura el sustento de por vida. Va a Italia: derecho canónico en Bolonia, medicina en Padua, doctorado en Ferrara. En Bolonia vive con un astrónomo y hace sus primeras observaciones."
+   },
+   "src": [
+    "film:galileo/sep-copernicus"
+   ]
+  },
+  {
+   "when": {
+    "en": "1510 to 1514",
+    "es": "1510 a 1514"
+   },
+   "text": {
+    "en": "Wrote a short sketch of a system with the Sun near the middle. It passed from hand to hand and was not printed in his lifetime.",
+    "es": "Escribe un breve esbozo de un sistema con el Sol cerca del centro. Pasa de mano en mano y no se imprime en vida suya."
+   },
+   "src": [
+    "film:galileo/sep-copernicus"
+   ],
+   "see": [
+    "scene:galileo/copernicus"
+   ]
+  },
+  {
+   "when": {
+    "en": "1520 to 1525",
+    "es": "1520 a 1525"
+   },
+   "text": {
+    "en": "Astronomy was not his work. He was a physician and an administrator, helped lead his region in a war with the Teutonic Knights, and wrote about money.",
+    "es": "La astronomía no era su oficio. Fue médico y administrador, ayudó a dirigir su región en una guerra con los caballeros teutónicos y escribió sobre la moneda."
+   },
+   "src": [
+    "film:galileo/sep-copernicus"
+   ]
+  },
+  {
+   "when": {
+    "en": "1539 and 1540",
+    "es": "1539 y 1540"
+   },
+   "text": {
+    "en": "Georg Joachim Rheticus, a young mathematician from Lutheran Wittenberg, came to learn from him. In 1540 Rheticus printed the first account of the new system.",
+    "es": "Georg Joachim Rheticus, un joven matemático de la Wittenberg luterana, acude a aprender de él. En 1540 imprime la primera exposición del nuevo sistema."
+   },
+   "src": [
+    "film:galileo/sep-copernicus"
+   ]
+  },
+  {
+   "when": {
+    "en": "1543",
+    "es": "1543"
+   },
+   "text": {
+    "en": "On the Revolutions was printed in Nuremberg, with a dedication to Pope Paul III. A finished copy reached him on his deathbed. He died on May 24.",
+    "es": "Se imprime en Núremberg Sobre las revoluciones, dedicado al papa Paulo III. Un ejemplar terminado le llega en su lecho de muerte. Muere el 24 de mayo."
+   },
+   "src": [
+    "film:galileo/sep-copernicus",
+    "revolutions"
+   ],
+   "see": [
+    "object:galileo/copernicus-page"
+   ]
+  },
+  {
+   "when": {
+    "en": "1616 to 1835",
+    "es": "1616 a 1835"
+   },
+   "text": {
+    "en": "Rome suspended the book until it was corrected, and issued the corrections in 1620. It stayed on the list of banned books until 1835.",
+    "es": "Roma suspende el libro hasta que se corrija y publica las correcciones en 1620. Sigue en la lista de libros prohibidos hasta 1835."
+   },
+   "src": [
+    "subject:galileo/index-1616",
+    "film:galileo/sep-galileo"
+   ],
+   "see": [
+    "scene:galileo/decree",
+    "power:copernicus"
+   ]
+  }
+ ],
+ "documents": [
+  {
+   "id": "schonberg",
+   "when": {
+    "en": "November 1, 1536",
+    "es": "1 de noviembre de 1536"
+   },
+   "title": {
+    "en": "A cardinal asks him to publish",
+    "es": "Un cardenal le pide que publique"
+   },
+   "by": {
+    "en": "Cardinal Nicholas Schönberg",
+    "es": "Cardenal Nicolás Schönberg"
+   },
+   "excerpt": {
+    "en": "with the utmost earnestness I entreat you, most learned sir",
+    "es": "con el mayor empeño le ruego, doctísimo señor"
+   },
+   "shows": {
+    "en": "Schönberg wrote from Rome. He had heard that Copernicus taught that the Earth moves, and he asked for a copy at his own expense. Copernicus printed the letter in his book.",
+    "es": "Schönberg escribe desde Roma. Ha oído que Copérnico enseña que la Tierra se mueve y le pide una copia, a su costa. Copérnico incluyó la carta en su libro."
+   },
+   "src": [
+    "revolutions"
+   ]
+  },
+  {
+   "id": "foreword",
+   "when": {
+    "en": "1543",
+    "es": "1543"
+   },
+   "title": {
+    "en": "The preface that was not his",
+    "es": "El prólogo que no era suyo"
+   },
+   "by": {
+    "en": "Andreas Osiander, without his name",
+    "es": "Andreas Osiander, sin firmar"
+   },
+   "excerpt": {
+    "en": "these hypotheses need not be true nor even probable",
+    "es": "no es necesario que estas hipótesis sean verdaderas, ni siquiera probables"
+   },
+   "shows": {
+    "en": "Osiander saw the book through the press. He told readers that the moving Earth was only a way to calculate.",
+    "es": "Osiander se ocupó de la impresión. Dijo a los lectores que la Tierra en movimiento era solo un modo de calcular."
+   },
+   "careful": {
+    "en": "It was printed unsigned, at the front of the book. A reader could take it for the author’s own words.",
+    "es": "Se imprimió sin firma, al principio del libro. Un lector podía tomarlo por palabras del autor."
+   },
+   "src": [
+    "revolutions",
+    "film:galileo/sep-copernicus"
+   ]
+  },
+  {
+   "id": "paul-iii",
+   "when": {
+    "en": "1543",
+    "es": "1543"
+   },
+   "title": {
+    "en": "To Pope Paul III",
+    "es": "Al papa Paulo III"
+   },
+   "by": {
+    "en": "Nicolaus Copernicus",
+    "es": "Nicolás Copérnico"
+   },
+   "excerpt": {
+    "en": "the scorn which I had reason to fear on account of the novelty and unconventionality of my opinion almost induced me to abandon completely the work",
+    "es": "el desprecio que tenía motivos para temer por lo nuevo e insólito de mi opinión casi me llevó a abandonar por completo la obra"
+   },
+   "shows": {
+    "en": "Why he waited, in his own words. He feared scorn, and says that friends in the Church pressed him to print. He says that he wrote the book to prove the Earth’s motion.",
+    "es": "Por qué esperó, con sus propias palabras. Temía el desprecio, y dice que amigos de la Iglesia lo animaron a imprimir. Dice que escribió el libro para probar el movimiento de la Tierra."
+   },
+   "src": [
+    "revolutions"
+   ]
+  },
+  {
+   "id": "revolutions",
+   "when": {
+    "en": "1543",
+    "es": "1543"
+   },
+   "title": {
+    "en": "On the Revolutions",
+    "es": "Sobre las revoluciones"
+   },
+   "by": {
+    "en": "Nicolaus Copernicus",
+    "es": "Nicolás Copérnico"
+   },
+   "picture": "picture:galileo/copernicus-page",
+   "excerpt": {
+    "en": "it is not easy to understand why motion should not be ascribed rather to the thing contained than to the containing",
+    "es": "no es fácil entender por qué el movimiento no habría de atribuirse a lo contenido antes que a lo que contiene"
+   },
+   "shows": {
+    "en": "His argument in one line: it is simpler for the small Earth to turn than for the whole sky. The picture is a page of his own manuscript.",
+    "es": "Su argumento en una línea: es más sencillo que gire la pequeña Tierra que el cielo entero. La imagen es una página de su propio manuscrito."
+   },
+   "careful": {
+    "en": "Read the excerpt, not the introduction on that page. It says that he taught in Rome and feared a charge of heresy, which the scholarship we use does not support.",
+    "es": "Lee el extracto, no la introducción de esa página. Dice que enseñó en Roma y que temía una acusación de herejía, algo que los estudios que usamos no respaldan."
+   },
+   "src": [
+    "excerpt",
+    "film:galileo/sep-copernicus"
+   ],
+   "open": "object:galileo/copernicus-page"
+  },
+  {
+   "from": "galileo/index-1616"
+  }
+ ],
+ "headings": {
+  "sky": {
+   "title": {
+    "en": "Rebuild the argument",
+    "es": "Reconstruye el argumento"
+   },
+   "say": {
+    "en": "What the moving Earth explained, and what it could not yet show.",
+    "es": "Lo que explicaba la Tierra en movimiento y lo que aún no podía demostrar."
+   }
+  }
+ },
+ "sky": [
+  {
+   "ref": "scene:galileo/copernicus",
+   "say": {
+    "en": "Stand on the moving Earth and watch Mars fall back.",
+    "es": "Sitúate en la Tierra en movimiento y mira cómo Marte se queda atrás."
+   }
+  },
+  {
+   "ref": "scene:galileo/venus",
+   "say": {
+    "en": "Sixty-seven years later: a test that Ptolemy’s order failed, and that left two answers standing.",
+    "es": "Sesenta y siete años después: una prueba que el orden de Ptolomeo no superó y que dejó en pie dos respuestas."
+   }
+  }
+ ],
+ "claims": {
+  "sky": [
+   "claim:galileo/copernicus/0",
+   "claim:galileo/copernicus/1",
+   "claim:galileo/one-night/0"
+  ],
+  "power": [
+   "claim:galileo/decree/0"
+  ]
+ },
+ "power": [
+  {
+   "ref": "power:copernicus",
+   "say": {
+    "en": "The case of his book: a ban that came seventy-three years late, and copies corrected by hand.",
+    "es": "El caso de su libro: una prohibición que llegó setenta y tres años tarde y ejemplares corregidos a mano."
+   }
+  },
+  {
+   "ref": "scene:galileo/decree",
+   "say": {
+    "en": "The film’s scene on 1616, when his book was suspended.",
+    "es": "La escena de la película sobre 1616, cuando se suspendió su libro."
+   }
+  },
+  {
+   "ref": "belief:christianity/Did the Church punish Galileo for science?",
+   "es": "¿Castigó la Iglesia a Galileo por la ciencia?",
+   "say": {
+    "en": "What the Church did to a man who defended this book.",
+    "es": "Lo que la Iglesia hizo a un hombre que defendió este libro."
+   }
+  }
+ ],
+ "people": [
+  {
+   "ref": "subject:kepler",
+   "say": {
+    "en": "Learned the system from his teacher and gave the planets their true paths.",
+    "es": "Aprendió el sistema de su maestro y dio a los planetas su verdadero recorrido."
+   }
+  },
+  {
+   "ref": "subject:galileo",
+   "say": {
+    "en": "Defended the moving Earth with a telescope, and was tried for it.",
+    "es": "Defendió la Tierra en movimiento con un telescopio y fue juzgado por ello."
+   }
+  },
+  {
+   "ref": "subject:bellarmine",
+   "say": {
+    "en": "The cardinal who said that it could be used but not affirmed.",
+    "es": "El cardenal que dijo que se podía usar, pero no afirmar."
+   }
+  }
+ ],
+ "after": [
+  {
+   "ref": "scene:galileo/old-sky",
+   "say": {
+    "en": "Before him: Ptolemy’s system, which worked for nearly fifteen hundred years.",
+    "es": "Antes de él: el sistema de Ptolomeo, que funcionó durante casi mil quinientos años."
+   }
+  },
+  {
+   "ref": "benches:mars",
+   "say": {
+    "en": "1609: Kepler gives up the circles that Copernicus had kept.",
+    "es": "1609: Kepler renuncia a los círculos que Copérnico había conservado."
+   }
+  },
+  {
+   "ref": "scene:galileo/proof",
+   "say": {
+    "en": "The proof that the Earth moves, found long after his death.",
+    "es": "La prueba de que la Tierra se mueve, hallada mucho después de su muerte."
+   }
+  },
+  {
+   "ref": "stops:parallax",
+   "say": {
+    "en": "1838: Bessel measures a star that sways because we move.",
+    "es": "1838: Bessel mide una estrella que se mece porque nosotros nos movemos."
+   }
+  }
+ ],
+ "facts": [
+  {
+   "what": {
+    "en": "In 1616 Rome suspended his book until it was corrected.",
+    "es": "En 1616 Roma suspendió su libro hasta que se corrigiera."
+   },
+   "told": [
+    {
+     "ref": "scene:galileo/decree",
+     "words": {
+      "en": "suspended until it was corrected",
+      "es": "suspendido hasta que se corrigiera"
+     }
+    },
+    {
+     "ref": "subject:galileo",
+     "words": {
+      "en": "Suspends the book of Copernicus until it is corrected",
+      "es": "Suspende el libro de Copérnico hasta que se corrija"
+     }
+    },
+    {
+     "ref": "power:copernicus",
+     "words": {
+      "en": "suspended until it is corrected",
+      "es": "suspendido hasta que se corrija"
+     }
+    }
+   ]
+  },
+  {
+   "what": {
+    "en": "Mars seems to stop and turn back among the stars.",
+    "es": "Marte parece detenerse y retroceder entre las estrellas."
+   },
+   "told": [
+    {
+     "ref": "scene:galileo/old-sky",
+     "words": {
+      "en": "It moves along, slows down, turns back",
+      "es": "Avanza, se frena, retrocede"
+     }
+    },
+    {
+     "ref": "codex:mars",
+     "words": {
+      "en": "it stops among the stars and runs backward for weeks",
+      "es": "se detiene entre las estrellas y retrocede durante semanas"
+     }
+    }
+   ]
+  }
+ ],
+ "missing": [
+  {
+   "en": "He used geometrical devices that Nasir al-Din al-Tusi, Ibn al-Shatir and other astronomers of the Islamic world had worked out before him. They have no page here yet.",
+   "es": "Usó recursos geométricos que Nasir al-Din al-Tusi, Ibn al-Shatir y otros astrónomos del mundo islámico habían desarrollado antes que él. Aún no tienen página aquí."
+  },
+  {
+   "en": "His first sketch of the system and the book by Rheticus are named above, but we have not yet read them for this page.",
+   "es": "Su primer esbozo del sistema y el libro de Rheticus se nombran arriba, pero aún no los hemos leído para esta página."
+  },
+  {
+   "en": "The documents are short excerpts with a link to the full text. You cannot yet read or enlarge the originals here.",
+   "es": "Los documentos son extractos breves con un enlace al texto completo. Aún no se pueden leer ni ampliar aquí los originales."
+  },
+  {
+   "en": "No historian has reviewed this page. The Spanish, including the quotations, is our own translation.",
+   "es": "Ningún historiador ha revisado esta página. El español, incluidas las citas, es traducción nuestra."
+  }
+ ]
+}

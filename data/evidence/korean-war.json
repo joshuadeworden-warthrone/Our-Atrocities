@@ -1,0 +1,197 @@
+{
+  "event": "korean-war",
+  "format": 1,
+  "checked": "2026-12-28",
+  "key_claims_method": "Each main claim was rated from passages in this record's own sources, opened on the checked date. Excerpts are copied word for word. A rating says how strong the opened evidence is for that one claim, not for the whole record.",
+  "key_claims": [
+    {
+      "id": "k1",
+      "claim": "The war began when North Korean forces attacked South Korea on June 25, 1950.",
+      "label": "established",
+      "why": "The United Nations Security Council recorded the attack the same day, and later reporting states it as fact.",
+      "evidence": [
+        {
+          "source": "s13",
+          "locator": "Resolution of June 25, 1950",
+          "excerpt": "Noting with grave concern the armed attack upon the Republic of Korea by forces from North Korea,",
+          "shows": "The Security Council's finding."
+        },
+        {
+          "source": "s4",
+          "locator": "Associated Press, July 11, 2010",
+          "excerpt": "the war that began when communist North Korea invaded the south on June 25, 1950",
+          "shows": "The same account sixty years later."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k2",
+      "claim": "In the summer of 1950 South Korean police and army units executed thousands of members of the National Guidance League, a government roll of suspected leftists.",
+      "label": "well-documented",
+      "why": "South Korea's Truth and Reconciliation Commission confirmed 4,934 deaths by name, as two news reports of its findings say. The commission's own report has not been opened.",
+      "evidence": [
+        {
+          "source": "s3",
+          "locator": "Korea Times, November 26, 2009",
+          "excerpt": "“We have confirmed the deaths of 4,934 members of the National Guidance League (NGL), or Bodoyeonmang,”",
+          "shows": "The commission's count."
+        },
+        {
+          "source": "s3",
+          "locator": "Korea Times, November 26, 2009",
+          "excerpt": "Police investigators and intelligence officials of the army led the massacres",
+          "shows": "Who carried them out."
+        },
+        {
+          "source": "s4",
+          "locator": "Associated Press, July 11, 2010",
+          "excerpt": "The U.S.-allied South Korean military and police carried out a vast secretive slaughter of political detainees in mid-1950",
+          "shows": "The commission's confirmation, as reported."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k3",
+      "claim": "Up to 200,000 political detainees were killed in those executions.",
+      "label": "contested",
+      "why": "Only the number is in dispute, not the executions. The Associated Press reports that historians believe up to 200,000 died. A commission researcher said the 4,934 confirmed deaths were about a tenth of the estimated total, which points to about 50,000.",
+      "evidence": [
+        {
+          "source": "s4",
+          "locator": "Associated Press, July 11, 2010",
+          "excerpt": "Up to 200,000 were killed, historians believe.",
+          "shows": "The higher estimate."
+        }
+      ],
+      "against": [
+        {
+          "source": "s3",
+          "locator": "Korea Times, November 26, 2009",
+          "excerpt": "“The 4,934 confirmed deaths represent only about 10 percent of the estimated number of victims,”",
+          "shows": "The commission researcher's lower estimate."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k4",
+      "claim": "American soldiers killed Korean refugees at No Gun Ri in late July 1950.",
+      "label": "established",
+      "why": "The United States and South Korean governments agreed in 2001 that refugees were killed or injured there, and the Army's report was the first official acknowledgment that American troops did it. The number is not agreed: South Korean investigators said up to 250, the American report no more than 100.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Statement of January 11, 2001",
+          "excerpt": "innocent Korean refugees were killed or injured there",
+          "shows": "What the two governments agreed."
+        },
+        {
+          "source": "s2",
+          "locator": "PBS report, January 11, 2001",
+          "excerpt": "is the first formal government acknowledgment of U.S. military involvement in the killing of Korean refugees in July 1950",
+          "shows": "The Army report's acknowledgment."
+        },
+        {
+          "source": "s2",
+          "locator": "PBS report, January 11, 2001",
+          "excerpt": "South Korean investigators say that up to 250 were killed in the attack, while the U.S. report claims there were no more than 100 casualties, and possibly as few as 50.",
+          "shows": "The two counts."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k5",
+      "claim": "The killing at No Gun Ri was not deliberate, and soldiers were not acting on orders, as the Army concluded in 2001.",
+      "label": "contested",
+      "why": "The Army said it found no proof of an order to fire. In 2007 it acknowledged that it had found, and left out of its report, a letter from the American ambassador describing a policy of shooting civilians who approached American lines, dated the day the shooting began. The letter shows a policy, not an order given at No Gun Ri.",
+      "evidence": [
+        {
+          "source": "s2",
+          "locator": "PBS report, January 11, 2001",
+          "excerpt": "But the report says investigators did not find proof the troops were ordered to fire.",
+          "shows": "The Army's conclusion."
+        }
+      ],
+      "against": [
+        {
+          "source": "s10",
+          "locator": "Associated Press, April 14, 2007",
+          "excerpt": "the Army has acknowledged it found but did not divulge that a high-level document said the U.S. military had a policy of shooting approaching civilians in South Korea",
+          "shows": "The letter the report left out."
+        },
+        {
+          "source": "s10",
+          "locator": "Associated Press, April 14, 2007",
+          "excerpt": "is dated the day in 1950 when U.S. troops began the No Gun Ri shootings",
+          "shows": "Its date."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k6",
+      "claim": "American forces killed at least 5,291 Korean civilians during the war, most of them by bombing in its first three months.",
+      "label": "well-documented",
+      "why": "This is the Truth and Reconciliation Commission's tally, as one news report gives it. It counts only cases reported to the commission, which said the real number may be larger. The commission's report has not been opened.",
+      "evidence": [
+        {
+          "source": "s11",
+          "locator": "Korea Times, January 4, 2011",
+          "excerpt": "at least 5,291 civilians were killed by the U.S. forces after the three-year war broke out on June 25, 1950",
+          "shows": "The tally."
+        },
+        {
+          "source": "s11",
+          "locator": "Korea Times, January 4, 2011",
+          "excerpt": "Among the 141, 90 cases of aerial bombing claimed 3,607 lives.",
+          "shows": "The share killed by bombing before late September 1950."
+        },
+        {
+          "source": "s11",
+          "locator": "Korea Times, January 4, 2011",
+          "excerpt": "The actual number of victims may be larger if unreported cases are included",
+          "shows": "The commission on what the tally leaves out."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k7",
+      "claim": "The United States used germ weapons in Korea and China, as North Korea, China and the Soviet Union charged in 1952.",
+      "label": "disproven",
+      "why": "Soviet Central Committee documents made public in 1998 show that the charge was invented, and the wartime head of the Chinese army's health division later wrote that no such weapons were used. China and North Korea still repeat the charge.",
+      "evidence": [
+        {
+          "source": "s12",
+          "locator": "Opening summary",
+          "excerpt": "North Korea, China, and the Soviet Union alleged that the United States used biological weapons (BW) on an enormous scale in areas of both China and North Korea",
+          "shows": "The charge."
+        }
+      ],
+      "against": [
+        {
+          "source": "s12",
+          "locator": "Opening summary",
+          "excerpt": "the public disclosure of Soviet Central Committee documents in 1998—eighteen years ago—which revealed that the allegations were fraudulent",
+          "shows": "The Soviet documents."
+        },
+        {
+          "source": "s12",
+          "locator": "Opening summary",
+          "excerpt": "describes the allegations as a “false alarm” and reveals that there was no use of biological weapons by the Americans in the war",
+          "shows": "The Chinese army health director's memoir."
+        },
+        {
+          "source": "s12",
+          "locator": "Opening summary",
+          "excerpt": "were false, a grand piece of political theater",
+          "shows": "The study's conclusion."
+        }
+      ],
+      "checked": "2026-12-28"
+    }
+  ]
+}

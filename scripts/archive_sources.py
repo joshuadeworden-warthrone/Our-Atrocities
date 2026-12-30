@@ -10,7 +10,7 @@ GitHub Action, since some build machines cannot reach web.archive.org.
 """
 import json, sys, time, urllib.parse, urllib.request
 
-FILES = ["data/events.json", "data/expansion.json", "data/good.json", "data/people.json"]
+FILES = ["data/events.json", "data/expansion.json", "data/good.json", "data/people.json", "data/topic-webs.json"]
 UA = "OurAtrocitiesArchiver/1.0 (+https://github.com/joshuadeworden-warthrone/Our-Atrocities)"
 
 
@@ -79,7 +79,7 @@ def main():
                 print("  ->", a)
         if changed:
             with open(path, "w", encoding="utf-8") as f:
-                f.write(json.dumps(doc, indent=2, ensure_ascii=False) + "\n")
+                f.write(json.dumps(doc, indent=1 if path.endswith("topic-webs.json") else 2, ensure_ascii=False) + "\n")
     print("archived", done)
 
 

@@ -1,0 +1,15 @@
+{
+ "_note": "Hand picks for about.html, written by scripts/build_about.py. standard: records by different responsible parties, all published, each shown with its own evidence label. corrections: ids in corrections.json. crop: photo focus in percent. who: leave empty until the person who runs the site has supplied the words; the section only appears when it is filled in ({\"text\": [\"...\"], \"text_es\": [\"...\"]}).",
+ "standard": [
+  {"id": "tuskegee-syphilis-study", "crop": [50, 40]},
+  {"id": "october-7-attack", "crop": [60, 60]},
+  {"id": "gaza-genocide-allegation", "crop": [55, 60]},
+  {"id": "mau-mau-emergency", "crop": [30, 50]},
+  {"id": "russia-ukraine-war", "crop": [50, 50]},
+  {"id": "japan-war-crimes-asia", "crop": [50, 40]},
+  {"id": "congo-free-state", "crop": [60, 50]},
+  {"id": "stolen-generations", "crop": [50, 60]}
+ ],
+ "corrections": ["2026-12-17-bangladesh-1971", "2026-12-17-hiroshima-nagasaki", "2026-12-17-cambodia-khmer-rouge"],
+ "who": null
+}

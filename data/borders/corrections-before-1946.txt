@@ -1,0 +1,48 @@
+# Corrections to Cliopatria's names for 500 BCE to 1945. Shapes are never redrawn here, only named, split or carried over.
+#
+# old name | years | w,s,e,n or * | new name <ruler> !occ | why
+#   w,s,e,n  applies only to the pieces of land whose centre falls in this box; the rest keep looking for a later line
+#   =keep    in place of a new name: copy the shape of the last year before the gap across the years given
+# The first line that fits a piece of land wins. scripts/build_borders.py fails if a line fits nothing.
+
+# One label covering many separate colonies
+British Africa | 1885-1945 | -14,6,-9,11 | Sierra Leone <British Empire> | umbrella name
+British Africa | 1885-1945 | * | British colonies and protectorates in Africa <British Empire> | umbrella name
+British Empire | 1910-1945 | * | British colonies, mandates and military administration <British Empire> | umbrella name
+British Colonial Empire | 1700-1945 | * | British colonies and dominions <British Empire> | umbrella name
+British Cape Colony | 1828-1884 | -14,6,-9,11 | Sierra Leone <British Empire> | Sierra Leone was never part of the Cape Colony
+British Gold Coast | 1895-1945 | 2.5,3,16,15 | Nigeria <British Empire> | Nigeria and the Gold Coast were separate colonies
+French Africa | 1870-1945 | * | French colonies in Africa <French Empire> | umbrella name
+German Africa | 1885-1919 | -1,5,3,12 | Togoland <German Empire> | umbrella name
+German Africa | 1885-1919 | 7,-3,19,14 | Kamerun <German Empire> | umbrella name
+German Africa | 1885-1919 | 11,-30,26,-16 | German South West Africa <German Empire> | umbrella name
+German Africa | 1885-1919 | 28,-13,41,0 | German East Africa <German Empire> | umbrella name
+German Africa | 1885-1919 | * | German colonies <German Empire> | umbrella name
+Italian Africa | 1885-1945 | 8,19,26,34 | Libya <Kingdom of Italy> | umbrella name
+Italian Africa | 1936-1941 | 32,-3,52,19 | Italian East Africa (Ethiopia, Eritrea and Somaliland) <Kingdom of Italy> !occ | umbrella name; Italy invaded Ethiopia in 1935
+Italian Africa | 1885-1935 | 35,11,44,19 | Eritrea <Kingdom of Italy> | umbrella name
+Italian Africa | 1885-1945 | * | Italian colonies <Kingdom of Italy> | umbrella name
+Portuguese Colonies | 1800-1945 | * | Portuguese colonies <Portugal> | umbrella name
+
+# A name that does not belong to the place
+French Indochina | 1860-1945 | 163,-23,169,-19 | New Caledonia <French Empire> | New Caledonia is in the Pacific
+French Louisiana | 1803-1804 | -75,17,-68,21 | Haiti and Santo Domingo (war of independence) <France> | the island was never part of Louisiana
+Portuguese Empire | 1805-1808 | -73,17,-68,21 | Santo Domingo <France> | France held the eastern part of the island until 1809
+Dutch East Indies | 1895-1897 | 43,24,64,41 | Qajar Dynasty | this is Iran
+Netherlands Antilles | 1820-1945 | -59,1,-53,7 | Dutch Guiana (Suriname) <Netherlands> | Suriname was a separate colony
+Belgian Congo | 1885-1908 | * | Congo Free State <Leopold II of Belgium> | Belgium took it over from the king on 15 November 1908
+
+# Places held by another country but drawn as part of it
+United States of America | 1916-1935 | -75,17,-68,21 | Haiti and Dominican Republic <United States> !occ | U.S. occupations: Haiti 1915 to 1934, Dominican Republic 1916 to 1924
+United States of America | 1900-1945 | 116,4,127,21 | Philippines <United States> | not part of the United States
+United States of America | 1900-1945 | -68,17,-65,19 | Puerto Rico <United States> | not a state
+Empire of Japan | 1911-1931 | 123,33,132,44 | Korea <Empire of Japan> | annexed 1910
+Empire of Japan | 1932-1937 | 106,28,136,54 | Korea and occupied Manchuria <Empire of Japan> !occ | Japan seized Manchuria in 1931 and 1932
+Empire of Japan | 1938-1945 | 100,18,136,54 | Korea, Manchuria and occupied China <Empire of Japan> !occ | the invasion of China began in 1937
+Empire of Japan | 1895-1945 | 119,21,123,26 | Taiwan <Empire of Japan> | ceded by China in 1895
+Empire of Japan | 1942-1945 | 90,-12,128,30 | Lands occupied by Japan <Empire of Japan> !occ | the Second World War
+
+# Control was divided
+Kuomintang | 1917-1929 | * | China (rival governments) | the Kuomintang did not govern all of this land
+Republics of the Soviet Union | 1917-1925 | * | Soviet republics | clearer name
+Mexico | 1913-1919 | =keep | Mexico (civil war, control divided) | left blank in the source

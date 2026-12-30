@@ -1,0 +1,113 @@
+{
+  "event": "eugenic-forced-sterilization",
+  "format": 1,
+  "checked": "2026-12-29",
+  "key_claims_method": "Each main claim was rated from passages in this record's own sources, opened on the checked date. Excerpts are copied word for word. A rating says how strong the opened evidence is for that one claim, not for the whole record.",
+  "key_claims": [
+    {
+      "id": "k1",
+      "claim": "Between 1907 and 1937, thirty-two states passed laws allowing sterilization without consent.",
+      "label": "well-documented",
+      "why": "A legal historian's study, built from each state's published laws, counts them. One source.",
+      "evidence": [
+        {
+          "source": "s4",
+          "locator": "Paul A. Lombardo, Journal of Law, Medicine & Ethics, 2023",
+          "excerpt": "Between 1907 and 1937, thirty-two states passed eugenical sterilization laws that allowed physicians in state institutions to operate on patients without their consent.",
+          "shows": "The count and the years."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k2",
+      "claim": "The laws were aimed at people labeled unfit or defective, mostly patients in state institutions.",
+      "label": "well-documented",
+      "why": "The same study describes the laws' targets, and the Supreme Court's opinion shows the language used. The court is quoted for its words, not as proof that the label was true.",
+      "evidence": [
+        {
+          "source": "s4",
+          "locator": "Paul A. Lombardo, Journal of Law, Medicine & Ethics, 2023",
+          "excerpt": "as a solution to the purported detrimental increases in the population of “unfit” or “defective” citizens",
+          "shows": "The stated aim."
+        },
+        {
+          "source": "s3",
+          "locator": "Buck v. Bell, 274 U.S. 200, opinion of the Court",
+          "excerpt": "society can prevent those who are manifestly unfit from continuing their kind",
+          "shows": "The Court's own words."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k3",
+      "claim": "In Buck v. Bell, decided May 2, 1927, the Supreme Court upheld Virginia's sterilization law.",
+      "label": "well-documented",
+      "why": "The opinion itself gives the date, the challenge and the result.",
+      "evidence": [
+        {
+          "source": "s3",
+          "locator": "Buck v. Bell, 274 U.S. 200",
+          "excerpt": "Decided May 2, 1927.",
+          "shows": "The date."
+        },
+        {
+          "source": "s3",
+          "locator": "Buck v. Bell, 274 U.S. 200, opinion of the Court",
+          "excerpt": "the statute authorizing the judgment is void under the Fourteenth Amendment as denying to the plaintiff in error due process of law and the equal protection of the laws",
+          "shows": "The challenge the Court rejected."
+        },
+        {
+          "source": "s3",
+          "locator": "Buck v. Bell, 274 U.S. 200, opinion of the Court",
+          "excerpt": "Judgment affirmed.",
+          "shows": "The result."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k4",
+      "claim": "Justice Holmes wrote for the Court: 'Three generations of imbeciles are enough.'",
+      "label": "well-documented",
+      "why": "The sentence is in the opinion, which Holmes delivered.",
+      "evidence": [
+        {
+          "source": "s3",
+          "locator": "Buck v. Bell, 274 U.S. 200",
+          "excerpt": "Mr. Justice HOLMES delivered the opinion of the Court.",
+          "shows": "The author."
+        },
+        {
+          "source": "s3",
+          "locator": "Buck v. Bell, 274 U.S. 200, opinion of the Court",
+          "excerpt": "Three generations of imbeciles are enough.",
+          "shows": "The sentence."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k5",
+      "claim": "About 65,000 people were sterilized under these laws.",
+      "label": "well-documented",
+      "why": "The study's state-by-state table totals 65,370, taken from Lombardo's 2008 book. One historian's count.",
+      "evidence": [
+        {
+          "source": "s4",
+          "locator": "Paul A. Lombardo, Journal of Law, Medicine & Ethics, 2023, Table I, totals row",
+          "excerpt": "65370",
+          "shows": "The total of the Number Sterilized column, printed without a comma."
+        },
+        {
+          "source": "s4",
+          "locator": "Paul A. Lombardo, Journal of Law, Medicine & Ethics, 2023, note 37",
+          "excerpt": "Sterilization numbers taken from P. A. Lombardo, Three Generations, No Imbeciles: Eugenics, the Supreme Court and Buck v. Bell",
+          "shows": "Where the numbers come from."
+        }
+      ],
+      "checked": "2026-12-29"
+    }
+  ]
+}

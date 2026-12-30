@@ -1,0 +1,239 @@
+{
+ "id": "dharma-wheel",
+ "sort": "symbol",
+ "group": "faith",
+ "title": [
+  "The wheel of the Dharma",
+  "La rueda del Dharma"
+ ],
+ "line": [
+  "The wheel that a king rolls over the world, turned into the wheel of a teaching.",
+  "La rueda que un rey hace girar por el mundo, convertida en la rueda de una enseñanza."
+ ],
+ "also": [
+  {
+   "name": "धर्मचक्र",
+   "lang": "sa",
+   "means": [
+    "dharmacakra, “wheel of the law”",
+    "dharmacakra, «rueda de la ley»"
+   ]
+  },
+  {
+   "name": "法輪",
+   "lang": "ja",
+   "means": [
+    "hōrin",
+    "hōrin"
+   ]
+  }
+ ],
+ "where": [
+  "India, then wherever Buddhism went",
+  "La India, y después dondequiera que llegó el budismo"
+ ],
+ "when": [
+  "In Buddhist art from its beginnings; the wheel in this picture is of the 3rd century CE",
+  "En el arte budista desde sus comienzos; la rueda de esta imagen es del siglo III d. C."
+ ],
+ "year": -250,
+ "forms": [
+  {
+   "name": [
+    "Eight spokes",
+    "Ocho radios"
+   ],
+   "text": [
+    "A circle cut in half, in quarters and in eighths.",
+    "Un círculo partido en mitades, cuartos y octavos."
+   ],
+   "items": [{"t":"circle","x":500,"y":500,"c":"#2a1c12","w":56,"h":[370,370]},{"t":"circle","x":500,"y":500,"c":"#2a1c12","w":30,"h":[80,80]},{"t":"line","x":500.0,"y":275.0,"c":"#2a1c12","w":34,"h":[0.0,-145.0],"r":[8,0]}],
+   "lines": [{"t":"circle","x":500,"y":500,"c":"#7c1d20","w":5,"h":[370,370]},{"t":"line","x":500.0,"y":280.0,"c":"#7c1d20","w":5,"h":[0.0,-220.0],"r":[8,0]}]
+  },
+  {
+   "name": [
+    "Twenty-four spokes",
+    "Veinticuatro radios"
+   ],
+   "text": [
+    "As on the flag of India, one every 15 degrees.",
+    "Como en la bandera de la India, uno cada 15 grados."
+   ],
+   "items": [{"t":"circle","x":500,"y":500,"c":"#2a1c12","w":34,"h":[390,390]},{"t":"circle","x":500,"y":500,"c":"#2a1c12","w":10,"h":[52,52],"b":"#2a1c12"},{"t":"line","x":500.0,"y":290.0,"c":"#2a1c12","w":12,"h":[0.0,-180.0],"r":[24,0]}],
+   "lines": [{"t":"circle","x":500,"y":500,"c":"#7c1d20","w":5,"h":[390,390]},{"t":"line","x":500.0,"y":280.0,"c":"#7c1d20","w":5,"h":[0.0,-220.0],"r":[24,0]}]
+  },
+  {
+   "name": [
+    "Sixteen spokes",
+    "Dieciséis radios"
+   ],
+   "text": [
+    "As on the flag of the Roma, one every 22 and a half degrees.",
+    "Como en la bandera romaní, uno cada 22 grados y medio."
+   ],
+   "items": [{"t":"circle","x":500,"y":500,"c":"#2a1c12","w":44,"h":[360,360]},{"t":"circle","x":500,"y":500,"c":"#2a1c12","w":10,"h":[60,60],"b":"#2a1c12"},{"t":"line","x":500.0,"y":290.0,"c":"#2a1c12","w":24,"h":[0.0,-150.0],"r":[16,0]}],
+   "lines": [{"t":"circle","x":500,"y":500,"c":"#7c1d20","w":5,"h":[360,360]},{"t":"line","x":500.0,"y":280.0,"c":"#7c1d20","w":5,"h":[0.0,-220.0],"r":[16,0]}]
+  }
+ ],
+ "claims": {
+  "first": [
+   {
+    "proof": "found",
+    "text": [
+     "On early Buddhist monuments such as Bharhut and Sanchi a wheel often stands for the Buddha himself [1].",
+     "En monumentos budistas antiguos como Bharhut y Sanchi una rueda representa a menudo al propio Buda [1]."
+    ]
+   },
+   {
+    "proof": "disputed",
+    "text": [
+     "Signs like spoked wheels are common on seals of the much older Indus cities. Whether they are wheels is disputed, for almost no spoked wheels are known from there [1].",
+     "En los sellos de las ciudades del Indo, mucho más antiguas, son frecuentes signos que parecen ruedas con radios. Se discute si lo son, porque allí casi no se conocen ruedas con radios [1]."
+    ]
+   }
+  ],
+  "kinds": [
+   {
+    "proof": "found",
+    "text": [
+     "There are wheels with 8, 12, 24 and more spokes [1].",
+     "Hay ruedas de 8, 12, 24 y más radios [1]."
+    ]
+   },
+   {
+    "proof": "found",
+    "text": [
+     "The one on the flag of India has 24, after the pillars of Emperor Ashoka [1].",
+     "La de la bandera de la India tiene 24, por los pilares del emperador Ashoka [1]."
+    ]
+   },
+   {
+    "proof": "found",
+    "text": [
+     "The Romani flag has a red wheel with 16 spokes. It was modeled on India’s, and also calls to mind the wheel of a wagon. A congress made it permanent in 1978 [3].",
+     "La bandera romaní tiene una rueda roja de 16 radios. Se inspiró en la de la India y recuerda también la rueda de un carro. Un congreso la fijó en 1978 [3]."
+    ]
+   }
+  ],
+  "aim": [
+   {
+    "proof": "belief",
+    "text": [
+     "In India the ideal king was a “turner of the wheel”. Buddhists took the picture over: when the Buddha first taught, he set the wheel of the teaching in motion [1].",
+     "En la India el rey ideal era «el que hace girar la rueda». Los budistas adoptaron la imagen: cuando el Buda enseñó por primera vez, puso en marcha la rueda de la enseñanza [1]."
+    ]
+   },
+   {
+    "proof": "belief",
+    "text": [
+     "In Tibetan tradition eight spokes stand for the eight parts of the path, and hub, rim and spokes for three kinds of training [1].",
+     "En la tradición tibetana los ocho radios representan las ocho partes del camino, y el cubo, la llanta y los radios, tres clases de entrenamiento [1]."
+    ]
+   }
+  ],
+  "people": [
+   {
+    "proof": "found",
+    "text": [
+     "Jains use a wheel in their sign for nonviolence, and the Hindu god Vishnu carries one as a weapon [1].",
+     "Los jainistas usan una rueda en su signo de la no violencia, y el dios hindú Vishnu lleva una como arma [1]."
+    ]
+   }
+  ],
+  "seen": [
+   {
+    "proof": "found",
+    "text": [
+     "A limestone panel from southern India, of the early 3rd century, shows the wheel on a pillar, held up by two lions [2].",
+     "Un panel de caliza del sur de la India, de principios del siglo III, muestra la rueda sobre un pilar, sostenida por dos leones [2]."
+    ]
+   }
+  ],
+  "care": [
+   {
+    "proof": "found",
+    "text": [
+     "For Buddhists it is the teaching. In many countries people do not put it on the floor or on shoes.",
+     "Para los budistas es la enseñanza. En muchos países no se pone en el suelo ni en el calzado."
+    ]
+   }
+  ],
+  "limits": [
+   {
+    "proof": "disputed",
+    "text": [
+     "Why the Romani wheel has 16 spokes is told in more than one way. One painter spoke of sixteen centuries of wandering [3].",
+     "Se cuenta de varias maneras por qué la rueda romaní tiene 16 radios. Un pintor habló de dieciséis siglos de camino [3]."
+    ]
+   }
+  ]
+ },
+ "sources": [
+  {
+   "title": "Dharmachakra",
+   "who": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Dharmachakra",
+   "kind": "reference",
+   "read": "2026-12-29",
+   "for": [
+    "its history and its many wheels, for the works it cites",
+    "su historia y sus muchas ruedas, por las obras que cita"
+   ]
+  },
+  {
+   "title": "Dharma-wheel pilaster",
+   "who": "The Metropolitan Museum of Art",
+   "url": "https://www.metmuseum.org/art/collection/search/75200",
+   "kind": "object",
+   "read": "2026-12-29",
+   "for": [
+    "the stone in the picture and its owners",
+    "la piedra de la imagen y sus dueños"
+   ]
+  },
+  {
+   "title": "Flag of the Romani people",
+   "who": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Flag_of_the_Romani_people",
+   "kind": "reference",
+   "read": "2026-12-29",
+   "for": [
+    "the wheel of the Roma, for the works it cites",
+    "la rueda de los romaníes, por las obras que cita"
+   ]
+  }
+ ],
+ "refs": [
+  "about:symbol-wheel",
+  "faith:buddhism",
+  "entry:mindfulness-of-breathing"
+ ],
+ "practices": [],
+ "links": [],
+ "history": [
+  {
+   "date": "2026-12-29",
+   "what": [
+    "Written",
+    "Escrito"
+   ]
+  }
+ ],
+ "picture": {
+  "src": "assets/sanctuary/encyclopedia/dharma-wheel.webp",
+  "small": "assets/sanctuary/encyclopedia/dharma-wheel-sign.webp",
+  "w": 690,
+  "h": 920,
+  "alt": [
+   "A broken stone panel: a great wheel with many spokes, resting on two lions and steps",
+   "Panel de piedra roto: una gran rueda de muchos radios sobre dos leones y unos escalones"
+  ],
+  "text": [
+   "Limestone, southern India, possibly Ghantasala, early 3rd century CE, 39.4 cm high. It was with a London dealer in 1963. How it left India is not told.",
+   "Caliza, sur de la India, posiblemente Ghantasala, principios del siglo III d. C., 39,4 cm de alto. En 1963 la tenía un marchante de Londres. No se cuenta cómo salió de la India."
+  ],
+  "link": "https://www.metmuseum.org/art/collection/search/75200",
+  "credit": "The Metropolitan Museum of Art, New York",
+  "license": "CC0"
+ }
+}

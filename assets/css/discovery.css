@@ -1,0 +1,24 @@
+/* Age of Discovery: the room of Sky Through Time (through.css), with an instrument on the stage. The drawings are SVG; their classes are only used inside #tt-view */
+.discovery .tt-stage{background:radial-gradient(ellipse at 50% 38%,#17181d 0,#0b0c11 58%,#07080c 100%)}
+.discovery .tt-rail li{flex-basis:138px}.discovery #tt-view{touch-action:pan-y;cursor:ew-resize}
+.discovery #ad-choices{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;max-width:min(420px,46vw)}#ad-choices [aria-pressed=true]{background:#a5824c;color:#0b0c10}#ad-choices [aria-pressed=true]:hover{background:var(--bronze-lit)}
+.ad-more{list-style:none;margin:0 0 8px;padding:0}.ad-more a{display:inline-flex;align-items:center;min-height:44px;color:var(--bronze-lit)}
+.tt-case .ad-do{margin:0 0 16px;padding:12px 16px 13px;background:#a5824c1f;color:var(--ivory)}
+#tt-view svg{stroke:none;fill:none;stroke-width:1;position:absolute;inset:0;width:100%;height:100%;display:block;overflow:hidden}
+#tt-view svg *{vector-effect:non-scaling-stroke}
+#tt-view .l{fill:none;stroke:#b89766;stroke-width:1.4}#tt-view .q{fill:none;stroke:#a5824c;stroke-width:1}#tt-view .thin{fill:none;stroke:#a5824c88;stroke-width:1}#tt-view .grid{fill:none;stroke:#b8976655;stroke-width:1}#tt-view .edge{fill:none;stroke:#d9c39a;stroke-width:1.8}
+#tt-view text{fill:#d9d3c4;font:500 15px/1 Inter,system-ui,sans-serif}#tt-view text.s{font-size:13.5px;fill:#b9b7b0}#tt-view text.big{font:500 25px/1 "Source Serif 4","Source Serif Stand-in","Source Serif Stand-in Times",Georgia,serif;fill:#f0d9a8;font-variant-numeric:lining-nums}#tt-view text.sign{font-size:18px;fill:#1a130a}
+#tt-view text.hour{font-size:14px}
+#tt-view .small text{font-size:13px}#tt-view .small text.s{font-size:12px}#tt-view .small text.big{font-size:20px}#tt-view .small text.sign{font-size:12px}#tt-place:empty{display:none}
+#tt-view .glow{fill:url(#glow)}#tt-view .sun{fill:#ffe9b0}#tt-view .star{fill:#eef3ff;stroke:#eef3ff55;stroke-width:6}#tt-view .point{fill:#d98b57}#tt-view .red{fill:#e58a5c}#tt-view .silver{fill:url(#metal)}#tt-view .brass,#tt-view .brassy{fill:url(#brass);stroke:#3a2a14;stroke-width:1}#tt-view .spot{fill:#ffe9b0}
+#tt-view .ray{fill:none;stroke:#ffd98a;stroke-width:1.8;opacity:.85}#tt-view .sight{fill:none;stroke:#dfe6f5;stroke-width:1.3;stroke-dasharray:5 5;opacity:.85}#tt-view .mark{fill:none;stroke:#e69a62;stroke-width:2.6}#tt-view .shade{fill:none;stroke:#e69a62;stroke-width:5}#tt-view .rod{stroke:#d8b678;stroke-width:5;stroke-linecap:round}
+#tt-view .pole{stroke:#d8b678;stroke-width:1.6}
+#tt-view .stone{fill:#6d675c;stroke:#8d8676;stroke-width:1}#tt-view .soil{fill:#2a241b}#tt-view .wall{fill:#ffffff08;stroke:#6d675c;stroke-width:5}#tt-view .globe{fill:#23415a;stroke:#6e93ae;stroke-width:1.4}#tt-view .air{fill:#ffffff06}
+#tt-view .hoop{fill:none;stroke:#c8a566;stroke-width:8}#tt-view .thinner{stroke-width:5;stroke:#9a7a45}#tt-view .wire{fill:none;stroke:#7d6233;stroke-width:2.6}#tt-view .far{opacity:.3}
+#tt-view .plate{fill:url(#brass);stroke:#4b3718;stroke-width:1.5}#tt-view .inner{fill:#15120d;stroke:#4b3718}#tt-view .hand{stroke:#ffd98a;stroke-width:4}#tt-view .hand2{stroke:#c9ccd2;stroke-width:4}#tt-view .ghost{fill:none;stroke:#dfe6f5;stroke-width:2}
+#tt-view .gear{fill:#8d6b38;stroke:#2c1f0d;stroke-width:.8}#tt-view .gear.back{fill:#4e3b1f}#tt-view .gear.light{fill:#c09a5b}#tt-view .spoke{stroke:#2c1f0d66;stroke-width:2.4}
+#tt-view .rete{fill:none;stroke:#cfae70;stroke-width:6}#tt-view .rete.in{stroke-width:1.8}#tt-view .thorn{fill:#cfae70;stroke:none}#tt-view .thorn.on{fill:#ffe9b0}#tt-view .rule{stroke:#e8d3a2;stroke-width:5;opacity:.92}
+#tt-view .path{fill:none;stroke:#b89766;stroke-width:1.8}#tt-view .field{fill:#04060b}#tt-view .tube{fill:none;stroke:#7d6233;stroke-width:7}#tt-view .moon{fill:#8f8f8a;opacity:.28}#tt-view .error{fill:#dfe6f522;stroke:#dfe6f5;stroke-width:1.2}#tt-view .night{fill:#1b1d25}#tt-view .lit{fill:#fff3d6}
+#tt-view .limb{fill:none;stroke:#c8a566;stroke-width:20;opacity:.5}#tt-view .frame{fill:none;stroke:#8d6b38;stroke-width:7;stroke-linejoin:round}#tt-view .arm{stroke:#e3c78c;stroke-width:6}#tt-view .mirror{stroke:#e9f3ff;stroke-width:4}#tt-view .dusk{fill:url(#dusk)}#tt-view .sea{fill:url(#sea)}#tt-view .filter{fill:#ffb765}#tt-view .dimmed{opacity:.35}
+#tt-view .glass{fill:#d9d6cb0d;stroke:#b8976688}#tt-view .dot{fill:#e4dfd0}#tt-view .curve{fill:none;stroke-width:2.6}#tt-view .ca{stroke:#c79cf0}#tt-view .h{stroke:#ef7f6a}#tt-view .he{stroke:#e8cf6a}
+@media(max-width:860px){.discovery .tt-stage,body.discovery:not(.tt-live) .tt-stage{height:62svh;min-height:470px}.discovery #ad-choices{left:14px;right:14px;max-width:none;justify-content:flex-start;gap:4px}#ad-choices button{padding:0 11px;font-size:14px}}

@@ -1,0 +1,167 @@
+{
+ "_note": "The documents of the Historical Document Reader, in order. Keep the ids here; scripts/build_documents.py fills in the rest from data/documents/.",
+ "documents": [
+  {
+   "id": "annie-davis-letter",
+   "record": "slavery-united-states",
+   "title": {
+    "en": "Annie Davis asks if she is free",
+    "es": "Annie Davis pregunta si es libre"
+   },
+   "who": {
+    "en": "Annie Davis, to President Abraham Lincoln",
+    "es": "Annie Davis, al presidente Abraham Lincoln"
+   },
+   "date": {
+    "en": "August 25, 1864",
+    "es": "25 de agosto de 1864"
+   },
+   "kind": {
+    "en": "Handwritten letter",
+    "es": "Carta manuscrita"
+   },
+   "why": {
+    "en": "An enslaved woman in Maryland wrote to the president for a plain answer. Her letter was filed.",
+    "es": "Una mujer esclavizada de Maryland escribió al presidente para pedirle una respuesta clara. Su carta se archivó."
+   },
+   "lang": "en",
+   "small": "assets/documents/annie-davis-letter-1-small.webp",
+   "pages": 2
+  },
+  {
+   "id": "executive-order-9066",
+   "record": "japanese-american-incarceration",
+   "title": {
+    "en": "The order that never says who",
+    "es": "La orden que nunca dice a quién"
+   },
+   "who": {
+    "en": "President Franklin D. Roosevelt, Executive Order 9066",
+    "es": "Presidente Franklin D. Roosevelt, Orden Ejecutiva 9066"
+   },
+   "date": {
+    "en": "February 19, 1942",
+    "es": "19 de febrero de 1942"
+   },
+   "kind": {
+    "en": "Typed government order",
+    "es": "Orden de gobierno mecanografiada"
+   },
+   "why": {
+    "en": "About 120,000 people of Japanese ancestry were forced from their homes under these three pages. The pages never mention them.",
+    "es": "Unas 120 000 personas de ascendencia japonesa fueron expulsadas de sus hogares con estas tres páginas. Las páginas nunca las mencionan."
+   },
+   "lang": "en",
+   "small": "assets/documents/executive-order-9066-1-small.webp",
+   "pages": 3
+  },
+  {
+   "id": "himmler-posen-speech",
+   "record": "holocaust",
+   "title": {
+    "en": "Himmler says it aloud",
+    "es": "Himmler lo dice en voz alta"
+   },
+   "who": {
+    "en": "Heinrich Himmler, head of the SS, to SS generals in Posen (Poznań)",
+    "es": "Heinrich Himmler, jefe de las SS, a generales de las SS en Posen (Poznań)"
+   },
+   "date": {
+    "en": "October 4, 1943",
+    "es": "4 de octubre de 1943"
+   },
+   "kind": {
+    "en": "Typed speech, in German",
+    "es": "Discurso mecanografiado, en alemán"
+   },
+   "why": {
+    "en": "In a closed room, the head of the SS explained that “evacuation” meant extermination. These are pages from his own typed copy.",
+    "es": "A puerta cerrada, el jefe de las SS explicó que «evacuación» significaba exterminio. Estas son páginas de su propia copia mecanografiada."
+   },
+   "lang": "de",
+   "small": "assets/documents/himmler-posen-speech-1-small.webp",
+   "pages": 4
+  },
+  {
+   "id": "ara-lee-settle-letter",
+   "record": "racial-terror-lynching",
+   "title": {
+    "en": "“We are looking to you, to you, to you”",
+    "es": "«Esperamos en usted, en usted, en usted»"
+   },
+   "who": {
+    "en": "Ara Lee Settle, age 15, to President Warren G. Harding",
+    "es": "Ara Lee Settle, de 15 años, al presidente Warren G. Harding"
+   },
+   "date": {
+    "en": "June 18, 1922",
+    "es": "18 de junio de 1922"
+   },
+   "kind": {
+    "en": "Typed letter",
+    "es": "Carta mecanografiada"
+   },
+   "why": {
+    "en": "A student at a school for Black children in Washington asked the president to help make lynching a federal crime.",
+    "es": "Una alumna de una escuela para niños negros de Washington pidió al presidente que ayudara a convertir el linchamiento en delito federal."
+   },
+   "lang": "en",
+   "small": "assets/documents/ara-lee-settle-letter-1-small.webp",
+   "pages": 2
+  },
+  {
+   "id": "order-to-use-the-atomic-bomb",
+   "record": "hiroshima-nagasaki",
+   "title": {
+    "en": "The order to use the atomic bomb",
+    "es": "La orden de usar la bomba atómica"
+   },
+   "who": {
+    "en": "General Thomas T. Handy, to General Carl Spaatz",
+    "es": "General Thomas T. Handy, al general Carl Spaatz"
+   },
+   "date": {
+    "en": "July 25, 1945",
+    "es": "25 de julio de 1945"
+   },
+   "kind": {
+    "en": "Typed military order",
+    "es": "Orden militar mecanografiada"
+   },
+   "why": {
+    "en": "One page names four cities and leaves the choice between them to the weather.",
+    "es": "Una página nombra cuatro ciudades y deja la elección entre ellas en manos del tiempo."
+   },
+   "lang": "en",
+   "small": "assets/documents/order-to-use-the-atomic-bomb-1-small.webp",
+   "pages": 1
+  },
+  {
+   "id": "nuremberg-blood-law",
+   "record": "holocaust",
+   "title": {
+    "en": "The Nuremberg “blood law”",
+    "es": "La «ley de la sangre» de Núremberg"
+   },
+   "who": {
+    "en": "Adolf Hitler, Wilhelm Frick, Franz Gürtner and Rudolf Hess",
+    "es": "Adolf Hitler, Wilhelm Frick, Franz Gürtner y Rudolf Hess"
+   },
+   "date": {
+    "en": "September 15, 1935",
+    "es": "15 de septiembre de 1935"
+   },
+   "kind": {
+    "en": "Typed law, signed",
+    "es": "Ley mecanografiada y firmada"
+   },
+   "why": {
+    "en": "Two pages made it a crime for Jews to marry, love or employ whom they chose. This is the signed paper.",
+    "es": "Dos páginas convirtieron en delito que los judíos se casaran, amaran o emplearan a quien quisieran. Este es el papel firmado."
+   },
+   "lang": "de",
+   "small": "assets/documents/nuremberg-blood-law-1-small.webp",
+   "pages": 2
+  }
+ ]
+}

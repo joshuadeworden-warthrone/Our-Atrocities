@@ -1,0 +1,215 @@
+{
+ "id": "crescent",
+ "sort": "symbol",
+ "group": "faith",
+ "title": [
+  "The crescent and star",
+  "La media luna y la estrella"
+ ],
+ "line": [
+  "Signs of the sky for four thousand years, of an empire for two hundred, and of a religion for less than that.",
+  "Signos del cielo durante cuatro mil años, de un imperio durante doscientos y de una religión durante menos."
+ ],
+ "also": [
+  {
+   "name": "هلال",
+   "lang": "ar",
+   "means": [
+    "hilāl, the new moon",
+    "hilāl, la luna nueva"
+   ]
+  }
+ ],
+ "where": [
+  "Mesopotamia, Persia, Byzantium, the Ottoman Empire",
+  "Mesopotamia, Persia, Bizancio, el Imperio otomano"
+ ],
+ "when": [
+  "Moon and star together since Sumer; on Ottoman flags from the 18th century",
+  "Luna y estrella juntas desde Sumer; en banderas otomanas desde el siglo XVIII"
+ ],
+ "year": -2300,
+ "forms": [
+  {
+   "name": [
+    "The crescent",
+    "La media luna"
+   ],
+   "text": [
+    "One circle with another cut out of it.",
+    "Un círculo al que se le ha quitado otro."
+   ],
+   "items": [{"t":"area","x":468.9,"y":500.0,"c":"#2a1c12","d":[[328.9,202.3,310.7,226.8,290.5,249.7,268.4,270.8,244.6,289.9,219.2,306.9,192.6,321.8,164.7,334.3,135.9,344.4,106.4,352.0,76.3,357.2,45.8,359.7,15.3,359.7,-15.1,357.0,-45.2,351.8,-74.7,344.1,-103.5,333.9,-131.3,321.3,-157.9,306.4,-183.2,289.3,-206.9,270.1,-229.0,248.9,-249.1,226.0,-267.3,201.4,-283.3,175.4,-297.0,148.2,-308.4,119.8,-317.3,90.6,-323.7,60.8,-327.6,30.5,-328.9,0.0,-327.6,-30.5,-323.7,-60.8,-317.3,-90.6,-308.4,-119.8,-297.0,-148.2,-283.3,-175.4,-267.3,-201.4,-249.1,-226.0,-229.0,-248.9,-206.9,-270.1,-183.2,-289.3,-157.9,-306.4,-131.3,-321.3,-103.5,-333.9,-74.7,-344.1,-45.2,-351.8,-15.1,-357.0,15.3,-359.7,45.8,-359.7,76.3,-357.2,106.4,-352.0,135.9,-344.4,164.7,-334.3,192.6,-321.8,219.2,-306.9,244.6,-289.9,268.4,-270.8,290.5,-249.7,310.7,-226.8,328.9,-202.3,328.9,-202.3,308.8,-221.1,287.0,-237.8,263.8,-252.5,239.3,-264.8,213.7,-274.8,187.2,-282.4,160.2,-287.4,132.8,-289.8,105.4,-289.6,78.0,-286.8,51.1,-281.4,24.8,-273.5,-0.7,-263.2,-25.0,-250.5,-48.1,-235.5,-69.6,-218.5,-89.4,-199.4,-107.4,-178.6,-123.2,-156.2,-136.9,-132.3,-148.3,-107.3,-157.2,-81.4,-163.7,-54.6,-167.6,-27.4,-168.9,0.0,-167.6,27.4,-163.7,54.6,-157.2,81.4,-148.3,107.3,-136.9,132.3,-123.2,156.2,-107.4,178.6,-89.4,199.4,-69.6,218.5,-48.1,235.5,-25.0,250.5,-0.7,263.2,24.8,273.5,51.1,281.4,78.0,286.8,105.4,289.6,132.8,289.8,160.2,287.4,187.2,282.4,213.7,274.8,239.3,264.8,263.8,252.5,287.0,237.8,308.8,221.1,328.9,202.3]]}],
+   "lines": [{"t":"circle","x":500,"y":500,"c":"#7c1d20","w":5,"h":[360,360]},{"t":"circle","x":590,"y":500,"c":"#7c1d20","w":5,"h":[290,290]}]
+  },
+  {
+   "name": [
+    "With a five-pointed star",
+    "Con estrella de cinco puntas"
+   ],
+   "text": [
+    "As on many flags. The star stands where the real moon would be dark.",
+    "Como en muchas banderas. La estrella está donde la luna real sería oscura."
+   ],
+   "items": [{"t":"area","x":396.8,"y":500.0,"c":"#2a1c12","d":[[296.8,166.0,281.4,189.0,264.1,210.6,245.0,230.6,224.3,249.0,202.0,265.4,178.4,279.9,153.6,292.2,127.9,302.4,101.3,310.3,74.2,315.9,46.7,319.1,19.0,320.0,-8.6,318.4,-36.0,314.5,-63.0,308.2,-89.3,299.6,-114.8,288.7,-139.2,275.7,-162.4,260.7,-184.3,243.6,-204.5,224.8,-223.1,204.3,-239.9,182.2,-254.6,158.8,-267.3,134.2,-277.8,108.6,-286.1,82.2,-292.0,55.1,-295.6,27.7,-296.8,0.0,-295.6,-27.7,-292.0,-55.1,-286.1,-82.2,-277.8,-108.6,-267.3,-134.2,-254.6,-158.8,-239.9,-182.2,-223.1,-204.3,-204.5,-224.8,-184.3,-243.6,-162.4,-260.7,-139.2,-275.7,-114.8,-288.7,-89.3,-299.6,-63.0,-308.2,-36.0,-314.5,-8.6,-318.4,19.0,-320.0,46.7,-319.1,74.2,-315.9,101.3,-310.3,127.9,-302.4,153.6,-292.2,178.4,-279.9,202.0,-265.4,224.3,-249.0,245.0,-230.6,264.1,-210.6,281.4,-189.0,296.8,-166.0,296.8,-166.0,279.8,-184.0,261.0,-200.3,240.8,-214.7,219.3,-227.0,196.7,-237.2,173.2,-245.2,149.1,-250.8,124.5,-254.1,99.7,-255.0,74.9,-253.4,50.4,-249.5,26.5,-243.2,3.2,-234.6,-19.1,-223.7,-40.3,-210.8,-60.1,-195.9,-78.3,-179.1,-94.9,-160.6,-109.5,-140.6,-122.2,-119.2,-132.7,-96.8,-141.0,-73.4,-147.0,-49.3,-150.6,-24.8,-151.8,0.0,-150.6,24.8,-147.0,49.3,-141.0,73.4,-132.7,96.8,-122.2,119.2,-109.5,140.6,-94.9,160.6,-78.3,179.1,-60.1,195.9,-40.3,210.8,-19.1,223.7,3.2,234.6,26.5,243.2,50.4,249.5,74.9,253.4,99.7,255.0,124.5,254.1,149.1,250.8,173.2,245.2,196.7,237.2,219.3,227.0,240.8,214.7,261.0,200.3,279.8,184.0,296.8,166.0]]},{"t":"star","x":700,"y":500,"c":"#2a1c12","w":0,"h":[125,125],"b":"#2a1c12","n":5,"q":0.38,"a":18}],
+   "lines": [{"t":"circle","x":420,"y":500,"c":"#7c1d20","w":5,"h":[320,320]},{"t":"circle","x":500,"y":500,"c":"#7c1d20","w":5,"h":[255,255]}]
+  },
+  {
+   "name": [
+    "Lying, with a star above",
+    "Tumbada, con la estrella encima"
+   ],
+   "text": [
+    "After the old seals and coins.",
+    "A la manera de los sellos y monedas antiguos."
+   ],
+   "items": [{"t":"area","x":500.0,"y":595.6,"c":"#2a1c12","d":[[299.4,-234.4,308.0,-214.1,315.2,-193.2,321.0,-172.0,325.4,-150.4,328.4,-128.5,329.8,-106.5,329.8,-84.5,328.3,-62.5,325.4,-40.6,321.0,-19.0,315.2,2.3,307.9,23.1,299.3,43.4,289.3,63.0,278.1,82.0,265.6,100.2,252.0,117.5,237.2,133.8,221.3,149.2,204.5,163.4,186.7,176.5,168.1,188.3,148.8,198.9,128.8,208.2,108.2,216.1,87.2,222.7,65.7,227.8,44.0,231.4,22.0,233.6,0.0,234.4,-22.0,233.6,-44.0,231.4,-65.7,227.8,-87.2,222.7,-108.2,216.1,-128.8,208.2,-148.8,198.9,-168.1,188.3,-186.7,176.5,-204.5,163.4,-221.3,149.2,-237.2,133.8,-252.0,117.5,-265.6,100.2,-278.1,82.0,-289.3,63.0,-299.3,43.4,-307.9,23.1,-315.2,2.3,-321.0,-19.0,-325.4,-40.6,-328.3,-62.5,-329.8,-84.5,-329.8,-106.5,-328.4,-128.5,-325.4,-150.4,-321.0,-172.0,-315.2,-193.2,-308.0,-214.1,-299.4,-234.4,-299.4,-234.4,-300.0,-214.8,-299.3,-195.2,-297.3,-175.7,-294.1,-156.4,-289.6,-137.3,-283.9,-118.6,-276.9,-100.2,-268.8,-82.4,-259.5,-65.1,-249.1,-48.5,-237.7,-32.6,-225.3,-17.5,-211.8,-3.2,-197.5,10.2,-182.4,22.6,-166.4,34.0,-149.8,44.3,-132.5,53.5,-114.6,61.6,-96.3,68.5,-77.5,74.2,-58.4,78.6,-39.1,81.8,-19.6,83.7,0.0,84.4,19.6,83.7,39.1,81.8,58.4,78.6,77.5,74.2,96.3,68.5,114.6,61.6,132.5,53.5,149.8,44.3,166.4,34.0,182.4,22.6,197.5,10.2,211.8,-3.2,225.3,-17.5,237.7,-32.6,249.1,-48.5,259.5,-65.1,268.8,-82.4,276.9,-100.2,283.9,-118.6,289.6,-137.3,294.1,-156.4,297.3,-175.7,299.3,-195.2,300.0,-214.8,299.4,-234.4]]},{"t":"star","x":500,"y":330,"c":"#2a1c12","w":0,"h":[125,125],"b":"#2a1c12","n":8,"q":0.45}],
+   "lines": [{"t":"circle","x":500,"y":500,"c":"#7c1d20","w":5,"h":[330,330]},{"t":"circle","x":500,"y":380,"c":"#7c1d20","w":5,"h":[300,300]}]
+  }
+ ],
+ "claims": {
+  "first": [
+   {
+    "proof": "found",
+    "text": [
+     "Moon and star stand side by side on many Sumerian works. The moon was the god Nanna, or Sin, and the star was the goddess Inanna, or Ishtar, whom we call Venus [1].",
+     "La luna y la estrella están juntas en muchas obras sumerias. La luna era el dios Nanna, o Sin, y la estrella la diosa Inanna, o Ishtar, a la que llamamos Venus [1]."
+    ]
+   }
+  ],
+  "grew": [
+   {
+    "proof": "found",
+    "text": [
+     "Persian kings of the Sasanian house had them on the edge of their silver coins [1].",
+     "Los reyes persas de la casa sasánida los llevaban en el borde de sus monedas de plata [1]."
+    ]
+   },
+   {
+    "proof": "found",
+    "text": [
+     "In the late 18th century the Ottoman state took them up, and in 1793 its warships were ordered to fly them. The red flag of 1844 is, almost unchanged, the flag of Turkey [1].",
+     "A finales del siglo XVIII los adoptó el Estado otomano, y en 1793 se ordenó a sus barcos de guerra izarlos. La bandera roja de 1844 es, casi sin cambios, la de Turquía [1]."
+    ]
+   },
+   {
+    "proof": "scholar",
+    "text": [
+     "Only by the middle of the 20th century was it widely read as the sign of Islam as a religion [1].",
+     "Solo hacia mediados del siglo XX se leyó de forma general como signo del islam como religión [1]."
+    ]
+   }
+  ],
+  "kinds": [
+   {
+    "proof": "found",
+    "text": [
+     "On old seals and coins the moon lies on its back, like a boat, with the star above it. On flags it stands upright [1][2].",
+     "En sellos y monedas antiguos la luna está tumbada, como una barca, con la estrella encima. En las banderas está de pie [1][2]."
+    ]
+   }
+  ],
+  "aim": [
+   {
+    "proof": "belief",
+    "text": [
+     "For many Muslims today it is a sign of their community. Others reject it, because their faith has no such symbol [1].",
+     "Para muchos musulmanes de hoy es signo de su comunidad. Otros lo rechazan, porque su fe no tiene un símbolo así [1]."
+    ]
+   }
+  ],
+  "seen": [
+   {
+    "proof": "found",
+    "text": [
+     "A glass seal from Iran, of the 6th to 4th century BCE, shows a king who masters two winged monsters. A star and a crescent stand beside them [2].",
+     "Un sello de vidrio de Irán, del siglo VI al IV a. C., muestra a un rey que domina a dos monstruos alados. Junto a ellos hay una estrella y una media luna [2]."
+    ]
+   }
+  ],
+  "care": [
+   {
+    "proof": "found",
+    "text": [
+     "Muslims do not worship the moon. The Islamic months begin with the new moon, and that is what it tells them.",
+     "Los musulmanes no adoran la luna. Los meses islámicos empiezan con la luna nueva, y eso es lo que les indica."
+    ]
+   }
+  ],
+  "limits": [
+   {
+    "proof": "disputed",
+    "text": [
+     "Did the Ottomans take the sign from Byzantium, from older Turks, or from both? Franz Babinger thought that traditions had been joined. It is not settled [1].",
+     "¿Tomaron los otomanos el signo de Bizancio, de turcos anteriores o de ambos? Franz Babinger pensaba que se unieron varias tradiciones. No está resuelto [1]."
+    ]
+   }
+  ]
+ },
+ "sources": [
+  {
+   "title": "Star and crescent",
+   "who": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Star_and_crescent",
+   "kind": "reference",
+   "read": "2026-12-29",
+   "for": [
+    "its whole history, for the works it cites",
+    "toda su historia, por las obras que cita"
+   ]
+  },
+  {
+   "title": "Conoid stamp seal",
+   "who": "The Metropolitan Museum of Art",
+   "url": "https://www.metmuseum.org/art/collection/search/325685",
+   "kind": "object",
+   "read": "2026-12-29",
+   "for": [
+    "the seal in the picture",
+    "el sello de la imagen"
+   ]
+  }
+ ],
+ "refs": [
+  "about:symbol-crescent",
+  "faith:islam",
+  "entry:prayer-rug",
+  "entry:hajj"
+ ],
+ "practices": [],
+ "links": [
+  [
+   "belief/islam.html",
+   [
+    "Islam",
+    "Islam"
+   ]
+  ]
+ ],
+ "history": [
+  {
+   "date": "2026-12-29",
+   "what": [
+    "Written",
+    "Escrito"
+   ]
+  }
+ ],
+ "picture": {
+  "src": "assets/sanctuary/encyclopedia/crescent.webp",
+  "small": "assets/sanctuary/encyclopedia/crescent-sign.webp",
+  "w": 574,
+  "h": 350,
+  "alt": [
+   "A cone of dark glass, and beside it its print: a king between two monsters",
+   "Cono de vidrio oscuro y, al lado, su impresión: un rey entre dos monstruos"
+  ],
+  "text": [
+   "A green glass seal from Iran, 6th to 4th century BCE, 2.7 cm, with its print beside it. In the print a star and a crescent stand near the king. We found no record of where it was dug up.",
+   "Sello de vidrio verde de Irán, siglos VI a IV a. C., 2,7 cm, con su impresión al lado. En ella hay una estrella y una media luna junto al rey. No encontramos ningún dato de dónde se halló."
+  ],
+  "link": "https://www.metmuseum.org/art/collection/search/325685",
+  "credit": "The Metropolitan Museum of Art, New York",
+  "license": "CC0"
+ }
+}

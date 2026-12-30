@@ -1,0 +1,172 @@
+{
+  "event": "nisour-square-shooting",
+  "format": 1,
+  "checked": "2026-12-28",
+  "key_claims_method": "Each main claim was rated from passages in this record's own sources, opened on the checked date. Excerpts are copied word for word. A rating says how strong the opened evidence is for that one claim, not for the whole record.",
+  "key_claims": [
+    {
+      "id": "k1",
+      "claim": "Blackwater guards shot and killed 14 unarmed Iraqi civilians at Nisour Square in Baghdad on September 16, 2007, and wounded at least 17 more.",
+      "label": "established",
+      "why": "Three Justice Department announcements, after two trials, give the same account and count. An early count in Congress was lower (at least 11), before the investigation was finished. The guards' claim of self-defense is rated on its own below.",
+      "evidence": [
+        {
+          "source": "s4",
+          "locator": "Announcement of October 22, 2014",
+          "excerpt": "When they stopped shooting, 14 Iraqi civilians were dead. Those killed included 10 men, two women, and two boys, ages 9 and 11. Another 18 victims were injured.",
+          "shows": "The count at the first trial."
+        },
+        {
+          "source": "s2",
+          "locator": "Announcement of August 14, 2019",
+          "excerpt": "one of 14 unarmed civilians who were killed in a shooting by Blackwater guards that took place at Nisur Square",
+          "shows": "The same count after the retrial."
+        },
+        {
+          "source": "s1",
+          "locator": "Announcement of April 13, 2015",
+          "excerpt": "that resulted in the killing of 14 unarmed civilians and the wounding of numerous others",
+          "shows": "The count at sentencing."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k2",
+      "claim": "The guards were working for the United States government: Blackwater protected American officials under a State Department contract.",
+      "label": "established",
+      "why": "Blackwater's chief executive said so under oath to Congress two weeks after the shooting, and the Justice Department says the same.",
+      "evidence": [
+        {
+          "source": "s5",
+          "locator": "Testimony of Erik Prince, October 2, 2007",
+          "excerpt": "In Iraq, we work for the Department of State.",
+          "shows": "The company's chief executive."
+        },
+        {
+          "source": "s5",
+          "locator": "Testimony of Erik Prince, October 2, 2007",
+          "excerpt": "All Blackwater movements and operations are directed by the RSO.",
+          "shows": "The embassy's regional security officer directed the company's movements."
+        },
+        {
+          "source": "s4",
+          "locator": "Announcement of October 22, 2014",
+          "excerpt": "The defendants worked for Blackwater USA, a private security contractor that was paid by the U.S. government to provide protective services to U.S. officials.",
+          "shows": "The Justice Department's description."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k3",
+      "claim": "The guards fired in self-defense after coming under attack.",
+      "label": "disproven",
+      "why": "Two juries rejected it. Prosecutors showed that the victims were unarmed and that the first shot was fired without provocation, and most of the guards' own teammates were to testify that they saw no threat. The guards' lawyers still say the men were ambushed, and the 2020 pardons made no finding about the facts.",
+      "evidence": [
+        {
+          "source": "s6",
+          "locator": "Report of June 18, 2014",
+          "excerpt": "Blackwater security guards faced gunfire from multiple directions and acted in self-defense when they shot into a Baghdad traffic circle in 2007, their lawyers told a jury on Wednesday",
+          "shows": "The claim, as the defense put it to the jury."
+        }
+      ],
+      "against": [
+        {
+          "source": "s4",
+          "locator": "Announcement of October 22, 2014",
+          "excerpt": "fired their weapons, resulting in the deaths or injury of the unarmed Iraqi civilians there",
+          "shows": "The victims were unarmed, and the jury convicted."
+        },
+        {
+          "source": "s2",
+          "locator": "Announcement of August 14, 2019",
+          "excerpt": "According to the evidence, Slatten was the first to fire, without provocation",
+          "shows": "The first shot, as a second jury accepted it."
+        },
+        {
+          "source": "s6",
+          "locator": "Report of June 18, 2014",
+          "excerpt": "the majority of the other members of the Blackwater unit would testify that they did not see any threats at Nisur Square",
+          "shows": "The guards' own teammates."
+        },
+        {
+          "source": "s1",
+          "locator": "Announcement of April 13, 2015",
+          "excerpt": "In killing and maiming unarmed civilians, these defendants acted unreasonably and without justification",
+          "shows": "The prosecutors at sentencing."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k4",
+      "claim": "A federal jury convicted four guards in October 2014: one of murder and three of manslaughter. In April 2015 they were sentenced to life and to 30 years each.",
+      "label": "established",
+      "why": "Two Justice Department announcements, one for the verdict and one for the sentences, give the same names and counts.",
+      "evidence": [
+        {
+          "source": "s4",
+          "locator": "Announcement of October 22, 2014",
+          "excerpt": "Slatten, who was accused of firing the first shots, was found guilty of one count of first-degree murder.",
+          "shows": "The murder verdict."
+        },
+        {
+          "source": "s4",
+          "locator": "Announcement of October 22, 2014",
+          "excerpt": "Slough was found guilty of 13 counts of voluntary manslaughter, 17 counts of attempted manslaughter, and one firearms offense.",
+          "shows": "One of the three manslaughter verdicts."
+        },
+        {
+          "source": "s1",
+          "locator": "Announcement of April 13, 2015",
+          "excerpt": "Slough, Liberty and Heard were each sentenced to prison terms of 30 years and one day.",
+          "shows": "The sentences."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k5",
+      "claim": "An appeals court reversed the murder conviction in 2017. The guard was tried again, convicted, and sentenced in 2019 to life in prison.",
+      "label": "well-documented",
+      "why": "The United States Attorney's announcement gives this history. The appeals court's opinion has not been opened.",
+      "evidence": [
+        {
+          "source": "s2",
+          "locator": "Announcement of August 14, 2019",
+          "excerpt": "In August 2017, the District of Columbia Circuit of the U.S. Court of Appeals reversed Slatten’s conviction.",
+          "shows": "The reversal."
+        },
+        {
+          "source": "s2",
+          "locator": "Announcement of August 14, 2019",
+          "excerpt": "was sentenced today to life in prison without parole for committing first-degree murder",
+          "shows": "The sentence after the retrial."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k6",
+      "claim": "President Trump pardoned all four guards in December 2020, and the United Nations human rights office said the pardons add to impunity.",
+      "label": "well-documented",
+      "why": "The Associated Press reported the pardons and the responses the next day. The pardon documents and the United Nations statement have not been opened.",
+      "evidence": [
+        {
+          "source": "s3",
+          "locator": "Associated Press, December 23, 2020",
+          "excerpt": "came to an abrupt end Tuesday when President Donald Trump pardoned the convicted contractors",
+          "shows": "The pardons."
+        },
+        {
+          "source": "s3",
+          "locator": "Associated Press, December 23, 2020",
+          "excerpt": "which it said “contributes to impunity and has the effect of emboldening others to commit such crimes in the future.”",
+          "shows": "The United Nations human rights office."
+        }
+      ],
+      "checked": "2026-12-28"
+    }
+  ]
+}

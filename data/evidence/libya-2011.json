@@ -1,0 +1,125 @@
+{
+  "event": "libya-2011",
+  "format": 1,
+  "checked": "2026-12-29",
+  "key_claims_method": "Each main claim was rated from passages in this record's own sources, opened on the checked date. Excerpts are copied word for word. A rating says how strong the opened evidence is for that one claim, not for the whole record.",
+  "key_claims": [
+    {
+      "id": "k1",
+      "claim": "In early 2011 Muammar Gaddafi's forces attacked Libyan civilians, and he threatened worse.",
+      "label": "established",
+      "why": "The United Nations Security Council condemned the attacks and said they might amount to crimes against humanity, and the president of the United States described the threats in an address eleven days later.",
+      "evidence": [
+        {
+          "source": "s2",
+          "locator": "UN News, March 17, 2011",
+          "excerpt": "condemning the “gross and systematic violation of human rights, including arbitrary detentions, enforced disappearances and summary executions,” the Council noted that the attacks currently taking place may amount to crimes against humanity",
+          "shows": "The Security Council."
+        },
+        {
+          "source": "s3",
+          "locator": "Address of March 28, 2011",
+          "excerpt": "Qadhafi declared he would show no mercy to his own people.",
+          "shows": "The president of the United States."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k2",
+      "claim": "The Security Council authorized force to protect civilians by ten votes to none, with five abstentions, and ruled out an occupation force.",
+      "label": "established",
+      "why": "The United Nations reported the vote and the words of the resolution that day, and the president of the United States described the same mandate.",
+      "evidence": [
+        {
+          "source": "s2",
+          "locator": "UN News, March 17, 2011",
+          "excerpt": "the Council adopted a resolution by 10 votes to zero, with five abstentions",
+          "shows": "The vote."
+        },
+        {
+          "source": "s2",
+          "locator": "UN News, March 17, 2011",
+          "excerpt": "to protect civilians and civilian populated areas under threat of attack in the Libyan Arab Jamhariya, including Benghazi, while excluding an occupation force",
+          "shows": "What it allowed."
+        },
+        {
+          "source": "s3",
+          "locator": "Address of March 28, 2011",
+          "excerpt": "authorized a no-fly zone to stop the regime's attacks from the air and further authorized all necessary measures to protect the Libyan people",
+          "shows": "The president's description."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k3",
+      "claim": "NATO air strikes killed at least 72 civilians.",
+      "label": "well-documented",
+      "why": "Human Rights Watch counted them by visiting each bombing site and interviewing witnesses. It says the number is low for a campaign of that size, and that it covers only the sites it knows of. One source.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Human Rights Watch, May 14, 2012",
+          "excerpt": "examines in detail eight NATO air strikes in Libya that resulted in 72 civilian deaths, including 20 women and 24 children",
+          "shows": "The count."
+        },
+        {
+          "source": "s1",
+          "locator": "Human Rights Watch, May 14, 2012",
+          "excerpt": "It is based on one or more field investigations to each of the bombing sites during and after the conflict, including interviews with witnesses and local residents.",
+          "shows": "How it was made."
+        },
+        {
+          "source": "s1",
+          "locator": "Human Rights Watch, May 14, 2012",
+          "excerpt": "The number of civilian deaths from NATO air strikes in Libya was low given the extent of the bombing and duration of the campaign",
+          "shows": "Its own judgment of the scale."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k4",
+      "claim": "NATO did not acknowledge or investigate those deaths.",
+      "label": "well-documented",
+      "why": "Human Rights Watch reported it a year after the strikes and found no clear military target at seven of the eight sites. NATO's own statements are not among the sources opened. One source.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Human Rights Watch, May 14, 2012",
+          "excerpt": "has failed to acknowledge dozens of civilian casualties from air strikes during its 2011 Libya campaign, and has not investigated possible unlawful attacks",
+          "shows": "The finding."
+        },
+        {
+          "source": "s1",
+          "locator": "Human Rights Watch, May 14, 2012",
+          "excerpt": "the absence of a clear military target at seven of the eight sites Human Rights Watch visited raises concerns of possible laws-of-war violations that should be investigated",
+          "shows": "Why it matters."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k5",
+      "claim": "The United States said its military mission was to protect civilians and that using force to remove Gaddafi would be a mistake; seven months later his government had fallen and he was dead.",
+      "label": "well-documented",
+      "why": "Both parts are in the president's own words. Whether the campaign went beyond what the Security Council allowed is a legal question no court has decided, and it is not rated here.",
+      "evidence": [
+        {
+          "source": "s3",
+          "locator": "Address of March 28, 2011",
+          "excerpt": "But broadening our military mission to include regime change would be a mistake.",
+          "shows": "The stated limit."
+        },
+        {
+          "source": "s4",
+          "locator": "Remarks of October 20, 2011",
+          "excerpt": "Today the Government of Libya announced the death of Muammar Qadhafi.",
+          "shows": "The outcome."
+        }
+      ],
+      "checked": "2026-12-29"
+    }
+  ]
+}

@@ -1,0 +1,162 @@
+{
+  "event": "boeing-737-max",
+  "format": 1,
+  "checked": "2026-12-28",
+  "key_claims_method": "Each main claim was rated from passages in this record's own sources, opened on the checked date. Excerpts are copied word for word. A rating says how strong the opened evidence is for that one claim, not for the whole record.",
+  "key_claims": [
+    {
+      "id": "k1",
+      "claim": "Two 737 MAX crashes, in October 2018 and March 2019, killed 346 people.",
+      "label": "established",
+      "why": "The Justice Department and a House committee report give the same flights and the same number.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Second paragraph",
+          "excerpt": "the 346 passengers who died in the Boeing 737 MAX crashes of Lion Air Flight 610 and Ethiopian Airlines Flight 302",
+          "shows": "The flights and the toll."
+        },
+        {
+          "source": "s2",
+          "locator": "Executive summary",
+          "excerpt": "the crashes of Lion Air flight 610 in October 2018, 1 and Ethiopian Airlines flight 302 in March 2019, 2 that resulted in the tragic and preventable deaths of 346 people",
+          "shows": "The same from the committee. The stray numerals are footnote marks in the source."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k2",
+      "claim": "Boeing concealed a change to the MCAS flight-control system from the FAA group that sets pilot training, and admitted it.",
+      "label": "established",
+      "why": "The Justice Department reports Boeing's admission in court papers, and the House committee report found the same concealment.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Third paragraph",
+          "excerpt": "As Boeing admitted in court documents, Boeing—through two of its 737 MAX Flight Technical Pilots—deceived the FAA AEG about an important aircraft part called the Maneuvering Characteristics Augmentation System (MCAS)",
+          "shows": "Boeing's admission."
+        },
+        {
+          "source": "s1",
+          "locator": "Passage on November 2016",
+          "excerpt": "pilots flying the 737 MAX for Boeing’s airline customers were not provided any information about MCAS in their manuals and training materials",
+          "shows": "The result for pilots."
+        },
+        {
+          "source": "s2",
+          "locator": "Finding 3, \"Culture of Concealment\"",
+          "excerpt": "In several critical instances, Boeing withheld crucial information from the FAA, its customers, and 737 MAX pilots.",
+          "shows": "The committee's finding."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k3",
+      "claim": "In both crashes MCAS pushed the plane's nose down on readings from a single sensor.",
+      "label": "established",
+      "why": "The committee report describes the design, and a news agency report describes what happened in the two flights. The accident investigators' own reports have not been opened.",
+      "evidence": [
+        {
+          "source": "s2",
+          "locator": "Finding 2, \"Faulty Design and Performance Assumptions\"",
+          "excerpt": "Boeing permitted MCAS—software designed to automatically push the airplane’s nose down in certain conditions—to activate on input from a single angle of attack (AOA) sensor",
+          "shows": "The design."
+        },
+        {
+          "source": "s6",
+          "locator": "Background",
+          "excerpt": "In both of the deadly crashes, that software pitched the nose of the plane down repeatedly based on faulty readings from a single sensor, and pilots flying for Lion Air and Ethiopian Airlines were unable to regain control.",
+          "shows": "What happened in the flights."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k4",
+      "claim": "The 737 MAX was \"as safe as any airplane that has ever flown the skies,\" as Boeing said after the first crash.",
+      "label": "disproven",
+      "why": "The Securities and Exchange Commission found that Boeing's own safety review had already called MCAS a safety issue when it said this. A second plane then crashed. Boeing settled without admitting or denying the findings.",
+      "evidence": [
+        {
+          "source": "s3",
+          "locator": "First paragraph",
+          "excerpt": "nevertheless assured the public that the 737 MAX airplane was “as safe as any airplane that has ever flown the skies.”",
+          "shows": "Boeing's assurance, as the SEC quotes it."
+        }
+      ],
+      "against": [
+        {
+          "source": "s3",
+          "locator": "Second paragraph",
+          "excerpt": "failing to disclose that an internal safety review had determined that MCAS posed an ongoing “airplane safety issue” and that Boeing had already begun redesigning MCAS to address that issue",
+          "shows": "What Boeing knew when it said so."
+        },
+        {
+          "source": "s2",
+          "locator": "Executive summary",
+          "excerpt": "Technical design flaws, faulty assumptions about pilot responses, and management failures by both The Boeing Company (Boeing) and the Federal Aviation Administration (FAA) played instrumental and causative roles",
+          "shows": "The committee's finding on the plane's design."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k5",
+      "claim": "Boeing's chief technical pilot for the 737 MAX committed fraud by deceiving the FAA.",
+      "label": "contested",
+      "why": "Boeing admitted that it deceived the FAA through two technical pilots. But the one pilot who was tried, Mark Forkner, was found not guilty by a jury in under two hours. His lawyers said Boeing's engineers had not told him about the change.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Passage on November 2016",
+          "excerpt": "Rather than sharing information about this change with the FAA AEG, Boeing, through these two 737 MAX Flight Technical Pilots, concealed this information and deceived the FAA AEG about MCAS.",
+          "shows": "What Boeing admitted about its pilots."
+        }
+      ],
+      "against": [
+        {
+          "source": "s4",
+          "locator": "Second paragraph",
+          "excerpt": "A jury in federal district court in Fort Worth deliberated less than two hours before finding Mark Forkner not guilty on four counts of wire fraud.",
+          "shows": "The acquittal."
+        },
+        {
+          "source": "s4",
+          "locator": "Fourth paragraph",
+          "excerpt": "Defense lawyers said Boeing engineers did not tell Forkner about changes to the flight software, known by its acronym, MCAS.",
+          "shows": "His defense."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k6",
+      "claim": "Boeing was charged with a crime in 2021 but was never convicted; a judge dismissed the case in November 2025.",
+      "label": "well-documented",
+      "why": "The Justice Department announced the charge, and a news agency reported the dismissal. The court's order has not been opened.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Second paragraph",
+          "excerpt": "The criminal information charges the company with one count of conspiracy to defraud the United States.",
+          "shows": "The charge, January 7, 2021."
+        },
+        {
+          "source": "s6",
+          "locator": "Opening",
+          "excerpt": "Boeing will not face a criminal conspiracy charge over two 737 Max jetliner crashes that killed 346 people, after a federal judge in Texas on Thursday granted the government’s request to dismiss the case.",
+          "shows": "The dismissal, November 6, 2025."
+        },
+        {
+          "source": "s6",
+          "locator": "Passage on the judge's ruling",
+          "excerpt": "O’Connor wrote Thursday that the deal “fails to secure the necessary accountability to ensure the safety of the flying public.”",
+          "shows": "What the judge said of the deal he could not block."
+        }
+      ],
+      "checked": "2026-12-28"
+    }
+  ]
+}

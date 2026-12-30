@@ -1,0 +1,1213 @@
+{
+  "_note": "The public corrections list (corrections.html). One entry per published correction, newest first. 'before' is what the site said, in plain words; 'after' is what it says now; 'why' is the reason; 'sources' are source ids in that record (or {title,url} for pages without them). found_by is 'editors' or 'reader'. Never put a reader's name or email here. Run python3 scripts/build_corrections.py after an edit.",
+  "corrections": [
+    {
+      "id": "2026-12-27-lebanon-war-2026",
+      "date": "2026-12-27",
+      "record": "lebanon-war-2026",
+      "kind": "number",
+      "before": "At least 4,358 killed (to early September 2026); 360,000 people affected.",
+      "after": "At least 4,397 killed (to December 27, 2026); over 1.2 million people displaced at the peak.",
+      "why": "Lebanon’s Ministry of Public Health raised its count to 4,393 on December 19 and 4,397 on December 27, 2026. The old figure for people affected was those still displaced in August; the UN human rights office reports over 1.2 million displaced by April 16 and over 300,000 still displaced in late 2026.",
+      "sources": [
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-27-iran-war-2026",
+      "date": "2026-12-27",
+      "record": "iran-war-2026",
+      "kind": "number",
+      "before": "More than 1,700 killed (civilians in Iran, to the end of April 2026).",
+      "after": "3,527 to 3,636 killed in Iran, of whom 1,460 to 1,701 were civilians.",
+      "why": "The old figure counted civilians only and had no opened source. Iran’s government counted 3,468 dead by mid-April (1,460 civilians); HRANA counted 3,636 (1,701 civilians); official figures stood at 3,527 in late August. The record also now dates the ceasefire to April 7, 2026 and no longer says that nuclear sites were hit in 2026.",
+      "sources": [
+        "s4",
+        "s6",
+        "s7"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-27-atlantic-slave-trade-ouidah",
+      "date": "2026-12-27",
+      "record": "atlantic-slave-trade-ouidah",
+      "kind": "number",
+      "before": "People affected: 15,000 to 20,000.",
+      "after": "People affected: well over a million.",
+      "why": "The old figure was the number shipped from Ouidah in one year at its peak, not a total. Robin Law (2004) estimates that well over a million enslaved people were shipped from Ouidah between the 1670s and the 1860s. The yearly figure is still given in the record.",
+      "sources": [
+        "s6"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-27-menelik-conquests",
+      "date": "2026-12-27",
+      "record": "menelik-conquests",
+      "kind": "date",
+      "before": "1878 to 1904",
+      "after": "1882 to 1898",
+      "why": "No opened source supports 1878 or 1904. The opened sources date the Arsi wars to 1882 to 1886 and the last campaign they describe, in which Bulatovich served, to 1898.",
+      "sources": [
+        "s3",
+        "s4"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-27-us-venezuela-raid-2026",
+      "date": "2026-12-27",
+      "record": "us-venezuela-raid-2026",
+      "kind": "number",
+      "before": "At least 40 killed.",
+      "after": "100 killed, by the Venezuelan government’s count.",
+      "why": "The old figure came from an unnamed official on the day after the raid. On January 7, 2026, Venezuela’s interior minister said that 100 people died; the defense minister later counted 47 Venezuelan soldiers and Cuba 32 of its personnel. There is no independent count. The record also now says that the Senate’s 50 to 50 vote was on a point of order, not on the resolution itself.",
+      "sources": [
+        "s5",
+        "s7",
+        "s8"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-27-ice-detention-deaths-2025",
+      "date": "2026-12-27",
+      "record": "ice-detention-deaths-2025",
+      "kind": "number",
+      "before": "At least 49 deaths in ICE custody from January 2025 to April 2026.",
+      "after": "At least 59 deaths from January 23, 2025 to September 30, 2026.",
+      "why": "ICE’s own list, as updated December 9, 2026, shows 21 deaths in fiscal year 2025 from January 23 onward and 38 in fiscal year 2026.",
+      "sources": [
+        "s3"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-27-us-boat-strikes-2025",
+      "date": "2026-12-27",
+      "record": "us-boat-strikes-2025",
+      "kind": "number",
+      "before": "253 to 261 killed as of December 12, 2026.",
+      "after": "262 to 270 killed as of December 23, 2026.",
+      "why": "Just Security’s tracker now counts 262 killed in 79 acknowledged strikes, and 8 more people missing after strikes the United States has not acknowledged. The sentence on a January 5, 2026 War Powers report is also removed: that report concerned the operation in Venezuela of January 3, not the boat strikes.",
+      "sources": [
+        "s1"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-27-iran-protest-crackdown-2026",
+      "date": "2026-12-27",
+      "record": "iran-protest-crackdown-2026",
+      "kind": "number",
+      "before": "3,117 to 4,519 killed.",
+      "after": "3,038 to 4,519 killed.",
+      "why": "The UN Fact-Finding Mission reports that the government published a list of 3,038 names in early February 2026, after its Martyrs Foundation had first said 3,117.",
+      "sources": [
+        "s4"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-27-romusha-forced-labor",
+      "date": "2026-12-27",
+      "record": "romusha-forced-labor",
+      "kind": "number",
+      "before": "About 12,000 of some 60,000 Allied prisoners and an estimated 80,000 to 100,000 Asian laborers died on the Thailand–Burma Railway.",
+      "after": "More than 12,500 prisoners of war died; estimates for the Asian laborers run from at least 60,000 to about 225,000.",
+      "why": "The earlier figures came from an encyclopedia article, which cannot carry a number. The Tokyo tribunal found at least 60,000 laborers dead, Australia’s Department of Veterans’ Affairs gives up to 90,000, and NIOD reports estimates of about 100,000 to about 225,000.",
+      "sources": [
+        "s2",
+        "s3",
+        "s4",
+        "s6"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-27-trans-saharan-indian-ocean-slave-trades",
+      "date": "2026-12-27",
+      "record": "trans-saharan-indian-ocean-slave-trades",
+      "kind": "number",
+      "before": "11 to 17 million people were taken across the Sahara, Red Sea and Indian Ocean.",
+      "after": "No total for the whole period is shown. Estimates for the Sahara up to 1500 run from about 3.5 million to nearly 6 million, and one estimate for the three trades from 1400 to 1900 is about 6 million.",
+      "why": "The earlier range came from an encyclopedia article, which cannot carry a number, and no opened study gives a total for the whole period.",
+      "sources": [
+        "s2",
+        "s3"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-27-second-intifada-suicide-bombings",
+      "date": "2026-12-27",
+      "record": "second-intifada-suicide-bombings",
+      "kind": "number",
+      "before": "415 killed.",
+      "after": "525 people killed in suicide bombings from 2000 to 2005.",
+      "why": "The earlier figure was Human Rights Watch’s count of civilians killed in all kinds of attack up to August 2002. The new figure is the Israel Security Agency’s count for suicide bombings over the whole period, and includes members of the security forces.",
+      "sources": [
+        "s1",
+        "s3"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-27-huang-chao-guangzhou-massacre",
+      "date": "2026-12-27",
+      "record": "huang-chao-guangzhou-massacre",
+      "kind": "date",
+      "before": "Guangzhou was taken about 878 to 879.",
+      "after": "Guangzhou was sacked in 879.",
+      "why": "John Chaffee, from the Chinese record, dates Huang Chao’s arrival to the fifth month of 879.",
+      "sources": [
+        "s3"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-27-figueiredo-report-indigenous-abuses",
+      "date": "2026-12-27",
+      "record": "figueiredo-report-indigenous-abuses",
+      "kind": "fact",
+      "before": "The report was rediscovered in 2013.",
+      "after": "The report was rediscovered in November 2012.",
+      "why": "Brazil’s National Truth Commission gives November 2012.",
+      "sources": [
+        "s2"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-27-imjin-war",
+      "date": "2026-12-27",
+      "record": "imjin-war",
+      "kind": "number",
+      "before": "At least 125,000 Koreans died; 60,000 to 70,000 were taken to Japan as prisoners.",
+      "after": "Over 200,000 Koreans died; 20,000 to 100,000 were taken to Japan.",
+      "why": "The earlier figures came from an encyclopedia article, which cannot carry a number. Two journal articles of 2026 give the new ones, and a Korean study estimates at least 450,000 dead.",
+      "sources": [
+        "s2",
+        "s3",
+        "s5"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-27-spanish-conquest-of-the-inca",
+      "date": "2026-12-27",
+      "record": "spanish-conquest-of-the-inca",
+      "kind": "number",
+      "before": "About 7,000 Inca were killed at Cajamarca.",
+      "after": "Eyewitnesses counted from 2,000 to 8,000 dead at Cajamarca.",
+      "why": "Pizarro’s secretary, who was there, wrote of two thousand killed. Three other eyewitnesses gave 6,000 to 8,000, and John Hemming notes that their numbers grew with time.",
+      "sources": [
+        "s2",
+        "s3"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-27-sichuan-massacres",
+      "date": "2026-12-27",
+      "record": "sichuan-massacres",
+      "kind": "date",
+      "before": "1644 to 1646.",
+      "after": "1644 to 1647.",
+      "why": "Zhang Xianzhong was killed by Qing forces in 1647.",
+      "sources": [
+        "s3"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-27-massacre-of-the-latins",
+      "date": "2026-12-27",
+      "record": "massacre-of-the-latins",
+      "kind": "date",
+      "before": "1182.",
+      "after": "April 1182.",
+      "why": "A 2022 study dates the attack to April 1182.",
+      "sources": [
+        "s3"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-27-zanj-rebellion",
+      "date": "2026-12-27",
+      "record": "zanj-rebellion",
+      "kind": "date",
+      "before": "The enslaved laborers rose up in 868.",
+      "after": "The revolt began in September 869.",
+      "why": "Al-Tabari, who lived through the revolt, dates its first day to September 9, 869, and the scholarly histories agree.",
+      "sources": [
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-27-khmelnytsky-uprising-massacres",
+      "date": "2026-12-27",
+      "record": "khmelnytsky-uprising-massacres",
+      "kind": "number",
+      "before": "No number shown; chronicles were said to give 100,000 or more.",
+      "after": "Up to 20,000 Jews died, from all causes.",
+      "why": "Shaul Stampfer’s population study finds no more than 18,000 to 20,000 Jewish deaths out of about 40,000, and possibly far fewer. No opened source gives the figure of 100,000.",
+      "sources": [
+        "s1",
+        "s2",
+        "s4"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-27-timur-conquests",
+      "date": "2026-12-27",
+      "record": "timur-conquests",
+      "kind": "number",
+      "before": "Popular lists give 15 to 20 million deaths.",
+      "after": "No total is shown.",
+      "why": "No source read for the entry supports or discusses a total. The sources give figures only for single cities, and those come from chroniclers.",
+      "sources": [
+        "s2",
+        "s4"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-27-european-witch-trials",
+      "date": "2026-12-27",
+      "record": "european-witch-trials",
+      "kind": "fact",
+      "before": "About three in four of the accused were women.",
+      "after": "Most of the accused were women.",
+      "why": "The share rested on a student journal, which cannot carry a number. Brian Levack’s history says that most were women; the Scottish share of 84 percent stays.",
+      "sources": [
+        "s9",
+        "s1"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-27-circassian-genocide",
+      "date": "2026-12-27",
+      "record": "circassian-genocide",
+      "kind": "number",
+      "before": "About 600,000 died.",
+      "after": "Between about 333,000 and at least 625,000 died.",
+      "why": "The single figure came from one magazine article. A 2015 journal article says estimates generally fall between one third and one half of a million; Walter Richmond’s 2013 history calculates at least 625,000.",
+      "sources": [
+        "s1",
+        "s2",
+        "s4"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-27-bengal-famine-1770",
+      "date": "2026-12-27",
+      "record": "bengal-famine-1770",
+      "kind": "number",
+      "before": "Between one sixth and one third of the population died; no number shown.",
+      "after": "Between 1 million and 10 million died.",
+      "why": "The East India Company’s officers reported the loss of at least a third of the inhabitants, which W. W. Hunter read as ten million. The demographer Tim Dyson judges that far too high and reports Rajat Datta’s estimate of 1 to 2 million in the worst-hit districts.",
+      "sources": [
+        "s2",
+        "s4",
+        "s5"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-27-yangzhou-massacre",
+      "date": "2026-12-27",
+      "record": "yangzhou-massacre",
+      "kind": "number",
+      "before": "Up to 800,000 killed.",
+      "after": "No figure is shown.",
+      "why": "The 800,000 comes from the survivor Wang Xiuchu’s account. Historians reject it: Antonia Finnane estimates that the city held no more than 175,000 people at the time.",
+      "sources": [
+        "s2",
+        "s3"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-27-sacks-of-rome",
+      "date": "2026-12-27",
+      "record": "sacks-of-rome",
+      "kind": "date",
+      "before": "The Vandals sacked Rome in June 455.",
+      "after": "The Vandals sacked Rome in 455.",
+      "why": "The opened account dates the Vandals’ entry to late May 455, and no opened source gives June, so the month is left out.",
+      "sources": [
+        "s5"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-27-columbus-hispaniola",
+      "date": "2026-12-27",
+      "record": "columbus-hispaniola",
+      "kind": "number",
+      "before": "About 500 enslaved Taíno shipped in early 1495; only about 300 survived the voyage.",
+      "after": "About 500 to 550 people shipped in February 1495; about 200 died at sea. At least 1,500 had been sent for sale by 1500.",
+      "why": "The earlier figures rested on a background source. Michele de Cuneo, who sailed with the captives, gives 550 embarked and about 200 dead; Erin Stone’s study gives 500 chosen; Consuelo Varela gives the total by 1500.",
+      "sources": [
+        "s4",
+        "s9",
+        "s10"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-27-thirty-years-war",
+      "date": "2026-12-27",
+      "record": "thirty-years-war",
+      "kind": "number",
+      "before": "4.5 million to 8 million dead.",
+      "after": "At least 5 million dead in the Holy Roman Empire, about a fifth of its population.",
+      "why": "The earlier range had no opened source. The historian Peter Wilson gives at least 5 million and notes that some estimates are much higher; no opened source supports 8 million.",
+      "sources": [
+        "s2"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-27-war-in-the-vendee",
+      "date": "2026-12-27",
+      "record": "war-in-the-vendee",
+      "kind": "number",
+      "before": "At least 170,000 Vendée inhabitants killed; 1,100 to 4,000 prisoners drowned at Nantes; about 50,000 killed by the infernal columns.",
+      "after": "170,000 to 200,000 dead; 1,000 to 4,800 prisoners drowned at Nantes. No figure is given for the columns alone.",
+      "why": "Jacques Hussenet’s study gives some 170,000; Jean-Clément Martin reports a consensus near 200,000 on both sides. Historians of Nantes give 1,000 to 4,000 and 1,800 to 4,800 drowned. No opened source supports 50,000 for the columns.",
+      "sources": [
+        "s3",
+        "s4",
+        "s7",
+        "s8"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-27-partition-of-india-violence",
+      "date": "2026-12-27",
+      "record": "partition-of-india-violence",
+      "kind": "number",
+      "before": "Some 10 to 20 million people displaced.",
+      "after": "14.5 to 17.9 million people displaced.",
+      "why": "A study of the 1951 censuses counts 14.5 million arrivals and estimates 17.9 million departures; the UK National Archives says over 15 million.",
+      "sources": [
+        "s2",
+        "s3"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-27-salt-march",
+      "date": "2026-12-27",
+      "record": "salt-march",
+      "kind": "number",
+      "before": "A 240-mile march; about 60,000 people jailed.",
+      "after": "A 241-mile march; between about 60,000 and 75,000 people jailed.",
+      "why": "Government of India accounts give 241 miles and a little under 61,551 convictions; the Congress Working Committee estimated 75,000 imprisoned in January 1931.",
+      "sources": [
+        "s5",
+        "s6",
+        "s7"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-27-operation-paperclip",
+      "date": "2026-12-27",
+      "record": "operation-paperclip",
+      "kind": "date",
+      "before": "1945 to 1959.",
+      "after": "1945 to 1962.",
+      "why": "The agency that ran the program was disbanded in 1962, and similar programs continued until then. No opened source supports 1959.",
+      "sources": [
+        "s1",
+        "s2"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-27-al-jazeera-journalists-strike",
+      "date": "2026-12-27",
+      "record": "al-jazeera-journalists-strike",
+      "kind": "number",
+      "before": "CPJ counts 187 Palestinian journalists killed in Gaza during the war.",
+      "after": "With this strike CPJ counted 192 journalists killed since the war began, at least 184 of them Palestinians killed by Israel.",
+      "why": "The figure now follows the statement CPJ issued on this strike.",
+      "sources": [
+        "s1"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-27-manila-massacre-1945",
+      "date": "2026-12-27",
+      "record": "manila-massacre-1945",
+      "kind": "number",
+      "before": "About 100,000 Filipino civilians killed.",
+      "after": "Up to 100,000 Filipino civilians killed; the true number is not known.",
+      "why": "The figure comes from the U.S. Army’s 1963 history, which gives no source for it. A later study found that its author called it a Philippine government figure, that one American commander put the toll under 10,000, and that estimates in 1945 ran from 3,000 to 30,000.",
+      "sources": [
+        "s3",
+        "s4"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-27-wwii-area-bombing",
+      "date": "2026-12-27",
+      "record": "wwii-area-bombing",
+      "kind": "number",
+      "before": "No totals of the dead by country.",
+      "after": "Germany: at least 305,000 killed. Japan: about 330,000 civilians killed, including the atomic bombs.",
+      "why": "These are the figures of the U.S. Strategic Bombing Survey’s summary reports of 1945 and 1946. The record had no national totals before.",
+      "sources": [
+        "s2",
+        "s3"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-27-russian-famine-1921",
+      "date": "2026-12-27",
+      "record": "russian-famine-1921",
+      "kind": "number",
+      "before": "Up to about 5 million dead.",
+      "after": "5 million to more than 6 million dead.",
+      "why": "The historian of the relief mission gave five million in 2002 and gives more than six million in later work.",
+      "sources": [
+        "s3",
+        "s4"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-27-hamidian-massacres",
+      "date": "2026-12-27",
+      "record": "hamidian-massacres",
+      "kind": "number",
+      "before": "100,000 to 300,000 killed.",
+      "after": "33,000 to 200,000 killed.",
+      "why": "A 2025 study finds that the figure of 300,000 has no known basis, that most recent estimates fall between 100,000 and 200,000, and that a count incident by incident gives 33,000 to 74,000.",
+      "sources": [
+        "s4"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-27-operation-sea-spray",
+      "date": "2026-12-27",
+      "record": "operation-sea-spray",
+      "kind": "date",
+      "before": "September 20 to 27, 1950.",
+      "after": "September 1950.",
+      "why": "The sources read for this check say only that the spraying lasted eight days in September 1950. None gives the days.",
+      "sources": [
+        "s1",
+        "s2"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-27-frontier-wars-australia",
+      "date": "2026-12-27",
+      "record": "frontier-wars-australia",
+      "kind": "number",
+      "before": "No number of deaths shown. Dated 1788 to the 1930s.",
+      "after": "At least 10,468 Aboriginal and Torres Strait Islander people killed in recorded massacres. Dated 1788 to 1930.",
+      "why": "The University of Newcastle project’s statistics page, which had not been readable before, gives this number as a minimum. The research covers the years 1788 to 1930, and its last recorded massacres are in the 1920s.",
+      "sources": [
+        "s2",
+        "s3"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-27-us-occupation-of-haiti",
+      "date": "2026-12-27",
+      "record": "us-occupation-of-haiti",
+      "kind": "number",
+      "before": "An estimated 2,000 Haitians killed in the revolt of 1918 to 1920.",
+      "after": "Between about 1,500 and 15,000 Haitians killed; the true total is unknown.",
+      "why": "The Senate select committee’s report of 1922 called about 1,500 a fair estimate for the revolt, and the Library of Congress study gives 2,000. Those are American official figures. The Haitian historian Roger Gaillard put the dead, civilians and fighters together, at 15,000.",
+      "sources": [
+        "s2",
+        "s3",
+        "s5"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-27-kazakh-famine",
+      "date": "2026-12-27",
+      "record": "kazakh-famine",
+      "kind": "number",
+      "before": "1.5 million dead.",
+      "after": "Between 1.45 million and 1.5 million dead.",
+      "why": "A second scholarly source cites the demographer S. Maksudov’s estimate of 1,450,000 Kazakh deaths. Kazakhstan’s foreign ministry says that some estimates exceed 2 million, without naming them.",
+      "sources": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-27-soviet-deportation-of-peoples",
+      "date": "2026-12-27",
+      "record": "soviet-deportation-of-peoples",
+      "kind": "date",
+      "before": "1937 to 1953.",
+      "after": "1937 to 1951.",
+      "why": "The cited study by J. Otto Pohl dates the deportations of whole nationalities from 1937 to 1951. No source in the record gave 1953.",
+      "sources": [
+        "s1"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-27-gulag",
+      "date": "2026-12-27",
+      "record": "gulag",
+      "kind": "number",
+      "before": "The record gave at least 1,005,000 dead, which counted the war years 1941 to 1945 only.",
+      "after": "It gives at least 1,606,748 dead, for 1930 to 1956.",
+      "why": "The camp administration’s own certificate of deaths was read. Historians argue that even this count is too low.",
+      "sources": [
+        "s4",
+        "s1"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-27-holodomor",
+      "date": "2026-12-27",
+      "record": "holodomor",
+      "kind": "number",
+      "before": "The record gave 3.9 million dead as a single number.",
+      "after": "It gives a range of 2.6 to 5 million, and names 3.9 million as the most detailed study.",
+      "why": "The standard asks for a range with the source of each end. The 2015 demographic study says estimates drawn from demographic data vary between 2.6 and 5 million; one of its authors traced the figure of 7 million to a misread 1942 article.",
+      "sources": [
+        "s1",
+        "s7",
+        "s6"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-27-tigray-war",
+      "date": "2026-12-27",
+      "record": "tigray-war",
+      "kind": "fact",
+      "before": "The record said that investigators could not confirm starvation as a weapon of war, and that food was looted while the region was under a blockade.",
+      "after": "It adds that a later UN commission found that the federal government used starvation of civilians as a method of warfare, and it gives the looting and the cutting-off of the region as separate events.",
+      "why": "The reports of the UN’s International Commission of Human Rights Experts on Ethiopia were read. The joint report of 2021 covered events only to June 2021.",
+      "sources": [
+        "s4",
+        "s5",
+        "s3"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-27-nazi-forced-labor",
+      "date": "2026-12-27",
+      "record": "nazi-forced-labor",
+      "kind": "fact",
+      "before": "The record said that Fritz Sauckel was hanged in 1946 and that US prosecutors tried him.",
+      "after": "It says that the Nuremberg tribunal sentenced him to death by hanging, and that United States tribunals tried the Krupp and IG Farben directors.",
+      "why": "The judgment that was read gives the sentence, not the execution. Sauckel was tried by the four-power International Military Tribunal.",
+      "sources": [
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-27-anti-apartheid-protests",
+      "date": "2026-12-27",
+      "record": "anti-apartheid-protests",
+      "kind": "number",
+      "before": "The record gave at least 176 dead in the Soweto uprising of 1976.",
+      "after": "It gives 575, the government inquiry’s count for the whole country from June 1976 to February 1977. No count for Soweto alone is shown.",
+      "why": "The Truth and Reconciliation Commission’s report was read. It gives the Cillie Commission’s figure of 575 dead nationwide, 390 of them in the Transvaal, and itself writes of more than 575. No opened source supported the earlier 176 for Soweto.",
+      "sources": [
+        "s1"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-27-hama-massacre-1982",
+      "date": "2026-12-27",
+      "record": "hama-massacre-1982",
+      "kind": "number",
+      "before": "The record gave up to 25,000 dead.",
+      "after": "It gives 3,000 to 60,000.",
+      "why": "Swiss prosecutors, in their indictment of 2024, cite estimates of between 3,000 and 60,000 deaths. Amnesty International’s figure of up to 25,000 stays in the record.",
+      "sources": [
+        "s2",
+        "s1"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-27-reign-of-terror",
+      "date": "2026-12-27",
+      "record": "reign-of-terror",
+      "kind": "number",
+      "before": "The record gave 30,000 to 50,000 dead and 300,000 to 500,000 people who could be arrested.",
+      "after": "It gives about 40,000 to 50,000 dead and 200,000 to 300,000 people detained.",
+      "why": "The old numbers came from an encyclopedia that was not opened. Marisa Linton gives around 40,000 dead, with some historians as high as 50,000. Carla Hesse gives 200,000 to 300,000 detained between 1789 and 1795.",
+      "sources": [
+        "s2",
+        "s3"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-27-second-congo-war",
+      "date": "2026-12-27",
+      "record": "second-congo-war",
+      "kind": "fact",
+      "before": "The record said that the UN report found that Rwanda’s army “may have committed acts which could constitute crimes of genocide” in this war.",
+      "after": "It says that the report’s words on genocide concern attacks on Hutu refugees in 1996 and 1997, before this war, and that the report also gives reasons a court might not find genocide.",
+      "why": "The UN Mapping Report itself was read. The earlier words came from a UN news article.",
+      "sources": [
+        "s3"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-27-nader-shah-sack-of-delhi",
+      "date": "2026-12-27",
+      "record": "nader-shah-sack-of-delhi",
+      "kind": "date",
+      "before": "The record gave March 1739 and said that around 30,000 people had been killed.",
+      "after": "It gives March 22, 1739, and 20,000 to 30,000 killed.",
+      "why": "Encyclopaedia Iranica and Michael Axworthy both give the day and the hours. The number is the police chief’s estimate of 20,000 to 30,000.",
+      "sources": [
+        "s2",
+        "s4"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-27-st-bartholomews-day-massacre",
+      "date": "2026-12-27",
+      "record": "st-bartholomews-day-massacre",
+      "kind": "number",
+      "before": "The record gave 5,000 to 30,000 dead in all of France.",
+      "after": "It gives 5,000 to about 14,000.",
+      "why": "The old numbers came from an encyclopedia that could not be opened. The histories that were read give 2,000 to 4,000 dead in Paris and 3,000 to at least 10,000 in the provinces.",
+      "sources": [
+        "s2",
+        "s3"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-27-sri-lanka-war-end-2009",
+      "date": "2026-12-27",
+      "record": "sri-lanka-war-end-2009",
+      "kind": "number",
+      "before": "The record gave 40,000 civilian deaths and said that the Tamil Tigers used civilians as human shields.",
+      "after": "It gives 7,721 to 40,000, and says that the Tamil Tigers held civilians as hostages and as a human buffer.",
+      "why": "The UN panel wrote that there could have been as many as 40,000 deaths and that no figure is reliable. It found that holding civilians back was hostage-taking and not, in law, the use of human shields.",
+      "sources": [
+        "s1"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-27-massacre-of-verden",
+      "date": "2026-12-27",
+      "record": "massacre-of-verden",
+      "kind": "fact",
+      "before": "The record said that the Royal Frankish Annals are the only source for the event and gave 4,500 dead as a fixed number.",
+      "after": "It says that other annals of the time also report the killing, and gives 4,500 as the most.",
+      "why": "A 2021 study compares the different annals for 782 and reports that the number is widely considered an exaggeration.",
+      "sources": [
+        "s2"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-27-deir-yassin-massacre",
+      "date": "2026-12-27",
+      "record": "deir-yassin-massacre",
+      "kind": "fact",
+      "before": "The record said that the Red Cross delegate reported about 150 bodies in a cave and about 50 elsewhere.",
+      "after": "It says what his own report says: the Irgun commander told him of about 200 dead, and he saw about 50 bodies in the village and about 20 between the lines.",
+      "why": "The earlier wording came from a British report of what the delegate “is said to have stated”. His own report is now read.",
+      "sources": [
+        "s3",
+        "s2"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-27-tlatelolco-massacre",
+      "date": "2026-12-27",
+      "record": "tlatelolco-massacre",
+      "kind": "number",
+      "before": "The record gave no number of dead.",
+      "after": "It gives 26 to 400.",
+      "why": "The government reported 26 dead in 1968. Its own archives confirm 44. A British journalist reported 325, and relatives and activists say up to 400.",
+      "sources": [
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-27-gaza-war-2008-2009",
+      "date": "2026-12-27",
+      "record": "gaza-war-2008-2009",
+      "kind": "number",
+      "before": "The record gave 1,166 to 1,417 Palestinians killed.",
+      "after": "It gives 1,166 to 1,444.",
+      "why": "The Goldstone report also gives the Gaza authorities’ count of 1,444, which is the highest.",
+      "sources": [
+        "s1"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-27-kafr-qasim-massacre",
+      "date": "2026-12-27",
+      "record": "kafr-qasim-massacre",
+      "kind": "number",
+      "before": "The record gave 48 or 49 people killed, a curfew moved without notice, and a fine of one piastre for the brigade commander.",
+      "after": "It gives 47 to 51 killed, half an hour’s notice, and a fine of ten prutot.",
+      "why": "The court case counted 47 dead in the village; two more were killed nearby, and the village counts 51. The archive of the case gives the notice and the fine.",
+      "sources": [
+        "s1",
+        "s2"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-27-albigensian-crusade-beziers",
+      "date": "2026-12-27",
+      "record": "albigensian-crusade-beziers",
+      "kind": "number",
+      "before": "The record said that about 10,000 people were killed at Béziers and that the town had some 700 Cathars.",
+      "after": "It gives the leaders’ own claim of almost 20,000 and historians’ view that the town held only 8,000 to 10,000 people. The 700 is removed.",
+      "why": "The old numbers came from a general encyclopedia, which cannot carry numbers under the evidence standard.",
+      "sources": [
+        "s1",
+        "s4"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-27-coniston-massacre",
+      "date": "2026-12-27",
+      "record": "coniston-massacre",
+      "kind": "number",
+      "before": "The record gave 31 to 110 people killed.",
+      "after": "It gives 31 to about 100.",
+      "why": "No opened source gives 110. Descendants of those killed say about 100.",
+      "sources": [
+        "s1",
+        "s2"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-27-yanomami-haximu-massacre",
+      "date": "2026-12-27",
+      "record": "yanomami-haximu-massacre",
+      "kind": "date",
+      "before": "The record dated the killings to July and August 1993.",
+      "after": "It dates them to June and July 1993.",
+      "why": "The prosecutors’ charge puts the ambush on June 15 and the attack on the camp on July 23. The news reached the authorities in August.",
+      "sources": [
+        "s3"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-27-qibya-massacre",
+      "date": "2026-12-27",
+      "record": "qibya-massacre",
+      "kind": "number",
+      "before": "The record gave one number, 69 people killed.",
+      "after": "It gives a range: 53 to 69.",
+      "why": "UN observers reported 53 dead two weeks after the attack. Later accounts say 69.",
+      "sources": [
+        "s3",
+        "s5",
+        "s6"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-27-nika-riots-massacre",
+      "date": "2026-12-27",
+      "record": "nika-riots-massacre",
+      "kind": "number",
+      "before": "The record gave 30,000 people killed.",
+      "after": "It gives 30,000 to 35,000.",
+      "why": "Procopius wrote more than 30,000. Two later chronicles say 35,000.",
+      "sources": [
+        "s2",
+        "s3"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-27-myall-creek-massacre",
+      "date": "2026-12-27",
+      "record": "myall-creek-massacre",
+      "kind": "number",
+      "before": "The record gave 28 people killed.",
+      "after": "It gives 28 to 30.",
+      "why": "At least 28 bodies were seen, and the judge who sentenced the killers said not less than thirty.",
+      "sources": [
+        "s1",
+        "s3"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-27-ludlow-massacre",
+      "date": "2026-12-27",
+      "record": "ludlow-massacre",
+      "kind": "number",
+      "before": "The record gave 13 people killed: the two women and eleven children who died under a burning tent.",
+      "after": "It gives 19 to 21 people killed.",
+      "why": "The 1915 federal report also counts five strikers and a boy who were shot that day, and one militiaman.",
+      "sources": [
+        "s2"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-27-pequot-war-mystic-massacre",
+      "date": "2026-12-27",
+      "record": "pequot-war-mystic-massacre",
+      "kind": "number",
+      "before": "The record gave 400 to 500 Pequot killed.",
+      "after": "It gives 400 to 700.",
+      "why": "One of the two English captains wrote that six or seven hundred people died in the fort. The record now shows his number beside the lower ones.",
+      "sources": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-27-gnadenhutten-massacre",
+      "date": "2026-12-27",
+      "record": "gnadenhutten-massacre",
+      "kind": "number",
+      "before": "The record gave one number, 94 people killed.",
+      "after": "It gives a range: 90 to 96.",
+      "why": "The records from 1782 and the missionaries’ accounts give about ninety and 96. The 94 came from a summary.",
+      "sources": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-27-navajo-long-walk",
+      "date": "2026-12-27",
+      "record": "navajo-long-walk",
+      "kind": "number",
+      "before": "The record gave 2,000 to 2,500 deaths.",
+      "after": "It gives 2,000 to 3,000.",
+      "why": "A Diné historian gives more than 2,500 deaths, and the memorial at Fort Sumner estimates 3,000.",
+      "sources": [
+        "s1",
+        "s4",
+        "s7"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-26-sand-creek-massacre",
+      "date": "2026-12-26",
+      "record": "sand-creek-massacre",
+      "kind": "number",
+      "before": "The record gave one number, 150 people killed, in a village of 500.",
+      "after": "It gives a range: 150 to 230 people killed, in a village of 500 to 750.",
+      "why": "The National Park Service now says 230 people died in a camp of about 750. Older sources say at least 150. The record now shows both, and why the counts differ.",
+      "sources": [
+        "s1",
+        "s4",
+        "s5"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-25-bahais-education",
+      "date": "2026-12-25",
+      "page": "belief/islam.html#bahais-persecuted-in-iran",
+      "title": "Belief & Power: Islam",
+      "kind": "fact",
+      "before": "Baháʼís in Iran had been “shut out of universities.”",
+      "after": "They have been held back from education.",
+      "why": "The report we cite describes restrictions on education, not a complete ban from universities.",
+      "sources": [
+        {
+          "title": "Human Rights Watch",
+          "url": "https://www.hrw.org/news/2024/04/01/iran-persecution-bahais"
+        }
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-25-jews-arab-countries",
+      "date": "2026-12-25",
+      "page": "belief/judaism.html#expansion",
+      "title": "Belief & Power: Judaism",
+      "kind": "fact",
+      "before": "Almost one million Jews lived in the Arab world and Iran before 1948, and most left within a few decades.",
+      "after": "Almost one million lived in Arab countries. The page now gives the numbers who left Yemen, Iraq and Morocco.",
+      "why": "The source’s total does not include Iran, and it does not say how many left overall.",
+      "sources": [
+        {
+          "title": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2008/3/3/losing-the-jews-of-arabia"
+        }
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-25-trans-saharan-estimates",
+      "date": "2026-12-25",
+      "page": "belief/islam.html#slavery-and-the-trade-across-the-sahara",
+      "title": "Belief & Power: Islam",
+      "kind": "number",
+      "before": "Historians estimate that 10 to 18 million Africans were taken.",
+      "after": "That is one common estimate. Others run from 8 million to 25 million.",
+      "why": "The page gave one range as if historians agreed on it.",
+      "sources": [
+        {
+          "title": "Lumen Learning",
+          "url": "https://human.libretexts.org/Courses/Lumen_Learning/Book%3A_History_of_World_Civilization_II-2_(Lumen)/04%3A_2%3A_African_Slave_Trade/04.2%3A_TransSaharan_Slave_Trade"
+        }
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-25-einhorn-reply",
+      "date": "2026-12-25",
+      "page": "belief/those-who-said-no.html#david-einhorn",
+      "title": "Those who said no: Rabbi David Einhorn",
+      "kind": "fact",
+      "before": "He answered the sermon in his German-language journal.",
+      "after": "He answered it in print.",
+      "why": "The source lists his answer as a separate publication in New York.",
+      "sources": [
+        {
+          "title": "Jewish Virtual Library",
+          "url": "https://www.jewishvirtuallibrary.org/three-views-on-slavery-and-secession-judaic-treasures"
+        }
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-23-my-lai-massacre",
+      "date": "2026-12-23",
+      "record": "my-lai-massacre",
+      "kind": "number",
+      "before": "The quiz at the end of the record said Lt. William Calley served about three and a half years.",
+      "after": "He was released after just under four years of house arrest.",
+      "why": "The record itself was corrected on December 17. The quiz was missed until now.",
+      "sources": [
+        "s2"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-22-gaza-war-arms-and-funding",
+      "date": "2026-12-22",
+      "record": "gaza-war-arms-and-funding",
+      "kind": "number",
+      "before": "AIPAC's super PAC and its allies spent $14.5 million against Rep. Jamaal Bowman and at least $1.5 million against Rep. Cori Bush.",
+      "after": "The super PAC reported $9.9 million opposing Bowman and $4.6 million supporting his opponent, George Latimer. It reported $5.2 million opposing Bush.",
+      "why": "We had relied on news reports. The new figures come from Federal Election Commission filings. We also removed a $564 million total taken from an anonymous advocacy site.",
+      "sources": [
+        "s8"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-22-unit-731",
+      "date": "2026-12-22",
+      "record": "unit-731",
+      "kind": "fact",
+      "before": "A note on Zhejiang in 1942 gave more than 10,000 casualties without saying who they were.",
+      "after": "The 10,000 casualties were Japanese soldiers who entered areas their own army had contaminated.",
+      "why": "Readers could have taken the figure for Chinese victims. The source is clear that it is not.",
+      "sources": [
+        "s1"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-18-racial-terror-lynching",
+      "date": "2026-12-18",
+      "record": "racial-terror-lynching",
+      "kind": "number",
+      "before": "The Equal Justice Initiative documented 4,400 lynchings.",
+      "after": "It documented 4,084 in twelve Southern states between 1877 and 1950, and more than 300 in other states.",
+      "why": "The rounded total did not match the report's own count.",
+      "sources": [
+        "s1"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-17-minab-school-strike-2026",
+      "date": "2026-12-17",
+      "record": "minab-school-strike-2026",
+      "kind": "fact",
+      "before": "The victims of the strike were mostly girls.",
+      "after": "Amnesty International's report cites an official list of the children killed that has more boys than girls.",
+      "why": "None of the sources supported the first wording.",
+      "sources": [
+        "s1"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-17-haiti-gang-violence",
+      "date": "2026-12-17",
+      "record": "haiti-gang-violence",
+      "kind": "number",
+      "before": "463 people were killed in Plaine du Cul-de-Sac and Cité Soleil.",
+      "after": "At least 613 people were killed there between March 6 and July 31, 2026.",
+      "why": "The UN flash report gives the higher figure.",
+      "sources": [
+        "s2"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-17-korean-war",
+      "date": "2026-12-17",
+      "record": "korean-war",
+      "kind": "fact",
+      "before": "The tonnage of U.S. bombs was given as dropped over North Korea.",
+      "after": "The figure, 386,037 tons of bombs and 32,357 tons of napalm, is for all of Korea.",
+      "why": "The source counts the whole air war, not the North alone.",
+      "sources": [
+        "s14"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-17-hiroshima-nagasaki",
+      "date": "2026-12-17",
+      "record": "hiroshima-nagasaki",
+      "kind": "fact",
+      "before": "No court had ruled on whether the bombings were lawful.",
+      "after": "In 1963 the Tokyo District Court held that they were unlawful under the laws of war. No international court has ruled.",
+      "why": "We had missed the Shimoda case, brought by survivors.",
+      "sources": [
+        "s4"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-17-tulsa-race-massacre",
+      "date": "2026-12-17",
+      "record": "tulsa-race-massacre",
+      "kind": "number",
+      "before": "Counts made at the time ranged from 36 to 85 dead.",
+      "after": "Counts made at the time ranged from about forty to three hundred.",
+      "why": "This is the range in the 2001 Oklahoma Commission report.",
+      "sources": [
+        "s1"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-17-cambodia-khmer-rouge",
+      "date": "2026-12-17",
+      "record": "cambodia-khmer-rouge",
+      "kind": "number",
+      "before": "Between 1.5 and 2.2 million people died.",
+      "after": "About 1.7 million people died, about 21 percent of the population. Other estimates differ.",
+      "why": "The earlier range was not in any source we cited.",
+      "sources": [
+        "s2"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-17-bangladesh-1971",
+      "date": "2026-12-17",
+      "record": "bangladesh-1971",
+      "kind": "fact",
+      "before": "Archer Blood, the U.S. consul general in Dacca, signed the dissent telegram that carries his name.",
+      "after": "Twenty officers signed it. Blood did not.",
+      "why": "The telegram is published in full by the State Department.",
+      "sources": [
+        "s1"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-17-samar-campaign-1901",
+      "date": "2026-12-17",
+      "record": "samar-campaign-1901",
+      "kind": "fact",
+      "before": "Eleven Filipino porters and guides were executed without trial.",
+      "after": "Ten porters and one other Filipino suspect were executed without trial.",
+      "why": "The Army War College study separates the two.",
+      "sources": [
+        "s1"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-17-anfal-campaign",
+      "date": "2026-12-17",
+      "record": "anfal-campaign",
+      "kind": "number",
+      "before": "Up to 182,000 people were killed.",
+      "after": "Prosecutors at the trial of Ali Hassan al-Majid said up to 180,000.",
+      "why": "The figure now matches the report of the verdict we cite.",
+      "sources": [
+        "s4"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-17-mali-army-fulani-killings",
+      "date": "2026-12-17",
+      "record": "mali-army-fulani-killings",
+      "kind": "fact",
+      "before": "Five men were detained and killed.",
+      "after": "Four men and a 16-year-old boy were detained and killed.",
+      "why": "Human Rights Watch's report gives the boy's age.",
+      "sources": [
+        "s1"
+      ],
+      "found_by": "editors"
+    }
+  ]
+}

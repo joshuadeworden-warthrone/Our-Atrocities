@@ -10,6 +10,10 @@ LABELS = {"established", "well-documented", "contested", "unproven", "disproven"
 REC_KEYS = ["description", "background", "origins", "documented_facts", "proponent_evidence",
             "contradictory_evidence", "alternative_explanations", "unanswered_questions", "assessment", "last_reviewed"]
 
+INQUIRY = ["claim", "independent", "verified", "missing", "would_strengthen", "would_weaken"]
+# Words that show a claim touches a people, religion or nationality. Such a record needs record.group_note.
+GROUPS = re.compile(r"\b(Jews|Jewish|antisemitic|Muslims?|Arabs|immigrants|Israelis|Saudis?|Chinese people|racist)\b")
+
 def main():
     events = json.loads((ROOT / "data" / "events.json").read_text(encoding="utf-8"))
     media = json.loads((ROOT / "data" / "media.json").read_text(encoding="utf-8")).get("events", {})
@@ -22,7 +26,12 @@ def main():
         if not rec:
             todo.append(e["id"]); continue
         miss = [k for k in REC_KEYS if not rec.get(k)]
+        inq = rec.get("inquiry") or {}
+        miss += [f"inquiry.{k}" for k in INQUIRY if not inq.get(k)]
+        if inq.get("independent") not in ("yes", "partly", "no"): miss.append("inquiry.independent must be yes, partly or no")
+        if inq.get("claim") and not inq["claim"].startswith("That "): miss.append("inquiry.claim must be one sentence that starts with 'That'")
         cl = e.get("claims") or []
+        if not rec.get("group_note") and GROUPS.search(json.dumps([rec, cl], ensure_ascii=False)): miss.append("group_note: this record names a people, religion or nationality")
         if not cl: miss.append("claims")
         miss += [f"claims[{i}].label" for i, c in enumerate(cl) if c.get("label") not in LABELS]
         if not e.get("timeline"): miss.append("timeline")

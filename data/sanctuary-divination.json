@@ -1,0 +1,1266 @@
+{
+ "_note": "Written by hand. scripts/build_sanctuary.py checks it. The page fetches it when someone opens a way of asking other than the tarot. The verses of the runes are Bruce Dickins’ (1915) and must stay as printed. stars: where the sun enters each constellation, in degrees along its path, in 2021. Rules: docs/evidence-standard.md, section 19.",
+ "systems": [
+  {
+   "id": "oracle",
+   "name": "Oracle cards",
+   "es": "Cartas de oráculo",
+   "kind": "ours",
+   "line": "Twenty-four plain things, drawn for this site",
+   "lineEs": "Veinticuatro cosas sencillas, dibujadas para este sitio",
+   "text": [
+    "Tarot is only one kind of card that people have used to ask questions. The artist and card historian Robert M. Place names a pack sold in England in 1665 by John Lenthall as the oldest known deck made mainly for fortune-telling.[1]",
+    "The best-known pack outside tarot began as a parlor game. The Game of Hope, by Johann Kaspar Hechtel of Nuremberg, was a race over 36 picture cards, from about 1799.[1][2] After the fortune-teller Marie-Anne Lenormand died in 1843, publishers sold packs of the same 36 pictures under her name.[1] The British Museum keeps one from Reutlingen in Germany, with four cards missing.[3]",
+    "Oracle decks today have no fixed number of cards and no shared meanings. Each maker decides."
+   ],
+   "here": "This deck is ours and copies no other. It shows 24 things from daily life, with no gods, spirits or symbols of a faith. What is written about each card was written before anyone drew it, and no card is a warning or a promise.",
+   "sources": [
+    [
+     "A History of Oracle Cards",
+     "Robert M. Place, 2015",
+     "https://robertmplacetarot.com/2015/10/25/a-history-of-oracle-cards/"
+    ],
+    [
+     "Johann Kaspar Hechtel",
+     "Wikipedia",
+     "https://en.wikipedia.org/wiki/Johann_Kaspar_Hechtel"
+    ],
+    [
+     "Mlle. Lenormand’s fortune-telling cards, 1896,0501.479",
+     "The British Museum",
+     "https://www.britishmuseum.org/collection/object/P_1896-0501-479"
+    ]
+   ],
+   "links": [
+    [
+     "belief/witchcraft.html",
+     "Witchcraft and Esotericism"
+    ]
+   ],
+   "fair": [
+    "The page shuffles all 24 cards with your browser’s own secure random numbers. Every order is equally likely.",
+    "You get the cards from the top. No card can appear twice, and none comes upside down.",
+    "The order is fixed before you turn anything over. Nothing you write changes it."
+   ]
+  },
+  {
+   "id": "runes",
+   "name": "Runes",
+   "es": "Runas",
+   "kind": "contemporary",
+   "line": "The 24 oldest runes, and what an old poem says of them",
+   "lineEs": "Las 24 runas más antiguas y lo que dice de ellas un poema antiguo",
+   "text": [
+    "Runes are letters. The oldest inscription that is certainly runic is on a comb from Vimose in Denmark, from about 160 CE. The oldest row, the Elder Futhark, has 24 of them. No list of their names survives from that time, so scholars have reconstructed the names from later ones.[1]",
+    "Around 98 CE the Roman writer Tacitus described Germanic people casting lots with marked strips cut from a nut-bearing tree. He does not say that the marks were runes.[2] Beyond that the evidence is patchy.[3]",
+    "Casting runes as people do it now is recent. A British writer published a method with 25 tiles, one of them blank, in 1974, and Ralph Blum’s “The Book of Runes” made the idea popular in 1982.[2]",
+    "An Old English poem has a verse for each rune used in England. The only manuscript burned in 1731, and we know the poem from a copy printed in 1705.[4] It is a poem about names of letters, and it does not tell anyone how to read the future. The verses here are from Bruce Dickins’ translation of 1915.[5]",
+    "Nazi Germany took up runes as signs of an invented “Aryan” past, and white supremacists still use some of them. Many people use runes with no such meaning.[6]"
+   ],
+   "here": "We show the 24 old runes without the modern blank one, and never upside down. The name with a star is reconstructed. The verse is much younger than the rune, and it comes from Christian England. The questions are ours.",
+   "sources": [
+    [
+     "Runes",
+     "Emma Groeneveld, World History Encyclopedia, 2018",
+     "https://www.worldhistory.org/runes"
+    ],
+    [
+     "Runic magic",
+     "Wikipedia",
+     "https://en.wikipedia.org/wiki/Runic_magic"
+    ],
+    [
+     "How Viking Runes Told the Future",
+     "Sky History",
+     "https://www.history.co.uk/articles/how-viking-runes-told-the-future"
+    ],
+    [
+     "Old English rune poem",
+     "Wikipedia",
+     "https://en.wikipedia.org/wiki/Old_English_rune_poem"
+    ],
+    [
+     "Rune poems, translated by Bruce Dickins, 1915",
+     "Wikisource",
+     "https://en.wikisource.org/wiki/Rune_poems"
+    ],
+    [
+     "Runic Writing (racist)",
+     "Anti-Defamation League",
+     "https://www.adl.org/resources/hate-symbol/runic-writing-racist"
+    ]
+   ],
+   "links": [
+    [
+     "belief/paganism.html",
+     "Paganism"
+    ]
+   ],
+   "fair": [
+    "The page mixes the 24 runes with your browser’s own secure random numbers. Every order is equally likely.",
+    "A rune that is drawn stays out, so none can come twice in one cast. There is no blank rune and none counts as upside down.",
+    "The order is fixed before you turn anything over. Nothing you write changes it."
+   ]
+  },
+  {
+   "id": "iching",
+   "name": "The I Ching",
+   "es": "El I Ching",
+   "kind": "documented",
+   "line": "The Chinese Book of Changes, with coins or yarrow stalks",
+   "lineEs": "El Libro de los Cambios de China, con monedas o tallos de milenrama",
+   "text": [
+    "The I Ching, or Yijing, is one of the oldest Chinese books. Its core is 64 figures of six lines, whole or broken, with a short text for each figure and each line. Tradition gives those texts to King Wen and the Duke of Zhou, in the 11th century BCE. Commentaries called the Ten Wings were added between the 5th and 2nd centuries BCE, and in the 2nd century BCE the whole became an official classic.[1]",
+    "It began as a book for divination and became a book of philosophy. People have read it as both ever since.[1]",
+    "The older way to ask it is to divide and count 49 of 50 yarrow stalks.[1] Three coins came into use more than a thousand years later. The two are not equal: changing yang lines are three times as common as changing yin lines with stalks, and equally common with coins.[2]",
+    "The English here is James Legge’s translation, first printed in 1882 and quoted as it stands.[3] He was a Scottish missionary, and he put words that are not in the Chinese in brackets. His book speaks of rulers, wives and armies as its time did."
+   ],
+   "here": "The short names of the figures and the questions are ours. The rest is one old translation of a living classic, and it cannot tell you what will happen.",
+   "sources": [
+    [
+     "Chinese Philosophy of Change (Yijing)",
+     "Stanford Encyclopedia of Philosophy",
+     "https://plato.stanford.edu/entries/chinese-change"
+    ],
+    [
+     "I Ching divination",
+     "Wikipedia",
+     "https://en.wikipedia.org/wiki/I_Ching_divination"
+    ],
+    [
+     "The I Ching, translated by James Legge",
+     "Sacred Books of the East 16, Internet Sacred Text Archive",
+     "https://sacred-texts.com/ich/index.htm"
+    ]
+   ],
+   "links": [
+    [
+     "belief.html",
+     "Belief & Power"
+    ]
+   ],
+   "fair": [
+    "Coins: for each line the page throws three coins, each with an even chance. Heads count 3 and tails 2. The sum is 6, 7, 8 or 9, with chances of 1, 3, 3 and 1 in 8.",
+    "Yarrow stalks: we do not draw the counting of the stalks. The page picks 6, 7, 8 or 9 with the chances that the counting is known to give: 1, 5, 7 and 3 in 16.",
+    "6 is a broken line and 9 a whole line that change into each other. 7 is a whole line and 8 a broken one that stay. The first line is at the bottom.",
+    "Each line is thrown when you press the button, and it is never thrown again."
+   ]
+  },
+  {
+   "id": "geomancy",
+   "name": "Geomancy",
+   "es": "Geomancia",
+   "kind": "documented",
+   "line": "Sixteen lines of dots become a chart of fifteen figures",
+   "lineEs": "Dieciséis líneas de puntos forman un cuadro de quince figuras",
+   "text": [
+    "In Arabic this is ʿilm al-raml, the science of the sand. In the medieval Islamic world it was the most popular kind of divination after astrology.[1] The British Museum has a brass instrument for it, made by Muhammad ibn Khutlukh in 1241 or 1242, probably in Damascus. Its dials turn up clusters of dots, to be read like marks in sand.[2]",
+    "The diviner quickly makes sixteen lines of marks without counting them. Whether a line comes out odd or even gives one point or two. The first four figures are the Mothers, and all the others follow from them.[3] Latin translators brought the art to Europe in the Middle Ages.[3] A book printed in English in 1655 under the name of Agrippa gives each figure a planet.[4]",
+    "Related ways of divining with sixteen figures live on in Africa, among them Ifá and the sikidy of Madagascar.[5]"
+   ],
+   "here": "Here you can watch how a chart is built. Once the sixteen lines are made, the rest is arithmetic, and the page shows each step. We give the names of the figures and the planets in the book of 1655, and we do not turn them into predictions. Ifá and sikidy belong to people who train for years, so they are only described, under “Older and living ways”.",
+   "sources": [
+    [
+     "Islamic Medical Manuscripts: Astrology and Divination",
+     "U.S. National Library of Medicine",
+     "https://www.nlm.nih.gov/hmd/arabic/astrology1.html"
+    ],
+    [
+     "Geomantic instrument, 1888,0526.1",
+     "The British Museum",
+     "https://www.britishmuseum.org/collection/object/W_1888-0526-1"
+    ],
+    [
+     "Arabic geomancy",
+     "Wikipedia",
+     "https://en.wikipedia.org/wiki/Arabic_geomancy"
+    ],
+    [
+     "Of Geomancy, translated by Robert Turner, 1655",
+     "Princeton University",
+     "https://www.princeton.edu/~ezb/geomancy/agrippa.html"
+    ],
+    [
+     "Sikidy",
+     "Wikipedia",
+     "https://en.wikipedia.org/wiki/Sikidy"
+    ]
+   ],
+   "links": [
+    [
+     "belief/islam.html",
+     "Islam"
+    ]
+   ],
+   "fair": [
+    "For each of the sixteen lines the page makes from 9 to 16 dots, each number equally likely, with your browser’s own secure random numbers. So odd and even have the same chance.",
+    "An odd line gives one point, an even line two. Four lines make one Mother.",
+    "Nothing after that is chance. The Daughters are the Mothers read sideways. Every other figure is two figures added: an odd sum gives one point, an even sum two.",
+    "The Judge always has an even number of points. That follows from the arithmetic, and it is a way to find a mistake."
+   ]
+  },
+  {
+   "id": "pendulum",
+   "name": "The pendulum",
+   "es": "El péndulo",
+   "kind": "documented",
+   "line": "Why a weight on a thread seems to move by itself",
+   "lineEs": "Por qué un peso en un hilo parece moverse solo",
+   "text": [
+    "People have long held a weight on a thread and taken its swing as an answer. In 1812 the French chemist Michel Eugène Chevreul tested himself. He published the result in 1833, in an open letter to Ampère. The swing came from small movements of his own arm that he had not noticed. In 1852 the physiologist William Carpenter called such movements ideomotor: an idea is enough to start them.[1]",
+    "In a recent study, not yet peer reviewed when it was posted, researchers recorded people’s fingers. The trick works when the fingers move close to the pendulum’s own rhythm. Then a very small movement is enough for a large swing.[2]"
+   ],
+   "here": "This is a demonstration and gives no answers. The model is a weight on a 25 centimeter thread, worked out from the laws of motion. The hand moves half a millimeter each way in both moving examples. Only the rhythm differs.",
+   "sources": [
+    [
+     "Chevreul’s Report on the Mysterious Oscillations of the Hand-Held Pendulum (PDF)",
+     "Herman H. Spitz and Yves Marcuard, Skeptical Inquirer, 2001",
+     "https://cdn.centerforinquiry.org/wp-content/uploads/sites/29/2001/07/22164826/p35.pdf"
+    ],
+    [
+     "Moving by thoughts alone?",
+     "Debora Cantergi, Bhuvanesh Awasthi and Jason Friedman, bioRxiv, 2019",
+     "https://www.biorxiv.org/content/10.1101/841445v1.full"
+    ]
+   ],
+   "links": [
+    [
+     "belief/witchcraft.html",
+     "Witchcraft and Esotericism"
+    ]
+   ]
+  },
+  {
+   "id": "astrology",
+   "name": "Astrology",
+   "es": "Astrología",
+   "kind": "documented",
+   "line": "Where the signs come from, and where the sun really is",
+   "lineEs": "De dónde vienen los signos y dónde está de verdad el sol",
+   "text": [
+    "Astrology began in Babylonia, about two and a half thousand years ago, as advice for rulers.[1] A Babylonian text dated 419 BCE is the first to list the twelve signs. Horoscopes for the birth of one child appear in the same millennium.[2] The Greeks took this up, and in the second century CE Ptolemy wrote the handbook that later astrologers used.[1]",
+    "A horoscope is a chart of where the planets stood when someone was born.[1] The twelve signs are equal parts of the year, tied to the spring equinox. The constellations are groups of stars of unequal size. The two have drifted apart, because the direction of the Earth’s axis turns once in about 26,000 years. The sign of Aries now lies in the stars of Pisces.[1] Astronomers have agreed on the borders of the constellations, so the day when the sun enters each one can be worked out.[4]",
+    "Tests have not found that birth charts describe people. In a test published in Nature in 1985, astrologers had to pick the right personality profile out of three. They had expected to be right at least half of the time. They did no better than chance, which is one in three.[3]"
+   ],
+   "here": "We do not make horoscopes. You can choose a day and see the sign that astrologers give the sun, beside the stars that are really behind it. The sun’s place is worked out on your device.",
+   "sources": [
+    [
+     "Astrology and Astronomy",
+     "OpenStax, Astronomy",
+     "https://openstax.org/books/astronomy/pages/2-3-astrology-and-astronomy"
+    ],
+    [
+     "The Zodiac: An Inheritance of Mesopotamian Astrology",
+     "Centre for the Study of Manuscript Cultures, University of Hamburg, 2026",
+     "https://www.csmc.uni-hamburg.de/publications/mesopotamia/2026-01-17.html"
+    ],
+    [
+     "From the archives: a skeptical look at astrology",
+     "The Skeptic, 1990",
+     "https://www.skeptic.org.uk/1990/05/from-the-archives-a-skeptical-look-at-astrology/"
+    ],
+    [
+     "Dates of the sun’s entry into each constellation",
+     "EarthSky, with data from Guy Ottewell",
+     "https://earthsky.org/astronomy-essentials/sun-in-zodiac-constellations/"
+    ]
+   ],
+   "links": [
+    [
+     "events/astrology-personality-claims.html",
+     "Astrology and personality"
+    ]
+   ]
+  },
+  {
+   "id": "numerology",
+   "name": "Numerology",
+   "es": "Numerología",
+   "kind": "contemporary",
+   "line": "One name, several systems, different numbers",
+   "lineEs": "Un nombre, varios sistemas, números distintos",
+   "text": [
+    "Greek and Hebrew letters were also used as numbers, so every word has a sum. In Greek this is isopsephy. Someone in Pompeii, before 79 CE, wrote on a wall: “I love her whose number is 545.”[1] In Hebrew it is gematria. The rabbis used it from the second century CE to connect passages of scripture. In the Middle Ages Nahmanides warned that no one should use it to prove whatever comes to mind.[2]",
+    "The word “numerology” is not known in English before about 1907.[3] Its modern form is largely the work of Sarah Joanna Dennis Balliett of Atlantic City, who published as Mrs. L. Dow Balliett. Her book of 1904 said that Pythagoras had taught the system.[4] We have found no ancient text that gives it. The palm reader who called himself Cheiro made another version popular.[5] It is sold as “Chaldean”, though it counts letters such as J and W, which were not yet a usual part of the Latin alphabet even in the 1500s.[3][6]"
+   ],
+   "here": "Write any word and see how each system counts it. The same name gets different numbers, because the values are a choice that people made. We do not say what a number means about you. What you write here is not saved.",
+   "sources": [
+    [
+     "Isopsephy",
+     "Wikipedia",
+     "https://en.wikipedia.org/wiki/Isopsephy"
+    ],
+    [
+     "Gematria",
+     "Encyclopaedia Judaica, Jewish Virtual Library",
+     "https://www.jewishvirtuallibrary.org/gematria-2"
+    ],
+    [
+     "Numerology",
+     "Wikipedia",
+     "https://en.wikipedia.org/wiki/Numerology"
+    ],
+    [
+     "Mrs. L. Dow Balliett",
+     "Wikipedia",
+     "https://en.wikipedia.org/wiki/Mrs._L._Dow_Balliett"
+    ],
+    [
+     "Numerology",
+     "Encyclopedia of Occultism and Parapsychology, Encyclopedia.com",
+     "https://www.encyclopedia.com/science/encyclopedias-almanacs-transcripts-and-maps/numerology-0"
+    ],
+    [
+     "Chaldean Numerology",
+     "Satyori",
+     "https://satyori.com/glossary/chaldean-numerology/"
+    ]
+   ],
+   "links": [
+    [
+     "belief/judaism.html",
+     "Judaism"
+    ]
+   ]
+  }
+ ],
+ "history": [
+  {
+   "id": "liver",
+   "name": "Reading the liver",
+   "es": "La lectura del hígado",
+   "when": "Mesopotamia, second and first millennium BCE",
+   "whenEs": "Mesopotamia, segundo y primer milenio a. C.",
+   "kind": "documented",
+   "text": [
+    "In Babylonia, diviners examined the liver of a sacrificed sheep. Clay models taught them its parts. One in the British Museum dates from between 2050 and 1750 BCE.[1]",
+    "Lists of omens say what each feature meant, for example for the success of an army. The Metropolitan Museum notes that many of the cases listed could hardly have been seen in nature. The lists were also a kind of abstract thinking.[2]"
+   ],
+   "here": "This is only described here. There is nothing to cast.",
+   "sources": [
+    [
+     "Copy of a clay liver used for divination",
+     "Science Museum Group",
+     "https://collection.sciencemuseumgroup.org.uk/objects/co85238/copy-of-clay-liver-used-for-divination-original-from-babylon-2050-1750-bce"
+    ],
+    [
+     "Cuneiform tablet: fragment of a liver omen",
+     "The Metropolitan Museum of Art",
+     "https://www.metmuseum.org/art/collection/search/328932"
+    ]
+   ],
+   "links": []
+  },
+  {
+   "id": "bones",
+   "name": "Oracle bones",
+   "es": "Huesos oraculares",
+   "when": "China, Shang dynasty, before the 11th century BCE",
+   "whenEs": "China, dinastía Shang, antes del siglo XI a. C.",
+   "kind": "documented",
+   "text": [
+    "Diviners of the Shang dynasty put heat to ox bones and turtle shells until they cracked, and read the cracks as an answer. Questions were cut into the bone. These are the oldest known records of Chinese writing.[1]"
+   ],
+   "here": "This is only described here. There is nothing to cast.",
+   "sources": [
+    [
+     "Inscriptions on bone",
+     "Cambridge University Library, Lines of Thought",
+     "https://exhibitions.lib.cam.ac.uk/linesofthought/artifacts/inscriptions-on-bone/"
+    ]
+   ],
+   "links": []
+  },
+  {
+   "id": "greece",
+   "name": "Dodona and Delphi",
+   "es": "Dodona y Delfos",
+   "when": "Greece, first millennium BCE",
+   "whenEs": "Grecia, primer milenio a. C.",
+   "kind": "documented",
+   "text": [
+    "At Dodona people scratched questions to Zeus on sheets of lead. More than 4,000 tablets have been found, from the 6th to the 2nd century BCE. They ask ordinary things: “Will I be happy if I marry the daughter of Filonedes?”[1]",
+    "At Delphi a priestess, the Pythia, spoke in a trance, and people believed that Apollo spoke through her. Some waited for months to ask.[2]"
+   ],
+   "here": "This is only described here. There is nothing to cast.",
+   "sources": [
+    [
+     "Ancient Greek oracle tablets found at Dodona",
+     "Greek City Times, 2025",
+     "https://greekcitytimes.com/2025/05/09/ancient-greek-oracle-tablets-found-at-dodona-reveal-everyday-questions-from-2000-years-ago/"
+    ],
+    [
+     "The Delphic Oracle",
+     "Mythology Unbound, University of Nebraska Pressbooks",
+     "https://uen.pressbooks.pub/mythologyunbound/chapter/the-delphic-oracle/"
+    ]
+   ],
+   "links": [
+    [
+     "belief/paganism.html",
+     "Paganism"
+    ]
+   ]
+  },
+  {
+   "id": "auspices",
+   "name": "The Roman auspices",
+   "es": "Los auspicios romanos",
+   "when": "Rome, Republic and Empire",
+   "whenEs": "Roma, República e Imperio",
+   "kind": "documented",
+   "text": [
+    "Roman officials watched birds before they acted: their flight, their cries, and whether the sacred chickens ate. A college of augurs advised them. The signs did not tell the future. They said only yes or no to what someone was about to do.[1]"
+   ],
+   "here": "This is only described here. There is nothing to cast.",
+   "sources": [
+    [
+     "Augur, Augurium",
+     "A Dictionary of Greek and Roman Antiquities, 1875, University of Chicago",
+     "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/secondary/SMIGRA*/Augurium.html"
+    ]
+   ],
+   "links": [
+    [
+     "belief/paganism.html",
+     "Paganism"
+    ]
+   ]
+  },
+  {
+   "id": "falnama",
+   "name": "The Falnama",
+   "es": "El Falnama",
+   "when": "Iran and Turkey, 16th and 17th centuries",
+   "whenEs": "Irán y Turquía, siglos XVI y XVII",
+   "kind": "documented",
+   "text": [
+    "Large painted books of omens were made in Safavid Iran and Ottoman Turkey in the 16th and early 17th centuries.[1] The person asking washed, prayed and opened the book at random. The picture on one side was the omen, good or bad, and the text on the other explained it.[2]"
+   ],
+   "here": "This is only described here. There is nothing to cast.",
+   "sources": [
+    [
+     "Falnama: The Book of Omens",
+     "National Museum of Asian Art, Smithsonian",
+     "https://asia.si.edu/exhibition/falnama-the-book-of-omens"
+    ],
+    [
+     "Falnamas: the future will be bright and sunny",
+     "Smithsonian magazine, 2009",
+     "https://www.smithsonianmag.com/legacy_blog/falnamas-book-of-omens-the-future-will-be-bright-and-sunny/"
+    ]
+   ],
+   "links": [
+    [
+     "belief/islam.html",
+     "Islam"
+    ]
+   ]
+  },
+  {
+   "id": "ifa",
+   "name": "Ifá",
+   "es": "Ifá",
+   "when": "Yoruba communities and the diaspora, today",
+   "whenEs": "Comunidades yorubas y su diáspora, hoy",
+   "kind": "contemporary",
+   "text": [
+    "Ifá is a living practice among Yoruba communities and in the Americas and the Caribbean. A trained priest, the babalawo, finds one of 256 signs with sacred palm nuts or a divining chain, and chants the verses that belong to it. Colonial rule and religious pressure brought discrimination against it. UNESCO lists it as heritage of humanity.[1]",
+    "It belongs to initiated priests, so we do not imitate it."
+   ],
+   "here": "This is only described here. There is nothing to cast.",
+   "sources": [
+    [
+     "Ifa divination system",
+     "UNESCO",
+     "https://ich.unesco.org/en/RL/ifa-divination-system-00146"
+    ]
+   ],
+   "links": [
+    [
+     "belief.html",
+     "Belief & Power"
+    ]
+   ]
+  },
+  {
+   "id": "sikidy",
+   "name": "Sikidy",
+   "es": "Sikidy",
+   "when": "Madagascar, for many centuries",
+   "whenEs": "Madagascar, desde hace muchos siglos",
+   "kind": "contemporary",
+   "text": [
+    "A diviner in Madagascar, the mpisikidy, sets out tree seeds in a table of ones and twos. The art goes back to Arab traders in the Middle Ages and has become one of the oldest parts of Malagasy culture. Learners serve a long apprenticeship.[1]"
+   ],
+   "here": "This is only described here. There is nothing to cast.",
+   "sources": [
+    [
+     "Sikidy",
+     "Wikipedia",
+     "https://en.wikipedia.org/wiki/Sikidy"
+    ]
+   ],
+   "links": []
+  },
+  {
+   "id": "daykeepers",
+   "name": "The Maya day keepers",
+   "es": "Los guardianes de los días mayas",
+   "when": "Highlands of Guatemala, today",
+   "whenEs": "Tierras altas de Guatemala, hoy",
+   "kind": "contemporary",
+   "text": [
+    "The Maya calendar of 260 days joins 20 day names with the numbers 1 to 13. In the highlands of Guatemala many people still use it every day. New day keepers, the Ajq’ijab’, are initiated in a ceremony when the count begins again.[1]"
+   ],
+   "here": "This is only described here. There is nothing to cast.",
+   "sources": [
+    [
+     "The Calendar System",
+     "Smithsonian National Museum of the American Indian",
+     "https://maya.nmai.si.edu/calendar/calendar-system"
+    ]
+   ],
+   "links": []
+  }
+ ],
+ "places": {
+  "1": [
+   [
+    "Something to sit with",
+    "Algo que contemplar"
+   ]
+  ],
+  "3": [
+   [
+    "What I bring",
+    "Lo que traigo"
+   ],
+   [
+    "What is in front of me",
+    "Lo que tengo delante"
+   ],
+   [
+    "What I could do",
+    "Lo que podría hacer"
+   ]
+  ]
+ },
+ "oracle": [
+  {
+   "name": "The lamp",
+   "es": "La lámpara",
+   "see": "A small lamp, lit.",
+   "seeEs": "Una lámpara pequeña, encendida.",
+   "think": "One lit corner is enough to begin with. You do not need to see the whole room.",
+   "thinkEs": "Una esquina iluminada basta para empezar. No hace falta ver toda la habitación.",
+   "ask": "What is already clear to me?",
+   "askEs": "¿Qué tengo ya claro?"
+  },
+  {
+   "name": "The bridge",
+   "es": "El puente",
+   "see": "An arch over water.",
+   "seeEs": "Un arco sobre el agua.",
+   "think": "A bridge touches both sides. Someone built it so that others could cross.",
+   "thinkEs": "Un puente toca las dos orillas. Alguien lo construyó para que otros cruzaran.",
+   "ask": "What could connect two things I have kept apart?",
+   "askEs": "¿Qué podría unir dos cosas que he mantenido separadas?"
+  },
+  {
+   "name": "The well",
+   "es": "El pozo",
+   "see": "A stone well with a bucket.",
+   "seeEs": "Un pozo de piedra con un cubo.",
+   "think": "Water that takes effort to raise. It is there even when nobody looks.",
+   "thinkEs": "Agua que cuesta subir. Está ahí aunque nadie mire.",
+   "ask": "What do I have in reserve?",
+   "askEs": "¿Qué tengo en reserva?"
+  },
+  {
+   "name": "The door",
+   "es": "La puerta",
+   "see": "A door, slightly open.",
+   "seeEs": "Una puerta entreabierta.",
+   "think": "A door is neither good nor bad. You may go through, wait, or close it.",
+   "thinkEs": "Una puerta no es buena ni mala. Puedes pasar, esperar o cerrarla.",
+   "ask": "Which door am I standing in front of?",
+   "askEs": "¿Ante qué puerta estoy?"
+  },
+  {
+   "name": "The seed",
+   "es": "La semilla",
+   "see": "A seed under the ground, with its first root.",
+   "seeEs": "Una semilla bajo tierra, con su primera raíz.",
+   "think": "Much of the work happens where no one can see it.",
+   "thinkEs": "Gran parte del trabajo ocurre donde nadie puede verlo.",
+   "ask": "What have I started that does not show yet?",
+   "askEs": "¿Qué he empezado que todavía no se nota?"
+  },
+  {
+   "name": "The stone",
+   "es": "La piedra",
+   "see": "Three stones, one on another.",
+   "seeEs": "Tres piedras, una sobre otra.",
+   "think": "Heavy things can also hold something in place.",
+   "thinkEs": "Lo pesado también puede sostener algo en su sitio.",
+   "ask": "What steadies me?",
+   "askEs": "¿Qué me da firmeza?"
+  },
+  {
+   "name": "The river",
+   "es": "El río",
+   "see": "A river between two banks.",
+   "seeEs": "Un río entre dos orillas.",
+   "think": "It keeps its name although the water is always new.",
+   "thinkEs": "Conserva su nombre aunque el agua siempre es nueva.",
+   "ask": "What is moving, whether I push or not?",
+   "askEs": "¿Qué avanza, empuje yo o no?"
+  },
+  {
+   "name": "The key",
+   "es": "La llave",
+   "see": "An old key.",
+   "seeEs": "Una llave antigua.",
+   "think": "A key is made for one lock. Trying it elsewhere is not a failure of the key.",
+   "thinkEs": "Una llave se hace para una sola cerradura. Que no abra otra no es culpa de la llave.",
+   "ask": "What have I tried that belongs to a different problem?",
+   "askEs": "¿Qué he intentado que en realidad sirve para otro problema?"
+  },
+  {
+   "name": "The bread",
+   "es": "El pan",
+   "see": "A round loaf, cut with a cross.",
+   "seeEs": "Un pan redondo, cortado en cruz.",
+   "think": "Plain, daily, and better when shared.",
+   "thinkEs": "Sencillo, de cada día, y mejor si se comparte.",
+   "ask": "What do I need every day, and do I get it?",
+   "askEs": "¿Qué necesito cada día, y lo tengo?"
+  },
+  {
+   "name": "The thread",
+   "es": "El hilo",
+   "see": "A spool with a loose thread.",
+   "seeEs": "Un carrete con un hilo suelto.",
+   "think": "A thread can mend, and it can tangle. Pull gently.",
+   "thinkEs": "Un hilo puede remendar y puede enredarse. Tira con suavidad.",
+   "ask": "What could be mended with a small, patient effort?",
+   "askEs": "¿Qué se podría remendar con un esfuerzo pequeño y paciente?"
+  },
+  {
+   "name": "The boat",
+   "es": "La barca",
+   "see": "A boat with its sail up.",
+   "seeEs": "Una barca con la vela izada.",
+   "think": "You cannot choose the wind. You can choose how to set the sail.",
+   "thinkEs": "No puedes elegir el viento. Puedes elegir cómo poner la vela.",
+   "ask": "Which part of this is mine to steer?",
+   "askEs": "¿Qué parte de esto me toca dirigir?"
+  },
+  {
+   "name": "The bell",
+   "es": "La campana",
+   "see": "A bell in the middle of its swing.",
+   "seeEs": "Una campana en medio de su balanceo.",
+   "think": "A bell is quiet until someone moves it.",
+   "thinkEs": "Una campana calla hasta que alguien la mueve.",
+   "ask": "What would I like to say out loud?",
+   "askEs": "¿Qué me gustaría decir en voz alta?"
+  },
+  {
+   "name": "The mirror",
+   "es": "El espejo",
+   "see": "A mirror with a stand.",
+   "seeEs": "Un espejo con pie.",
+   "think": "It shows what stands before it, turned around.",
+   "thinkEs": "Muestra lo que tiene delante, pero al revés.",
+   "ask": "How might this look from the other side?",
+   "askEs": "¿Cómo se verá esto desde el otro lado?"
+  },
+  {
+   "name": "The path",
+   "es": "El sendero",
+   "see": "A path that bends out of sight over a hill.",
+   "seeEs": "Un sendero que se pierde de vista tras una colina.",
+   "think": "You only ever see as far as the next bend.",
+   "thinkEs": "Solo se ve hasta la próxima curva.",
+   "ask": "What is the next step, and only the next?",
+   "askEs": "¿Cuál es el próximo paso, y solo el próximo?"
+  },
+  {
+   "name": "The tree",
+   "es": "El árbol",
+   "see": "A tree with its roots showing.",
+   "seeEs": "Un árbol con las raíces a la vista.",
+   "think": "What stands above the ground depends on what is below it.",
+   "thinkEs": "Lo que se ve sobre la tierra depende de lo que hay debajo.",
+   "ask": "What are my roots here?",
+   "askEs": "¿Cuáles son mis raíces aquí?"
+  },
+  {
+   "name": "The nest",
+   "es": "El nido",
+   "see": "A nest with three eggs.",
+   "seeEs": "Un nido con tres huevos.",
+   "think": "It is made of small things that were carried one at a time.",
+   "thinkEs": "Está hecho de cosas pequeñas llevadas de una en una.",
+   "ask": "What am I making a safe place for?",
+   "askEs": "¿Para qué estoy preparando un lugar seguro?"
+  },
+  {
+   "name": "The grain",
+   "es": "El trigo",
+   "see": "Three ears of wheat.",
+   "seeEs": "Tres espigas de trigo.",
+   "think": "It could not be hurried, and it will not wait for long.",
+   "thinkEs": "No se pudo apurar, y no esperará mucho.",
+   "ask": "What is ripe now?",
+   "askEs": "¿Qué está maduro ahora?"
+  },
+  {
+   "name": "The ladder",
+   "es": "La escalera",
+   "see": "A ladder against a wall.",
+   "seeEs": "Una escalera de mano contra una pared.",
+   "think": "Every rung holds the one above. It also matters which wall it leans on.",
+   "thinkEs": "Cada peldaño sostiene al siguiente. También importa en qué pared se apoya.",
+   "ask": "Is this ladder on the right wall?",
+   "askEs": "¿Está esta escalera en la pared correcta?"
+  },
+  {
+   "name": "The window",
+   "es": "La ventana",
+   "see": "A window at night, with a star.",
+   "seeEs": "Una ventana de noche, con una estrella.",
+   "think": "You can look out without going out.",
+   "thinkEs": "Puedes mirar afuera sin salir.",
+   "ask": "What would I see if I looked up from this?",
+   "askEs": "¿Qué vería si levantara la vista de esto?"
+  },
+  {
+   "name": "The bowl",
+   "es": "El cuenco",
+   "see": "An empty bowl.",
+   "seeEs": "Un cuenco vacío.",
+   "think": "It is useful because it is empty.",
+   "thinkEs": "Es útil porque está vacío.",
+   "ask": "What could I leave open for a while?",
+   "askEs": "¿Qué podría dejar abierto por un tiempo?"
+  },
+  {
+   "name": "The star",
+   "es": "La estrella",
+   "see": "One large star and four small ones.",
+   "seeEs": "Una estrella grande y cuatro pequeñas.",
+   "think": "It is far away, and people have still found their way by it.",
+   "thinkEs": "Está muy lejos, y aun así la gente ha encontrado su camino por ella.",
+   "ask": "What do I steer by?",
+   "askEs": "¿Por qué me guío?"
+  },
+  {
+   "name": "The ember",
+   "es": "La brasa",
+   "see": "A last ember in the ashes.",
+   "seeEs": "Una última brasa entre las cenizas.",
+   "think": "A fire that looks finished can still be warm.",
+   "thinkEs": "Un fuego que parece apagado aún puede dar calor.",
+   "ask": "What is not quite over?",
+   "askEs": "¿Qué no ha terminado del todo?"
+  },
+  {
+   "name": "The letter",
+   "es": "La carta",
+   "see": "A letter, folded and sealed.",
+   "seeEs": "Una carta, doblada y sellada.",
+   "think": "Something was put into words. It may be sent, kept or burned.",
+   "thinkEs": "Algo se puso en palabras. Se puede enviar, guardar o quemar.",
+   "ask": "What would I write if I never had to send it?",
+   "askEs": "¿Qué escribiría si nunca tuviera que enviarlo?"
+  },
+  {
+   "name": "The shore",
+   "es": "La orilla",
+   "see": "Waves on a shore.",
+   "seeEs": "Olas en una orilla.",
+   "think": "The edge moves twice a day, and it is still the edge.",
+   "thinkEs": "El borde se mueve dos veces al día y sigue siendo el borde.",
+   "ask": "Where do I end, and where does someone else begin?",
+   "askEs": "¿Dónde termino yo y dónde empieza otra persona?"
+  }
+ ],
+ "runes": [
+  {
+   "sign": "ᚠ",
+   "name": "*fehu",
+   "sound": "f",
+   "sense": "Cattle, wealth",
+   "es": "Ganado, riqueza",
+   "verse": "Wealth is a comfort to all men; yet must every man bestow it freely, if he wish to gain honour in the sight of the Lord.",
+   "ask": "What do I have that would do more good if I shared it?"
+  },
+  {
+   "sign": "ᚢ",
+   "name": "*ūruz",
+   "sound": "u",
+   "sense": "Aurochs, a wild ox",
+   "es": "Uro, un toro salvaje",
+   "verse": "The aurochs is proud and has great horns; it is a very savage beast and fights with its horns; a great ranger of the moors, it is a creature of mettle.",
+   "ask": "Where does my strength need room, and where does it need care?"
+  },
+  {
+   "sign": "ᚦ",
+   "name": "*þurisaz",
+   "sound": "th",
+   "sense": "Giant; in England, a thorn",
+   "es": "Gigante; en Inglaterra, espina",
+   "verse": "The thorn is exceedingly sharp, an evil thing for any knight to touch, uncommonly severe on all who sit among them.",
+   "ask": "What am I better off not touching?"
+  },
+  {
+   "sign": "ᚨ",
+   "name": "*ansuz",
+   "sound": "a",
+   "sense": "A god; in England, a mouth",
+   "es": "Un dios; en Inglaterra, boca",
+   "verse": "The mouth is the source of all language, a pillar of wisdom and a comfort to wise men, a blessing and a joy to every knight.",
+   "ask": "Whose words have helped me lately?"
+  },
+  {
+   "sign": "ᚱ",
+   "name": "*raidō",
+   "sound": "r",
+   "sense": "Riding, a journey",
+   "es": "Cabalgar, un viaje",
+   "verse": "Riding seems easy to every warrior while he is indoors and very courageous to him who traverses the high-roads on the back of a stout horse.",
+   "ask": "What looks easy only because I have not tried it?"
+  },
+  {
+   "sign": "ᚲ",
+   "name": "*kaunan",
+   "sound": "k",
+   "sense": "Uncertain; in England, a torch",
+   "es": "Incierto; en Inglaterra, antorcha",
+   "verse": "The torch is known to every living man by its pale, bright flame; it always burns where princes sit within.",
+   "ask": "Where would a little more light help?"
+  },
+  {
+   "sign": "ᚷ",
+   "name": "*gebō",
+   "sound": "g",
+   "sense": "Gift",
+   "es": "Regalo",
+   "verse": "Generosity brings credit and honour, which support one’s dignity; it furnishes help and subsistence to all broken men who are devoid of aught else.",
+   "ask": "What was given to me that I have not returned or passed on?"
+  },
+  {
+   "sign": "ᚹ",
+   "name": "*wunjō",
+   "sound": "w",
+   "sense": "Joy",
+   "es": "Alegría",
+   "verse": "Bliss he enjoys who knows not suffering, sorrow nor anxiety, and has prosperity and happiness and a good enough house.",
+   "ask": "What is good enough already?"
+  },
+  {
+   "sign": "ᚺ",
+   "name": "*hagalaz",
+   "sound": "h",
+   "sense": "Hail",
+   "es": "Granizo",
+   "verse": "Hail is the whitest of grain; it is whirled from the vault of heaven and is tossed about by gusts of wind and then it melts into water.",
+   "ask": "Which storm has already turned to water?"
+  },
+  {
+   "sign": "ᚾ",
+   "name": "*naudiz",
+   "sound": "n",
+   "sense": "Need",
+   "es": "Necesidad",
+   "verse": "Trouble is oppressive to the heart; yet often it proves a source of help and salvation to the children of men, to everyone who heeds it betimes.",
+   "ask": "What is this trouble asking me to notice early?"
+  },
+  {
+   "sign": "ᛁ",
+   "name": "*īsaz",
+   "sound": "i",
+   "sense": "Ice",
+   "es": "Hielo",
+   "verse": "Ice is very cold and immeasurably slippery; it glistens as clear as glass and most like to gems; it is a floor wrought by the frost, fair to look upon.",
+   "ask": "What looks solid and may not be?"
+  },
+  {
+   "sign": "ᛃ",
+   "name": "*jēra",
+   "sound": "j",
+   "sense": "Year, harvest",
+   "es": "Año, cosecha",
+   "verse": "Summer is a joy to men, when God, the holy King of Heaven, suffers the earth to bring forth shining fruits for rich and poor alike.",
+   "ask": "What has a year of work brought me?"
+  },
+  {
+   "sign": "ᛇ",
+   "name": "*īwaz",
+   "sound": "ï",
+   "sense": "Yew tree",
+   "es": "Tejo",
+   "verse": "The yew is a tree with rough bark, hard and fast in the earth, supported by its roots, a guardian of flame and a joy upon an estate.",
+   "ask": "What in my life is rough outside and firm within?"
+  },
+  {
+   "sign": "ᛈ",
+   "name": "*perþ-",
+   "sound": "p",
+   "sense": "Unknown",
+   "es": "Desconocido",
+   "verse": "Peorth is a source of recreation and amusement to the great, where warriors sit blithely together in the banqueting-hall.",
+   "ask": "With whom do I laugh?"
+  },
+  {
+   "sign": "ᛉ",
+   "name": "*algiz",
+   "sound": "z",
+   "sense": "Elk; in England, a sharp sedge",
+   "es": "Alce; en Inglaterra, un junco cortante",
+   "verse": "The Eolh-sedge is mostly to be found in a marsh; it grows in the water and makes a ghastly wound, covering with blood every warrior who touches it.",
+   "ask": "Which boundary of mine deserves respect?",
+   "note": [
+    "Nazi Germany called this the “life rune” and used it, among other things, for the SS program Lebensborn. It is now a common white supremacist sign, and many people also use it with no such meaning.",
+    "Anti-Defamation League",
+    "https://www.adl.org/education/references/hate-symbols/life-rune"
+   ]
+  },
+  {
+   "sign": "ᛊ",
+   "name": "*sōwilō",
+   "sound": "s",
+   "sense": "Sun",
+   "es": "Sol",
+   "verse": "The sun is ever a joy in the hopes of seafarers when they journey away over the fishes’ bath, until the courser of the deep bears them to land.",
+   "ask": "What do I look forward to?"
+  },
+  {
+   "sign": "ᛏ",
+   "name": "*tīwaz",
+   "sound": "t",
+   "sense": "The god Týr",
+   "es": "El dios Tyr",
+   "verse": "Tiw is a guiding star; well does it keep faith with princes; it is ever on its course over the mists of night and never fails.",
+   "ask": "Which promise do I want to keep?"
+  },
+  {
+   "sign": "ᛒ",
+   "name": "*berkanan",
+   "sound": "b",
+   "sense": "Birch",
+   "es": "Abedul",
+   "verse": "The poplar bears no fruit; yet without seed it brings forth suckers, for it is generated from its leaves. Splendid are its branches and gloriously adorned its lofty crown which reaches to the skies.",
+   "ask": "What is growing in a way I did not expect?"
+  },
+  {
+   "sign": "ᛖ",
+   "name": "*ehwaz",
+   "sound": "e",
+   "sense": "Horse",
+   "es": "Caballo",
+   "verse": "The horse is a joy to princes in the presence of warriors. A steed in the pride of its hoofs, when rich men on horseback bandy words about it; and it is ever a source of comfort to the restless.",
+   "ask": "Who or what carries me when I am restless?"
+  },
+  {
+   "sign": "ᛗ",
+   "name": "*mannaz",
+   "sound": "m",
+   "sense": "Human being",
+   "es": "Ser humano",
+   "verse": "The joyous man is dear to his kinsmen; yet every man is doomed to fail his fellow, since the Lord by his decree will commit the vile carrion to the earth.",
+   "ask": "Whom could I forgive for being human?"
+  },
+  {
+   "sign": "ᛚ",
+   "name": "*laguz",
+   "sound": "l",
+   "sense": "Water, a lake",
+   "es": "Agua, un lago",
+   "verse": "The ocean seems interminable to men, if they venture on the rolling bark and the waves of the sea terrify them and the courser of the deep heed not its bridle.",
+   "ask": "What feels endless, and when did I last see land?"
+  },
+  {
+   "sign": "ᛜ",
+   "name": "*ingwaz",
+   "sound": "ng",
+   "sense": "The god or hero Ing",
+   "es": "El dios o héroe Ing",
+   "verse": "Ing was first seen by men among the East-Danes, till, followed by his chariot, he departed eastwards over the waves. So the Heardingas named the hero.",
+   "ask": "Who came into my life and moved on, and what did they leave?"
+  },
+  {
+   "sign": "ᛞ",
+   "name": "*dagaz",
+   "sound": "d",
+   "sense": "Day",
+   "es": "Día",
+   "verse": "Day, the glorious light of the Creator, is sent by the Lord; it is beloved of men, a source of hope and happiness to rich and poor, and of service to all.",
+   "ask": "What would make today a good day for someone else too?"
+  },
+  {
+   "sign": "ᛟ",
+   "name": "*ōþala",
+   "sound": "o",
+   "sense": "Inherited land, home",
+   "es": "Tierra heredada, hogar",
+   "verse": "An estate is very dear to every man, if he can enjoy there in his house whatever is right and proper in constant prosperity.",
+   "ask": "What makes a place mine?",
+   "note": [
+    "Two divisions of the Waffen SS used this rune as their badge, and white supremacists still use it. Many people also use it with no such meaning.",
+    "Anti-Defamation League",
+    "https://www.adl.org/resources/hate-symbol/othala-rune"
+   ]
+  }
+ ],
+ "geomancy": [
+  {
+   "name": "Via",
+   "sense": "The way",
+   "es": "El camino",
+   "rows": "1111",
+   "planet": "The moon",
+   "planetEs": "La luna"
+  },
+  {
+   "name": "Populus",
+   "sense": "The people",
+   "es": "El pueblo",
+   "rows": "2222",
+   "planet": "The moon",
+   "planetEs": "La luna"
+  },
+  {
+   "name": "Conjunctio",
+   "sense": "The joining",
+   "es": "La unión",
+   "rows": "2112",
+   "planet": "Mercury",
+   "planetEs": "Mercurio"
+  },
+  {
+   "name": "Carcer",
+   "sense": "The prison",
+   "es": "La cárcel",
+   "rows": "1221",
+   "planet": "Saturn",
+   "planetEs": "Saturno"
+  },
+  {
+   "name": "Fortuna Major",
+   "sense": "The greater fortune",
+   "es": "La fortuna mayor",
+   "rows": "2211",
+   "planet": "The sun",
+   "planetEs": "El sol"
+  },
+  {
+   "name": "Fortuna Minor",
+   "sense": "The lesser fortune",
+   "es": "La fortuna menor",
+   "rows": "1122",
+   "planet": "The sun",
+   "planetEs": "El sol"
+  },
+  {
+   "name": "Acquisitio",
+   "sense": "Gain",
+   "es": "Ganancia",
+   "rows": "2121",
+   "planet": "Jupiter",
+   "planetEs": "Júpiter"
+  },
+  {
+   "name": "Amissio",
+   "sense": "Loss",
+   "es": "Pérdida",
+   "rows": "1212",
+   "planet": "Venus",
+   "planetEs": "Venus"
+  },
+  {
+   "name": "Laetitia",
+   "sense": "Joy",
+   "es": "Alegría",
+   "rows": "1222",
+   "planet": "Jupiter",
+   "planetEs": "Júpiter"
+  },
+  {
+   "name": "Tristitia",
+   "sense": "Sorrow",
+   "es": "Tristeza",
+   "rows": "2221",
+   "planet": "Saturn",
+   "planetEs": "Saturno"
+  },
+  {
+   "name": "Puella",
+   "sense": "The girl",
+   "es": "La muchacha",
+   "rows": "1211",
+   "planet": "Venus",
+   "planetEs": "Venus"
+  },
+  {
+   "name": "Puer",
+   "sense": "The boy",
+   "es": "El muchacho",
+   "rows": "1121",
+   "planet": "Mars",
+   "planetEs": "Marte"
+  },
+  {
+   "name": "Albus",
+   "sense": "White",
+   "es": "Blanco",
+   "rows": "2212",
+   "planet": "Mercury",
+   "planetEs": "Mercurio"
+  },
+  {
+   "name": "Rubeus",
+   "sense": "Red",
+   "es": "Rojo",
+   "rows": "2122",
+   "planet": "Mars",
+   "planetEs": "Marte"
+  },
+  {
+   "name": "Caput Draconis",
+   "sense": "The dragon’s head",
+   "es": "La cabeza del dragón",
+   "rows": "2111",
+   "planet": "The dragon’s head, where the moon’s path crosses the sun’s going north",
+   "planetEs": "La cabeza del dragón, donde el camino de la luna cruza el del sol hacia el norte"
+  },
+  {
+   "name": "Cauda Draconis",
+   "sense": "The dragon’s tail",
+   "es": "La cola del dragón",
+   "rows": "1112",
+   "planet": "The dragon’s tail, where the moon’s path crosses the sun’s going south",
+   "planetEs": "La cola del dragón, donde el camino de la luna cruza el del sol hacia el sur"
+  }
+ ],
+ "signs": [
+  [
+   "Aries",
+   "Aries"
+  ],
+  [
+   "Taurus",
+   "Tauro"
+  ],
+  [
+   "Gemini",
+   "Géminis"
+  ],
+  [
+   "Cancer",
+   "Cáncer"
+  ],
+  [
+   "Leo",
+   "Leo"
+  ],
+  [
+   "Virgo",
+   "Virgo"
+  ],
+  [
+   "Libra",
+   "Libra"
+  ],
+  [
+   "Scorpio",
+   "Escorpio"
+  ],
+  [
+   "Sagittarius",
+   "Sagitario"
+  ],
+  [
+   "Capricorn",
+   "Capricornio"
+  ],
+  [
+   "Aquarius",
+   "Acuario"
+  ],
+  [
+   "Pisces",
+   "Piscis"
+  ]
+ ],
+ "stars": [
+  [
+   "Aries",
+   "Aries",
+   29.12
+  ],
+  [
+   "Taurus",
+   "Tauro",
+   53.5
+  ],
+  [
+   "Gemini",
+   "Géminis",
+   90.46
+  ],
+  [
+   "Cancer",
+   "Cáncer",
+   118.29
+  ],
+  [
+   "Leo",
+   "Leo",
+   138.21
+  ],
+  [
+   "Virgo",
+   "Virgo",
+   174.19
+  ],
+  [
+   "Libra",
+   "Libra",
+   217.83
+  ],
+  [
+   "Scorpius",
+   "Escorpio",
+   241.17
+  ],
+  [
+   "Ophiuchus",
+   "Ofiuco",
+   248.07
+  ],
+  [
+   "Sagittarius",
+   "Sagitario",
+   266.63
+  ],
+  [
+   "Capricornus",
+   "Capricornio",
+   299.74
+  ],
+  [
+   "Aquarius",
+   "Acuario",
+   327.92
+  ],
+  [
+   "Pisces",
+   "Piscis",
+   351.6
+  ]
+ ]
+}

@@ -1,0 +1,166 @@
+/* The pages inside Our Mission (support, guardians, give-to-humanity, funding), written by scripts/build_mission.py. Loaded after now.css, which holds the shared base. */
+.mis-page{--gap:clamp(22px,3.4vw,64px);--pad:clamp(56px,7vw,120px);--ivory:#efe9dc;--ink:#171411;--red:#8e1b1b}
+.mis-page>section{padding-block:var(--pad)}
+.mis-page p{line-height:1.6;text-wrap:pretty}
+.mis-page h1{font-size:clamp(44px,6vw,104px);line-height:.98;letter-spacing:-.035em;margin:0;text-wrap:balance}
+.mis-page h2{font-size:clamp(31px,3.6vw,58px);line-height:1.06;letter-spacing:-.025em}
+.mis-page h3{font-size:clamp(23px,2vw,32px);line-height:1.18}
+.mis-page li{margin:0}
+.mis-page .mis-lead{font:500 clamp(20px,1.75vw,28px)/1.42 var(--serif);max-width:34em}
+.mis-page .abt-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.mis-page .btn{min-height:48px;padding:12px 22px;font-size:15px}
+.mis-page .abt-links{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:8px}
+.mis-page .abt-links a{padding:8px 0;font-size:15px;font-weight:600}
+.mis-page section{scroll-margin-top:70px}
+
+/* The photograph fills the screen. The words stand in the dark at its foot. */
+.mis-page>.mis-hero{position:relative;display:flex;align-items:flex-end;min-height:min(calc(100svh - 110px),1000px);padding-block:120px clamp(26px,3.2vw,56px);overflow:hidden;background:#080807}
+.mis-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.mis-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(#0808071a 0 30%,#080807b8 66%,#080807 100%)}
+.mis-hero>div{position:relative;z-index:1;max-width:1080px}
+.mis-hero .mis-lead{margin-top:20px;color:var(--ivory)}
+.mis-hero .btn.secondary{background:#0f0e0dcc}
+.mis-page .mis-caption{padding:13px var(--edge) 0;font-size:13px;line-height:1.5;color:var(--muted);max-width:none}
+.mis-caption a,.mis-duty figcaption a{color:inherit}
+
+/* Dawid Graber's words */
+.mis-buried{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:28px var(--gap);align-items:end}
+.mis-buried blockquote{margin:0}
+.mis-page .mis-buried blockquote p{font:400 clamp(33px,4.5vw,76px)/1.1 var(--serif);letter-spacing:-.025em;color:var(--ivory);text-wrap:balance}
+.mis-buried footer{margin-top:24px;font-size:15px;color:#d8b77a}
+.mis-buried>div p+p{margin-top:14px}
+.mis-buried>div{font-size:17px;color:#dcd4c9}
+.mis-page .mis-src{display:grid;gap:4px;margin-top:18px;font-size:13px}
+.mis-src a{color:var(--muted)}
+
+/* The four duties: a photograph and a true story, then what the work needs */
+.mis-work{background:#121110}
+.mis-work header{max-width:900px;margin-bottom:clamp(40px,5vw,84px)}
+.mis-work header p{margin-top:16px;font-size:18px;color:#dcd4c9;max-width:38em}
+.mis-work ol{display:grid;gap:clamp(56px,6.5vw,112px)}
+.mis-duty{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px var(--gap);align-items:center;scroll-margin-top:80px}
+.mis-duty:nth-child(even) figure{order:2}
+.mis-duty figure{margin:0}
+.mis-duty img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;background:#0b0b0a}
+.mis-duty figcaption{margin-top:8px;font-size:12.5px;line-height:1.45;color:var(--muted);overflow-wrap:anywhere}
+.mis-duty h3{font-size:clamp(30px,3vw,48px);letter-spacing:-.02em;margin-bottom:14px}
+.mis-duty div>p{font-size:17px;color:#e4ddd2;max-width:36em}
+.mis-page .mis-need{margin-top:16px;padding-left:18px;border-left:2px solid #a8322c}
+.mis-duty .mis-pick{display:inline-block;margin-top:14px;padding:8px 0;font-weight:600}
+
+/* The form stands on ivory: the one light place on a dark page */
+.mis-give{background:var(--ivory);color:var(--ink);color-scheme:light}
+.mis-give a{color:#7a1717}.mis-give a:hover{color:#4d0e0e}
+.mis-give header{max-width:820px;margin-bottom:clamp(28px,3vw,48px)}
+.mis-page .mis-closed{margin-top:18px;font-size:17px}
+.mis-give form{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(290px,1fr);gap:36px var(--gap);align-items:start}
+.mis-give fieldset{border:0;margin:0 0 30px;padding:0;min-width:0}
+.mis-give legend,.mis-give summary{font:500 22px/1.3 var(--serif);padding:0;margin-bottom:12px}
+.mis-give input[type=radio]{accent-color:var(--red);width:20px;height:20px;margin:0;flex:none}
+.mis-give :is(input,summary,button,a):focus-visible{outline:3px solid #7a1717;outline-offset:3px}
+.mis-when{display:flex;flex-wrap:wrap;gap:0 28px}.mis-when legend{float:left;width:100%}
+.mis-when label,.mis-more label:has(input[type=radio]){display:inline-flex;align-items:center;gap:10px;min-height:44px;font-size:17px;cursor:pointer}
+.mis-amounts{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.mis-amount{position:relative;cursor:pointer}
+.mis-amount input[type=radio]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.mis-amount span{display:grid;place-items:center;min-height:58px;border:1px solid #80766a;font:500 21px/1 var(--serif);font-variant-numeric:lining-nums}
+.mis-amount:hover span{border-color:var(--ink)}
+.mis-amount input:checked+span{background:var(--ink);border-color:var(--ink);color:#f3d79c}
+.mis-amount input:focus-visible+span{outline:3px solid #7a1717;outline-offset:3px}
+.mis-choice{display:flex;gap:13px;padding:10px 0;cursor:pointer}
+.mis-choice b{display:block;font-size:17px;font-weight:600;line-height:1.35}
+.mis-choice small{display:block;font-size:14.5px;line-height:1.45;color:#574e44}
+.mis-give label:not(:has(input)){display:block;font-size:15px;margin-bottom:6px}
+.mis-give input:not([type=radio]){width:100%;max-width:340px;height:50px;padding:8px 13px;background:#fffdf8;border:1px solid #80766a;border-radius:0;color:var(--ink);font-size:17px}
+.mis-other{margin:-14px 0 30px!important}
+.mis-error{display:block;font-size:15px;color:#8e1b1b;font-weight:600}
+.mis-more{margin-bottom:30px}.mis-more summary{cursor:pointer;color:var(--ink);margin:0;padding:6px 0;width:fit-content}
+.mis-more>div{display:flex;flex-wrap:wrap;gap:0 26px;padding-top:4px}.mis-more p{flex-basis:100%;margin-top:10px}
+.mis-sum{position:sticky;top:96px;background:var(--ink);color:var(--ivory);padding:clamp(22px,2.2vw,34px)}
+.mis-sum a{color:#e6c68d}.mis-sum a:hover{color:#fff}
+.mis-page .mis-total{font:500 clamp(54px,5vw,82px)/1 var(--serif);letter-spacing:-.03em;font-variant-numeric:lining-nums;margin-top:14px;overflow-wrap:anywhere}
+.mis-sum dl{margin:22px 0}
+.mis-sum dl>div{display:grid;grid-template-columns:minmax(118px,max-content) minmax(0,1fr);gap:12px;padding:9px 0;border-top:1px solid #423b32;font-size:15px;line-height:1.45}
+.mis-sum dt{color:#bdb2a2}.mis-sum dd{margin:0;overflow-wrap:anywhere}
+.mis-sum .btn{width:100%}.mis-page .mis-sum .btn[disabled]{opacity:1;background:#2c2721;border-color:#5b5145;color:#cdc3b4;cursor:default}
+.mis-page .mis-fine{font-size:14px;line-height:1.55;margin-top:14px;color:#bdb2a2}
+
+.mis-belong{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:24px var(--gap);align-items:center}
+.mis-belong img{display:block;width:min(100%,460px);height:auto;margin-inline:auto}
+.mis-belong p{font-size:18px;margin-top:16px;max-width:34em;color:#dcd4c9}
+
+.mis-family{padding:clamp(36px,4vw,64px) var(--edge) 30px;border-top:1px solid var(--border)}
+.mis-family ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px var(--gap)}
+.mis-family a{display:block;padding:8px 0;color:var(--muted);text-decoration:none;font-size:15px;line-height:1.5}
+.mis-family b{display:block;font:500 23px/1.25 var(--serif);color:var(--text);margin-bottom:3px}
+.mis-family a:hover b{color:#f1d4a8;text-decoration:underline;text-decoration-thickness:1px}
+.mis-family .now-language{display:inline-block;margin-top:26px}
+
+/* One quiet way to the form from anywhere on a phone. It steps aside while the form is on screen. */
+.mis-bar.btn{display:none}
+@media(max-width:760px){.mis-bar.btn:not([hidden]){display:flex;position:fixed;z-index:8;left:16px;right:16px;bottom:calc(12px + env(safe-area-inset-bottom));min-height:50px;font-size:16px;box-shadow:0 6px 30px #000c}}
+
+/* Guardians */
+.mis-crest{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:20px var(--gap);align-items:center;background:radial-gradient(ellipse 46% 56% at 27% 46%,#2b0f0a 0,#120b08 56%,#0b0b0a00 100%)}
+.mis-page>.mis-crest{padding-block:clamp(30px,4vw,64px)}
+.mis-crest img{display:block;width:100%;max-width:640px;height:auto;margin:auto}
+.mis-page .mis-motto{font:500 clamp(24px,2.5vw,42px)/1.22 var(--serif);color:#e3bf7f;margin-top:22px}
+.mis-motto span{display:block}
+.mis-page .mis-sub{margin-top:22px;font-size:18px;max-width:33em;color:#dcd4c9}
+.mis-do{background:#121110}
+.mis-do ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px var(--gap);margin-top:clamp(28px,3vw,48px)}
+.mis-do li{display:flex;flex-direction:column}
+.mis-do li p{margin:10px 0 24px;font-size:17px;color:#dcd4c9}.mis-do p a{color:#e6c68d}
+.mis-ways{display:grid;grid-auto-rows:1fr;gap:10px;margin-top:auto}
+.mis-ways a{display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;align-items:center;min-height:88px;padding:14px 18px 14px 14px;color:var(--text);text-decoration:none;background:linear-gradient(100deg,#241a10,#181512 62%);border:1px solid #4a3d2a;border-radius:10px;transition:border-color .18s,background-color .18s}
+.mis-ways a:hover,.mis-ways a:focus-visible{border-color:#d2ac6a;background:linear-gradient(100deg,#35240f,#1f1a14 62%)}
+.mis-ways img{display:block;width:56px;height:56px}
+.mis-ways b{display:block;font:500 20px/1.2 var(--serif);color:#f0d6a4}
+.mis-ways small{display:block;margin-top:4px;font-size:14.5px;line-height:1.35;color:var(--muted)}
+.mis-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:32px var(--gap);align-items:center}
+.mis-card>div>p{margin-top:14px;font-size:17px;color:#dcd4c9}
+.mis-card form{margin-top:24px;display:grid;gap:16px;justify-items:start}
+.mis-card form p{width:100%;max-width:400px}
+.mis-card label{display:block;margin-bottom:6px;font-size:15px}
+.mis-card :is(input,select){width:100%;height:50px;padding:8px 13px;background:#171513;border:1px solid #7b6f5c;color:var(--text);font-size:17px}
+.mis-page .mis-card .mis-fine{margin:0}
+.mis-card canvas{display:block;width:100%;height:auto;border-radius:14px;box-shadow:0 24px 70px #000b}
+#card-done{font-size:15px;color:#a9cfb6}
+.mis-later,.mis-rules{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:22px var(--gap)}
+.mis-later p{font-size:17px;color:#dcd4c9}
+.mis-later dl{margin:22px 0 14px}.mis-later dl>div{padding:14px 0;border-top:1px solid var(--border)}
+.mis-later dt{font:500 21px/1.3 var(--serif)}.mis-later dd{margin:4px 0 0;color:var(--muted);font-size:16px}
+
+/* Give to Humanity, Funding */
+.mis-page>.mis-plain{padding-bottom:clamp(30px,4vw,64px)}
+.mis-plain h1{max-width:12em}
+.mis-plain p{margin-top:24px}.mis-plain p:not(.mis-lead){font-size:17px;max-width:40em;color:#dcd4c9}
+.mis-check{background:#121110}
+.mis-check ol{counter-reset:q;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px var(--gap);margin:clamp(28px,3vw,48px) 0}
+.mis-check li p:not(.abt-links){margin-top:8px;font-size:17px;color:#dcd4c9;max-width:34em}
+.mis-page .mis-safe{font-size:17px;max-width:44em;padding-left:18px;border-left:2px solid #a8322c}
+.mis-rules li{padding:14px 0;border-top:1px solid var(--border);font-size:17.5px;line-height:1.55}
+.mis-rules li:first-child{border-top:0;padding-top:0}
+.mis-rules p{font-size:17.5px}.mis-rules p+p,.mis-rules ul+p{margin-top:14px}
+.mis-fund>.mis-rules{padding-block:clamp(34px,4vw,66px)}
+.mis-fund>.mis-rules:nth-of-type(odd){background:#121110}
+.mis-rules .mis-needs{margin-top:18px}.mis-page .mis-needs li:first-child{padding-top:14px;border-top:1px solid var(--border)}
+.mis-needs li{display:grid;grid-template-columns:82px minmax(0,1fr);gap:12px}
+.mis-needs b{color:#e2887c;font-weight:600;font-size:15px}.mis-needs .is-met b{color:#8dc3a2}
+
+@media(max-width:1000px){.mis-give form{grid-template-columns:minmax(0,1fr)}.mis-sum{position:static}}
+/* Three columns on a tablet leave little room for long Spanish words, whichever font has loaded */
+@media(max-width:1000px){.mis-ways a{grid-template-columns:44px minmax(0,1fr);gap:12px;padding-right:10px}}
+@media(max-width:760px){
+ .mis-buried,.mis-duty,.mis-belong,.mis-crest,.mis-do ul,.mis-card,.mis-later,.mis-rules,.mis-check ol,.mis-family ul{grid-template-columns:minmax(0,1fr)}
+ .mis-duty:nth-child(even) figure{order:0}
+ .mis-page>.mis-hero{min-height:calc(100svh - 120px)}
+ .mis-hero::after{background:linear-gradient(#08080700 0 26%,#080807c4 52%,#080807 71%)}
+ .mis-hero img{height:72%;object-position:50% 20%}
+ .mis-duty figure{margin-inline:calc(50% - 50vw)}.mis-duty figcaption{padding-inline:5vw}
+ .mis-amounts{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .mis-crest{text-align:left;background:radial-gradient(ellipse 90% 40% at 50% 26%,#2b0f0a 0,#120b08 60%,#0b0b0a00 100%)}
+ .mis-crest img{max-width:380px}
+ .mis-belong img{width:min(74%,320px)}
+ .mis-page .mis-hero .btn{flex:1 1 100%}
+}

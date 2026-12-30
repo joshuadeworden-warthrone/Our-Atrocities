@@ -1,0 +1,3021 @@
+{
+ "about": "Volume III of the Learning Grimoire. How a lesson is built: docs/grimoire-lessons.md. scripts/build_sanctuary.py checks it.",
+ "lessons": [
+  {
+   "id": "hands-that-did-not-make-it",
+   "minutes": 9,
+   "title": [
+    "“I did not make him”",
+    "«Yo no lo hice»"
+   ],
+   "topic": [
+    "Ritual structure",
+    "La estructura del ritual"
+   ],
+   "open": [
+    "A craftsman in ancient Mesopotamia has spent months on a statue of a god. Now it is finished. A priest binds the man’s hands with a scarf, a wooden knife goes through the motions of cutting them off, and the man must say aloud: “I did not make him.” Everyone present knows that he did.",
+    "Un artesano de la antigua Mesopotamia ha dedicado meses a la estatua de un dios. Ya está acabada. Un sacerdote le ata las manos con un pañuelo, un cuchillo de madera hace el gesto de cortárselas, y el hombre debe decir en voz alta: «Yo no lo hice». Todos los presentes saben que sí."
+   ],
+   "plain": [
+    [
+     "A ritual is a set of actions done in a fixed way because they mean something. It is usually built of parts: a beginning that leaves the everyday behind, a middle where something changes, and an end that brings people back.",
+     "Un ritual es una serie de actos hechos de una forma fija porque significan algo. Suele tener partes: un comienzo que deja atrás lo cotidiano, un centro en el que algo cambia y un final que trae de vuelta a la gente."
+    ],
+    [
+     "The scholar Arnold van Gennep described those three parts in 1909, for rites such as weddings and funerals. They fit many rituals, and not all.",
+     "El estudioso Arnold van Gennep describió esas tres partes en 1909, para ritos como las bodas y los funerales. Encajan en muchos rituales, no en todos."
+    ]
+   ],
+   "history": [
+    [
+     "The rite was called mîs pî, “washing of the mouth”. The tablets that describe it were written between the 8th and the 5th century BCE, and the idea is older [1]. Without it, says one of the texts, a statue cannot smell incense, eat food or drink water [1].",
+     "El rito se llamaba mîs pî, «lavado de la boca». Las tablillas que lo describen se escribieron entre los siglos VIII y V antes de nuestra era, y la idea es más antigua [1]. Sin él, dice uno de los textos, una estatua no puede oler el incienso, comer ni beber agua [1]."
+    ],
+    [
+     "It took two days, and moved from the workshop to the river, from the river to a garden, and from the garden to the temple [1][2].",
+     "Duraba dos días, e iba del taller al río, del río a un jardín y del jardín al templo [1][2]."
+    ]
+   ],
+   "evidence": {
+    "name": [
+     "The oath of the craftsmen",
+     "El juramento de los artesanos"
+    ],
+    "quote": [
+     [
+      "I did not make him (the statue), Ninagal (who is) Ea (god) of the smith made him.",
+      "Yo no lo hice (la estatua); lo hizo Ninagal, (que es) Ea, (dios) del herrero."
+     ],
+     [
+      "From a clay tablet with the instructions, in the English edition of C. Walker and M. Dick [2].",
+      "De una tablilla de arcilla con las instrucciones, en la edición inglesa de C. Walker y M. Dick [2]. El español es nuestro."
+     ]
+    ],
+    "facts": [
+     [
+      [
+       "What",
+       "Qué"
+      ],
+      [
+       "A priest’s instructions, step by step, on clay",
+       "Instrucciones para un sacerdote, paso a paso, en arcilla"
+      ]
+     ],
+     [
+      [
+       "When",
+       "Cuándo"
+      ],
+      [
+       "Copies from the 8th to the 5th century BCE [1]",
+       "Copias de los siglos VIII a V antes de nuestra era [1]"
+      ]
+     ]
+    ],
+    "text": [
+     [
+      "The oath comes near the end, in the garden. Before it there is an object made by people. After it there is, for those who believe, a god who was “born in heaven” [2].",
+      "El juramento llega cerca del final, en el jardín. Antes hay un objeto hecho por personas. Después hay, para quienes creen, un dios «nacido en el cielo» [2]."
+     ],
+     [
+      "Was it a lie? Think of an actor who says “I am the king of Denmark”. A ritual has its own way of speaking, and everyone there knows the rules.",
+      "¿Era una mentira? Piensa en quien actúa y dice «soy el rey de Dinamarca». Un ritual tiene su propia forma de hablar, y todos los presentes conocen las reglas."
+     ]
+    ]
+   },
+   "compare": [
+    {
+     "name": [
+      "The mockery",
+      "La burla"
+     ],
+     "text": [
+      "The book of Isaiah laughs at people who burn half a log for cooking and bow down to the other half. Seen from outside, a statue is a piece of wood.",
+      "El libro de Isaías se ríe de quienes queman medio tronco para cocinar y se arrodillan ante la otra mitad. Vista desde fuera, una estatua es un trozo de madera."
+     ]
+    },
+    {
+     "name": [
+      "The living practice",
+      "La práctica viva"
+     ],
+     "text": [
+      "In many Hindu temples a new image receives a rite that asks for breath and life to enter it. Until then it is a sculpture.",
+      "En muchos templos hindúes, una imagen nueva recibe un rito que pide que entren en ella el aliento y la vida. Hasta entonces es una escultura."
+     ]
+    },
+    {
+     "name": [
+      "Outside religion",
+      "Fuera de la religión"
+     ],
+     "text": [
+      "A judge puts on a robe, everyone stands, and from then on that person’s words can take away someone’s freedom. That is a ritual too.",
+      "Una jueza se pone la toga, todos se levantan, y desde ese momento sus palabras pueden quitarle a alguien la libertad. También eso es un ritual."
+     ]
+    }
+   ],
+   "do": {
+    "kind": "order",
+    "ask": [
+     "The clay tablet lists the steps. Put them in the order you think makes sense.",
+     "La tablilla enumera los pasos. Ponlos en el orden que te parezca lógico."
+    ],
+    "items": [
+     [
+      [
+       "The mouth is washed in the workshop",
+       "Se lava la boca en el taller"
+      ],
+      [
+       "1",
+       "1"
+      ],
+      [
+       "The statue is still among tools and dust. Something must be left behind [2].",
+       "La estatua sigue entre herramientas y polvo. Hay que dejar algo atrás [2]."
+      ]
+     ],
+     [
+      [
+       "The god sits on a reed mat by the river",
+       "El dios se sienta en una estera junto al río"
+      ],
+      [
+       "2",
+       "2"
+      ],
+      [
+       "Away from the city, beside running water [2].",
+       "Lejos de la ciudad, junto al agua que corre [2]."
+      ]
+     ],
+     [
+      [
+       "The god waits in a garden, among reed huts, facing the sunrise",
+       "El dios espera en un jardín, entre cabañas de juncos, mirando al amanecer"
+      ],
+      [
+       "3",
+       "3"
+      ],
+      [
+       "The night in between: no longer a thing from the workshop, and not yet at home [2].",
+       "La noche intermedia: ya no es una cosa del taller y aún no está en casa [2]."
+      ]
+     ],
+     [
+      [
+       "The craftsmen swear that they did not make it",
+       "Los artesanos juran que no lo hicieron"
+      ],
+      [
+       "4",
+       "4"
+      ],
+      [
+       "The last thread to the workshop is cut [2].",
+       "Se corta el último hilo con el taller [2]."
+      ]
+     ],
+     [
+      [
+       "The priest takes the god’s hand and leads him into the temple",
+       "El sacerdote toma al dios de la mano y lo lleva al templo"
+      ],
+      [
+       "5",
+       "5"
+      ],
+      [
+       "Coming home. At the door there is an offering [2].",
+       "La llegada a casa. En la puerta hay una ofrenda [2]."
+      ]
+     ]
+    ],
+    "end": [
+     "Leaving, waiting, arriving. Look for these three in any ceremony you go to, and notice which one gets the most time.",
+     "Salir, esperar, llegar. Busca estas tres partes en cualquier ceremonia, y fíjate en cuál dura más."
+    ]
+   },
+   "own": [
+    "Think of a day that changed you, such as a graduation, a move or a funeral. What was the leaving, what was the waiting, and what was the arriving? Was one of them missing?",
+    "Piensa en un día que te cambió, como una graduación, una mudanza o un funeral. ¿Cuál fue la salida, cuál la espera y cuál la llegada? ¿Faltó alguna?"
+   ],
+   "checks": [
+    {
+     "q": [
+      "Did the priests believe that nobody had carved the statue?",
+      "¿Creían los sacerdotes que nadie había tallado la estatua?"
+     ],
+     "options": [
+      [
+       [
+        "Yes, they did not know how statues were made.",
+        "Sí, no sabían cómo se hacían las estatuas."
+       ],
+       [
+        "Their own instructions begin in the workshop.",
+        "Sus propias instrucciones empiezan en el taller."
+       ],
+       0
+      ],
+      [
+       [
+        "They knew, and the ritual gave the fact a new meaning.",
+        "Lo sabían, y el ritual daba a ese hecho un sentido nuevo."
+       ],
+       [
+        "Yes. The words do something. They are not a report.",
+        "Sí. Las palabras hacen algo. No son un informe."
+       ],
+       1
+      ]
+     ]
+    },
+    {
+     "q": [
+      "What can these tablets not tell us?",
+      "¿Qué no pueden decirnos estas tablillas?"
+     ],
+     "options": [
+      [
+       [
+        "What the craftsmen felt as they said it.",
+        "Qué sentían los artesanos al decirlo."
+       ],
+       [
+        "Right. Instructions tell us what should happen, and not what it was like.",
+        "Exacto. Unas instrucciones dicen qué debe pasar, no cómo se vivía."
+       ],
+       1
+      ],
+      [
+       [
+        "Where the rite took place.",
+        "Dónde se hacía el rito."
+       ],
+       [
+        "They do name the places: workshop, river, garden and temple.",
+        "Sí nombran los lugares: taller, río, jardín y templo."
+       ],
+       0
+      ]
+     ]
+    }
+   ],
+   "words": [
+    [
+     [
+      "Rite of passage",
+      "Rito de paso"
+     ],
+     [
+      "A ritual that takes a person from one state of life to another.",
+      "Ritual que lleva a una persona de un estado de la vida a otro."
+     ]
+    ],
+    [
+     [
+      "Liminal",
+      "Liminal"
+     ],
+     [
+      "In between: no longer the old thing and not yet the new one.",
+      "En medio: ya no lo viejo y aún no lo nuevo."
+     ]
+    ],
+    [
+     [
+      "Consecration",
+      "Consagración"
+     ],
+     [
+      "Making a thing or a person holy by a rite.",
+      "Hacer sagrada una cosa o una persona mediante un rito."
+     ]
+    ]
+   ],
+   "doubt": [
+    "The tablets do not fully agree with each other: the versions from Nineveh and from Babylon have different steps. And they are ideals. We do not know how often it was done exactly like this.",
+    "Las tablillas no coinciden del todo: las versiones de Nínive y de Babilonia tienen pasos distintos. Y son un ideal. No sabemos cuántas veces se hizo exactamente así."
+   ],
+   "sources": [
+    {
+     "title": "Mîs-pî",
+     "who": "Wikipedia, for its account of the tablets",
+     "url": "https://en.wikipedia.org/wiki/M%C3%AEs-p%C3%AE",
+     "read": "2026-12-29",
+     "for": [
+      "the name, the dates, the two days and what an unwashed statue cannot do",
+      "el nombre, las fechas, los dos días y lo que no puede hacer una estatua sin lavar"
+     ]
+    },
+    {
+     "title": "The mouth-washing ritual, after The Induction of the Cult Image in Ancient Mesopotamia",
+     "who": "C. Walker and M. Dick, 2001, at Etana",
+     "url": "https://etana.org/node/580",
+     "read": "2026-12-29",
+     "for": [
+      "the steps and the words of the oath",
+      "los pasos y las palabras del juramento"
+     ]
+    }
+   ],
+   "links": [
+    [
+     "belief/hinduism.html",
+     [
+      "Hinduism",
+      "Hinduismo"
+     ]
+    ],
+    [
+     "belief/origins.html",
+     [
+      "How religious life began",
+      "Cómo empezó la vida religiosa"
+     ]
+    ]
+   ],
+   "about": [
+    "about:bowl",
+    "about:incense"
+   ]
+  },
+  {
+   "id": "a-prayer-too-small-to-read",
+   "minutes": 8,
+   "title": [
+    "A prayer too small to read",
+    "Una oración demasiado pequeña para leerla"
+   ],
+   "topic": [
+    "Prayer",
+    "La oración"
+   ],
+   "open": [
+    "In 1979 archaeologists opened a tomb outside Jerusalem and found two rolls of silver, each smaller than a finger joint. It took great care to unroll them. Inside were lines of Hebrew scratched so finely that the wearer could never have read them. And the wearer could not have seen them anyway, because they were on the inside.",
+    "En 1979 unos arqueólogos abrieron una tumba a las afueras de Jerusalén y hallaron dos rollitos de plata, más pequeños que una falange. Desenrollarlos exigió muchísimo cuidado. Dentro había líneas en hebreo grabadas tan finas que quien los llevaba nunca habría podido leerlas. Y tampoco podía verlas, porque estaban por dentro."
+   ],
+   "plain": [
+    [
+     "We tend to think of prayer as talking: a person speaks and a god listens. Prayer is also silence, song, movement, a candle, a written note and a word worn on the body.",
+     "Solemos pensar en la oración como un habla: una persona dice algo y un dios escucha. La oración es también silencio, canto, movimiento, una vela, una nota escrita o una palabra que se lleva encima."
+    ],
+    [
+     "A blessing turns the direction around. It is said over someone, and asks that good should come to them.",
+     "Una bendición cambia el sentido. Se dice sobre alguien, y pide que le llegue el bien."
+    ]
+   ],
+   "history": [
+    [
+     "The silver rolls were worn around the neck [1]. They are dated to somewhere between the 8th and the 6th century BCE [1][2]. The words are close to a blessing in the book of Numbers, which priests were told to say over the people [1][3].",
+     "Los rollitos se llevaban al cuello [1]. Se fechan entre los siglos VIII y VI antes de nuestra era [1][2]. Las palabras se parecen a una bendición del libro de los Números, que los sacerdotes debían decir sobre el pueblo [1][3]."
+    ],
+    [
+     "They are the oldest known copy of words that are also in the Bible, some 500 years older than the Dead Sea Scrolls [2]. The same blessing is still said in synagogues, in churches and by parents over their children.",
+     "Son la copia más antigua que se conoce de palabras que también están en la Biblia, unos 500 años anterior a los Rollos del mar Muerto [2]. La misma bendición se sigue diciendo en sinagogas, en iglesias y por madres y padres sobre sus hijos."
+    ]
+   ],
+   "evidence": {
+    "name": [
+     "The silver rolls of Ketef Hinnom",
+     "Los rollos de plata de Ketef Hinnom"
+    ],
+    "picture": {
+     "src": "assets/sanctuary/lessons/silver-amulet.webp",
+     "w": 1000,
+     "h": 1103,
+     "credit": "Tamar Hayardeni",
+     "license": "Attribution",
+     "link": "https://commons.wikimedia.org/wiki/File:Birkat_kohanim_22.jpg",
+     "alt": [
+      "A narrow, torn strip of silver full of fine creases and scratches. Beside it is a drawing of the scratched letters, and the same lines in modern Hebrew type.",
+      "Una tira de plata estrecha y rota, llena de pliegues y rayas finas. Al lado, un dibujo de las letras grabadas y las mismas líneas en letra hebrea moderna."
+     ],
+     "note": [
+      "The smaller roll, opened, with a drawing of its letters.",
+      "El rollo más pequeño, abierto, con un dibujo de sus letras."
+     ]
+    },
+    "quote": [
+     [
+      "The LORD bless thee, and keep thee: The LORD make his face shine upon thee, and be gracious unto thee",
+      "El Señor te bendiga y te guarde; el Señor haga brillar su rostro sobre ti y te conceda su favor"
+     ],
+     [
+      "Numbers 6:24–25, King James Version [3]. The silver has a shorter form of it.",
+      "Números 6:24–25, según la versión inglesa del rey Jacobo [3]. La plata tiene una forma más breve. El español es nuestro."
+     ]
+    ],
+    "text": [
+     [
+      "Nobody was meant to read it. Jeremy Smoak, who has studied the rolls, points out that a small thing worn against the skin is close to you all day, and that its words stay in the wearer’s mind [1].",
+      "Nadie tenía que leerlo. Jeremy Smoak, que ha estudiado los rollitos, señala que una cosa pequeña pegada a la piel te acompaña todo el día, y que sus palabras siguen en la mente de quien la lleva [1]."
+     ],
+     [
+      "They were found in a tomb. Perhaps the blessing was meant to go on keeping someone, after no one else could.",
+      "Se hallaron en una tumba. Quizá la bendición debía seguir guardando a alguien cuando ya nadie más podía."
+     ]
+    ]
+   },
+   "compare": [
+    {
+     "name": [
+      "Words in motion",
+      "Palabras en movimiento"
+     ],
+     "text": [
+      "Tibetan Buddhists turn wheels filled with written mantras, and hang flags for the wind to read.",
+      "Los budistas tibetanos hacen girar ruedas llenas de mantras escritos y cuelgan banderas para que las lea el viento."
+     ]
+    },
+    {
+     "name": [
+      "Words with the body",
+      "Palabras con el cuerpo"
+     ],
+     "text": [
+      "In the Muslim prayer the words come with standing, bowing and touching the ground, five times a day.",
+      "En la oración musulmana las palabras van con ponerse en pie, inclinarse y tocar el suelo, cinco veces al día."
+     ]
+    },
+    {
+     "name": [
+      "No words",
+      "Sin palabras"
+     ],
+     "text": [
+      "Quakers may sit together in silence for an hour, until someone feels moved to speak, or until no one does.",
+      "Los cuáqueros pueden pasar una hora juntos en silencio, hasta que alguien siente que debe hablar, o hasta que nadie lo hace."
+     ]
+    }
+   ],
+   "do": {
+    "kind": "choose",
+    "ask": [
+     "You are writing the label for the museum case. Which sentence is as strong as the evidence, and no stronger?",
+     "Escribes el cartel de la vitrina del museo. ¿Qué frase es tan firme como la prueba, y no más?"
+    ],
+    "options": [
+     [
+      [
+       "“These rolls prove that the Bible existed by 600 BCE.”",
+       "«Estos rollos demuestran que la Biblia existía hacia el año 600 antes de nuestra era.»"
+      ],
+      [
+       "They show a few lines, not a book. The blessing may have been spoken and worn long before anyone placed it in Numbers.",
+       "Muestran unas líneas, no un libro. Puede que la bendición se dijera y se llevara puesta mucho antes de que alguien la pusiera en Números."
+      ],
+      0
+     ],
+     [
+      [
+       "“By about 600 BCE, someone in Jerusalem wore words much like a blessing now in the Bible.”",
+       "«Hacia el año 600 antes de nuestra era, alguien llevaba en Jerusalén palabras muy parecidas a una bendición que hoy está en la Biblia.»"
+      ],
+      [
+       "Yes. It is a remarkable sentence, and every part of it can be defended.",
+       "Sí. Es una frase notable, y se puede defender cada parte."
+      ],
+      1
+     ],
+     [
+      [
+       "“A magic charm of a superstitious age.”",
+       "«Un amuleto mágico de una época supersticiosa.»"
+      ],
+      [
+       "That judges the wearer and tells us nothing. People wear crosses, stars and medals today for reasons that they would not call magic.",
+       "Eso juzga a quien lo llevaba y no nos dice nada. Hoy la gente lleva cruces, estrellas y medallas por razones que no llamaría magia."
+      ],
+      0
+     ]
+    ],
+    "end": [
+     "Good labels are modest. They leave the visitor room to be amazed by what is really there.",
+     "Los buenos carteles son modestos. Dejan sitio para asombrarse de lo que de verdad hay."
+    ]
+   },
+   "own": [
+    "If you could wear one sentence where no one would ever read it, what would it say? Is it a wish, a thank-you or a promise?",
+    "Si pudieras llevar una frase donde nadie la leyera nunca, ¿qué diría? ¿Es un deseo, un agradecimiento o una promesa?"
+   ],
+   "checks": [
+    {
+     "q": [
+      "Why does it matter that the writing was on the inside?",
+      "¿Por qué importa que el texto estuviera por dentro?"
+     ],
+     "options": [
+      [
+       [
+        "It shows that the words worked by being there, and not by being read.",
+        "Muestra que las palabras actuaban por estar ahí, no por leerse."
+       ],
+       [
+        "Yes. That widens the idea of what a text is for.",
+        "Sí. Eso amplía la idea de para qué sirve un texto."
+       ],
+       1
+      ],
+      [
+       [
+        "It shows that the maker wanted to hide a secret.",
+        "Muestra que quien lo hizo quería esconder un secreto."
+       ],
+       [
+        "The blessing was no secret. Priests said it aloud.",
+        "La bendición no era un secreto. Los sacerdotes la decían en voz alta."
+       ],
+       0
+      ]
+     ]
+    },
+    {
+     "q": [
+      "Can a historian say whether the blessing worked?",
+      "¿Puede la historia decir si la bendición funcionó?"
+     ],
+     "options": [
+      [
+       [
+        "Yes, by finding out how the person died.",
+        "Sí, averiguando cómo murió la persona."
+       ],
+       [
+        "That would measure luck. A blessing asks for more than that.",
+        "Eso mediría la suerte. Una bendición pide más que eso."
+       ],
+       0
+      ],
+      [
+       [
+        "No. History can say who wore it, when, and what it said.",
+        "No. Puede decir quién la llevaba, cuándo y qué decía."
+       ],
+       [
+        "Yes. Whether a prayer is heard is a question of faith, and we leave it with you.",
+        "Así es. Si una oración se escucha es cuestión de fe, y la dejamos contigo."
+       ],
+       1
+      ]
+     ]
+    }
+   ],
+   "words": [
+    [
+     [
+      "Blessing",
+      "Bendición"
+     ],
+     [
+      "Words or a gesture asking that good should come to someone.",
+      "Palabras o gesto que piden el bien para alguien."
+     ]
+    ],
+    [
+     [
+      "Amulet",
+      "Amuleto"
+     ],
+     [
+      "A small thing worn for protection.",
+      "Objeto pequeño que se lleva como protección."
+     ]
+    ],
+    [
+     [
+      "Liturgy",
+      "Liturgia"
+     ],
+     [
+      "The set words and actions of worship in common.",
+      "Las palabras y los actos fijados del culto en común."
+     ]
+    ]
+   ],
+   "doubt": [
+    "The silver is cracked and some letters are missing, so experts fill the gaps differently. Dates run over about two centuries [1][2].",
+    "La plata está agrietada y faltan letras, así que cada especialista llena los huecos a su manera. Las fechas abarcan unos dos siglos [1][2]."
+   ],
+   "sources": [
+    {
+     "title": "Miniature Writing on Ancient Amulets",
+     "who": "Biblical Archaeology Society",
+     "url": "https://www.biblicalarchaeology.org/daily/miniature-writing-ancient-amulets-ketef-hinnom/",
+     "read": "2026-12-29",
+     "for": [
+      "the find, the size, the dating and the ideas of Jeremy Smoak",
+      "el hallazgo, el tamaño, la fecha y las ideas de Jeremy Smoak"
+     ]
+    },
+    {
+     "title": "“Priestly Benediction” on amulets",
+     "who": "The Israel Museum, at Google Arts & Culture",
+     "url": "https://artsandculture.google.com/asset/priestly-benediction-on-amulets-unknown/WgGs7fls-QiYdw",
+     "read": "2026-12-29",
+     "for": [
+      "the museum’s date and the comparison with the Dead Sea Scrolls",
+      "la fecha del museo y la comparación con los Rollos del mar Muerto"
+     ]
+    },
+    {
+     "title": "Numbers 6:24–26, King James Version",
+     "who": "Bible Gateway",
+     "url": "https://www.biblegateway.com/passage/?search=Numbers%206:24-26&version=KJV",
+     "read": "2026-12-29",
+     "for": [
+      "the words of the blessing",
+      "las palabras de la bendición"
+     ]
+    }
+   ],
+   "links": [
+    [
+     "belief/judaism.html",
+     [
+      "Judaism",
+      "Judaísmo"
+     ]
+    ],
+    [
+     "belief/christianity.html",
+     [
+      "Christianity",
+      "Cristianismo"
+     ]
+    ],
+    [
+     "belief/islam.html",
+     [
+      "Islam",
+      "Islam"
+     ]
+    ]
+   ],
+   "about": [
+    "faith:judaism",
+    "about:beads"
+   ]
+  },
+  {
+   "id": "the-seated-figure",
+   "minutes": 9,
+   "title": [
+    "The figure who sits",
+    "La figura sentada"
+   ],
+   "topic": [
+    "Meditation",
+    "La meditación"
+   ],
+   "open": [
+    "It is the size of a large postage stamp. Somebody with horns sits with knees wide and heels together, and an elephant, a tiger, a buffalo and a rhinoceros stand around. It was carved in the Indus valley about 4,000 years ago. You will often read that it is the oldest picture of a person meditating. Is it?",
+    "Es del tamaño de un sello de correos grande. Alguien con cuernos está sentado con las rodillas abiertas y los talones juntos, rodeado de un elefante, un tigre, un búfalo y un rinoceronte. Se talló en el valle del Indo hace unos 4000 años. A menudo leerás que es la imagen más antigua de una persona meditando. ¿Lo es?"
+   ],
+   "plain": [
+    [
+     "“Meditation” covers very different practices: following the breath, repeating a name, picturing a deity, resting in silence, turning a text over in the mind. They do not all have the same aim.",
+     "«Meditación» abarca prácticas muy distintas: seguir la respiración, repetir un nombre, imaginar una divinidad, descansar en silencio, dar vueltas a un texto en la mente. No todas buscan lo mismo."
+    ],
+    [
+     "It leaves almost no trace. A person who is meditating looks like a person who is sitting. So its early history has to come from words.",
+     "No deja casi rastro. Quien medita parece alguien que está sentado. Por eso su historia temprana tiene que venir de las palabras."
+    ]
+   ],
+   "history": [
+    [
+     "The first texts that clearly speak of meditation are Indian. The early Upanishads use the word dhyana for it, and are usually dated before the 5th century BCE [2]. Jain and Buddhist scriptures describe methods in detail [2].",
+     "Los primeros textos que hablan claramente de meditación son indios. Las primeras Upanishads usan para ella la palabra dhyana, y suelen fecharse antes del siglo V antes de nuestra era [2]. Las escrituras jainistas y budistas describen métodos con detalle [2]."
+    ],
+    [
+     "Who learned it from whom is still argued. One scholar, Johannes Bronkhorst, stresses the wandering ascetics whom these traditions shared. Another, Alexander Wynne, thinks that the Buddha’s teachers brought it from Brahmin circles [2].",
+     "Todavía se discute quién lo aprendió de quién. Un especialista, Johannes Bronkhorst, subraya el papel de los ascetas errantes que compartían estas tradiciones. Otro, Alexander Wynne, cree que los maestros de Buda lo trajeron de círculos brahmánicos [2]."
+    ]
+   ],
+   "evidence": {
+    "name": [
+     "Seal 420 from Mohenjo-daro",
+     "El sello 420 de Mohenjo-Daro"
+    ],
+    "picture": {
+     "src": "assets/sanctuary/lessons/indus-seal.webp",
+     "w": 900,
+     "h": 906,
+     "credit": "Unknown",
+     "license": "Public domain",
+     "link": "https://commons.wikimedia.org/wiki/File:Shiva_Pashupati.jpg",
+     "alt": [
+      "A square seal of brown stone, broken at one corner. A figure with great curved horns sits on a low platform with knees spread. Animals and signs stand around it.",
+      "Un sello cuadrado de piedra parda, roto en una esquina. Una figura con grandes cuernos curvos está sentada en una tarima baja con las rodillas abiertas. La rodean animales y signos."
+     ]
+    },
+    "facts": [
+     [
+      [
+       "What",
+       "Qué"
+      ],
+      [
+       "A seal of soft stone, about 3.5 centimeters square [1]",
+       "Un sello de piedra blanda, de unos 3,5 centímetros de lado [1]"
+      ]
+     ],
+     [
+      [
+       "When",
+       "Cuándo"
+      ],
+      [
+       "Between about 2350 and 2000 BCE [1]",
+       "Entre 2350 y 2000 antes de nuestra era, más o menos [1]"
+      ]
+     ],
+     [
+      [
+       "Now",
+       "Hoy"
+      ],
+      [
+       "National Museum, New Delhi [1]",
+       "Museo Nacional, Nueva Delhi [1]"
+      ]
+     ]
+    ],
+    "text": [
+     [
+      "In 1931 the archaeologist John Marshall published four reasons for seeing an early form of the god Shiva: three faces, horns, a posture of yoga and the animals [1]. The seal has been famous ever since.",
+      "En 1931 el arqueólogo John Marshall publicó cuatro razones para ver en ella una forma temprana del dios Shiva: tres rostros, cuernos, una postura de yoga y los animales [1]. El sello es famoso desde entonces."
+     ],
+     [
+      "The signs along the top might tell us who it is. Nobody has been able to read them.",
+      "Los signos de arriba quizá nos dirían quién es. Nadie ha logrado leerlos."
+     ]
+    ]
+   },
+   "compare": [
+    {
+     "name": [
+      "Hindu",
+      "Hinduismo"
+     ],
+     "text": [
+      "Meditation can be the way to know the self, or to be near a beloved god. A repeated name or an image may help.",
+      "La meditación puede ser el camino para conocer el propio ser, o para estar cerca de un dios amado. Puede ayudar un nombre repetido o una imagen."
+     ]
+    },
+    {
+     "name": [
+      "Buddhist",
+      "Budismo"
+     ],
+     "text": [
+      "Watching breath, body and mind closely is meant to loosen craving, and so to end suffering. Calm is a help and not the goal.",
+      "Observar de cerca la respiración, el cuerpo y la mente sirve para aflojar el deseo y así acabar con el sufrimiento. La calma ayuda, no es la meta."
+     ]
+    },
+    {
+     "name": [
+      "Christian",
+      "Cristianismo"
+     ],
+     "text": [
+      "For monks of the Middle Ages, meditation often meant reading a few holy words slowly, again and again, until they became prayer.",
+      "Para los monjes medievales, meditar significaba a menudo leer despacio unas palabras sagradas, una y otra vez, hasta que se volvían oración."
+     ]
+    }
+   ],
+   "do": {
+    "kind": "match",
+    "ask": [
+     "Three scholars looked at the same seal. Mark who said each thing, and then look.",
+     "Tres especialistas miraron el mismo sello. Marca quién dijo cada cosa, y luego míralo."
+    ],
+    "who": [
+     [
+      "John Marshall, 1931",
+      "John Marshall, 1931"
+     ],
+     [
+      "Herbert Sullivan",
+      "Herbert Sullivan"
+     ],
+     [
+      "Doris Srinivasan",
+      "Doris Srinivasan"
+     ]
+    ],
+    "rows": [
+     {
+      "text": [
+       "It is a male god, an ancestor of Shiva",
+       "Es un dios masculino, antepasado de Shiva"
+      ],
+      "has": [
+       0
+      ],
+      "reply": [
+       "Marshall. Even he allowed that one detail he took as proof might be the end of a belt [1].",
+       "Marshall. Hasta él admitió que un detalle que tomó como prueba podía ser la punta de un cinturón [1]."
+      ]
+     },
+     {
+      "text": [
+       "The figure is a woman",
+       "La figura es una mujer"
+      ],
+      "has": [
+       1
+      ],
+      "reply": [
+       "Sullivan saw jewelry like that of the clay figures of women, and a hanging belt [1].",
+       "Sullivan vio joyas como las de las figuras femeninas de barro, y un cinturón que cuelga [1]."
+      ]
+     },
+     {
+      "text": [
+       "The face is that of a cow or a buffalo",
+       "El rostro es de vaca o de búfalo"
+      ],
+      "has": [
+       2
+      ],
+      "reply": [
+       "Srinivasan took the two side faces for ears, and the figure for a holy buffalo-man [1]. In 1984 she argued that the Indus finds do not clearly show an early Shiva [3].",
+       "Srinivasan tomó los dos rostros laterales por orejas, y la figura por un hombre-búfalo sagrado [1]. En 1984 sostuvo que los hallazgos del Indo no muestran con claridad un Shiva temprano [3]."
+      ]
+     }
+    ],
+    "end": [
+     "Three careful people, one small stone. Geoffrey Samuel says of all the readings that they “certainly cannot all be right” [1]. None of them can yet be proved.",
+     "Tres personas rigurosas, una piedra pequeña. Geoffrey Samuel dice de todas las lecturas que «certainly cannot all be right»: seguro que no todas pueden ser ciertas [1]. Todavía no se puede demostrar ninguna."
+    ]
+   },
+   "own": [
+    "Sit for one minute and count your breaths, if you feel like it. What did you do when you lost count? If sitting still is unpleasant for you, leave it out. Many people do better walking.",
+    "Siéntate un minuto y cuenta tus respiraciones, si te apetece. ¿Qué hiciste cuando perdiste la cuenta? Si estar quieto te resulta desagradable, déjalo. A mucha gente le va mejor caminando."
+   ],
+   "checks": [
+    {
+     "q": [
+      "What would settle whether the figure is meditating?",
+      "¿Qué resolvería si la figura está meditando?"
+     ],
+     "options": [
+      [
+       [
+        "Reading the signs on the seal.",
+        "Leer los signos del sello."
+       ],
+       [
+        "It might. A name or a caption would be worth more than any posture.",
+        "Podría. Un nombre o un rótulo valdría más que cualquier postura."
+       ],
+       1
+      ],
+      [
+       [
+        "Measuring the angle of the knees.",
+        "Medir el ángulo de las rodillas."
+       ],
+       [
+        "People sit this way for many reasons, on a throne or on the ground.",
+        "La gente se sienta así por muchas razones, en un trono o en el suelo."
+       ],
+       0
+      ]
+     ]
+    },
+    {
+     "q": [
+      "If the seal does not show yoga, is yoga a modern invention?",
+      "Si el sello no muestra yoga, ¿es el yoga un invento moderno?"
+     ],
+     "options": [
+      [
+       [
+        "No. The texts show Indian meditation well over two thousand years ago.",
+        "No. Los textos muestran meditación en la India hace bastante más de dos mil años."
+       ],
+       [
+        "Yes, that is what is well attested. A weak proof can fall without taking the strong ones with it.",
+        "Sí, eso está bien documentado. Una prueba débil puede caer sin llevarse las fuertes."
+       ],
+       1
+      ],
+      [
+       [
+        "Yes.",
+        "Sí."
+       ],
+       [
+        "The Upanishads and the Buddhist scriptures stand on their own.",
+        "Las Upanishads y las escrituras budistas se sostienen solas."
+       ],
+       0
+      ]
+     ]
+    }
+   ],
+   "words": [
+    [
+     [
+      "Dhyana",
+      "Dhyana"
+     ],
+     [
+      "Sanskrit for meditation. By way of China the word became “Zen”.",
+      "Meditación en sánscrito. Pasando por China, la palabra se convirtió en «zen»."
+     ]
+    ],
+    [
+     [
+      "Ascetic",
+      "Asceta"
+     ],
+     [
+      "Someone who gives up comforts for a spiritual aim.",
+      "Quien renuncia a comodidades con un fin espiritual."
+     ]
+    ],
+    [
+     [
+      "Undeciphered",
+      "Sin descifrar"
+     ],
+     [
+      "Said of a writing that no one can read any more.",
+      "Se dice de una escritura que ya nadie sabe leer."
+     ]
+    ]
+   ],
+   "doubt": [
+    "Dating early Indian texts is hard, because they were kept by memory long before they were written. The seal has also become part of today’s arguments about identity, so look at who is speaking when you read about it.",
+    "Fechar los textos indios antiguos es difícil, porque se guardaron de memoria mucho antes de escribirse. El sello también forma parte de discusiones actuales sobre identidad, así que fíjate en quién habla cuando leas sobre él."
+   ],
+   "sources": [
+    {
+     "title": "Pashupati seal",
+     "who": "Wikipedia, for its survey of the readings",
+     "url": "https://en.wikipedia.org/wiki/Pashupati_seal",
+     "read": "2026-12-29",
+     "for": [
+      "the object and what each scholar saw",
+      "el objeto y lo que vio cada especialista"
+     ]
+    },
+    {
+     "title": "Dhyana in Hinduism",
+     "who": "Wikipedia, for the early texts and the debate",
+     "url": "https://en.wikipedia.org/wiki/Dhyana_in_Hinduism",
+     "read": "2026-12-29",
+     "for": [
+      "the first texts, and the views of Bronkhorst and Wynne",
+      "los primeros textos y las ideas de Bronkhorst y Wynne"
+     ]
+    },
+    {
+     "title": "Unhinging Śiva from the Indus civilization",
+     "who": "Doris Srinivasan, Journal of the Royal Asiatic Society, 1984 (first page only)",
+     "url": "https://www.cambridge.org/core/journals/journal-of-the-royal-asiatic-society/article/abs/unhinging-siva-from-the-indus-civilization1/6CAD56C6B8C08AB41179DA07A6E5FBAE",
+     "read": "2026-12-29",
+     "for": [
+      "the doubts about an early Shiva",
+      "las dudas sobre un Shiva temprano"
+     ]
+    }
+   ],
+   "links": [
+    [
+     "belief/hinduism.html",
+     [
+      "Hinduism",
+      "Hinduismo"
+     ]
+    ],
+    [
+     "belief/buddhism.html",
+     [
+      "Buddhism",
+      "Budismo"
+     ]
+    ],
+    [
+     "belief/jainism.html",
+     [
+      "Jainism",
+      "Jainismo"
+     ]
+    ]
+   ],
+   "about": [
+    "about:meditation",
+    "about:singing",
+    "faith:buddhism"
+   ]
+  },
+  {
+   "id": "here-lived",
+   "minutes": 9,
+   "title": [
+    "Here lived",
+    "Aquí vivió"
+   ],
+   "topic": [
+    "Remembrance",
+    "El recuerdo"
+   ],
+   "open": [
+    "You are walking down an ordinary street in Germany and something shines between the paving stones. It is a small brass plate, no bigger than your palm. To read it you have to stop and bow your head. “Here lived,” it says, and then there is a name.",
+    "Caminas por una calle cualquiera de Alemania y algo brilla entre los adoquines. Es una plaquita de latón, no más grande que la palma de tu mano. Para leerla tienes que pararte e inclinar la cabeza. «Aquí vivió», dice, y después hay un nombre."
+   ],
+   "plain": [
+    [
+     "To remember the dead is one of the oldest things that people do, and almost every tradition has a way to do it: a candle on a certain day, food on an altar, a name read aloud, a grave kept clean.",
+     "Recordar a los muertos es una de las cosas más antiguas que hace la gente, y casi todas las tradiciones tienen su forma: una vela en un día señalado, comida en un altar, un nombre leído en voz alta, una tumba cuidada."
+    ],
+    [
+     "It does something for the living as well. It says who belongs to us, and what must not be done again.",
+     "También hace algo por los vivos. Dice quiénes son los nuestros, y qué no debe volver a hacerse."
+    ]
+   ],
+   "history": [
+    [
+     "The German artist Gunter Demnig began in Cologne. An action in 1990 marked the road by which Sinti and Roma had been deported, and in 1995 he set the first stones, without permission [1]. Each one is laid where a person persecuted by the Nazis last lived by choice [2].",
+     "El artista alemán Gunter Demnig empezó en Colonia. Una acción de 1990 señaló el camino por el que fueron deportados sinti y romaníes, y en 1995 colocó las primeras piedras, sin permiso [1]. Cada una se pone donde vivió por última vez, por elección propia, una persona perseguida por los nazis [2]."
+    ],
+    [
+     "In September 2026 there were more than 126,000 in over 30 countries [3]. Demnig likes to quote a saying from the Talmud: “a person is only forgotten when his or her name is forgotten” [2].",
+     "En septiembre de 2026 había más de 126 000 en más de 30 países [3]. Demnig suele citar un dicho del Talmud: «a person is only forgotten when his or her name is forgotten», es decir, solo se olvida a una persona cuando se olvida su nombre [2]."
+    ]
+   ],
+   "evidence": {
+    "name": [
+     "The stone of Karl Weisbecker",
+     "La piedra de Karl Weisbecker"
+    ],
+    "picture": {
+     "src": "assets/sanctuary/lessons/stolperstein.webp",
+     "w": 1000,
+     "h": 750,
+     "credit": "kw0rm",
+     "license": "CC BY-SA 3.0",
+     "link": "https://commons.wikimedia.org/wiki/File:Stolperstein.jpg",
+     "alt": [
+      "A square brass plate set between small gray stones in a sidewalk of red paving. Lines of capital letters are stamped into it.",
+      "Una placa cuadrada de latón entre pequeñas piedras grises, en una acera de losas rojas. Tiene grabadas líneas de letras mayúsculas."
+     ]
+    },
+    "quote": [
+     [
+      "Here lived Karl Weisbecker, born 1901. In the resistance. Petersaue island in the Rhine. Dead 18.5.1941. Cause of death not established.",
+      "Aquí vivió Karl Weisbecker, nacido en 1901. En la resistencia. Isla de Petersaue, en el Rin. Muerto el 18-5-1941. Causa de la muerte sin aclarar."
+     ],
+     [
+      "The words on the stone in the photograph, in our translation from the German.",
+      "Las palabras de la piedra de la fotografía, traducidas por nosotros del alemán."
+     ]
+    ],
+    "text": [
+     [
+      "Read the last line again. The people who laid this stone could have left it out. They put it there because it is the truth: someone died, and how he died was never made clear.",
+      "Vuelve a leer la última línea. Quienes pusieron esta piedra podían haberla omitido. La pusieron porque es la verdad: alguien murió, y nunca se aclaró cómo."
+     ],
+     [
+      "A memorial for millions can be hard to feel. This one holds a single person, at the door he used to walk through.",
+      "Un monumento a millones puede ser difícil de sentir. Este contiene a una sola persona, ante la puerta por la que pasaba."
+     ]
+    ]
+   },
+   "compare": [
+    {
+     "name": [
+      "A light once a year",
+      "Una luz al año"
+     ],
+     "text": [
+      "In many Jewish homes a candle burns for a night and a day on the anniversary of a death. It is called a yahrzeit.",
+      "En muchos hogares judíos arde una vela una noche y un día en el aniversario de una muerte. Se llama yahrzeit."
+     ]
+    },
+    {
+     "name": [
+      "A visit",
+      "Una visita"
+     ],
+     "text": [
+      "On the Day of the Dead, families in Mexico set out marigolds, bread and photographs, so that their dead can find the way and be welcome.",
+      "El Día de Muertos, las familias de México ponen cempasúchil, pan y fotografías, para que sus muertos encuentren el camino y sean bienvenidos."
+     ]
+    },
+    {
+     "name": [
+      "A name not spoken",
+      "Un nombre que no se dice"
+     ],
+     "text": [
+      "Some Aboriginal communities in Australia avoid the names and pictures of people who have died. Silence can be remembrance too.",
+      "Algunas comunidades aborígenes de Australia evitan los nombres y las imágenes de quienes han muerto. También el silencio puede ser recuerdo."
+     ]
+    }
+   ],
+   "do": {
+    "kind": "views",
+    "ask": [
+     "One stone in the ground, four people. Open each one.",
+     "Una piedra en el suelo, cuatro personas. Abre cada una."
+    ],
+    "views": [
+     [
+      [
+       "The artist",
+       "El artista"
+      ],
+      [
+       "Every stone stands for one person. You do not go to visit it. You come across it on your way to buy bread [1][2].",
+       "Cada piedra es una persona. No vas a visitarla. Te la encuentras cuando vas a comprar el pan [1][2]."
+      ]
+     ],
+     [
+      [
+       "Charlotte Knobloch, of Munich’s Jewish community",
+       "Charlotte Knobloch, de la comunidad judía de Múnich"
+      ],
+      [
+       "“People walk on the Stolpersteine or walk over them without taking notice, degrading the people once again.” Her word weighed heavily, and Munich kept them out of its public sidewalks [4].",
+       "«People walk on the Stolpersteine or walk over them without taking notice, degrading the people once again»: la gente las pisa sin fijarse y vuelve a humillar a las personas. Su palabra pesó mucho, y Múnich no las permitió en sus aceras [4]."
+      ]
+     ],
+     [
+      [
+       "Peter Jordan, whose parents’ stones were taken up",
+       "Peter Jordan, a cuyos padres les quitaron las piedras"
+      ],
+      [
+       "At 91 he wrote to her: how could she speak in public about what he found right for his own parents? [4]",
+       "A los 91 años le escribió: ¿cómo podía hablar en público de lo que él consideraba apropiado para sus propios padres? [4]"
+      ]
+     ],
+     [
+      [
+       "A town council in 2026",
+       "Un concejo municipal en 2026"
+      ],
+      [
+       "Heidenau, near Dresden, voted to stop laying them. Israel’s ambassador said he was “ashamed”, and Demnig protested [3].",
+       "Heidenau, cerca de Dresde, votó dejar de colocarlas. El embajador de Israel dijo sentirse «ashamed», avergonzado, y Demnig protestó [3]."
+      ]
+     ]
+    ],
+    "end": [
+     "Knobloch and Jordan both speak from loss, and they do not agree. Wanting to remember is shared. How to do it belongs first to those who lost someone.",
+     "Knobloch y Jordan hablan los dos desde la pérdida, y no están de acuerdo. El deseo de recordar es común. Cómo hacerlo pertenece primero a quienes perdieron a alguien."
+    ]
+   },
+   "own": [
+    "Whose name would you want to say aloud today? You can light a candle for them in the Eternal Flame here in the Sanctuary, or simply say it where you are.",
+    "¿Qué nombre querrías decir hoy en voz alta? Puedes encender una vela por esa persona en la Llama Eterna del Santuario, o simplemente decirlo donde estés."
+   ],
+   "checks": [
+    {
+     "q": [
+      "Why does the stone say “cause of death not established”?",
+      "¿Por qué dice la piedra «causa de la muerte sin aclarar»?"
+     ],
+     "options": [
+      [
+       [
+        "Because the makers would not write more than they knew.",
+        "Porque quienes la hicieron no quisieron escribir más de lo que sabían."
+       ],
+       [
+        "Yes. Honest remembrance leaves gaps open.",
+        "Sí. El recuerdo honrado deja abiertos los huecos."
+       ],
+       1
+      ],
+      [
+       [
+        "Because it did not matter.",
+        "Porque no importaba."
+       ],
+       [
+        "It mattered enough to be cut into brass.",
+        "Importaba lo bastante como para grabarlo en latón."
+       ],
+       0
+      ]
+     ]
+    },
+    {
+     "q": [
+      "Knobloch and Jordan disagree. Does one of them have to be wrong?",
+      "Knobloch y Jordan no están de acuerdo. ¿Tiene que equivocarse uno?"
+     ],
+     "options": [
+      [
+       [
+        "Yes, there is one right way to remember.",
+        "Sí, hay una sola forma correcta de recordar."
+       ],
+       [
+        "Look at the four views again. Each of the two is protecting the dignity of the dead.",
+        "Vuelve a mirar las cuatro miradas. Cada uno de los dos protege la dignidad de los muertos."
+       ],
+       0
+      ],
+      [
+       [
+        "No. They weigh the same loss differently.",
+        "No. Miden de forma distinta la misma pérdida."
+       ],
+       [
+        "Yes. A city still has to decide, and that is why such debates are hard.",
+        "Así es. Aun así una ciudad tiene que decidir, y por eso estos debates son difíciles."
+       ],
+       1
+      ]
+     ]
+    }
+   ],
+   "words": [
+    [
+     [
+      "Stolperstein",
+      "Stolperstein"
+     ],
+     [
+      "German for “stumbling stone”. The plural is Stolpersteine.",
+      "«Piedra para tropezar», en alemán. El plural es Stolpersteine."
+     ]
+    ],
+    [
+     [
+      "Yahrzeit",
+      "Yahrzeit"
+     ],
+     [
+      "The yearly day of remembering someone’s death in Jewish life.",
+      "El día en que cada año se recuerda una muerte en la vida judía."
+     ]
+    ],
+    [
+     [
+      "Memorial",
+      "Memorial"
+     ],
+     [
+      "Anything made so that someone or something is not forgotten.",
+      "Todo lo que se hace para que alguien o algo no se olvide."
+     ]
+    ]
+   ],
+   "doubt": [
+    "We know of Karl Weisbecker only what the stone says. The saying about names is widely credited to the Talmud, and we have not found the exact place in it.",
+    "De Karl Weisbecker solo sabemos lo que dice la piedra. El dicho sobre los nombres se atribuye en todas partes al Talmud, y no hemos encontrado el lugar exacto."
+   ],
+   "sources": [
+    {
+     "title": "Gunter Demnig: Wie Stolpersteine Europas Erinnerung prägen (in German)",
+     "who": "Stefanie Hollweck, Sonntagsblatt, 2026",
+     "url": "https://www.sonntagsblatt.de/artikel/gesellschaft/gunter-demnig-wie-stolpersteine-europas-erinnerung-praegen",
+     "read": "2026-12-29",
+     "for": [
+      "how it began",
+      "cómo empezó"
+     ]
+    },
+    {
+     "title": "Cobblestones for Holocaust Victims",
+     "who": "deutschland.de",
+     "url": "https://deutschland.de/en/topic/politics/germany-europe/cobblestones-for-holocaust-victims",
+     "read": "2026-12-29",
+     "for": [
+      "where the stones are laid, and the saying about names",
+      "dónde se ponen las piedras, y el dicho sobre los nombres"
+     ]
+    },
+    {
+     "title": "German town decision to halt Holocaust memorial plaques sparks outrage",
+     "who": "Associated Press, at ABC News, September 2026",
+     "url": "https://abcnews.com/International/wireStory/german-town-sparks-outrage-conservatives-rally-holocaust-memorial-136799105",
+     "read": "2026-12-29",
+     "for": [
+      "the number of stones, and Heidenau",
+      "el número de piedras, y Heidenau"
+     ]
+    },
+    {
+     "title": "Munich debate over plaques for Holocaust victims continues",
+     "who": "Derek Scally, The Irish Times, 2014",
+     "url": "https://www.irishtimes.com/news/world/europe/munich-debate-over-plaques-for-holocaust-victims-continues-1.2026024",
+     "read": "2026-12-29",
+     "for": [
+      "the words of Charlotte Knobloch and Peter Jordan",
+      "las palabras de Charlotte Knobloch y Peter Jordan"
+     ]
+    }
+   ],
+   "links": [
+    [
+     "events/holocaust.html",
+     [
+      "Record: the Holocaust",
+      "Registro: el Holocausto"
+     ]
+    ],
+    [
+     "events/roma-sinti-genocide.html",
+     [
+      "Record: the genocide of the Roma and Sinti",
+      "Registro: el genocidio de romaníes y sinti"
+     ]
+    ],
+    [
+     "remembrance.html",
+     [
+      "The Remembrance Wall",
+      "El Muro del Recuerdo"
+     ]
+    ]
+   ],
+   "about": [
+    "about:flame",
+    "about:candle",
+    "about:memorial"
+   ]
+  },
+  {
+   "id": "an-ear-for-a-god",
+   "minutes": 8,
+   "title": [
+    "An ear for a god",
+    "Una oreja para un dios"
+   ],
+   "topic": [
+    "Offerings",
+    "Las ofrendas"
+   ],
+   "open": [
+    "On the slope below the Parthenon in Athens there was a temple where sick people came to sleep. They hoped that Asklepios, the god of healing, would visit them in a dream. Somebody left him a marble ear. It has a small hole, so that it could be hung on a wall.",
+    "En la ladera bajo el Partenón de Atenas había un templo al que iban a dormir los enfermos. Esperaban que Asclepio, el dios de la curación, los visitara en sueños. Alguien le dejó una oreja de mármol. Tiene un agujerito para colgarla en una pared."
+   ],
+   "plain": [
+    [
+     "An offering is a gift to a god, a spirit, an ancestor or a place. It can be food, flowers, light, smoke, money, work or a promise.",
+     "Una ofrenda es un regalo a un dios, un espíritu, un antepasado o un lugar. Puede ser comida, flores, luz, humo, dinero, trabajo o una promesa."
+    ],
+    [
+     "It can ask, or thank, or simply keep up a friendship. From the outside these look the same. The thing on the altar does not say which it was.",
+     "Puede pedir, agradecer o simplemente cuidar una amistad. Desde fuera se ven igual. Lo que hay en el altar no dice cuál era."
+    ]
+   ],
+   "history": [
+    [
+     "The temple of Asklepios at Athens was founded in 420 or 419 BCE [1]. Small copies of body parts, in clay, marble, metal and wood, were given to gods in Greece, in Italy, in Gaul and in Asia Minor [2].",
+     "El templo de Asclepio en Atenas se fundó en 420 o 419 antes de nuestra era [1]. Se ofrecieron a los dioses pequeñas copias de partes del cuerpo, de barro, mármol, metal y madera, en Grecia, Italia, la Galia y Asia Menor [2]."
+    ],
+    [
+     "The custom did not end with the old gods. Catholics have long given very similar things, as at the sanctuary of the Madonna dell’Arco near Naples [2].",
+     "La costumbre no acabó con los dioses antiguos. Los católicos han ofrecido durante siglos cosas muy parecidas, como en el santuario de la Madonna dell’Arco, cerca de Nápoles [2]."
+    ]
+   ],
+   "evidence": {
+    "name": [
+     "The marble ear of the Acropolis",
+     "La oreja de mármol de la Acrópolis"
+    ],
+    "facts": [
+     [
+      [
+       "What",
+       "Qué"
+      ],
+      [
+       "An ear in marble, 12 centimeters high [1]",
+       "Una oreja de mármol de 12 centímetros de alto [1]"
+      ]
+     ],
+     [
+      [
+       "When",
+       "Cuándo"
+      ],
+      [
+       "4th century BCE [1]",
+       "Siglo IV antes de nuestra era [1]"
+      ]
+     ],
+     [
+      [
+       "Now",
+       "Hoy"
+      ],
+      [
+       "Acropolis Museum, Athens [1]",
+       "Museo de la Acrópolis, Atenas [1]"
+      ]
+     ]
+    ],
+    "text": [
+     [
+      "The easy reading is that someone had an earache. The museum says it more carefully: it was given “seeking healing or expressing gratitude for it” [1].",
+      "La lectura fácil es que a alguien le dolía el oído. El museo lo dice con más cuidado: se entregó «seeking healing or expressing gratitude for it», para pedir la curación o para agradecerla [1]."
+     ],
+     [
+      "There is a third possibility, and it is only our own thought. An ear is also for hearing. Could the giver have meant “listen to me”?",
+      "Hay una tercera posibilidad, y es solo idea nuestra. Una oreja sirve también para oír. ¿Querría decir quien la dio «escúchame»?"
+     ],
+     [
+      "The historian Jessica Hughes warns that what the giver meant is “often irretrievable” [2]. It cannot be brought back.",
+      "La historiadora Jessica Hughes advierte que la intención de quien daba es «often irretrievable», a menudo irrecuperable [2]."
+     ]
+    ]
+   },
+   "compare": [
+    {
+     "name": [
+      "Shared food",
+      "Comida compartida"
+     ],
+     "text": [
+      "In a Hindu temple the food given to the god comes back to the worshipers, now blessed. It is called prasada.",
+      "En un templo hindú, la comida ofrecida al dios vuelve a los fieles, ya bendecida. Se llama prasada."
+     ]
+    },
+    {
+     "name": [
+      "Set free",
+      "Dejada en libertad"
+     ],
+     "text": [
+      "Tobacco, for many Native peoples of North America, is laid down or burned with respect. The offering is part of a relationship, and the ways of doing it are theirs to teach.",
+      "Para muchos pueblos nativos de América del Norte, el tabaco se deposita o se quema con respeto. La ofrenda es parte de una relación, y enseñar cómo se hace les corresponde a ellos."
+     ]
+    },
+    {
+     "name": [
+      "No gift needed",
+      "Sin regalo"
+     ],
+     "text": [
+      "Some traditions distrust offerings. The prophet Micah asks whether God wants thousands of rams, and answers: justice, kindness and humility.",
+      "Algunas tradiciones desconfían de las ofrendas. El profeta Miqueas pregunta si Dios quiere miles de carneros, y responde: justicia, bondad y humildad."
+     ]
+    }
+   ],
+   "do": {
+    "kind": "sort",
+    "ask": [
+     "Four gifts from ancient temples. Can you tell what each one was for?",
+     "Cuatro regalos de templos antiguos. ¿Puedes saber para qué era cada uno?"
+    ],
+    "bins": [
+     [
+      "Asking",
+      "Pedir"
+     ],
+     [
+      "Thanking",
+      "Agradecer"
+     ],
+     [
+      "We cannot tell",
+      "No se puede saber"
+     ]
+    ],
+    "items": [
+     {
+      "text": [
+       "A leg in stone, with the words that Tyche gives it to Asklepios and Hygieia as a thank-offering.",
+       "Una pierna en piedra, con las palabras de que Tique la da a Asclepio e Higía en agradecimiento."
+      ],
+      "bin": 1,
+      "reply": [
+       "It says so itself. The words are worth more than the leg [1].",
+       "Lo dice ella misma. Las palabras valen más que la pierna [1]."
+      ]
+     },
+     {
+      "text": [
+       "The marble ear, with no words.",
+       "La oreja de mármol, sin palabras."
+      ],
+      "bin": 2,
+      "reply": [
+       "Asking, thanking or “listen”: all three fit [1].",
+       "Pedir, agradecer o «escucha»: las tres encajan [1]."
+      ]
+     },
+     {
+      "text": [
+       "A leg given by Tertianus on behalf of his son Cornutus.",
+       "Una pierna que dio Terciano en nombre de su hijo Cornuto."
+      ],
+      "bin": 2,
+      "reply": [
+       "We know the father, the son and the gods, and not whether the boy was already well. The record is of a gift, and not of a cure [1].",
+       "Conocemos al padre, al hijo y a los dioses, y no si el muchacho ya estaba bien. Queda constancia de un regalo, no de una curación [1]."
+      ]
+     },
+     {
+      "text": [
+       "A model of a foot that shows no sign of illness.",
+       "La figura de un pie sin ninguna señal de enfermedad."
+      ],
+      "bin": 2,
+      "reply": [
+       "A pain that cannot be seen, a foot already healed, or something else? Many of these models are like this [1].",
+       "¿Un dolor que no se ve, un pie ya curado, u otra cosa? Muchas de estas figuras son así [1]."
+      ]
+     }
+    ],
+    "end": [
+     "Three times out of four the honest answer is that we cannot tell. That is a result too.",
+     "Tres de cada cuatro veces la respuesta honrada es que no se puede saber. Eso también es un resultado."
+    ]
+   },
+   "own": [
+    "When did you last give something and expect nothing back? What did it do to you?",
+    "¿Cuándo diste algo por última vez sin esperar nada a cambio? ¿Qué te hizo a ti?"
+   ],
+   "checks": [
+    {
+     "q": [
+      "Why does an inscription help so much?",
+      "¿Por qué ayuda tanto una inscripción?"
+     ],
+     "options": [
+      [
+       [
+        "It says who gave the thing, to whom, and sometimes why.",
+        "Dice quién dio la cosa, a quién y a veces por qué."
+       ],
+       [
+        "Yes. Without words, we are guessing from a shape.",
+        "Sí. Sin palabras, adivinamos a partir de una forma."
+       ],
+       1
+      ],
+      [
+       [
+        "It proves that the cure worked.",
+        "Demuestra que la curación funcionó."
+       ],
+       [
+        "It proves that somebody was grateful, or hopeful.",
+        "Demuestra que alguien sentía gratitud, o esperanza."
+       ],
+       0
+      ]
+     ]
+    },
+    {
+     "q": [
+      "A silver leg hangs beside a saint in a church today. Is it the same custom as in ancient Greece?",
+      "Hoy cuelga una pierna de plata junto a un santo en una iglesia. ¿Es la misma costumbre que en la antigua Grecia?"
+     ],
+     "options": [
+      [
+       [
+        "Yes, nothing has changed.",
+        "Sí, nada ha cambiado."
+       ],
+       [
+        "Researchers warn against this. Things that look alike can mean different things in another age and faith.",
+        "Quienes investigan advierten contra esto. Cosas parecidas pueden significar algo distinto en otra época y otra fe."
+       ],
+       0
+      ],
+      [
+       [
+        "It is alike, and has to be understood in its own place.",
+        "Se parece, y hay que entenderla en su propio lugar."
+       ],
+       [
+        "Yes. Likeness is where the questions begin.",
+        "Sí. El parecido es donde empiezan las preguntas."
+       ],
+       1
+      ]
+     ]
+    }
+   ],
+   "words": [
+    [
+     [
+      "Votive offering",
+      "Exvoto"
+     ],
+     [
+      "A thing given to a god or a saint, often to keep a promise.",
+      "Cosa que se da a un dios o a un santo, a menudo para cumplir una promesa."
+     ]
+    ],
+    [
+     [
+      "Incubation",
+      "Incubación"
+     ],
+     [
+      "Sleeping in a holy place in the hope of a dream.",
+      "Dormir en un lugar sagrado con la esperanza de un sueño."
+     ]
+    ],
+    [
+     [
+      "Prasada",
+      "Prasada"
+     ],
+     [
+      "Food given to a Hindu deity and then shared.",
+      "Comida ofrecida a una divinidad hindú y luego compartida."
+     ]
+    ]
+   ],
+   "doubt": [
+    "Most of what ancient writers say about these gifts comes from Christians, who wrote later and did not like them [2]. The givers themselves are nearly silent.",
+    "Casi todo lo que dicen los autores antiguos sobre estos regalos viene de cristianos, que escribieron después y no los aprobaban [2]. Quienes los daban casi no hablan."
+   ],
+   "sources": [
+    {
+     "title": "What Anatomical Votives Reveal About Ancient Greek Healing",
+     "who": "GreekReporter, December 2026",
+     "url": "https://greekreporter.com/2026/12/13/anatomical-votives-ancient-greek-healing-evidence/",
+     "read": "2026-12-29",
+     "for": [
+      "the ear, the temple and the inscribed legs",
+      "la oreja, el templo y las piernas con inscripción"
+     ]
+    },
+    {
+     "title": "Votive Body Parts in Greek and Roman Religion: introduction",
+     "who": "Jessica Hughes, Cambridge University Press",
+     "url": "https://assets.cambridge.org/97813166/10428/excerpt/9781316610428_excerpt.pdf",
+     "read": "2026-12-29",
+     "for": [
+      "where the custom is found, its later life and the warnings",
+      "dónde se halla la costumbre, su vida posterior y las advertencias"
+     ]
+    }
+   ],
+   "links": [
+    [
+     "belief/hinduism.html",
+     [
+      "Hinduism",
+      "Hinduismo"
+     ]
+    ],
+    [
+     "belief/sacrifice.html",
+     [
+      "Sacrifice: what people have given",
+      "El sacrificio: lo que la gente ha entregado"
+     ]
+    ]
+   ],
+   "about": [
+    "about:plate",
+    "about:flowers"
+   ]
+  },
+  {
+   "id": "steps-into-the-water",
+   "minutes": 8,
+   "title": [
+    "Steps down into the water",
+    "Escalones hacia el agua"
+   ],
+   "topic": [
+    "Purification traditions",
+    "Tradiciones de purificación"
+   ],
+   "open": [
+    "All over the hills around Jerusalem there are pits cut into the rock, lined with plaster, with steps that go down and stop. They are just big enough for one person to go under. What were they for?",
+    "Por todas las colinas de Jerusalén hay fosas excavadas en la roca, revestidas de yeso, con escalones que bajan y terminan. Tienen el tamaño justo para que se sumerja una persona. ¿Para qué servían?"
+   ],
+   "plain": [
+    [
+     "In many traditions water, smoke, fire, salt or fasting prepares a person for something holy. This is not the same as washing off dirt. Often you must be clean before you begin.",
+     "En muchas tradiciones el agua, el humo, el fuego, la sal o el ayuno preparan a una persona para algo sagrado. No es lo mismo que quitarse la suciedad. Muchas veces hay que estar limpio antes de empezar."
+    ],
+    [
+     "To be “impure” in this sense is usually not to be bad. In Jewish law a person becomes impure by burying the dead, which is a good deed, or by giving birth.",
+     "Ser «impuro» en este sentido no suele significar ser malo. En la ley judía una persona queda impura por enterrar a los muertos, que es una buena acción, o por dar a luz."
+    ]
+   ],
+   "history": [
+    [
+     "The stepped pools appear around 100 BCE, become common under Roman rule, and grow rare after the failed revolt of 132 to 135 CE [1]. Hundreds have been found, nearly 200 of them in Jerusalem [2].",
+     "Las piscinas escalonadas aparecen hacia el año 100 antes de nuestra era, se hacen comunes bajo el dominio romano y escasean tras la revuelta fallida de 132 a 135 [1]. Se han hallado cientos, casi 200 en Jerusalén [2]."
+    ],
+    [
+     "Later Jewish law sets out how such a pool, a mikveh, must be made: enough water to cover a person, and water that has come by itself, from rain or a spring [2]. Mikvehs are in use today.",
+     "La ley judía posterior fija cómo debe hacerse una piscina así, una mikve: agua suficiente para cubrir a una persona, y agua que haya llegado sola, de la lluvia o de un manantial [2]. Hoy se siguen usando."
+    ]
+   ],
+   "evidence": {
+    "name": [
+     "The stepped pools",
+     "Las piscinas escalonadas"
+    ],
+    "facts": [
+     [
+      [
+       "What",
+       "Qué"
+      ],
+      [
+       "Plastered pools with steps, mostly small, found almost only where Jews lived [1]",
+       "Piscinas con yeso y escalones, casi todas pequeñas, halladas casi solo donde vivían judíos [1]"
+      ]
+     ],
+     [
+      [
+       "When",
+       "Cuándo"
+      ],
+      [
+       "Mainly from about 100 BCE to 135 CE [1]",
+       "Sobre todo del año 100 antes de nuestra era al 135 [1]"
+      ]
+     ],
+     [
+      [
+       "How much water",
+       "Cuánta agua"
+      ],
+      [
+       "By later law at least 40 seah. Estimates run from 250 to 1,000 liters [2]",
+       "Según la ley posterior, al menos 40 seah. Los cálculos van de 250 a 1000 litros [2]"
+      ]
+     ]
+    ],
+    "text": [
+     [
+      "The archaeologist Yonatan Adler builds his case on the pools alone, without leaning on the later rulebooks. They are too narrow for much more than going under, nearly all are plastered to hold water, and they turn up in Jewish settlements and hardly anywhere else [1].",
+      "El arqueólogo Yonatan Adler basa su argumento solo en las piscinas, sin apoyarse en los reglamentos posteriores. Son demasiado estrechas para algo más que sumergirse, casi todas tienen yeso para retener el agua, y aparecen en asentamientos judíos y en casi ningún otro sitio [1]."
+     ],
+     [
+      "Another scholar, Cecilia Wassén, sees in them the fashion for Greek and Roman bathing [1]. The two readings do not have to exclude each other.",
+      "Otra especialista, Cecilia Wassén, ve en ellas la moda de los baños griegos y romanos [1]. Las dos lecturas no tienen por qué excluirse."
+     ]
+    ]
+   },
+   "compare": [
+    {
+     "name": [
+      "Before prayer",
+      "Antes de la oración"
+     ],
+     "text": [
+      "Muslims wash hands, mouth, face, arms and feet before the daily prayers. Where there is no water, clean earth will do.",
+      "Los musulmanes se lavan las manos, la boca, la cara, los brazos y los pies antes de las oraciones diarias. Donde no hay agua, sirve la tierra limpia."
+     ]
+    },
+    {
+     "name": [
+      "At the gate",
+      "En la entrada"
+     ],
+     "text": [
+      "At a Shinto shrine a visitor rinses hands and mouth at a stone basin on the way in.",
+      "En un santuario sintoísta, quien llega se enjuaga las manos y la boca en una pila de piedra a la entrada."
+     ]
+    },
+    {
+     "name": [
+      "Once",
+      "Una sola vez"
+     ],
+     "text": [
+      "Christian baptism is given once. John the Baptist worked in the same land and in the same years as these pools.",
+      "El bautismo cristiano se da una vez. Juan el Bautista actuó en la misma tierra y en los mismos años que estas piscinas."
+     ]
+    }
+   ],
+   "do": {
+    "kind": "weigh",
+    "ask": [
+     "You have dug out a small stepped pool. After each clue, say how sure you are.",
+     "Has excavado una pequeña piscina con escalones. Después de cada pista, di cuánta seguridad tienes."
+    ],
+    "claim": [
+     "This pool was made for ritual immersion.",
+     "Esta piscina se hizo para la inmersión ritual."
+    ],
+    "scale": [
+     [
+      "I do not think so",
+      "Creo que no"
+     ],
+     [
+      "Perhaps",
+      "Quizá"
+     ],
+     [
+      "Probably",
+      "Probablemente"
+     ],
+     [
+      "I am sure",
+      "Tengo certeza"
+     ]
+    ],
+    "steps": [
+     [
+      "It has steps to the bottom, and room for one person to go under.",
+      "Tiene escalones hasta el fondo y sitio para que se sumerja una persona."
+     ],
+     [
+      "It is lined with plaster to hold water, and is too narrow to do much more than go under [1].",
+      "Está revestida de yeso para guardar el agua, y es demasiado estrecha para algo más que sumergirse [1]."
+     ],
+     [
+      "You are in a village where Jews lived, and pools like this are hardly found in other villages [1].",
+      "Estás en una aldea donde vivían judíos, y apenas hay piscinas así en otras aldeas [1]."
+     ],
+     [
+      "The scholar Stuart Miller writes that such pools “could well have been used for both ritual and secular purposes” [3].",
+      "El estudioso Stuart Miller escribe que estas piscinas «could well have been used for both ritual and secular purposes»: bien pudieron usarse para fines rituales y corrientes [3]."
+     ]
+    ],
+    "end": [
+     "The first clue alone says little. Together, three weak clues become a strong one. The last does not cancel them. It reminds us that a village in a dry land did not waste a tank of water.",
+     "La primera pista dice poco por sí sola. Juntas, tres pistas débiles se vuelven fuertes. La última no las anula. Nos recuerda que una aldea en tierra seca no desperdiciaba un depósito de agua."
+    ]
+   },
+   "own": [
+    "What do you do to leave one part of the day behind before you begin the next? A shower, a walk, a change of clothes?",
+    "¿Qué haces para dejar atrás una parte del día antes de empezar la siguiente? ¿Una ducha, un paseo, cambiarte de ropa?"
+   ],
+   "checks": [
+    {
+     "q": [
+      "In Jewish law, is a person who is impure a sinner?",
+      "En la ley judía, ¿es pecadora una persona impura?"
+     ],
+     "options": [
+      [
+       [
+        "No. A person can become impure by doing something good.",
+        "No. Una persona puede quedar impura por hacer algo bueno."
+       ],
+       [
+        "Yes. Burying the dead is the clearest example.",
+        "Exacto. Enterrar a los muertos es el ejemplo más claro."
+       ],
+       1
+      ],
+      [
+       [
+        "Yes, that is why they must wash.",
+        "Sí, por eso debe lavarse."
+       ],
+       [
+        "This is a common mistake, and it has often been used to insult Jews and women.",
+        "Es un error común, y se ha usado a menudo para insultar a judíos y a mujeres."
+       ],
+       0
+      ]
+     ]
+    },
+    {
+     "q": [
+      "Why does it matter where the pools are found?",
+      "¿Por qué importa dónde se hallan las piscinas?"
+     ],
+     "options": [
+      [
+       [
+        "If everyone in the region had them, they would tell us nothing about Jewish life.",
+        "Si las tuviera toda la región, no nos dirían nada de la vida judía."
+       ],
+       [
+        "Yes. A pattern on the map is evidence that no single pool can give.",
+        "Sí. Un patrón en el mapa es una prueba que ninguna piscina da por sí sola."
+       ],
+       1
+      ],
+      [
+       [
+        "It does not matter.",
+        "No importa."
+       ],
+       [
+        "The map is the strongest of the four clues.",
+        "El mapa es la más fuerte de las cuatro pistas."
+       ],
+       0
+      ]
+     ]
+    }
+   ],
+   "words": [
+    [
+     [
+      "Mikveh",
+      "Mikve"
+     ],
+     [
+      "A pool for ritual immersion in Jewish life. The word means a gathering of water.",
+      "Piscina para la inmersión ritual en la vida judía. La palabra significa reunión de aguas."
+     ]
+    ],
+    [
+     [
+      "Ablution",
+      "Ablución"
+     ],
+     [
+      "Washing as part of a rite.",
+      "Lavarse como parte de un rito."
+     ]
+    ],
+    [
+     [
+      "Ritual impurity",
+      "Impureza ritual"
+     ],
+     [
+      "A state that keeps a person from holy things for a time. It is not guilt.",
+      "Estado que aparta a una persona de lo sagrado por un tiempo. No es culpa."
+     ]
+    ]
+   ],
+   "doubt": [
+    "The detailed rules were written down after most of these pools were built, so we cannot be sure that the diggers of 100 BCE kept them. Why the pools became rare after 135 is open as well.",
+    "Las reglas detalladas se escribieron después de construirse casi todas estas piscinas, así que no es seguro que quienes las excavaron hacia el año 100 antes de nuestra era las siguieran. Tampoco se sabe por qué escasean después de 135."
+   ],
+   "sources": [
+    {
+     "title": "Archaeology and Jewish Purity Practices",
+     "who": "Biblical Archaeology Society, on the work of Yonatan Adler",
+     "url": "https://www.biblicalarchaeology.org/daily/ancient-cultures/daily-life-and-practice/archaeology-and-jewish-purity-practices/",
+     "read": "2026-12-29",
+     "for": [
+      "the dates, the map of the pools and the other reading",
+      "las fechas, el mapa de las piscinas y la otra lectura"
+     ]
+    },
+    {
+     "title": "What Is a Mikveh?",
+     "who": "Armstrong Institute of Biblical Archaeology",
+     "url": "https://armstronginstitute.org/1539-what-is-a-mikveh",
+     "read": "2026-12-29",
+     "for": [
+      "the numbers found and the later rules",
+      "cuántas se han hallado y las reglas posteriores"
+     ]
+    },
+    {
+     "title": "Review of Stuart S. Miller, At the Intersection of Texts and Material Finds",
+     "who": "Yonatan Adler, AJS Review 40, 2016",
+     "url": "https://www.cambridge.org/core/product/CF589A9E8ED696B8C85AB46F3C168473/core-reader",
+     "read": "2026-12-29",
+     "for": [
+      "the view that the pools had more than one use",
+      "la idea de que las piscinas tenían más de un uso"
+     ]
+    }
+   ],
+   "links": [
+    [
+     "belief/judaism.html",
+     [
+      "Judaism",
+      "Judaísmo"
+     ]
+    ],
+    [
+     "belief/shinto.html",
+     [
+      "Shinto",
+      "Sintoísmo"
+     ]
+    ],
+    [
+     "belief/islam.html",
+     [
+      "Islam",
+      "Islam"
+     ]
+    ]
+   ],
+   "about": [
+    "about:bowl",
+    "faith:judaism",
+    "faith:shinto"
+   ]
+  },
+  {
+   "id": "one-line-about-eostre",
+   "minutes": 8,
+   "title": [
+    "One line about Eostre",
+    "Una frase sobre Eostre"
+   ],
+   "topic": [
+    "Seasonal observances",
+    "Celebraciones de las estaciones"
+   ],
+   "open": [
+    "Every spring the same story goes around: Easter is really the feast of the pagan goddess Eostre, whose sacred animal was the hare, who turned a bird into a hare that lays eggs. It is a good story. Let us see how much of it is written down, and by whom, and when.",
+    "Cada primavera circula la misma historia: Easter, la Pascua en inglés, es en realidad la fiesta de la diosa pagana Eostre, cuyo animal sagrado era la liebre, y que convirtió un ave en una liebre que pone huevos. Es una buena historia. Veamos cuánto de ella está escrito, por quién y cuándo."
+   ],
+   "plain": [
+    [
+     "People everywhere mark the turning of the year: the longest night, the first planting, the harvest, the return of the rains. New religions often keep an old date or give an old custom a new meaning.",
+     "En todas partes la gente celebra el giro del año: la noche más larga, la primera siembra, la cosecha, la vuelta de las lluvias. Las religiones nuevas a menudo conservan una fecha antigua o dan un sentido nuevo a una costumbre vieja."
+    ],
+    [
+     "That is true in general. It does not make every such story true. Each one needs its own evidence.",
+     "Eso es cierto en general. No hace verdadera cada historia de ese tipo. Cada una necesita sus propias pruebas."
+    ]
+   ],
+   "history": [
+    [
+     "The feast itself is older than the English name. Christians kept it in the Mediterranean long before there were Christians in England, and most languages name it after the Jewish Passover: Pascua, Pâques, Pasqua. The puzzle belongs only to English and German.",
+     "La fiesta en sí es más antigua que su nombre inglés. Los cristianos la celebraban en el Mediterráneo mucho antes de que los hubiera en Inglaterra, y la mayoría de las lenguas la llaman como la Pascua judía: Pascua, Pâques, Pasqua. El enigma es solo del inglés y del alemán."
+    ],
+    [
+     "Around 725 an English monk named Bede wrote a book on reckoning time, with a chapter on the old names of the months. There he explains the month called Eosturmonath [1].",
+     "Hacia el año 725 un monje inglés llamado Beda escribió un libro sobre el cálculo del tiempo, con un capítulo sobre los antiguos nombres de los meses. Allí explica el mes llamado Eosturmonath [1]."
+    ]
+   ],
+   "evidence": {
+    "name": [
+     "Bede’s sentence",
+     "La frase de Beda"
+    ],
+    "quote": [
+     [
+      "which was once named after a goddess of theirs named Eostre, and in whose name they held and celebrated feasts",
+      "que en otro tiempo llevaba el nombre de una diosa suya llamada Eostre, en cuyo nombre celebraban fiestas"
+     ],
+     [
+      "Bede, The Reckoning of Time, chapter 15, in an English translation [2].",
+      "Beda, El cómputo del tiempo, capítulo 15, según una traducción inglesa [2]. El español es nuestro."
+     ]
+    ],
+    "text": [
+     [
+      "This is all of it. No other early text names her, and no temple, image or inscription to her is known [1][3]. Bede does not mention a hare or an egg.",
+      "Esto es todo. Ningún otro texto antiguo la nombra, y no se conoce templo, imagen ni inscripción suya [1][3]. Beda no menciona ni liebres ni huevos."
+     ],
+     [
+      "He was a careful writer, and he lived when some English people still remembered the old ways. He may well have been right. He may also have been guessing from the name of the month.",
+      "Era un escritor cuidadoso, y vivió cuando algunos ingleses aún recordaban las viejas costumbres. Es muy posible que tuviera razón. También es posible que lo dedujera del nombre del mes."
+     ]
+    ]
+   },
+   "compare": [
+    {
+     "name": [
+      "Passover",
+      "La Pascua judía"
+     ],
+     "text": [
+      "A spring feast that remembers a flight from slavery. The date of Easter was tied to it from the start.",
+      "Fiesta de primavera que recuerda la salida de la esclavitud. La fecha de la Pascua cristiana estuvo unida a ella desde el principio."
+     ]
+    },
+    {
+     "name": [
+      "Nowruz",
+      "Nouruz"
+     ],
+     "text": [
+      "The Persian new year falls on the spring equinox. It has Zoroastrian roots, and people of many faiths keep it.",
+      "El año nuevo persa cae en el equinoccio de primavera. Tiene raíces zoroástricas y lo celebra gente de muchas religiones."
+     ]
+    },
+    {
+     "name": [
+      "Ostara",
+      "Ostara"
+     ],
+     "text": [
+      "Many Pagans today keep the spring equinox under this name. It is a living feast. Its worth does not depend on being ancient.",
+      "Muchos paganos de hoy celebran el equinoccio de primavera con este nombre. Es una fiesta viva. Su valor no depende de que sea antigua."
+     ]
+    }
+   ],
+   "do": {
+    "kind": "sort",
+    "ask": [
+     "Five parts of the popular story. How old is each one?",
+     "Cinco partes de la historia popular. ¿Qué antigüedad tiene cada una?"
+    ],
+    "bins": [
+     [
+      "In Bede, about 725",
+      "En Beda, hacia 725"
+     ],
+     [
+      "Added in the 1800s",
+      "Añadida en el siglo XIX"
+     ]
+    ],
+    "items": [
+     {
+      "text": [
+       "There was an English goddess called Eostre.",
+       "Hubo una diosa inglesa llamada Eostre."
+      ],
+      "bin": 0,
+      "reply": [
+       "Bede says so, and he is the only one [1][3].",
+       "Lo dice Beda, y es el único [1][3]."
+      ]
+     },
+     {
+      "text": [
+       "Feasts were held for her in the spring.",
+       "Se le hacían fiestas en primavera."
+      ],
+      "bin": 0,
+      "reply": [
+       "In one line. He does not describe them [2].",
+       "En una sola línea. No las describe [2]."
+      ]
+     },
+     {
+      "text": [
+       "In Germany she was worshiped as Ostara.",
+       "En Alemania la adoraban como Ostara."
+      ],
+      "bin": 1,
+      "reply": [
+       "Jacob Grimm proposed it in 1835. Whether she was ever more than Grimm’s idea is “impossible to tell”, says the folklorist Stephen Winick [3].",
+       "Lo propuso Jacob Grimm en 1835. Si fue algo más que una idea de Grimm es «impossible to tell», imposible de saber, dice el folclorista Stephen Winick [3]."
+      ]
+     },
+     {
+      "text": [
+       "The hare was her sacred animal.",
+       "La liebre era su animal sagrado."
+      ],
+      "bin": 1,
+      "reply": [
+       "In 1874 Adolf Holtzmann wrote that it “probably” was. The popular story leaves out the “probably” [3].",
+       "En 1874 Adolf Holtzmann escribió que «probablemente» lo era. La historia popular se deja el «probablemente» [3]."
+      ]
+     },
+     {
+      "text": [
+       "She turned a bird into a hare that lays eggs.",
+       "Convirtió un ave en una liebre que pone huevos."
+      ],
+      "bin": 1,
+      "reply": [
+       "It appears in 1883, as a note in an English journal [3]. That is more than a thousand years after Bede.",
+       "Aparece en 1883, en una nota de una revista inglesa [3]. Son más de mil años después de Beda."
+      ]
+     }
+    ],
+    "end": [
+     "A guess lost its “probably”, and in a few years it was an ancient legend. You can watch the same thing happen online in an afternoon.",
+     "Una suposición perdió su «probablemente», y en pocos años era una leyenda antigua. En internet puedes ver lo mismo en una tarde."
+    ]
+   },
+   "own": [
+    "Which custom of the seasons did you grow up with? What were you told about where it came from, and who told you?",
+    "¿Con qué costumbre de las estaciones creciste? ¿Qué te contaron de su origen, y quién te lo contó?"
+   ],
+   "checks": [
+    {
+     "q": [
+      "Which sentence is the fairest?",
+      "¿Qué frase es la más justa?"
+     ],
+     "options": [
+      [
+       [
+        "“Easter is a pagan festival.”",
+        "«La Pascua es una fiesta pagana.»"
+       ],
+       [
+        "Even if Bede is right, it is the English name that is old, and not the feast.",
+        "Aunque Beda tenga razón, lo antiguo es el nombre inglés, no la fiesta."
+       ],
+       0
+      ],
+      [
+       [
+        "“The English name may come from a goddess whom one writer mentions.”",
+        "«El nombre inglés quizá venga de una diosa que menciona un solo autor.»"
+       ],
+       [
+        "Yes. Some scholars prefer another origin, in a word for the east or the spring equinox [2].",
+        "Sí. Algunos especialistas prefieren otro origen, en una palabra para el este o el equinoccio de primavera [2]."
+       ],
+       1
+      ],
+      [
+       [
+        "“Bede invented Eostre.”",
+        "«Beda se inventó a Eostre.»"
+       ],
+       [
+        "Nobody can show that either.",
+        "Eso tampoco se puede demostrar."
+       ],
+       0
+      ]
+     ]
+    },
+    {
+     "q": [
+      "Does this mean that Pagans who honor Ostara are wrong to do so?",
+      "¿Significa que los paganos que honran a Ostara hacen mal?"
+     ],
+     "options": [
+      [
+       [
+        "No. The age of a feast and its meaning are separate questions.",
+        "No. La antigüedad de una fiesta y su sentido son preguntas distintas."
+       ],
+       [
+        "Yes. Every feast was new once.",
+        "Exacto. Toda fiesta fue nueva alguna vez."
+       ],
+       1
+      ],
+      [
+       [
+        "Yes.",
+        "Sí."
+       ],
+       [
+        "History can date a story. It cannot tell anyone what to honor.",
+        "La historia puede fechar un relato. No puede decirle a nadie qué honrar."
+       ],
+       0
+      ]
+     ]
+    }
+   ],
+   "words": [
+    [
+     [
+      "Equinox",
+      "Equinoccio"
+     ],
+     [
+      "The two days in the year when day and night are about equal.",
+      "Los dos días del año en que el día y la noche duran casi lo mismo."
+     ]
+    ],
+    [
+     [
+      "Folklore",
+      "Folclore"
+     ],
+     [
+      "Stories and customs that people pass on, and the study of them.",
+      "Relatos y costumbres que la gente transmite, y su estudio."
+     ]
+    ],
+    [
+     [
+      "Single source",
+      "Fuente única"
+     ],
+     [
+      "When everything known about something comes from one place. It may be true, and it cannot be checked.",
+      "Cuando todo lo que se sabe de algo viene de un solo lugar. Puede ser cierto, y no se puede comprobar."
+     ]
+    ]
+   ],
+   "doubt": [
+    "Inscriptions found in Germany in 1958 name goddesses called the Matronae Austriahenae, and some scholars connect them with Eostre. Winick, in a reply below his article, says that most are not convinced [3]. A new find could still change this lesson.",
+    "Unas inscripciones halladas en Alemania en 1958 nombran a unas diosas llamadas Matronae Austriahenae, y hay quien las relaciona con Eostre. Winick, en una respuesta bajo su artículo, dice que a la mayoría no le convence [3]. Un nuevo hallazgo todavía podría cambiar esta lección."
+   ],
+   "sources": [
+    {
+     "title": "Bede on Eostre",
+     "who": "Roger Pearse, with the translation of Faith Wallis",
+     "url": "https://tertullian.org/rpearse/bede_on_eostre.htm",
+     "read": "2026-12-29",
+     "for": [
+      "the chapter in Bede, and that it is the only source",
+      "el capítulo de Beda, y que es la única fuente"
+     ]
+    },
+    {
+     "title": "Easter",
+     "who": "David Wilton, Wordorigins.org, 2024",
+     "url": "https://www.wordorigins.org/big-list-entries/easter",
+     "read": "2026-12-29",
+     "for": [
+      "the words quoted, and another origin for the name",
+      "las palabras citadas, y otro origen del nombre"
+     ]
+    },
+    {
+     "title": "Ostara and the Hare: Not Ancient, but Not As Modern As Some Skeptics Think",
+     "who": "Stephen Winick, Library of Congress, 2016",
+     "url": "https://blogs.loc.gov/folklife/2016/04/ostara-and-the-hare/",
+     "read": "2026-12-29",
+     "for": [
+      "Grimm, Holtzmann, the hare and the inscriptions",
+      "Grimm, Holtzmann, la liebre y las inscripciones"
+     ]
+    }
+   ],
+   "links": [
+    [
+     "belief/paganism.html",
+     [
+      "Paganism today",
+      "El paganismo de hoy"
+     ]
+    ],
+    [
+     "belief/christianity.html",
+     [
+      "Christianity",
+      "Cristianismo"
+     ]
+    ],
+    [
+     "academy/how-a-false-story-spreads.html",
+     [
+      "Academy lesson: How a false story spreads",
+      "Lección de la Academia: Cómo se difunde una historia falsa"
+     ]
+    ]
+   ],
+   "about": [
+    "faith:paganism",
+    "about:seeds"
+   ]
+  },
+  {
+   "id": "the-flame-from-1936",
+   "minutes": 9,
+   "title": [
+    "The ancient flame of 1936",
+    "La antigua llama de 1936"
+   ],
+   "topic": [
+    "Ceremonial customs",
+    "Costumbres ceremoniales"
+   ],
+   "open": [
+    "Before every Olympic Games women in white robes light a torch from the sun at Olympia in Greece, and runners carry the flame to the host city. It looks as old as the ruins behind them. It was done for the first time in the summer of 1936, for Adolf Hitler’s Games in Berlin.",
+    "Antes de cada Juegos Olímpicos, unas mujeres con túnicas blancas encienden una antorcha con el sol en Olimpia, Grecia, y varios corredores llevan la llama a la ciudad anfitriona. Parece tan antiguo como las ruinas del fondo. Se hizo por primera vez en el verano de 1936, para los Juegos de Adolf Hitler en Berlín."
+   ],
+   "plain": [
+    [
+     "A ceremony feels stronger when it feels old. So people who make a new ceremony often dress it in old clothes: robes, Latin, torches, marble.",
+     "Una ceremonia parece más fuerte cuando parece antigua. Por eso quienes crean una nueva suelen vestirla de antigua: túnicas, latín, antorchas, mármol."
+    ],
+    [
+     "Historians call this an invented tradition. It is not an insult. Every custom has a first day. The question is whether we are told the truth about it, and whom it serves.",
+     "Los historiadores lo llaman tradición inventada. No es un insulto. Toda costumbre tiene un primer día. La pregunta es si nos dicen la verdad sobre ella, y a quién sirve."
+    ]
+   ],
+   "history": [
+    [
+     "The ancient Games had no torch run. A fire for the goddess Hestia did burn at Olympia, and torch races were run in honor of gods at Athens, some 265 kilometers away [1]. Carl Diem, who organized the Berlin Games, put such pieces together into something new [1][2].",
+     "Los Juegos antiguos no tenían carrera de antorchas. En Olimpia sí ardía un fuego para la diosa Hestia, y en Atenas, a unos 265 kilómetros, se corrían carreras de antorchas en honor de los dioses [1]. Carl Diem, que organizó los Juegos de Berlín, unió esas piezas en algo nuevo [1][2]."
+    ],
+    [
+     "It suited the regime, which loved torchlit marches and wanted to look like the heir of ancient Greece [1][2]. The torches were made by Krupp, a maker of weapons [2]. For two weeks the Nazis hid part of their persecution of Jews from foreign guests [2].",
+     "Le convenía al régimen, que amaba los desfiles con antorchas y quería parecer heredero de la antigua Grecia [1][2]. Las antorchas las fabricó Krupp, una empresa de armas [2]. Durante dos semanas los nazis ocultaron a los visitantes extranjeros parte de su persecución de los judíos [2]."
+    ]
+   ],
+   "evidence": {
+    "name": [
+     "The first torch run",
+     "La primera carrera de la antorcha"
+    ],
+    "picture": {
+     "src": "assets/sanctuary/lessons/torch-1936.webp",
+     "w": 780,
+     "h": 550,
+     "credit": "Bundesarchiv, Bild 146-1976-116-08A",
+     "license": "CC BY-SA 3.0 de",
+     "link": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_146-1976-116-08A,_Olympische_Spiele,_Fackell%C3%A4ufer.jpg",
+     "alt": [
+      "Black and white. Runners in white shirts and shorts come down a cobbled, tree-lined road, one holding a smoking torch. A car follows, and men in uniform line both sides.",
+      "En blanco y negro. Unos corredores con camiseta y pantalón corto blancos avanzan por un camino empedrado entre árboles, uno con una antorcha humeante. Los sigue un coche, y hay hombres de uniforme a ambos lados."
+     ]
+    },
+    "facts": [
+     [
+      [
+       "What",
+       "Qué"
+      ],
+      [
+       "A relay of 3,422 runners, one kilometer each [2]",
+       "Un relevo de 3422 corredores, un kilómetro cada uno [2]"
+      ]
+     ],
+     [
+      [
+       "When",
+       "Cuándo"
+      ],
+      [
+       "From Olympia in July 1936 to Berlin on August 1 [2]",
+       "De Olimpia, en julio de 1936, a Berlín, el 1 de agosto [2]"
+      ]
+     ],
+     [
+      [
+       "Brought back",
+       "Recuperada"
+      ],
+      [
+       "For the London Games of 1948 [1]",
+       "Para los Juegos de Londres de 1948 [1]"
+      ]
+     ]
+    ],
+    "text": [
+     [
+      "The photograph was taken for the regime, and that is part of the evidence. Ask of it what you would ask of a poster: who is meant to see this, and what are they meant to feel?",
+      "La fotografía se hizo para el régimen, y eso es parte de la prueba. Pregúntale lo que le preguntarías a un cartel: ¿quién debe verla, y qué debe sentir?"
+     ]
+    ]
+   },
+   "compare": [
+    {
+     "name": [
+      "Invented to divide",
+      "Inventada para dividir"
+     ],
+     "text": [
+      "The Nazis filled the year with new “ancient” rites, with fires, oaths and flags. They were made to bind some people together against others.",
+      "Los nazis llenaron el año de nuevos ritos «antiguos», con fuegos, juramentos y banderas. Se hicieron para unir a unas personas contra otras."
+     ]
+    },
+    {
+     "name": [
+      "Invented to gather",
+      "Inventada para reunir"
+     ],
+     "text": [
+      "Kwanzaa was created in 1966 by Maulana Karenga for African Americans. It says openly when and why it began.",
+      "Kwanzaa la creó en 1966 Maulana Karenga para la población afroamericana. Dice abiertamente cuándo y por qué empezó."
+     ]
+    },
+    {
+     "name": [
+      "Older than it looks",
+      "Más antigua de lo que parece"
+     ],
+     "text": [
+      "Some plain customs are very old indeed. A ring for a marriage was already given in ancient Rome.",
+      "Algunas costumbres sencillas son antiquísimas. En la antigua Roma ya se daba un anillo por el matrimonio."
+     ]
+    }
+   ],
+   "do": {
+    "kind": "mark",
+    "ask": [
+     "We made up this program note, in the style of such notes. Two phrases are false. Tap the parts you suspect.",
+     "Hemos inventado este texto de programa, al estilo de los de verdad. Dos frases son falsas. Toca las partes de las que sospechas."
+    ],
+    "need": 2,
+    "parts": [
+     [
+      [
+       "Once more the flame is lit at Olympia,",
+       "Una vez más se enciende la llama en Olimpia,"
+      ],
+      [
+       "True. It has been done there for each Games.",
+       "Cierto. Se ha hecho allí para cada edición."
+      ],
+      0
+     ],
+     [
+      [
+       "where in ancient times a fire burned for the goddess Hestia.",
+       "donde en la Antigüedad ardía un fuego para la diosa Hestia."
+      ],
+      [
+       "True, and it is the best part of the disguise [1].",
+       "Cierto, y es la mejor parte del disfraz [1]."
+      ],
+      0
+     ],
+     0,
+     [
+      [
+       "As in the Games of the ancients, runners carry it",
+       "Como en los Juegos de los antiguos, unos corredores la llevan"
+      ],
+      [
+       "Found. No ancient source tells of a torch run at the Olympic Games [1].",
+       "Lo encontraste. Ninguna fuente antigua habla de una carrera de antorchas en los Juegos Olímpicos [1]."
+      ],
+      1
+     ],
+     [
+      [
+       "across the borders of many lands,",
+       "a través de las fronteras de muchos países,"
+      ]
+     ],
+     [
+      [
+       "just as the young men of Athens once raced with torches,",
+       "igual que los jóvenes de Atenas corrían en otro tiempo con antorchas,"
+      ],
+      [
+       "They did, but as a contest, in another city, at another feast [1].",
+       "Lo hacían, pero como competición, en otra ciudad y en otra fiesta [1]."
+      ],
+      0
+     ],
+     0,
+     [
+      [
+       "in a tradition unbroken for almost three thousand years.",
+       "en una tradición ininterrumpida de casi tres mil años."
+      ],
+      [
+       "Found. It began in 1936, and stopped again until 1948 [1][2].",
+       "Lo encontraste. Empezó en 1936 y volvió a interrumpirse hasta 1948 [1][2]."
+      ],
+      1
+     ]
+    ],
+    "end": [
+     "Most of the note is true. That is how a false tradition works best: two wrong phrases, carried by five right ones.",
+     "La mayor parte del texto es cierta. Así funciona mejor una tradición falsa: dos frases erróneas llevadas por cinco correctas."
+    ]
+   },
+   "own": [
+    "Is there a ceremony that moves you? Look up when it was first done. Does the answer change anything for you?",
+    "¿Hay alguna ceremonia que te conmueva? Busca cuándo se hizo por primera vez. ¿Cambia algo para ti la respuesta?"
+   ],
+   "checks": [
+    {
+     "q": [
+      "Should the torch run be dropped because of where it came from?",
+      "¿Habría que abandonar la carrera de la antorcha por su origen?"
+     ],
+     "options": [
+      [
+       [
+        "That is for people to decide, and they should know the facts first.",
+        "Eso debe decidirlo la gente, y antes debería conocer los hechos."
+       ],
+       [
+        "Yes. Many people have carried the torch since then for good reasons. Knowing where it began takes nothing from them.",
+        "Sí. Desde entonces mucha gente ha llevado la antorcha por buenas razones. Saber de dónde viene no les quita nada."
+       ],
+       1
+      ],
+      [
+       [
+        "It is best not to mention it.",
+        "Es mejor no mencionarlo."
+       ],
+       [
+        "Then the story that the regime wanted told would be the only one left.",
+        "Entonces solo quedaría el relato que quería el régimen."
+       ],
+       0
+      ]
+     ]
+    },
+    {
+     "q": [
+      "What is the quickest check on an “ancient” custom?",
+      "¿Cuál es la comprobación más rápida de una costumbre «antigua»?"
+     ],
+     "options": [
+      [
+       [
+        "Ask who first wrote about it, and when.",
+        "Preguntar quién escribió primero sobre ella, y cuándo."
+       ],
+       [
+        "Yes. A gap of a thousand years is a warning sign.",
+        "Sí. Un hueco de mil años es una señal de aviso."
+       ],
+       1
+      ],
+      [
+       [
+        "See whether the robes look right.",
+        "Mirar si las túnicas parecen auténticas."
+       ],
+       [
+        "Robes are easy to sew.",
+        "Las túnicas son fáciles de coser."
+       ],
+       0
+      ]
+     ]
+    }
+   ],
+   "words": [
+    [
+     [
+      "Invented tradition",
+      "Tradición inventada"
+     ],
+     [
+      "A new custom that is presented as old.",
+      "Costumbre nueva que se presenta como antigua."
+     ]
+    ],
+    [
+     [
+      "Propaganda",
+      "Propaganda"
+     ],
+     [
+      "Messages made to steer what people feel and do, often by leaving things out.",
+      "Mensajes hechos para dirigir lo que la gente siente y hace, a menudo callando cosas."
+     ]
+    ],
+    [
+     [
+      "Pageantry",
+      "Boato"
+     ],
+     [
+      "Splendid public show.",
+      "Espectáculo público lleno de esplendor."
+     ]
+    ]
+   ],
+   "doubt": [
+    "Whether Diem should be called a Nazi is still argued. He was never officially a member of the party, his wife had Jewish ancestors, and he has been accused of working with the regime [3]. That the relay was useful to the regime is not in doubt.",
+    "Todavía se discute si a Diem se le debe llamar nazi. Nunca fue miembro oficial del partido, su esposa tenía antepasados judíos, y se le ha acusado de colaborar con el régimen [3]. De lo que no hay duda es de que el relevo le fue útil al régimen."
+   ],
+   "sources": [
+    {
+     "title": "The Olympic torch: the truth",
+     "who": "Aaron Alzola Romero, The Open University",
+     "url": "https://www.open.edu/openlearn/history-the-arts/history/the-olympic-torch-the-truth",
+     "read": "2026-12-29",
+     "for": [
+      "what the ancient Games had, and how the relay was put together",
+      "lo que tenían los Juegos antiguos, y cómo se construyó el relevo"
+     ]
+    },
+    {
+     "title": "The Nazi Olympics Berlin 1936: Inauguration of the Olympic Torch Relay",
+     "who": "United States Holocaust Memorial Museum",
+     "url": "https://encyclopedia.ushmm.org/content/en/article/the-nazi-olympics-berlin-1936-inauguration-of-the-olympic-torch-relay",
+     "read": "2026-12-29",
+     "for": [
+      "the runners, the dates, Krupp and the propaganda",
+      "los corredores, las fechas, Krupp y la propaganda"
+     ]
+    },
+    {
+     "title": "Was the Olympics Torch Relay a Tool of Nazi Propaganda?",
+     "who": "Snopes",
+     "url": "https://www.snopes.com/fact-check/olympics-torch-relay-nazi/",
+     "read": "2026-12-29",
+     "for": [
+      "the debate about Carl Diem",
+      "el debate sobre Carl Diem"
+     ]
+    }
+   ],
+   "links": [
+    [
+     "academy/how-propaganda-works.html",
+     [
+      "Academy lesson: How propaganda works",
+      "Lección de la Academia: Cómo funciona la propaganda"
+     ]
+    ],
+    [
+     "events/holocaust.html",
+     [
+      "Record: the Holocaust",
+      "Registro: el Holocausto"
+     ]
+    ]
+   ],
+   "about": [
+    "about:brazier",
+    "about:candle"
+   ]
+  },
+  {
+   "id": "when-the-lamp-is-out",
+   "minutes": 7,
+   "title": [
+    "When the lamp is out",
+    "Cuando se apaga la lámpara"
+   ],
+   "topic": [
+    "Personal reflection",
+    "La reflexión personal"
+   ],
+   "open": [
+    "It is night in Rome, in the first century. The lamp has been carried away. The philosopher Seneca’s wife has stopped talking, because she knows what comes now. He lies in the dark and goes back over his whole day, everything he said and everything he did.",
+    "Es de noche en Roma, en el siglo I. Se han llevado la lámpara. La esposa del filósofo Séneca ha dejado de hablar, porque sabe lo que viene ahora. Él está tumbado en la oscuridad y repasa todo su día, todo lo que ha dicho y todo lo que ha hecho."
+   ],
+   "plain": [
+    [
+     "Looking back on the day is one of the few practices that asks for nothing: no altar, no money, no teacher, no god. Religious people do it, and so do people of no religion.",
+     "Repasar el día es una de las pocas prácticas que no piden nada: ni altar, ni dinero, ni maestro, ni dios. La hacen personas religiosas y personas sin religión."
+    ],
+    [
+     "It can go wrong. Some of us turn it into a trial that we always lose. So the interesting question is what tone of voice you use with yourself.",
+     "Puede salir mal. Hay quien la convierte en un juicio que siempre pierde. Así que lo interesante es con qué tono te hablas."
+    ]
+   ],
+   "history": [
+    [
+     "Seneca did not claim to have invented it. He learned it from an older philosopher, Sextius, who asked himself three questions before he slept [1]. He describes it in a book about anger, as a cure: anger grows quieter when it knows that it must answer for itself every evening [1][2].",
+     "Séneca no dijo haberlo inventado. Lo aprendió de un filósofo anterior, Sextio, que se hacía tres preguntas antes de dormir [1]. Lo describe en un libro sobre la ira, como remedio: la ira se calma cuando sabe que cada noche tendrá que rendir cuentas [1][2]."
+    ],
+    [
+     "Seneca was also a very rich man and the tutor and adviser of the emperor Nero. He knew that he fell short of what he wrote. That may be why he wrote it.",
+     "Séneca fue también un hombre muy rico, y tutor y consejero del emperador Nerón. Sabía que no estaba a la altura de lo que escribía. Quizá por eso lo escribió."
+    ]
+   ],
+   "evidence": {
+    "name": [
+     "Seneca, On Anger, book 3",
+     "Séneca, Sobre la ira, libro 3"
+    ],
+    "quote": [
+     [
+      "What bad habit of yours have you cured to-day? what vice have you checked? in what respect are you better?",
+      "¿Qué mal hábito tuyo has curado hoy? ¿Qué vicio has frenado? ¿En qué eres mejor?"
+     ],
+     [
+      "The three questions of Sextius, translated by Aubrey Stewart [1].",
+      "Las tres preguntas de Sextio, según la traducción inglesa de Aubrey Stewart [1]. El español es nuestro."
+     ]
+    ],
+    "text": [
+     [
+      "Read what he does with the answers. “I conceal nothing from myself, and omit nothing,” he writes. And then, to himself: “I pardon you this time: see that you never do that anymore” [1].",
+      "Mira lo que hace con las respuestas. «No me oculto nada, no omito nada», escribe. Y después, a sí mismo: «Esta vez te perdono: cuida de no volver a hacerlo» [1]."
+     ],
+     [
+      "He is the accused and the judge, and the judge is kind. Afterward, he says, sleep is calm and deep [2].",
+      "Él es el acusado y el juez, y el juez es amable. Después, dice, el sueño es tranquilo y profundo [2]."
+     ]
+    ]
+   },
+   "compare": [
+    {
+     "name": [
+      "Christian",
+      "Cristianismo"
+     ],
+     "text": [
+      "The examen of Ignatius of Loyola also goes over the day, and begins with thanks. It is done in the presence of God.",
+      "El examen de Ignacio de Loyola también repasa el día, y empieza dando gracias. Se hace en presencia de Dios."
+     ]
+    },
+    {
+     "name": [
+      "Baháʼí",
+      "Bahaísmo"
+     ],
+     "text": [
+      "The founder of the Baháʼí Faith tells people to bring themselves to account each day, before they are called to a greater reckoning.",
+      "El fundador de la fe bahaí pide a cada persona que se rinda cuentas cada día, antes de ser llamada a un juicio mayor."
+     ]
+    },
+    {
+     "name": [
+      "Jewish",
+      "Judaísmo"
+     ],
+     "text": [
+      "The weeks before Yom Kippur are a time of taking stock. It includes going to the people you have wronged, and not only to God.",
+      "Las semanas antes de Yom Kipur son tiempo de hacer balance. Incluye ir a ver a las personas a las que hiciste daño, y no solo a Dios."
+     ]
+    }
+   ],
+   "do": {
+    "kind": "sort",
+    "ask": [
+     "These are lines someone might say to themselves at night. Which voice is it? There is no right answer here.",
+     "Son frases que alguien podría decirse de noche. ¿Qué voz es? Aquí no hay respuesta correcta."
+    ],
+    "bins": [
+     [
+      "A prosecutor",
+      "Un fiscal"
+     ],
+     [
+      "A judge",
+      "Un juez"
+     ],
+     [
+      "A friend",
+      "Una amiga"
+     ]
+    ],
+    "items": [
+     {
+      "text": [
+       "“You always do this.”",
+       "«Siempre haces lo mismo.»"
+      ],
+      "reply": [
+       "The word to notice is “always”. Seneca’s questions are about today, and only today.",
+       "La palabra que hay que mirar es «siempre». Las preguntas de Séneca son sobre hoy, y solo sobre hoy."
+      ]
+     },
+     {
+      "text": [
+       "“You spoke too sharply to that man. He was hurt, and he did not learn from it.”",
+       "«Le hablaste con demasiada dureza a ese hombre. Le dolió, y no aprendió nada.»"
+      ],
+      "reply": [
+       "Close to an example that Seneca gives himself. It names one act, and what came of it.",
+       "Se parece a un ejemplo que pone el propio Séneca. Nombra un solo acto, y lo que causó."
+      ]
+     },
+     {
+      "text": [
+       "“I pardon you this time.”",
+       "«Esta vez te perdono.»"
+      ],
+      "reply": [
+       "Seneca’s own words [1]. A judge can say them, and so can a friend.",
+       "Palabras del propio Séneca [1]. Puede decirlas un juez, y también una amiga."
+      ]
+     },
+     {
+      "text": [
+       "“What went well today?”",
+       "«¿Qué salió bien hoy?»"
+      ],
+      "reply": [
+       "Sextius asks this too, in his way: in what respect are you better?",
+       "Sextio también lo pregunta, a su manera: ¿en qué eres mejor?"
+      ]
+     }
+    ],
+    "end": [
+     "Most people know all three voices. The practice is partly about choosing which one gets the last word.",
+     "Casi todo el mundo conoce las tres voces. La práctica consiste en parte en elegir cuál tiene la última palabra."
+    ]
+   },
+   "own": [
+    "Tonight, if you like, ask yourself one of the three questions, and answer as you would answer a friend. If looking back makes you feel worse, stop. This is a tool and not a duty, and talking to someone you trust can do more.",
+    "Esta noche, si quieres, hazte una de las tres preguntas y responde como responderías a una amiga. Si mirar atrás te hace sentir peor, déjalo. Es una herramienta, no un deber, y hablar con alguien de confianza puede ayudar más."
+   ],
+   "checks": [
+    {
+     "q": [
+      "Why does Seneca put this in a book about anger?",
+      "¿Por qué pone Séneca esto en un libro sobre la ira?"
+     ],
+     "options": [
+      [
+       [
+        "Because a person who must answer each evening is slower to rage by day.",
+        "Porque quien debe responder cada noche se enfurece menos de día."
+       ],
+       [
+        "Yes. The practice works backward into the next day.",
+        "Sí. La práctica actúa sobre el día siguiente."
+       ],
+       1
+      ],
+      [
+       [
+        "Because he was angry with his wife.",
+        "Porque estaba enfadado con su esposa."
+       ],
+       [
+        "She appears only as someone kind, who falls silent for him.",
+        "Ella aparece solo como alguien amable, que calla por él."
+       ],
+       0
+      ]
+     ]
+    },
+    {
+     "q": [
+      "Seneca served a cruel emperor. Does that make his advice worthless?",
+      "Séneca sirvió a un emperador cruel. ¿Pierde valor su consejo?"
+     ],
+     "options": [
+      [
+       [
+        "Yes.",
+        "Sí."
+       ],
+       [
+        "Then only the perfect could teach, and we would have no teachers.",
+        "Entonces solo podría enseñar quien fuera perfecto, y no tendríamos maestros."
+       ],
+       0
+      ],
+      [
+       [
+        "No, but we should know it when we read him.",
+        "No, pero conviene saberlo al leerlo."
+       ],
+       [
+        "Yes. A true sentence and a flawed life can belong to the same person.",
+        "Sí. Una frase cierta y una vida con faltas pueden ser de la misma persona."
+       ],
+       1
+      ]
+     ]
+    }
+   ],
+   "words": [
+    [
+     [
+      "Stoicism",
+      "Estoicismo"
+     ],
+     [
+      "A Greek and Roman philosophy. What matters is how we act, and much else is outside our control.",
+      "Filosofía griega y romana. Lo que importa es cómo actuamos, y mucho de lo demás no depende de nosotros."
+     ]
+    ],
+    [
+     [
+      "Examen",
+      "Examen"
+     ],
+     [
+      "In Christian use, a prayerful look back over the day.",
+      "En el uso cristiano, un repaso del día en oración."
+     ]
+    ],
+    [
+     [
+      "Conscience",
+      "Conciencia"
+     ],
+     [
+      "The inner sense of right and wrong.",
+      "El sentido interior del bien y del mal."
+     ]
+    ]
+   ],
+   "doubt": [
+    "We have only Seneca’s word for what he did at night. He was writing for readers, and he knew how to make a scene. The advice can be tried all the same.",
+    "De lo que hacía por la noche solo tenemos la palabra de Séneca. Escribía para que lo leyeran, y sabía montar una escena. Aun así, el consejo se puede probar."
+   ],
+   "sources": [
+    {
+     "title": "Of Anger, book 3",
+     "who": "Seneca, translated by Aubrey Stewart, at Wikisource",
+     "url": "https://en.wikisource.org/wiki/Of_Anger/Book_III",
+     "read": "2026-12-29",
+     "for": [
+      "the lamp, the three questions and the pardon",
+      "la lámpara, las tres preguntas y el perdón"
+     ]
+    },
+    {
+     "title": "Practice like a Stoic: review your day",
+     "who": "Figs in Winter",
+     "url": "https://figsinwintertime.substack.com/p/practice-like-a-stoic-29-review-your",
+     "read": "2026-12-29",
+     "for": [
+      "how the practice softens anger and helps sleep",
+      "cómo la práctica suaviza la ira y ayuda a dormir"
+     ]
+    }
+   ],
+   "links": [
+    [
+     "belief/humanism.html",
+     [
+      "Humanism",
+      "Humanismo"
+     ]
+    ],
+    [
+     "belief/bahai.html",
+     [
+      "Baháʼí Faith",
+      "Fe bahaí"
+     ]
+    ]
+   ],
+   "about": [
+    "about:lamp",
+    "about:book",
+    "faith:humanism"
+   ]
+  }
+ ]
+}

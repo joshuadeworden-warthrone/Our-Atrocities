@@ -1,0 +1,160 @@
+{
+  "event": "trail-of-tears",
+  "format": 1,
+  "checked": "2026-12-28",
+  "key_claims_method": "Each main claim was rated from passages in this record's own sources, opened on the checked date. Excerpts are copied word for word. A rating says how strong the opened evidence is for that one claim, not for the whole record.",
+  "key_claims": [
+    {
+      "id": "k1",
+      "claim": "The Indian Removal Act became law on May 28, 1830, and let the president negotiate treaties to move Native nations west.",
+      "label": "established",
+      "why": "The National Archives and the National Park Service say the same.",
+      "evidence": [
+        {
+          "source": "s2",
+          "locator": "Introduction",
+          "excerpt": "The first major step to relocate American Indians came when Congress passed, and President Andrew Jackson signed, the Indian Removal Act of May 28, 1830.",
+          "shows": "The law and its date."
+        },
+        {
+          "source": "s2",
+          "locator": "Introduction",
+          "excerpt": "The Act authorized the President to negotiate removal treaties with Indian tribes living east of the Mississippi River",
+          "shows": "What it allowed."
+        },
+        {
+          "source": "s3",
+          "locator": "Introduction to the letter",
+          "excerpt": "The Indian Removal Act of 1830 gave President Jackson the power to negotiate treaties to remove the Cherokees from their land.",
+          "shows": "The same from a second source."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k2",
+      "claim": "The Treaty of New Echota was signed by Cherokees who held no office and had no authority to sign for the Cherokee Nation.",
+      "label": "established",
+      "why": "The Park Service history says no elected official was there. The nation's principal chief said the same to Congress in 1836. Nothing opened says the signers had authority.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Section \"The Treaty of New Echota\"",
+          "excerpt": "Only 300 to 500 Cherokees were there; none were elected officials of the Cherokee Nation.",
+          "shows": "Who was at New Echota."
+        },
+        {
+          "source": "s3",
+          "locator": "Letter of September 28, 1836",
+          "excerpt": "The makers of it sustain no office nor appointment in our Nation, under the designation of Chiefs, Head men, or any other title",
+          "shows": "Chief John Ross's protest to Congress."
+        },
+        {
+          "source": "s3",
+          "locator": "Letter of September 28, 1836",
+          "excerpt": "The instrument in question is not the act of our Nation; we are not parties to its covenants; it has not received the sanction of our people.",
+          "shows": "The nation's position on the treaty."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k3",
+      "claim": "The Senate ratified the treaty on May 23, 1836, by one vote.",
+      "label": "well-documented",
+      "why": "The Park Service history says so. The Senate's own record of the vote has not been opened.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Section \"The Treaty of New Echota\"",
+          "excerpt": "Yet, on May 23, 1836, the Treaty of New Echota was ratified by the U.S. Senate – by just one vote.",
+          "shows": "The date and the margin."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k4",
+      "claim": "In 1838 federal troops and state militias rounded up the Cherokees and forced them west.",
+      "label": "established",
+      "why": "The Park Service and the National Archives both describe the removal as forced.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Section \"Many Days Pass and People Die Very Much\"",
+          "excerpt": "In May 1838, Federal troops and state militias began the roundup of the Cherokees into stockades.",
+          "shows": "The roundup."
+        },
+        {
+          "source": "s2",
+          "locator": "Introduction",
+          "excerpt": "During the fall and winter of 1838-39, the Cherokees were forcibly moved from their homes to the Indian Territory",
+          "shows": "The forced journey."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k5",
+      "claim": "The Cherokees went west \"without any apparent reluctance,\" as President Van Buren told Congress in December 1838.",
+      "label": "disproven",
+      "why": "Van Buren was right that Cherokee leaders ran most of the journey themselves, under an agreement with the general. But the opened sources show people forced from their homes at gunpoint and held in camps, and the nation had protested the treaty for years.",
+      "evidence": [
+        {
+          "source": "s5",
+          "locator": "Second annual message, December 3, 1838",
+          "excerpt": "their removal has been principally under the conduct of their own chiefs, and they have emigrated without any apparent reluctance",
+          "shows": "The president's statement."
+        }
+      ],
+      "against": [
+        {
+          "source": "s1",
+          "locator": "Section \"Many Days Pass and People Die Very Much\"",
+          "excerpt": "Families were separated-the elderly and ill forced out at gunpoint - people given only moments to collect cherished possessions.",
+          "shows": "How the roundup was carried out."
+        },
+        {
+          "source": "s2",
+          "locator": "Introduction",
+          "excerpt": "The treaty was opposed by many members of the Cherokee Nation; and when they refused to leave, Maj. Gen. Winfield Scott was ordered to push them out.",
+          "shows": "They refused to go and the army was sent."
+        },
+        {
+          "source": "s1",
+          "locator": "Section \"The Treaty of New Echota\"",
+          "excerpt": "More than 15,000 Cherokees protested the illegal treaty.",
+          "shows": "The protest."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k6",
+      "claim": "About 4,000 Cherokees died.",
+      "label": "well-documented",
+      "why": "The number is one witness's estimate, which the National Archives repeats. No count was kept, and the Park Service says no one knows the true number, so it is not rated higher.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Section \"Many Days Pass and People Die Very Much\"",
+          "excerpt": "Missionary doctor Elizur Butler, who accompanied the Cherokees, estimated that over 4,000 died- nearly a fifth of the Cherokee population.",
+          "shows": "Where the figure comes from."
+        },
+        {
+          "source": "s2",
+          "locator": "Introduction",
+          "excerpt": "Approximately 4,000 of 16,000 Cherokees died along the way.",
+          "shows": "The National Archives uses the same figure."
+        },
+        {
+          "source": "s1",
+          "locator": "Section \"Many Days Pass and People Die Very Much\"",
+          "excerpt": "No one knows how many died throughout the ordeal",
+          "shows": "The limit on the figure."
+        }
+      ],
+      "checked": "2026-12-28"
+    }
+  ]
+}

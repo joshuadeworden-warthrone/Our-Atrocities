@@ -1,0 +1,220 @@
+{
+ "id": "prayer-beads",
+ "sort": "object",
+ "group": "beads",
+ "title": [
+  "Prayer beads",
+  "Cuentas de oración"
+ ],
+ "line": [
+  "A string for counting words, so that the mind does not have to.",
+  "Un hilo para contar palabras, para que la mente no tenga que hacerlo."
+ ],
+ "also": [
+  {
+   "name": "जपमाला",
+   "lang": "sa",
+   "means": [
+    "japamālā, “garland for reciting”",
+    "japamālā, «guirnalda para recitar»"
+   ]
+  },
+  {
+   "name": "مسبحة",
+   "lang": "ar",
+   "means": [
+    "misbaḥa, from praising God",
+    "misbaḥa, de alabar a Dios"
+   ]
+  },
+  {
+   "name": "念珠",
+   "lang": "zh",
+   "means": [
+    "niànzhū, “beads for reciting”",
+    "niànzhū, «cuentas para recitar»"
+   ]
+  }
+ ],
+ "where": [
+  "India first, as far as we know, and then most of the world",
+  "Primero la India, por lo que sabemos, y después casi todo el mundo"
+ ],
+ "when": [
+  "In Buddhist texts from the 4th to 6th centuries CE; still used",
+  "En textos budistas de los siglos IV a VI d. C.; se siguen usando"
+ ],
+ "year": 400,
+ "ours": {
+  "thing": "beads"
+ },
+ "claims": {
+  "first": [
+   {
+    "proof": "found",
+    "text": [
+     "The first Buddhist text that names them is usually dated to between 317 and 420, though it may be of the 6th century. The oldest rules for monks do not mention beads [1].",
+     "El primer texto budista que las nombra se suele fechar entre 317 y 420, aunque puede ser del siglo VI. Las reglas más antiguas para monjes no mencionan cuentas [1]."
+    ]
+   }
+  ],
+  "made": [
+   {
+    "proof": "found",
+    "text": [
+     "Seeds, wood, crystal, coral, pearl or iron. Some Buddhist texts rank them by how much merit they bring [1]. In India, worshipers of Shiva wear the seeds of the rudraksha tree [2].",
+     "Semillas, madera, cristal, coral, perlas o hierro. Algunos textos budistas las ordenan por el mérito que traen [1]. En la India, los devotos de Shiva llevan las semillas del árbol rudraksha [2]."
+    ]
+   }
+  ],
+  "kinds": [
+   {
+    "proof": "found",
+    "text": [
+     "A Buddhist string may also have 54, 27 or 14 beads, where 108 are hard to get [1]. A Catholic rosary usually has five groups of ten [4].",
+     "Una sarta budista puede tener también 54, 27 o 14 cuentas, cuando es difícil conseguir 108 [1]. Un rosario católico suele tener cinco grupos de diez [4]."
+    ]
+   }
+  ],
+  "done": [
+   {
+    "proof": "found",
+    "text": [
+     "One bead passes through the fingers for each prayer, name or phrase. Hindus, Buddhists, Jains, Sikhs, Muslims and Catholics all use them [2][3][4].",
+     "Una cuenta pasa por los dedos con cada oración, nombre o frase. Las usan hindúes, budistas, jainistas, sijs, musulmanes y católicos [2][3][4]."
+    ]
+   }
+  ],
+  "aim": [
+   {
+    "proof": "belief",
+    "text": [
+     "In Buddhism 108 beads stand for 108 afflictions to be overcome [1]. Muslims may use 99, for the names of God [3].",
+     "En el budismo, 108 cuentas representan 108 aflicciones que superar [1]. Los musulmanes pueden usar 99, por los nombres de Dios [3]."
+    ]
+   },
+   {
+    "proof": "belief",
+    "text": [
+     "A legend tells that a tear of the god Shiva fell to earth and became the first rudraksha tree [2].",
+     "Una leyenda cuenta que una lágrima del dios Shiva cayó a la tierra y se convirtió en el primer árbol rudraksha [2]."
+    ]
+   }
+  ],
+  "people": [
+   {
+    "proof": "found",
+    "text": [
+     "In China beads became the sign of a monk. Later they were also gifts, things of beauty, and at the Qing court a mark of rank [1].",
+     "En China las cuentas llegaron a ser la señal del monje. Más tarde fueron también regalos, objetos bellos y, en la corte Qing, marca de rango [1]."
+    ]
+   }
+  ],
+  "care": [
+   {
+    "proof": "found",
+    "text": [
+     "Beads are often blessed, or were a gift. Do not touch someone’s string without asking. Ours has 33 plain beads and belongs to no one faith.",
+     "Las cuentas suelen estar bendecidas o ser un regalo. No toques las de nadie sin preguntar. Las nuestras son 33, sencillas, y no pertenecen a ninguna fe."
+    ]
+   }
+  ],
+  "limits": [
+   {
+    "proof": "disputed",
+    "text": [
+     "It is often said that Islam and Christianity took the beads from India. A study of the Chinese ones finds the evidence slight: each may have begun by itself [1].",
+     "Se dice a menudo que el islam y el cristianismo tomaron las cuentas de la India. Un estudio de las chinas encuentra pocas pruebas: cada una pudo empezar por su cuenta [1]."
+    ]
+   },
+   {
+    "proof": "scholar",
+    "text": [
+     "The same study doubts that Hindus had them first, since the oldest carvings show none [1].",
+     "El mismo estudio duda que los hindúes las tuvieran antes, ya que los relieves más antiguos no muestran ninguna [1]."
+    ]
+   }
+  ]
+ },
+ "sources": [
+  {
+   "title": "Symbolism: the rosary, in The Impact of Buddhism on Chinese Material Culture",
+   "who": "John Kieschnick, Princeton University Press, 2003",
+   "url": "https://terebess.hu/zen/szoto/Kieschnick-Rosary.pdf",
+   "kind": "study",
+   "read": "2026-12-29",
+   "for": [
+    "the oldest texts, 108, China and the question of origin",
+    "los textos más antiguos, el 108, China y la cuestión del origen"
+   ]
+  },
+  {
+   "title": "Indian prayer beads",
+   "who": "McClung Museum, University of Tennessee, 2017",
+   "url": "https://mcclungmuseum.utk.edu/object-of-the-month/indian-prayer-beads",
+   "kind": "object",
+   "read": "2026-12-29",
+   "for": [
+    "rudraksha seeds and the tear of Shiva",
+    "las semillas de rudraksha y la lágrima de Shiva"
+   ]
+  },
+  {
+   "title": "Prayer beads",
+   "who": "The Islamic World, British Museum",
+   "url": "https://islamicworld.britishmuseum.org/collection/RRM53236",
+   "kind": "object",
+   "read": "2026-12-29",
+   "for": [
+    "beads in Islam",
+    "las cuentas en el islam"
+   ]
+  },
+  {
+   "title": "What is the rosary?",
+   "who": "Religion News Service, 2022",
+   "url": "https://religionnews.com/2022/11/10/what-is-the-rosary-why-a-set-of-beads-and-prayers-are-central-to-catholic-faith/",
+   "kind": "press",
+   "read": "2026-12-29",
+   "for": [
+    "the Catholic rosary",
+    "el rosario católico"
+   ]
+  }
+ ],
+ "refs": [
+  "entry:rosary",
+  "about:beads"
+ ],
+ "practices": [
+  "dhikr",
+  "simran"
+ ],
+ "links": [],
+ "history": [
+  {
+   "date": "2026-12-29",
+   "what": [
+    "Written",
+    "Escrito"
+   ]
+  }
+ ],
+ "picture": {
+  "src": "assets/sanctuary/encyclopedia/prayer-beads.webp",
+  "small": "assets/sanctuary/encyclopedia/prayer-beads-small.webp",
+  "w": 900,
+  "h": 698,
+  "alt": [
+   "Six carved ivory beads set in silver, on a string with a decaying head at each end",
+   "Seis cuentas de marfil talladas y montadas en plata, en una sarta con una cabeza descompuesta en cada extremo"
+  ],
+  "text": [
+   "A German rosary, about 1500 to 1525. Each bead has a well-fed citizen on one side and a skeleton on the other, to say that life is short. It is made of ivory, which was taken from elephants.",
+   "Un rosario alemán, hacia 1500 a 1525. Cada cuenta tiene un burgués bien alimentado por un lado y un esqueleto por el otro: la vida es breve. Es de marfil, que se quitaba a los elefantes."
+  ],
+  "link": "https://www.metmuseum.org/art/collection/search/464300",
+  "credit": "The Metropolitan Museum of Art, New York",
+  "license": "CC0"
+ }
+}
