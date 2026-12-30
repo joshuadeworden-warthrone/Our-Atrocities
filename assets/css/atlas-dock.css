@@ -96,7 +96,7 @@ body:is(.recon-open,.oax-open,.story-open,.touring) .shelf-h{display:none}
  .subject-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.shelf-places{display:block}.shelf-do{bottom:-18px;margin-bottom:-18px}
 }
 @media(max-width:700px){
- .oa-institution body :is(.story,.filters.research,.topics),.oa-institution body .oa-cluster-tray:not(.expanded){top:calc(var(--oa-top) + 27dvh);bottom:var(--oa-dock);left:0;right:0;width:auto;height:auto;max-height:none;border-radius:16px 16px 0 0}
+ .oa-institution body :is(.story,.topics),.oa-institution body .oa-cluster-tray:not(.expanded){top:calc(var(--oa-top) + 27dvh);bottom:var(--oa-dock);left:0;right:0;width:auto;height:auto;max-height:none;border-radius:16px 16px 0 0}
  .oa-institution .story{--oa-pad:20px}
  .discover h2,.shelf-h{font-size:21px;margin-bottom:11px}.discover h2 small{display:block;margin:4px 0 0}
  .subject-cards{gap:8px}.subject-cards .section-btn{grid-template-columns:44px minmax(0,1fr);gap:0 10px;min-height:76px;padding:9px 10px}.subject-cards img{width:44px;height:44px}.subject-cards span{display:none}.subject-cards b{font-size:15.5px}
@@ -170,11 +170,11 @@ body.discover-open :is(.legend,.first-hint){display:none!important}
 .oa-institution .first-hint{--aim:50%;gap:10px;max-width:min(620px,calc(100vw - 28px));padding:14px 14px 14px 18px;border:1px solid #c9a46a;border-radius:12px;background:#1b1814;box-shadow:0 14px 40px #000a;color:#cfc5b5;font:400 14px/1.45 var(--oa-sans);text-align:left}
 .first-hint b{display:block;margin-bottom:2px;color:#f6efe2;font:600 18px/1.25 var(--oa-serif)}
 .first-hint .primary{border-color:#e0a458;background:#e0a458;color:#17120a;margin-left:8px}.first-hint .primary:hover{background:#efb96f}
-.first-hint button{white-space:nowrap;min-height:42px}.first-hint button:not(.primary):hover{background:#363029}
+.first-hint button{white-space:nowrap;min-height:44px}.first-hint button:not(.primary):hover{background:#363029}
 .first-hint::after{content:"";position:absolute;left:var(--aim);bottom:-8px;width:14px;height:14px;margin-left:-7px;border:solid #c9a46a;border-width:0 1px 1px 0;background:#1b1814;transform:rotate(45deg)}
 @media(min-width:901px) and (max-width:1180px){.oa-institution .first-hint{display:flex!important}}
 @media not (prefers-reduced-motion:reduce){.first-hint{animation:hint .5s .3s cubic-bezier(.2,.7,.2,1) backwards}@keyframes hint{from{opacity:0;translate:0 14px}}}
-@media(max-width:700px){.oa-institution .first-hint{flex-wrap:wrap;gap:10px 8px;padding:14px}.first-hint span{flex:1 0 100%}.first-hint button{flex:1 1 0;margin:0!important}}
+@media(max-width:700px){.oa-institution .first-hint{flex-wrap:wrap;gap:10px 8px;padding:14px}.first-hint span{flex:1 0 100%}.first-hint button{flex:1 1 auto;margin:0!important}}
 
 /* Period: the timeline, and more below it for whoever scrolls down */
 .oa-institution .timeline{max-height:min(48dvh,450px,max(230px,calc(100dvh - 432px)));overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#6b5b42 #0000}
@@ -251,3 +251,9 @@ body.timeline-open:not(.oa-borders-on) .legend{display:none!important}
 .oa-institution .tour{border-color:#6b5b42;border-radius:14px;background:#1b1814}.oa-institution .tour h2{font:600 23px/1.2 var(--oa-serif);color:#f6efe2}
 .oa-institution .tour .tour-actions{background:#1b1814}
 .tour input[type=radio]{accent-color:#e0a458;color-scheme:dark}
+/* On a clean Earth "Browse all" stands in the opening tip, so the mark at the top left steps aside and World takes its place */
+.oa-institution body.atlas-empty .oa-atlas-status{display:none}.oa-institution body.atlas-empty .oam-ladder{top:calc(var(--oa-top) + 14px)}
+/* Long Spanish words stay inside their card, their button and the row of links */
+.subject-cards b{min-width:0;overflow-wrap:break-word;hyphens:auto}
+@media(max-width:340px){.oa-institution .oa-mapbar .tabs button[data-discover],.oa-institution .oa-mapbar #toggle-filters{padding-inline:0;font-size:10.5px;letter-spacing:-.025em}}
+.oa-institution body .foot{row-gap:0}   /* two lines fit where one does not */

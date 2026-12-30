@@ -372,7 +372,7 @@ body[data-atlas-view=list] .topics-pill,body[data-atlas-view=list] .otd-btn{disp
 /* Long titles wrap inside the marker popup instead of running out of its box (Joshua, Dec 18). */
 .oa-institution .node-anchor .node-label,.node-anchor .node-label{white-space:normal;width:max-content;min-width:0;max-width:min(260px,72vw);overflow-wrap:break-word;text-wrap:balance;box-sizing:border-box}
 .float-tooltip-kap{max-width:300px!important;white-space:normal!important}
-.oa-institution .node-anchor .node-label{transform:translateX(calc(-50% + var(--oa-lx,0px)))}
+.oa-institution .node-anchor .node-label{transform:translate(calc(-50% + var(--oa-lx,0px)),var(--oa-ly,0px))}
 .oa-institution .node-anchor.label-below .node-label{bottom:auto;top:calc(23px + var(--oa-dy,0px))}
 /* Claim-level evidence: each checked statement opens the passage that supports it (evidence standard section 11).
    The evidence opens as a museum label set into the text: the passage first, then its caption. */

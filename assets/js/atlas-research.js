@@ -55,7 +55,7 @@
   ];
   var CENTURIES = [[1801, 1900, '19th century', 'Siglo XIX'], [1901, 2000, '20th century', 'Siglo XX'], [2001, null, '21st century', 'Siglo XXI']];
   var ERAS = { 'Ancient': ['Ancient, to 499', 'Antigüedad, hasta 499'], 'Medieval': ['Medieval, 500 to 1499', 'Edad Media, 500 a 1499'], 'Early modern (1500–1799)': ['1500 to 1799', '1500 a 1799'], 'The 1800s': ['The 1800s', 'Los años 1800'], 'World wars (1900–1945)': ['World wars, 1900 to 1945', 'Guerras mundiales, 1900 a 1945'], 'Cold War (1946–1991)': ['Cold War, 1946 to 1991', 'Guerra Fría, 1946 a 1991'], 'Since 1992': ['Since 1992', 'Desde 1992'] };
-  var FEW = 7, tab = 'filters', opened = { scope: true }, whole = {}, finding = {}, built = false, saving = false, comparing = false, said = '';
+  var FEW = 7, tab = 'records', opened = { scope: true }, whole = {}, finding = {}, built = false, saving = false, comparing = false, said = '';
 
   function chosen(k) { return k === 'section' ? [H.state.section || 'history'] : H.state[k]; }
   function title(k) { return T(FACETS[k].name[0], FACETS[k].name[1]); }
@@ -76,23 +76,31 @@
   /* ---------- The panel ---------- */
   function build() {
     if (built) return; built = true;
-    var tabs = document.createElement('div'); tabs.className = 'research-tabs'; tabs.setAttribute('role', 'tablist');
-    tabs.innerHTML = '<button type="button" role="tab" id="research-tab-filters" aria-controls="research-body" data-research-tab="filters">' + esc(T('Filters', 'Filtros')) + '</button><button type="button" role="tab" id="research-tab-records" aria-controls="research-records" data-research-tab="records">' + esc(T('Records', 'Registros')) + ' <b id="research-n"></b></button>';
-    $('research-body').before(tabs);
+    // One bar: the grip (on phones), the two sides and the way out. It lies over the top of the panel, steps aside while the reader scrolls down, and comes back at the first move up.
+    var bar = $('filters').querySelector('.filters-head'), tabs = document.createElement('div'); tabs.className = 'research-tabs'; tabs.setAttribute('role', 'tablist'); tabs.setAttribute('aria-labelledby', 'filters-title');
+    tabs.innerHTML = '<button type="button" role="tab" id="research-tab-records" aria-controls="research-records" data-research-tab="records">' + esc(T('Records', 'Registros')) + ' <b id="research-n"></b></button><button type="button" role="tab" id="research-tab-filters" aria-controls="research-body" data-research-tab="filters">' + esc(T('Filters', 'Filtros')) + ' <b id="research-on" hidden></b></button>';
+    $('close-filters').before(tabs); $('filters-title').classList.add('sr-only'); $('filters').classList.add('is-built');
+    var grip = document.createElement('button'); grip.type = 'button'; grip.id = 'research-grip'; grip.className = 'research-grip'; bar.prepend(grip); low(false);
     $('research-body').setAttribute('role', 'tabpanel'); $('research-body').setAttribute('aria-labelledby', 'research-tab-filters');
     $('research-records').setAttribute('role', 'tabpanel'); $('research-records').setAttribute('aria-labelledby', 'research-tab-records');
     $('research-body').innerHTML = '<div id="research-summary" class="research-summary"></div><div id="research-groups"></div><div id="research-compare"></div>';
-    var cards = $('topics-open'), head = $('research-records').querySelector('header'); if (cards && head) { cards.textContent = T('Browse them as topic cards', 'Verlos como tarjetas por tema'); head.appendChild(cards); }
+    var cards = $('topics-open'), head = $('research-records').querySelector('header'), now = document.createElement('div'); now.id = 'research-now'; now.className = 'research-now';
+    if (head) { head.querySelector('.oa-theia-search').after(now); now.addEventListener('click', onClick); if (cards) { cards.className = 'topics-pill link'; cards.textContent = T('Topic cards', 'Por tema'); $('oa-list-count').after(cards); } }
     var foot = document.createElement('div'); foot.className = 'research-foot'; foot.innerHTML = '<button type="button" class="primary" id="research-show"></button>'; $('filters').appendChild(foot);
-    tabs.addEventListener('click', function (ev) { var b = ev.target.closest('[data-research-tab]'); if (b) show(b.dataset.researchTab); });
+    tabs.addEventListener('click', function (ev) { var b = ev.target.closest('[data-research-tab]'); if (!b) return; if (b.dataset.researchTab === tab) pane().scrollTo({ top: 0 }); else show(b.dataset.researchTab); });
     tabs.addEventListener('keydown', function (ev) { if (ev.key !== 'ArrowRight' && ev.key !== 'ArrowLeft') return; ev.preventDefault(); show(tab === 'filters' ? 'records' : 'filters'); $('research-tab-' + tab).focus(); });
+    ['research-body', 'research-records'].forEach(function (id) { $(id).addEventListener('scroll', scrolled, { passive: true }); });
+    bar.addEventListener('focusin', function () { away(false); });
+    pull(bar, grip);
+    // Which record was opened, and how far down the list it stood.
+    $('research-records').addEventListener('click', function (ev) { var r = ev.target.closest('[data-record]'); if (r) { r.focus({ preventScroll: true }); left = { id: r.dataset.record, top: $('research-records').scrollTop }; } }, true);
     $('research-show').addEventListener('click', function () { H.close(); H.frame(); });
     $('research-body').addEventListener('change', onChange);
     $('research-body').addEventListener('click', onClick);
     $('research-body').addEventListener('input', function (ev) { var k = ev.target.dataset && ev.target.dataset.find; if (!k) return; finding[k] = ev.target.value; drawFacet(k); });
     $('research-groups').addEventListener('toggle', function (ev) { var d = ev.target; if (!d.dataset || !d.dataset.group || opened[d.dataset.group] === d.open) return; opened[d.dataset.group] = d.open; if (d.open) drawGroup(GROUPS.find(function (g) { return g.id === d.dataset.group; })); }, true);
     $('research-groups').innerHTML = GROUPS.map(function (g) {
-      return '<details class="research-group" data-group="' + g.id + '"' + (opened[g.id] ? ' open' : '') + '><summary><span>' + esc(T(g.name[0], g.name[1])) + '</span><small data-group-n="' + g.id + '"></small></summary><div class="research-reset"><button type="button" class="link" data-reset="' + g.id + '" hidden>' + esc(T('Reset this group', 'Restablecer este grupo')) + '</button></div>' +
+      return '<details class="research-group" data-group="' + g.id + '"' + (opened[g.id] ? ' open' : '') + '><summary><span>' + esc(T(g.name[0], g.name[1])) + '</span><small data-group-n="' + g.id + '"></small></summary><div class="research-reset"><button type="button" class="link" data-reset="' + g.id + '" aria-label="' + esc(T('Reset this group: ', 'Restablecer este grupo: ') + T(g.name[0], g.name[1])) + '" hidden>' + esc(T('Reset', 'Restablecer')) + '</button></div>' +
         (g.period ? '<div id="research-period"></div>' : g.keys.map(function (k) { return '<fieldset class="research-facet" data-facet="' + k + '"></fieldset>'; }).join('')) + '</details>';
     }).join('');
   }
@@ -101,12 +109,60 @@
     // Filters that hold something open by themselves, so nothing active is out of sight.
     GROUPS.forEach(function (g) { if (active(g)) { opened[g.id] = true; document.querySelector('[data-group="' + g.id + '"]').open = true; } });
     H.ready().then(changed, function () { said = T('Themes, people, institutions and outcomes could not be loaded.', 'No se pudieron cargar los temas, personas, instituciones y resultados.'); changed(); });
-    show(which); $('research-tab-' + tab).focus({ preventScroll: true });
+    left = null; low(false); show(which || tab); $('research-tab-' + tab).focus({ preventScroll: true });
+  }
+  function pane() { return $(tab === 'filters' ? 'research-body' : 'research-records'); }
+  /* ---------- Room to read ---------- */
+  var tops = { filters: 0, records: 0 }, at = 0, left = null, asOf = '';
+  function away(on) { $('filters').classList.toggle('is-away', on); }
+  function scrolled() {
+    if (this.hidden || this !== pane()) return;
+    var y = this.scrollTop, end = this.scrollHeight - this.clientHeight, by = y - at;
+    if (y < 40) away(false); else if (y > end - 4) { at = y; return; }   // the bounce at the end is not a move up
+    else if (by > 8) away(true); else if (by < -8) away(false); else return;
+    at = y;
+  }
+  // On a narrow screen the panel fills the space between the header and the menu. Pulled down, it leaves half of it to the map; pulled down again, it closes.
+  function low(on) { document.body.classList.toggle('research-low', on); $('research-grip').setAttribute('aria-label', on ? T('Make the panel larger', 'Ampliar el panel') : T('Make room for the map', 'Dejar espacio al mapa')); if (isOpen()) H.room(); }
+  function pull(bar, grip) {
+    var from = null, moved = false, panel = $('filters'), isLow = function () { return document.body.classList.contains('research-low'); };
+    bar.addEventListener('pointerdown', function (ev) { if (ev.button || window.innerWidth > 700 || ev.target.closest('#close-filters')) return; from = ev.clientY; moved = false; });
+    bar.addEventListener('pointermove', function (ev) {
+      if (from == null) return; var by = ev.clientY - from; if (!moved && Math.abs(by) < 8) return;
+      if (!moved) { moved = true; bar.setPointerCapture(ev.pointerId); panel.classList.add('is-pulled'); }
+      panel.style.transform = 'translateY(' + Math.max(isLow() ? -60 : 0, by) + 'px)';
+    });
+    var drop = function (ev) {
+      if (from == null) return; var by = ev.type === 'pointerup' ? ev.clientY - from : 0; from = null; if (!moved) return;
+      panel.classList.remove('is-pulled'); panel.style.transform = '';
+      if (by > 60) { if (isLow() || by > panel.offsetHeight * .6) H.close(); else low(true); } else if (by < -30 && isLow()) low(false);
+    };
+    bar.addEventListener('pointerup', drop); bar.addEventListener('pointercancel', drop);
+    bar.addEventListener('click', function (ev) { if (moved) { moved = false; ev.stopPropagation(); ev.preventDefault(); } }, true);   // the end of a pull presses nothing
+    grip.addEventListener('click', function () { low(!isLow()); });
+  }
+  // On a phone a record takes the place of the list. Closing it brings the list back, at the same record.
+  function wayBack() {
+    var story = $('story'); if (isOpen() || !left || !story.querySelector('.close') || story.querySelector('.oa-back-to-group')) return;
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'oa-back-to-group'; b.textContent = '‹ ' + T('Back to the list', 'Volver a la lista');
+    b.addEventListener('click', function () { story.querySelector('.close').click(); }); story.prepend(b);
+  }
+  function back() {
+    var was = left; if (!was || isOpen()) return;
+    setTimeout(function () {   // whatever closed the record may be opening something else
+      if (!$('story').hidden || isOpen() || H.way() || /timeline-open|cluster-open|touring|oax-open|recon-open/.test(document.body.className) || !$('topics').hidden) { left = null; return; }
+      H.panel(); tops.records = was.top; show('records').then(function () {
+        $('research-records').scrollTop = at = was.top; away(was.top > 40); left = null;
+        var row = $('oa-atlas-list-body').querySelector('[data-record="' + CSS.escape(was.id) + '"]'); if (row) row.focus({ preventScroll: true });
+      });
+    }, 0);
   }
   function show(which) {
+    if (!pane().hidden) tops[tab] = pane().scrollTop;
     tab = which; ['filters', 'records'].forEach(function (t) { var on = t === tab, b = $('research-tab-' + t); b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; });
     $('research-body').hidden = tab !== 'filters'; $('research-records').hidden = tab !== 'records'; $('filters').classList.toggle('is-records', tab === 'records');
-    window.OAAtlas.list(tab === 'records'); changed();
+    var drawn = window.OAAtlas.list(tab === 'records'); changed(); away(false);
+    pane().scrollTop = at = tops[tab]; return drawn;
   }
   function isOpen() { return built && $('filters').classList.contains('open'); }
   function active(g) { return g.keys.reduce(function (n, k) { return n + (k === 'section' ? (H.state.section ? 1 : 0) : chosen(k).length); }, 0) + (g.period && (H.state.from != null || H.state.to != null) ? 1 : 0); }
@@ -119,14 +175,35 @@
     if (!isOpen()) return;
     $('research-n').textContent = num(H.shown().length);
     $('research-show').textContent = H.state.quiet ? T('Back to the map', 'Volver al mapa') : T('Show ', 'Mostrar ') + records(H.shown().length) + T(' on the map', ' en el mapa');
+    var on = H.active(); $('research-on').textContent = on; $('research-on').hidden = !on;
+    // Other records: the list starts again at the top. Opening one of them, or moving the map, changes nothing.
+    var set = H.hash().replace(/(^#?|&)(at|view|show|borders|color)=[^&]*/g, ''); if (set !== asOf) { asOf = set; tops.records = 0; if (tab === 'records') $('research-records').scrollTop = at = 0; }
+    drawNow();
     if (tab !== 'filters') return;
-    var at = document.activeElement, keep = at && $('research-body').contains(at) && (at.id ? '#' + at.id : at.dataset.v != null ? '[data-k="' + at.dataset.k + '"][data-v="' + CSS.escape(at.dataset.v) + '"]' : at.dataset.do ? '[data-do="' + at.dataset.do + '"]' : '');
+    redrawn(document.activeElement);
+  }
+  function redrawn(at) {
+    var keep = at && $('research-body').contains(at) && (at.id ? '#' + at.id : at.dataset.v != null ? '[data-k="' + at.dataset.k + '"][data-v="' + CSS.escape(at.dataset.v) + '"]' : at.dataset.do ? '[data-do="' + at.dataset.do + '"]' : '');
     drawSummary(); GROUPS.forEach(drawGroup); drawCompare();
     if (keep && !at.isConnected) { var back = $('research-body').querySelector(keep) || $('research-summary').querySelector('button'); if (back) back.focus({ preventScroll: true }); }
   }
+  function chip(k, v, text) { return '<button type="button" class="research-chip" data-drop="' + k + '" data-k="chip-' + k + '" data-v="' + esc(v) + '" aria-label="' + esc(T('Remove ', 'Quitar ') + text) + '">' + esc(text) + ' <i aria-hidden="true">×</i></button>'; }
+  // Above the list: what is chosen, in one line. Each choice goes with one press; the filters themselves are on the other side.
+  var MOST = 4;
+  function drawNow() {
+    var box = $('research-now'), s = H.state, all = [], had = box && box.contains(document.activeElement); if (!box) return;
+    if (s.ask || s.q) all.push(chip('words', '', s.ask || s.q));
+    if (s.section) all.push(chip('section', s.section, FACETS.section.label(s.section)));
+    if (periodName()) all.push(chip('period', '', periodName()));
+    Object.keys(FACETS).forEach(function (k) { if (k !== 'section') chosen(k).forEach(function (v) { all.push(chip(k, v, FACETS[k].label(v))); }); });
+    var over = all.length > MOST + 1 ? all.length - MOST : 0;
+    var html = all.slice(0, over ? MOST : all.length).join('') + (over ? '<button type="button" class="research-chip is-more" data-do="filters">+' + over + ' ' + esc(T('more', 'más')) + '</button>' : '') +
+      (all.length ? '<button type="button" class="link" data-do="clear">' + esc(T('Clear all', 'Borrar todo')) + '</button>' : s.quiet ? '<button type="button" class="link" data-do="all">' + esc(T('Show all of them on the map', 'Mostrarlos todos en el mapa')) + '</button>' : '');
+    if (box.innerHTML === html) return; box.innerHTML = html;
+    if (had && !box.contains(document.activeElement)) (box.querySelector('button') || $('oa-list-query')).focus({ preventScroll: true });
+  }
   function drawSummary() {
     var s = H.state, n = H.result().n, all = H.whole(), pool = all.counts('section').get(s.section || 'history') || 0, rows = [];
-    var chip = function (k, v, text) { return '<button type="button" class="research-chip" data-drop="' + k + '" data-k="chip-' + k + '" data-v="' + esc(v) + '" aria-label="' + esc(T('Remove ', 'Quitar ') + text) + '">' + esc(text) + ' <i aria-hidden="true">×</i></button>'; };
     if (s.ask || s.q) rows.push([T('Search', 'Búsqueda'), chip('words', '', s.ask || s.q)]);
     if (s.section) rows.push([title('section'), chip('section', s.section, FACETS.section.label(s.section))]);
     if (periodName()) rows.push([T('Period', 'Período'), chip('period', '', periodName())]);
@@ -138,7 +215,7 @@
       (said ? '<p class="notes" role="alert">' + esc(said) + '</p>' : '') +
       '<div class="research-actions">' + (H.canUndo() ? '<button type="button" data-do="undo">' + esc(T('Undo last change', 'Deshacer el último cambio')) + '</button>' : '') + (rows.length ? '<button type="button" data-do="clear">' + esc(T('Clear all', 'Borrar todo')) + '</button>' : '') +
       (H.state.quiet ? '<button type="button" data-do="all">' + esc(T('Show all of them on the map', 'Mostrarlos todos en el mapa')) + '</button>' : '') + '</div>' +
-      (n && !busy ? '<div class="research-actions is-next"><button type="button" data-do="vault">' + esc(T('Open in the Evidence Vault', 'Abrir en la Bóveda de evidencias')) + '</button>' + (rows.length ? '<button type="button" data-do="save" aria-expanded="' + saving + '">' + esc(T('Save this research', 'Guardar esta investigación')) + '</button>' : '') + '<button type="button" data-do="copy">' + esc(T('Copy link', 'Copiar enlace')) + '</button></div>' : '') +
+      (n && !busy ? '<div class="research-next"><button type="button" class="link" data-do="vault">' + esc(T('Open in Evidence Vault', 'Abrir en la Bóveda')) + '</button>' + (rows.length ? '<button type="button" class="link" data-do="save" aria-expanded="' + saving + '">' + esc(T('Save', 'Guardar')) + '</button>' : '') + '<button type="button" class="link" data-do="copy">' + esc(T('Copy link', 'Copiar enlace')) + '</button></div>' : '') +
       (saving && rows.length ? '<form class="research-save" id="research-save"><label for="research-name">' + esc(T('Name', 'Nombre')) + '</label><input id="research-name" maxlength="160" value="' + esc(summary()) + '"><button type="submit" class="primary">' + esc(T('Save', 'Guardar')) + '</button><p class="notes">' + esc(T('Every filter is saved, in this browser only.', 'Se guardan todos los filtros, solo en este navegador.')) + '</p></form>' : '') +
       '<p id="research-said" class="notes" role="status"></p>';
     var f = $('research-save'); if (f) f.addEventListener('submit', save);
@@ -212,9 +289,10 @@
     else if (d.drop === 'period') H.clear([], true);
     else if (d.drop === 'section') H.clear(['section']);
     else if (d.drop) H.choose(d.drop, chosen(d.drop).filter(function (x) { return x !== d.v; }));
+    else if (d.do === 'filters') { show('filters'); $('research-tab-filters').focus({ preventScroll: true }); }
     else if (d.do === 'undo') H.undo();
     else if (d.do === 'clear') { finding = {}; saving = false; H.clear(); }
-    else if (d.do === 'all') H.everything();
+    else if (d.do === 'all') { H.everything(); if (window.innerWidth <= 700) low(true); }   // on a phone the map would stay out of sight
     else if (d.do === 'copy') H.copy(b);
     else if (d.do === 'vault') location.href = vault();
     else if (d.do === 'save') { saving = !saving; drawSummary(); var f = $('research-name') || document.querySelector('[data-do=save]'); f.focus(); if (f.select) f.select(); }
@@ -328,5 +406,5 @@
     if (window.matchMedia('(hover:hover)').matches) { s.addEventListener('pointermove', onRest); s.addEventListener('pointerleave', onRest); }
     s.addEventListener('focusin', function (ev) { if (ev.target.matches(':focus-visible')) onRest(ev); });
   }
-  window.OAAtlasResearch = { start: function (host) { H = host; wire(); }, open: open, changed: changed, discover: discover, summary: summary, vault: vault };
+  window.OAAtlasResearch = { start: function (host) { H = host; wire(); }, open: open, back: back, wayBack: wayBack, changed: changed, discover: discover, summary: summary, vault: vault };
 })();
