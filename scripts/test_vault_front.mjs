@@ -51,7 +51,7 @@ try{
   await page.click('.vault-home');await page.waitForSelector('.vault-lead',{state:'visible'});assert.equal(at(page),'index.html');
   assert.deepEqual(errors,[]);await page.close();
  }
- // Browse by theme: sixteen themes narrow the records in place, and every old Thematic collections link still opens.
+ // Browse by theme: twenty-two themes narrow the records in place, and every old Thematic collections link still opens.
  const ids=JSON.parse(readFileSync(new URL('../data/collections.json',import.meta.url))).map(c=>c.id);
  for(const width of [1280,390,320]){
   const page=await browser.newPage({viewport:{width,height:844}}),errors=[];page.on('pageerror',e=>errors.push(e.message));

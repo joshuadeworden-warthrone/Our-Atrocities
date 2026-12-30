@@ -63,7 +63,8 @@ def text():
         name = plain(e['id'] + ' ' + e['title'])
         for c in themes:
             if c['id'] == 'claims': hit = e['id'] in theory
-            elif e['id'] in theory: hit = False
+            elif e['id'] in theory or e['id'] in (c.get('except') or []): hit = False
+            elif e['id'] in (c.get('records') or []): hit = True   # chosen one by one
             else: hit = any(t in types for t in c.get('types') or []) or any(plain(k) in name for k in c.get('keywords') or [])
             if hit: yield c['id']
 

@@ -249,5 +249,94 @@
       "section-504",
       "eugenic"
     ]
+  },
+  {
+    "id": "war",
+    "title": "War & armed conflict",
+    "title_es": "Guerra y conflicto armado",
+    "description": "Wars, invasions and war crimes, the false claims that led into them, and the efforts to limit or end them.",
+    "description_es": "Guerras, invasiones y crímenes de guerra, las falsedades que llevaron a ellos y los esfuerzos por limitarlos o ponerles fin.",
+    "types": [
+      "war",
+      "war-crime"
+    ],
+    "keywords": [],
+    "records": ["gallic-wars", "attila-conquests", "mongol-conquests", "timur-conquests", "qing-conquest-of-ming", "conquest-of-mexico", "spanish-conquest-of-the-inca", "menelik-conquests", "cromwellian-conquest-of-ireland", "french-conquest-of-algeria", "nader-shah-sack-of-delhi", "sacks-of-rome", "east-timor-occupation", "black-war-tasmania", "frontier-wars-australia", "pequot-war-mystic-massacre", "bear-river-massacre", "marias-massacre", "gnadenhutten-massacre", "crusader-massacres-jerusalem-acre", "albigensian-crusade-beziers", "khmelnytsky-uprising-massacres", "circassian-genocide", "bangladesh-1971", "darfur-genocide", "srebrenica-genocide", "bosnian-ethnic-cleansing", "nakba-1948", "deir-yassin-massacre", "al-ahli-hospital-explosion", "iraq-wmd-claims", "nayirah-testimony", "gulf-of-tonkin-incident", "pentagon-papers", "nuremberg-trials", "tokyo-war-crimes-tribunal", "icty", "first-geneva-convention-1864", "mine-ban-treaty-1997", "good-friday-agreement-1998", "liberia-womens-peace-2003", "hiroshima-dome-preserved"],
+    "except": [
+      "atlantic-slave-trade-ouidah",
+      "september-11-attacks",
+      "great-march-of-return",
+      "haiti-gang-violence"
+    ]
+  },
+  {
+    "id": "detention",
+    "title": "Prisons, detention & torture",
+    "title_es": "Prisiones, detención y tortura",
+    "description": "People locked up without a fair trial, held in camps or tortured, and the inquiries that brought it to light.",
+    "description_es": "Personas encerradas sin un juicio justo, retenidas en campos o torturadas, y las investigaciones que lo sacaron a la luz.",
+    "types": [
+      "torture-detention"
+    ],
+    "keywords": [],
+    "records": ["holocaust", "roma-sinti-genocide", "herero-nama-genocide", "cambodia-khmer-rouge", "japanese-american-incarceration", "convict-leasing", "numbered-institution-graves", "family-separation-2018", "great-terror", "katyn-massacre", "navajo-long-walk", "dakota-1862-execution-expulsion", "japan-war-crimes-asia", "nazi-forced-labor", "romusha-forced-labor", "unit-731", "womens-suffrage-campaigns", "woman-life-freedom-iran", "iran-protest-crackdown-2026", "student-protester-deportations-2025", "jeju-uprising", "solidarity-poland", "mothers-of-the-plaza-de-mayo", "robben-island-museum", "hissene-habre-trial", "senate-torture-report-2014", "liberation-of-nazi-camps", "mau-mau-settlement-2013", "auschwitz-memorial-museum", "khmer-rouge-tribunal", "brazil-truth-commission", "palmer-raids", "march-1st-movement"]
+  },
+  {
+    "id": "faith",
+    "title": "Religious persecution",
+    "title_es": "Persecución religiosa",
+    "description": "People killed, expelled or put on trial over their faith, or over the faith others said they had.",
+    "description_es": "Personas asesinadas, expulsadas o llevadas a juicio por su fe, o por la fe que otros les atribuían.",
+    "types": [],
+    "keywords": [
+      "pogrom",
+      "mosque",
+      "synagogue",
+      "witch-trials"
+    ],
+    "records": ["holocaust", "assyrian-greek-genocides", "hamidian-massacres", "yazidi-genocide", "rohingya-genocide", "srebrenica-genocide", "bosnian-ethnic-cleansing", "cambodia-khmer-rouge", "xinjiang-uyghur-detention", "bangladesh-1971", "partition-of-india-violence", "st-bartholomews-day-massacre", "thirty-years-war", "albigensian-crusade-beziers", "crusader-massacres-jerusalem-acre", "rhineland-and-black-death-pogroms", "massacre-of-the-latins", "khmelnytsky-uprising-massacres", "huang-chao-guangzhou-massacre", "bar-kokhba-revolt", "cromwellian-conquest-of-ireland", "salem-witch-trials", "european-witch-trials", "ms-st-louis-refugees", "warsaw-ghetto-uprising", "danish-rescue-1943", "kindertransport", "luxembourg-agreement-1952"]
+  },
+  {
+    "id": "women",
+    "title": "Violence against women",
+    "title_es": "Violencia contra las mujeres",
+    "description": "Rape in war, sexual slavery, forced confinement and killings of women and girls, and the women who fought back.",
+    "description_es": "Violación en la guerra, esclavitud sexual, encierro forzado y asesinatos de mujeres y niñas, y las mujeres que se defendieron.",
+    "types": [],
+    "keywords": [
+      "comfort-women",
+      "magdalene",
+      "metoo",
+      "gender-persecution"
+    ],
+    "records": ["comfort-women-system", "nanjing-massacre", "yazidi-genocide", "rwanda-genocide-tutsi", "second-congo-war", "tigray-war", "bangladesh-1971", "partition-of-india-violence", "sudan-rsf-genocide", "japan-war-crimes-asia", "manila-massacre-1945", "my-lai-massacre", "october-7-attack", "haiti-gang-violence", "uvira-occupation-2025", "canudos-war", "hissene-habre-trial", "jeffrey-epstein-case", "metoo-movement", "magdalene-laundries", "taliban-gender-persecution", "woman-life-freedom-iran", "european-witch-trials", "salem-witch-trials", "witchcraft-accusation-attacks", "womens-suffrage-campaigns"]
+  },
+  {
+    "id": "children",
+    "title": "Children",
+    "title_es": "La infancia",
+    "description": "Children taken from their families, killed, sold or poisoned, and the people and laws that protected them.",
+    "description_es": "Niños separados de sus familias, asesinados, vendidos o envenenados, y las personas y leyes que los protegieron.",
+    "types": [],
+    "keywords": [
+      "boarding-school",
+      "residential-school",
+      "orphan",
+      "kindertransport",
+      "head-start"
+    ],
+    "records": ["federal-indian-boarding-schools", "canada-residential-schools", "stolen-generations", "family-separation-2018", "orphanage-trafficking", "orphan-trains", "jeffrey-epstein-case", "hind-rajab-killing", "minab-school-strike-2026", "iraq-sanctions-1990s", "yemen-war-us-support", "russia-ukraine-war", "second-congo-war", "yazidi-genocide", "el-mozote-massacre", "anti-apartheid-protests", "move-bombing-1985", "mothers-of-the-plaza-de-mayo", "king-philips-war", "gnadenhutten-massacre", "ludlow-massacre", "dakota-1862-execution-expulsion", "marias-massacre", "haiti-gang-violence", "iran-protest-crackdown-2026", "woman-life-freedom-iran", "us-human-radiation-experiments", "numbered-institution-graves", "brown-v-board-and-little-rock", "kindertransport", "head-start", "fair-labor-standards-act", "thalidomide-kelsey", "lead-gasoline-phaseout", "polio-vaccine-1955", "canada-residential-schools-apology-2008", "australia-national-apology-2008"]
+  },
+  {
+    "id": "police",
+    "title": "Police violence",
+    "title_es": "Violencia policial",
+    "description": "Killings, beatings and raids by police and other law officers, and the protests and court cases that followed.",
+    "description_es": "Muertes, golpizas y redadas a manos de la policía y otros agentes, y las protestas y los juicios que siguieron.",
+    "types": [],
+    "keywords": [
+      "black-lives-matter"
+    ],
+    "records": ["black-lives-matter-2020", "operation-metro-surge-2026", "philippines-drug-war", "carandiru-massacre", "move-bombing-1985", "attica-uprising-1971", "cointelpro", "anti-apartheid-protests", "stonewall-uprising", "haymarket-affair", "tanzania-election-killings-2025", "iran-protest-crackdown-2026", "woman-life-freedom-iran", "coniston-massacre", "frontier-wars-australia", "kafr-qasim-massacre", "salt-march", "tlatelolco-massacre", "march-1st-movement", "mississippi-burning-investigation", "palmer-raids", "arab-spring", "tulsa-race-massacre"]
   }
 ]
