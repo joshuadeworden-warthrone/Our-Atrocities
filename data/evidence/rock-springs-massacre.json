@@ -1,0 +1,163 @@
+{
+  "event": "rock-springs-massacre",
+  "format": 1,
+  "checked": "2026-12-30",
+  "key_claims_method": "Each main claim was rated from passages in this record's own sources, opened on the checked date. Excerpts are copied word for word. A rating says how strong the opened evidence is for that one claim, not for the whole record.",
+  "key_claims": [
+    {
+      "id": "k1",
+      "claim": "On September 2, 1885, a mob attacked the Chinese miners of Rock Springs, Wyoming Territory, and killed 28 of them.",
+      "label": "established",
+      "why": "China's minister reported it to the Secretary of State within three months, and the Library of Congress gives the same date and toll.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Chinese minister Cheng Tsao Ju to Secretary of State Bayard, November 30, 1885 (Foreign Relations of the United States, 1886)",
+          "excerpt": "twenty-eight Chinese were killed, fifteen more or less severely wounded",
+          "shows": "The minister's report."
+        },
+        {
+          "source": "s1",
+          "locator": "Chinese minister Cheng Tsao Ju to Secretary of State Bayard, November 30, 1885 (Foreign Relations of the United States, 1886)",
+          "excerpt": "On the 2d of September last these subjects, while quietly engaged in their usual avocations, were suddenly attacked",
+          "shows": "The date."
+        },
+        {
+          "source": "s3",
+          "locator": "Library of Congress, Timeless blog, May 21, 2021",
+          "excerpt": "rampaged through the Chinese neighborhood, killing 28, wounding dozens more",
+          "shows": "The Library of Congress."
+        }
+      ],
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "k2",
+      "claim": "The mob burned the Chinese quarter to the ground and drove out every Chinese resident.",
+      "label": "established",
+      "why": "The minister's report and the Library of Congress agree.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Chinese minister Cheng Tsao Ju to Secretary of State Bayard, November 30, 1885 (Foreign Relations of the United States, 1886)",
+          "excerpt": "all Chinese habitations outside the town of Rock Springs, were burned to the ground",
+          "shows": "The minister's report."
+        },
+        {
+          "source": "s3",
+          "locator": "Library of Congress, Timeless blog, May 21, 2021",
+          "excerpt": "burning some 70 wooden houses to the ground and expelling all 500 or so Chinese residents",
+          "shows": "The Library of Congress."
+        }
+      ],
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "k3",
+      "claim": "The Chinese miners did not resist; many were shot in their homes or as they ran.",
+      "label": "established",
+      "why": "The minister's report says so, and the Library of Congress repeats it from newspapers of the time.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Chinese minister Cheng Tsao Ju to Secretary of State Bayard, November 30, 1885 (Foreign Relations of the United States, 1886)",
+          "excerpt": "all who were able had fled without offering any resistance, many of them being shot while in their homes or as they ran away from them",
+          "shows": "The minister's report."
+        },
+        {
+          "source": "s3",
+          "locator": "Library of Congress, Timeless blog, May 21, 2021",
+          "excerpt": "but were shot at as they ran for hills about a mile outside of town",
+          "shows": "The Library of Congress."
+        }
+      ],
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "k4",
+      "claim": "The attack came without provocation by the Chinese miners.",
+      "label": "contested",
+      "why": "China's minister said so, and the consul found no complaint against them. The Library of Congress says the day began with a fight in the mine over who would work a seam, in which a Chinese worker was killed, amid a dispute over wages. The massacre itself is not in doubt.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Chinese minister Cheng Tsao Ju to Secretary of State Bayard, November 30, 1885 (Foreign Relations of the United States, 1886)",
+          "excerpt": "were suddenly attacked; without any provocation on their part, by a lawless band of armed men",
+          "shows": "The minister's account."
+        }
+      ],
+      "against": [
+        {
+          "source": "s3",
+          "locator": "Library of Congress, Timeless blog, May 21, 2021",
+          "excerpt": "White and Chinese miners, already at odds about wages, argued about who was going to work a rich vein of coal.",
+          "shows": "The Library of Congress on how the day began."
+        },
+        {
+          "source": "s3",
+          "locator": "Library of Congress, Timeless blog, May 21, 2021",
+          "excerpt": "The Chinese miners, in a far more vulnerable position than their white counterparts, had little interest in striking.",
+          "shows": "The wage dispute behind it."
+        }
+      ],
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "k5",
+      "claim": "Twenty-two white men were arrested and none was prosecuted.",
+      "label": "well-documented",
+      "why": "The Library of Congress says so. One source.",
+      "evidence": [
+        {
+          "source": "s3",
+          "locator": "Library of Congress, Timeless blog, May 21, 2021",
+          "excerpt": "Twenty-two white men were arrested, but none were prosecuted.",
+          "shows": "The outcome."
+        }
+      ],
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "k6",
+      "claim": "Federal troops were sent to Rock Springs after the massacre.",
+      "label": "well-documented",
+      "why": "The Chinese minister thanked the President for it, and the same volume prints the army's telegrams. One publication.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Chinese minister Cheng Tsao Ju to Secretary of State Bayard, November 30, 1885 (Foreign Relations of the United States, 1886)",
+          "excerpt": "the timely dispatch of troops to Rock Springs after the massacre, which, I am sure, prevented still further loss of life and property among my countrymen",
+          "shows": "The minister's thanks."
+        }
+      ],
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "k7",
+      "claim": "Congress voted money to pay the Chinese victims for their losses, about 147,000 dollars.",
+      "label": "established",
+      "why": "China's minister acknowledged receiving and distributing the money in 1887, and the Library of Congress gives the amount.",
+      "evidence": [
+        {
+          "source": "s2",
+          "locator": "Chinese minister Chang Yen Hoon to Secretary Bayard, October 24, 1887 (Foreign Relations of the United States, 1887)",
+          "excerpt": "the sum of money which the honorable Congress of the United States had voted, through the generous recommendation of His Excellency the President, to indemnify the unfortunate Chinese for their losses sustained, at Rock Springs",
+          "shows": "The minister's acknowledgment. The page prints his name as Chang Yen Soon."
+        },
+        {
+          "source": "s3",
+          "locator": "Library of Congress, Timeless blog, May 21, 2021",
+          "excerpt": "The U.S. government eventually paid the Chinese government $147,000 in damages.",
+          "shows": "The amount."
+        },
+        {
+          "source": "s1",
+          "locator": "Chinese minister Cheng Tsao Ju to Secretary of State Bayard, November 30, 1885 (Foreign Relations of the United States, 1886)",
+          "excerpt": "a large amount of property (estimated at $147,748.74) was destroyed or appropriated by the rioters",
+          "shows": "The loss as first estimated."
+        }
+      ],
+      "checked": "2026-12-30"
+    }
+  ]
+}
