@@ -1,0 +1,248 @@
+{
+  "event": "attica-uprising-1971",
+  "format": 1,
+  "checked": "2026-12-30",
+  "key_claims_method": "Each main claim was rated from passages in this record's own sources, opened on the checked date. Excerpts are copied word for word. A rating says how strong the opened evidence is for that one claim, not for the whole record.",
+  "key_claims": [
+    {
+      "id": "k1",
+      "claim": "On September 9, 1971, more than 1,200 prisoners took over part of Attica prison and held hostages, protesting conditions there.",
+      "label": "well-documented",
+      "why": "A federal appeals court's summary, printed by Prison Legal News, and Time agree. Both are secondary sources.",
+      "evidence": [
+        {
+          "source": "s7",
+          "locator": "Prison Legal News, June 2000",
+          "excerpt": "than 1200 inmates of Attica seized control of substantial portions of the facility and took numerous hostages",
+          "shows": "The appeals court's summary of the events."
+        },
+        {
+          "source": "s5",
+          "locator": "Time, How Attica’s Ugly Past Is Still Protected, 2015",
+          "excerpt": "over 1,200 prisoners had begun a historic protest against abysmal conditions and abuses",
+          "shows": "Time."
+        }
+      ],
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "k2",
+      "claim": "On September 13, 1971, state troopers and other officers retook the prison with gunfire and shot 39 people dead, ten of them hostages. The prisoners had no guns. In all 43 people died.",
+      "label": "well-documented",
+      "why": "Four sources give the same counts. None is a primary source, so the rating stops at Well documented.",
+      "evidence": [
+        {
+          "source": "s6",
+          "locator": "The Marshall Project, May 26, 2015",
+          "excerpt": "The death toll from the four-day, September 1971 rebellion totaled 43, including 39 slain by police bullets during the retaking of the prison.",
+          "shows": "The toll."
+        },
+        {
+          "source": "s6",
+          "locator": "The Marshall Project, May 26, 2015",
+          "excerpt": "Ten of those killed that day were state employees who had been held hostage; the rest were people in prison, who had armed themselves with knives, spears, and clubs, but no guns.",
+          "shows": "Who died, and the weapons."
+        },
+        {
+          "source": "s5",
+          "locator": "Time, How Attica’s Ugly Past Is Still Protected, 2015",
+          "excerpt": "On the morning of Sept. 13, 1971, New York State troopers, along with other members of law enforcement, shot 39 men to death.",
+          "shows": "Time."
+        },
+        {
+          "source": "s8",
+          "locator": "The Marshall Project, August 25, 2016",
+          "excerpt": "By the time it was over, 39 people had been shot dead, including 10 prison employees. Four others died earlier.",
+          "shows": "The Marshall Project, 2016."
+        },
+        {
+          "source": "s4",
+          "locator": "JSTOR Daily, January 19, 2023",
+          "excerpt": "State authorities killed 29 incarcerated people and 10 correctional officers in the process.",
+          "shows": "JSTOR Daily."
+        }
+      ],
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "k3",
+      "claim": "The hostages who died had their throats cut by prisoners.",
+      "label": "disproven",
+      "why": "State officials announced this on the day. The next day the county medical examiner found that the hostages had died of gunshot wounds, and two independent pathologists confirmed it.",
+      "evidence": [
+        {
+          "source": "s3",
+          "locator": "Time, September 27, 1971",
+          "excerpt": "They announced that the hostages had all died by having their throats slit.",
+          "shows": "What officials said."
+        }
+      ],
+      "against": [
+        {
+          "source": "s3",
+          "locator": "Time, September 27, 1971",
+          "excerpt": "\"all eight cases died of gunshot wounds. There was no evidence of slashed throats.\"",
+          "shows": "The medical examiner."
+        },
+        {
+          "source": "s3",
+          "locator": "Time, September 27, 1971",
+          "excerpt": "Two independent pathologists confirmed that all nine hostages had indeed been shot to death.",
+          "shows": "The confirmation."
+        },
+        {
+          "source": "s6",
+          "locator": "The Marshall Project, May 26, 2015",
+          "excerpt": "All the dead hostages had been shot to death by the police",
+          "shows": "A former state prosecutor on the case."
+        }
+      ],
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "k4",
+      "claim": "After the state had regained control, officers beat and tortured prisoners.",
+      "label": "well-documented",
+      "why": "Records released in 2015 confirmed it, a federal judge counted more than 500 cases, and the state paid a settlement to the prisoners.",
+      "evidence": [
+        {
+          "source": "s5",
+          "locator": "Time, How Attica’s Ugly Past Is Still Protected, 2015",
+          "excerpt": "Prisoners’ decades-long insistence that police officers had brutalized them long after the state had regained control of the prison was, for example, confirmed in this release of records.",
+          "shows": "The 2015 release."
+        },
+        {
+          "source": "s6",
+          "locator": "The Marshall Project, May 26, 2015",
+          "excerpt": "Judge Michael Telesca summarized more than 500 separate cases of law officers’ brutalizing inmates in his decision",
+          "shows": "The federal judge's decision."
+        },
+        {
+          "source": "s7",
+          "locator": "Prison Legal News, June 2000",
+          "excerpt": "pay $8 million to the prisoners who were beaten and tortured after the 1971 Attica riot",
+          "shows": "The settlement."
+        }
+      ],
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "k5",
+      "claim": "No such abuse of prisoners took place after the retaking.",
+      "label": "disproven",
+      "why": "State officials said this for decades. The state's own records, released in 2015, showed the abuse.",
+      "evidence": [
+        {
+          "source": "s5",
+          "locator": "Time, How Attica’s Ugly Past Is Still Protected, 2015",
+          "excerpt": "for decades, state officials firmly denied that such abuses ever took place",
+          "shows": "The denial."
+        }
+      ],
+      "against": [
+        {
+          "source": "s5",
+          "locator": "Time, How Attica’s Ugly Past Is Still Protected, 2015",
+          "excerpt": "was, for example, confirmed in this release of records",
+          "shows": "The records."
+        },
+        {
+          "source": "s6",
+          "locator": "The Marshall Project, May 26, 2015",
+          "excerpt": "There are cases of brutality, what I would call torture, in there that I had never heard of",
+          "shows": "The former prosecutor, on the released pages."
+        }
+      ],
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "k6",
+      "claim": "No officer stood trial for the killings. In 1975 the governor pardoned everyone accused, more than 60 prisoners and one trooper.",
+      "label": "well-documented",
+      "why": "Time and The Marshall Project agree.",
+      "evidence": [
+        {
+          "source": "s5",
+          "locator": "Time, How Attica’s Ugly Past Is Still Protected, 2015",
+          "excerpt": "even though 39 people had been felled by bullets, including the state’s own employees, no one ever stood trial for these killings",
+          "shows": "Time."
+        },
+        {
+          "source": "s6",
+          "locator": "The Marshall Project, May 26, 2015",
+          "excerpt": "pardoned all of those accused of crimes during the riot, a group that included more than 60 prisoners and a single state trooper charged with reckless endangerment",
+          "shows": "The pardons."
+        }
+      ],
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "k7",
+      "claim": "The state deliberately covered up crimes its officers committed in the retaking.",
+      "label": "contested",
+      "why": "A special state prosecutor resigned in 1974 saying his cases against troopers were blocked. The judge the governor named to look into it found no intentional cover-up, but serious errors and evidence the State Police did not gather. Most of that judge's report is still sealed.",
+      "evidence": [
+        {
+          "source": "s6",
+          "locator": "The Marshall Project, May 26, 2015",
+          "excerpt": "But in late 1974 he quit, saying his efforts to win indictments against state troopers and others had been stymied.",
+          "shows": "The prosecutor's charge."
+        },
+        {
+          "source": "s5",
+          "locator": "Time, How Attica’s Ugly Past Is Still Protected, 2015",
+          "excerpt": "they also decided not to log the serial numbers of the deadly weapons they wielded",
+          "shows": "What troopers did not record."
+        }
+      ],
+      "against": [
+        {
+          "source": "s6",
+          "locator": "The Marshall Project, May 26, 2015",
+          "excerpt": "“There was no intentional cover-up.” he stated. “There were, however, serious errors of judgment” including “important omissions on the part of the State Police in the gathering of evidence.”",
+          "shows": "The Meyer finding."
+        },
+        {
+          "source": "s6",
+          "locator": "The Marshall Project, May 26, 2015",
+          "excerpt": "More than 400 pages of the report, however, remain sealed.",
+          "shows": "What is still closed."
+        }
+      ],
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "k8",
+      "claim": "In 2000 New York State settled the prisoners' lawsuit for 12 million dollars, without admitting wrongdoing.",
+      "label": "well-documented",
+      "why": "Prison Legal News reports the terms and Time confirms the settlement.",
+      "evidence": [
+        {
+          "source": "s7",
+          "locator": "Prison Legal News, June 2000",
+          "excerpt": "a federal judge approved a settlement in which New York State is to pay $8 million to the prisoners",
+          "shows": "The payment."
+        },
+        {
+          "source": "s7",
+          "locator": "Prison Legal News, June 2000",
+          "excerpt": "The settlement provides an additional $4 million for legal fees",
+          "shows": "The fees."
+        },
+        {
+          "source": "s7",
+          "locator": "Prison Legal News, June 2000",
+          "excerpt": "under the terms of the settlement, the state is not required to admit any liability or wrongdoing",
+          "shows": "No admission."
+        },
+        {
+          "source": "s5",
+          "locator": "Time, How Attica’s Ugly Past Is Still Protected, 2015",
+          "excerpt": "in 2000 the State of New York was forced to pay them a settlement",
+          "shows": "Time."
+        }
+      ],
+      "checked": "2026-12-30"
+    }
+  ]
+}
