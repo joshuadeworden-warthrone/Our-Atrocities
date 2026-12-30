@@ -63,12 +63,13 @@ async function desk() {
   assert.ok(/index\.html$/.test(go.path)); assert.equal(go.ids.length, n); assert.ok(go.ids.every(i => records.some(r => r.id === i))); assert.match(go.label, /South America/); assert.ok(go.from.startsWith('atlas.html#'));
   await press(page, '[data-do=save]'); await page.fill('#research-name', 'My question'); await page.keyboard.press('Enter'); await page.waitForFunction(() => /Saved/.test(document.querySelector('#research-said').textContent));
   await press(page, '[data-do=clear]'); assert.ok(!/theme|region/.test(await hash(page)));
-  const work = await page.context().newPage(); work.on('pageerror', e => errors.push('workspace: ' + e.message)); await work.goto(base + 'workspace.html'); await work.click('[data-desk-tab=investigations]'); const link = work.locator('a[href*="theme=repression"]').first(); await link.waitFor({ state: 'attached' }); assert.match(await work.innerText('main'), /My question[\s\S]*Open in the Atlas/);
-  const back = await link.getAttribute('href'); await work.goto(base + back.replace(/^\.\//, '')); await work.waitForFunction(n => new RegExp('^' + n + ' ').test(document.querySelector('#oa-atlas-status-text')?.textContent || ''), n); await work.close();   // the saved address brings the same records back
   // Large sets go by way of this browser.
   const big = await page.evaluate(() => { OAAtlasResearch; const u = new URL(OAAtlasResearch.vault(), document.baseURI); return { r: u.searchParams.get('records'), s: JSON.parse(localStorage.getItem('oa-vault-set')), len: u.href.length }; });
   assert.equal(big.r, 'stored'); assert.ok(big.s.ids.length > 250 && big.s.from.startsWith('atlas.html') && big.len < 3000);
   await press(page, '#close-filters');
+  // The saved address, with the first Atlas closed: two globes drawn at once are too much for a slow machine.
+  const work = await page.context().newPage(); work.setDefaultTimeout(45000); await page.close(); work.on('pageerror', e => errors.push('workspace: ' + e.message)); await work.goto(base + 'workspace.html'); await work.click('[data-desk-tab=investigations]'); const link = work.locator('a[href*="theme=repression"]').first(); await link.waitFor({ state: 'attached' }); assert.match(await work.innerText('main'), /My question[\s\S]*Open in the Atlas/);
+  const back = await link.getAttribute('href'); await work.goto(base + back.replace(/^\.\//, '')); await work.waitForFunction(n => new RegExp('^' + n + ' ').test(document.querySelector('#oa-atlas-status-text')?.textContent || ''), n); await work.close();   // the saved address brings the same records back
   console.log(`ok   clean opening, ways in, filters (${n} records in the example), list, saving and the Vault`); await page.context().close();
 }
 // One question after another, the Earth whole above them, and totals until the reader asks for single records.
