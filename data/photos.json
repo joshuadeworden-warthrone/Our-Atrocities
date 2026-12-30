@@ -20,6 +20,13 @@
   "saved": "2026-12-23",
   "sha256": "0064503229c134bfde0c55e659c4d5e0c715b9b88be41cd483280423e3cfff25"
  },
+ "assets/photos/07219v-7cb9a3.webp": {
+  "from": "https://tile.loc.gov/storage-services/service/pnp/ppmsca/07200/07219v.jpg",
+  "w": 1024,
+  "h": 661,
+  "saved": "2026-12-30",
+  "sha256": "6c8120a7889fc70fd781f000f5d6f11db2bbeaded7db792a60d2116c48e58672"
+ },
  "assets/photos/08102v-c5f803.webp": {
   "from": "https://tile.loc.gov/storage-services/service/pnp/ppmsca/08100/08102v.jpg",
   "w": 1024,
@@ -775,6 +782,13 @@
   "h": 960,
   "saved": "2026-12-23",
   "sha256": "bc432cf2bd3702176e0bca62e2f123c0819b446f09424b90121ee08e7fefc416"
+ },
+ "assets/photos/bagnell-dam-under-construction-is-shown-in-this-a8d3c5.webp": {
+  "from": "https://commons.wikimedia.org/wiki/Special:FilePath/BAGNELL_DAM_UNDER_CONSTRUCTION_IS_SHOWN_IN_THIS_OLD_PHOTOGRAPH,_DATED_OCTOBER_10,_1930_-_NARA_-_551339.jpg",
+  "w": 1200,
+  "h": 945,
+  "saved": "2026-12-30",
+  "sha256": "b2da91831fbe9911565dabc65426542fe6faf8669f843bc6974880a451f4e92b"
  },
  "assets/photos/baiyun-guan-01-6f70ea.webp": {
   "from": "https://commons.wikimedia.org/wiki/Special:FilePath/Baiyun-guan_01.jpg?width=1200",
@@ -3869,6 +3883,13 @@
   "h": 789,
   "saved": "2026-12-23",
   "sha256": "e9781a46a25a9c440581319487331ade6878514cfb382ae298ec1541f2fe83b2"
+ },
+ "assets/photos/sumerian-king-list-1800-bc-larsa-iraq-52847b.webp": {
+  "from": "https://commons.wikimedia.org/wiki/Special:FilePath/Sumerian_King_List,_1800_BC,_Larsa,_Iraq.jpg",
+  "w": 900,
+  "h": 1200,
+  "saved": "2026-12-30",
+  "sha256": "b0bfea79a0485917308255feb8b1b8d3261d2b5651ba00a4101d5a77a91cab8c"
  },
  "assets/photos/tanques-ocupam-a-avenida-presidente-vargas-1968-61ddef.webp": {
   "from": "https://commons.wikimedia.org/wiki/Special:FilePath/Tanques_ocupam_a_Avenida_Presidente_Vargas%2C_1968-04-04.jpg?width=1200",
