@@ -56,9 +56,11 @@ body.story-open .oa-borders-now:not([hidden]){display:flex}
 .oa-cluster-anchor.kind-policy .oa-cluster-button{outline:0}
 .oa-cluster-anchor.kind-policy .oa-cluster-button::before,.oa-cluster-anchor.kind-several .oa-cluster-button::before{border-radius:3px}
 .oa-cluster-anchor:hover,.oa-cluster-anchor:focus-within{z-index:2147483000!important}
-.oa-cluster-anchor .oa-cluster-peek{position:absolute;left:var(--oa-dx,0px);bottom:calc(29px - var(--oa-dy,0px));transform:translateX(-50%);max-width:270px;padding:9px 12px;text-align:left;border:1px solid #575147;border-radius:7px;background:#181614f5;box-shadow:0 6px 16px #0006;opacity:0;pointer-events:none}
+/* Long names wrap inside the box, and the box stays on the screen (fitLabel in app.js). */
+.oa-cluster-anchor .oa-cluster-peek{position:absolute;left:var(--oa-dx,0px);bottom:calc(29px - var(--oa-dy,0px));transform:translate(calc(-50% + var(--oa-lx,0px)),var(--oa-ly,0px));box-sizing:border-box;width:max-content;max-width:min(290px,76vw);white-space:normal;overflow-wrap:break-word;line-height:1.35;padding:9px 12px;text-align:left;border:1px solid #575147;border-radius:7px;background:#181614f5;box-shadow:0 6px 16px #0006;opacity:0;pointer-events:none}
 .oa-cluster-anchor:hover .oa-cluster-peek,.oa-cluster-anchor:focus-within .oa-cluster-peek{opacity:1}
-.oa-cluster-peek span{display:block;margin-top:3px;font-size:12px;color:#dcd4c9}
+.oa-cluster-anchor.label-below .oa-cluster-peek{bottom:auto;top:calc(29px + var(--oa-dy,0px))}
+.oa-cluster-peek span{display:block;margin-top:5px;font-size:12px;color:#dcd4c9}
 .oa-node-where{display:block;margin-top:3px;font-size:11px;color:#e0c69b}
 .oa-kind-mark{flex:none;display:inline-block;width:12px;height:12px;border:1.6px solid #e0c69b;border-radius:50%}
 .kind-area>.oa-kind-mark{border-radius:30%}

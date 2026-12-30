@@ -250,8 +250,8 @@ try{
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),route+' has horizontal overflow');
  }
  await open('index.html');await visible('.record-card');await checkLibraryControls();
- await open('atlas.html');await visible('#oa-atlas-status-text');
- await page.locator('#oa-atlas-status-open').click();await visible('#oa-atlas-list .oa-record-row');
+ await open('atlas.html');await visible('[data-hint=records]');
+ await page.locator('[data-hint=records]').click();await visible('#oa-atlas-list .oa-record-row');
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'mobile atlas overflow');
  await page.evaluate(()=>{location.hash='q=Civil%20Rights%20Act&from=all';});
  await page.waitForFunction(()=>document.querySelector('#ask-chip .ask-q')?.textContent.includes('Civil Rights Act'));

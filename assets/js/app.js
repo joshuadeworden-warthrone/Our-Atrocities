@@ -463,7 +463,7 @@
   function openResearch(tab) {
     if (state.borders == null && window.innerWidth <= 900) openTimeline(false);
     closeFilters(true);
-    researchPart().then(function (R) { R.open(tab || 'filters'); }, function () {
+    researchPart().then(function (R) { R.open(tab); }, function () {
       $('research-body').innerHTML = '<p class="notes">' + esc(L('The filters could not be loaded. Close this panel and open it again, or use the', 'No se pudieron cargar los filtros. Cierra este panel y ábrelo de nuevo, o usa la')) + ' <a href="index.html">' + esc(L('Evidence Vault', 'Bóveda de evidencias')) + '</a>.</p>';
     });
   }
@@ -475,7 +475,7 @@
     period: function (from, to) { setRange(from, to); }, years: function () { return [yearMin, yearMax]; }, eras: function () { return ERAS; }, year: fmtYear,
     shown: function () { return shown; }, open: function (id) { openStory(id); }, close: function () { closeFilters(); $('toggle-filters').focus(); },
     link: function () { return location.href.split('#')[0].replace(/[^/]*$/, 'atlas.html') + hashOf(); }, hash: hashOf, copy: function (b) { copyView(b); },
-    regions: function () { return Object.keys(REGIONS); }, places: placeList, place: choosePlace, begin: startFrom, frame: function () { picked = true; frameEvents(shown, shown[0]); }, discover: discover, way: function () { return way; },
+    regions: function () { return Object.keys(REGIONS); }, places: placeList, place: choosePlace, begin: startFrom, panel: function () { closeFilters(true); }, room: function () { rest(); centerGlobe(); }, frame: function () { picked = true; frameEvents(shown, shown[0]); }, discover: discover, way: function () { return way; },
     glimpse: glimpse, all: showAll, get totals() { return totals; }, list: function () { discover(''); openResearch('records'); }, within: regionOfCountry,
     lessons: function () { return photosIn.catch(function () {}).then(lessonCards); }, lesson: function (key, again) { discover(''); if (again) resetLesson(key); startTour(key, !again); },
     // The page opens at the press, or the browser would stop it as a pop-up. The full texts then arrive in it.
@@ -899,19 +899,15 @@
   var labelHover = null, labelLoop = 0;
   function fitLabel(a) {
     var l = a && a.querySelector('.node-label'); if (!l) return;
-    var bar = document.querySelector('.oa-mapbar') || document.querySelector('.topbar');
-    var top = bar ? bar.getBoundingClientRect().bottom + 6 : 6, left = 8, right = window.innerWidth - 8, bottom = window.innerHeight - 8;
-    var st = $('story');
-    if (st && !st.hidden && window.innerWidth > 700) { var sr = st.getBoundingClientRect(); if (sr.width && sr.left > window.innerWidth / 2) right = Math.min(right, sr.left - 8); }
-    var nb = a.querySelector('.node').getBoundingClientRect();
-    var h = l.offsetHeight, w = l.offsetWidth;
-    var below = nb.top - 10 - h < top && nb.bottom + 10 + h <= bottom;
+    // Inside what the header and the open panels leave free: above the marker, else below it, else wherever it fits.
+    var room = freeArea(), top = room.top + 6, bottom = room.bottom - 6, left = room.left + 8, right = room.right - 8;
+    var nb = a.querySelector('.node,.oa-cluster-button').getBoundingClientRect(), h = l.offsetHeight, w = l.offsetWidth;
+    var above = nb.top - 10 - h, under = nb.bottom + 10, below = above < top && (under + h <= bottom || bottom - nb.bottom > nb.top - top);
     a.classList.toggle('label-below', below);
-    var cx = nb.left + nb.width / 2, x0 = cx - w / 2, dx = 0;
-    if (x0 + w > right) dx = right - (x0 + w);
-    if (x0 + dx < left) dx = left - x0;
-    var v = Math.round(dx) + 'px';
-    if (l.style.getPropertyValue('--oa-lx') !== v) l.style.setProperty('--oa-lx', v);
+    var x0 = nb.left + nb.width / 2 - w / 2, y0 = below ? under : above;
+    var set = function (k, v) { v = Math.round(v) + 'px'; if (l.style.getPropertyValue(k) !== v) l.style.setProperty(k, v); };
+    set('--oa-lx', Math.max(left, Math.min(x0, right - w)) - x0);
+    set('--oa-ly', Math.max(top, Math.min(y0, bottom - h)) - y0);
   }
   function kickLabelLoop() {
     if (labelLoop) return;
@@ -959,7 +955,7 @@
   // Nothing is drawn behind a panel that covers the Earth.
   var restTimer = 0, resting = false;
   function covered() {
-    return !$('about').hidden || document.body.classList.contains('cluster-expanded');
+    return !$('about').hidden || document.body.classList.contains('cluster-expanded') || window.innerWidth <= 700 && document.body.classList.contains('filters-open') && !document.body.classList.contains('research-low');
   }
   function rest() {
     if (!globe || !globe.pauseAnimation) return;
@@ -995,6 +991,8 @@
     button.style.setProperty('--cluster-size',Math.min(40,34+Math.round(Math.log2(e.members.length)*1.5))+'px'); button.setAttribute('aria-label', e.members.length + ' records in this area');
     button.dataset.clusterSize=e.members.length;button.dataset.colocated=String(e.colocated);
     el.appendChild(button);
+    ['mouseenter','focusin'].forEach(function(on){el.addEventListener(on,function(){labelHover=el;fitLabel(el);kickLabelLoop();});});
+    el.addEventListener('mouseleave',function(){if(labelHover===el)labelHover=null;});
     if(window.OAAtlas)window.OAAtlas.bindMarker(button);
     button.addEventListener('click', function(ev) {
       ev.stopPropagation();
@@ -1290,6 +1288,7 @@
     storyBorders(e, el); storyPlace(e, el); showArea(e);
     if (window.innerWidth <= 700) closeFilters();
     if (tour.active && window.innerWidth <= 700) $('tour').hidden = true;
+    if (window.OAAtlasResearch) window.OAAtlasResearch.wayBack();
     el.hidden = false;
     el.scrollTop = 0;
     el.focus();
@@ -1437,7 +1436,7 @@
     });
   }
   function closeStory() {
-    var read = state.event || state.person; placeOpen = null; placeTurn++;
+    var read = state.event || state.person, place = placeOpen; placeOpen = null; placeTurn++;
     var wasOpen = !$('story').hidden;
     awaited = '';
     $('story').hidden = true;
@@ -1448,6 +1447,7 @@
     Object.keys(nodeCache).forEach(function (k) { nodeCache[k].classList.remove('active'); });
     if (window.OAIcons) window.OAIcons.setActive(null);
     if (wasOpen) returnFocus();
+    if (wasOpen && !place && window.OAAtlasResearch) window.OAAtlasResearch.back();   // on a phone the record had taken the place of the list
   }
 
   /* ---------- Timeline ---------- */
@@ -1587,9 +1587,9 @@
     // What a clean Earth is for, in one line. The stylesheet shows it only while the map is empty and nothing is open.
     var hint = document.createElement('div');
     hint.className = 'first-hint';
-    hint.innerHTML = '<span><b>' + esc(L('Open a subject to begin', 'Abre un tema para empezar')) + '</b>' + esc(L('Choose Now, History, Secrets Exposed and more. You can also turn the Earth and press a country.', 'Elige Ahora, Historia, Secretos revelados y más. También puedes girar la Tierra y pulsar un país.')) + '</span><button type="button" class="primary" data-hint="subjects">' + esc(L('Open the subjects', 'Abrir los temas')) + '</button><button type="button" data-hint="all">' + esc(L('Show every record', 'Mostrar todos los registros')) + '</button><i aria-hidden="true"></i>';
+    hint.innerHTML = '<span><b>' + esc(L('Open a subject to begin', 'Abre un tema para empezar')) + '</b>' + esc(L('Choose Now, History, Secrets Exposed and more. You can also turn the Earth and press a country.', 'Elige Ahora, Historia, Secretos revelados y más. También puedes girar la Tierra y pulsar un país.')) + '</span><button type="button" class="primary" data-hint="subjects">' + esc(L('Open the subjects', 'Abrir los temas')) + '</button><button type="button" data-hint="records" aria-controls="filters"></button><i aria-hidden="true"></i>';
     document.body.appendChild(hint);
-    hint.querySelector('[data-hint=all]').addEventListener('click', showEverything);
+    hint.querySelector('[data-hint=records]').addEventListener('click', function () { openResearch('records'); });
     hint.querySelector('[data-hint=subjects]').addEventListener('click', function () { discover('subject'); $('discover-subject').focus({ preventScroll: true }); });
     // The arrow of the tip stands over the button it speaks of, however wide the menu is.
     var aim = function () { var b = $('discover-subject').getBoundingClientRect(), t = hint.getBoundingClientRect(); if (t.width) hint.style.setProperty('--aim', Math.max(22, Math.min(t.width - 22, b.left + b.width / 2 - t.left)) + 'px'); };
@@ -2651,8 +2651,9 @@
     small('discover-period', period); small('discover-place', quiet || !where.length ? '' : where.length === 1 ? say(where[0]) : String(where.length));
     small('discover-subject', quiet || !SECTIONS[state.section] ? '' : say(SECTIONS[state.section].eyebrow));
     if (body.contains('timeline-open')) eraCounts();
-    var s = $('oa-atlas-status-text'), of = result(), total = tour.active ? 0 : events.filter(inSection).length;
-    s.textContent = quiet ? (mapped.length ? mapped.length + ' ' + L(mapped.length === 1 ? 'record on the map' : 'records on the map', mapped.length === 1 ? 'registro en el mapa' : 'registros en el mapa') : L('Browse all', 'Ver los') + ' ' + total + ' ' + L('records', 'registros'))
+    var s = $('oa-atlas-status-text'), of = result(), total = tour.active ? 0 : events.filter(inSection).length, browse = L('Browse all', 'Ver los') + ' ' + total + ' ' + L('records', 'registros'), tip = document.querySelector('[data-hint=records]');
+    if (tip) tip.textContent = browse;   // on a clean Earth this button stands in the opening tip, and the mark at the top left steps aside
+    s.textContent = quiet ? (mapped.length ? mapped.length + ' ' + L(mapped.length === 1 ? 'record on the map' : 'records on the map', mapped.length === 1 ? 'registro en el mapa' : 'registros en el mapa') : browse)
       : tour.active ? mapped.length + ' ' + L('records in this lesson', 'registros en esta lección') : of.n + ' ' + L(of.n === 1 ? 'record' : 'records', of.n === 1 ? 'registro' : 'registros') + (n ? ' ' + L('of', 'de') + ' ' + total : '') + (n ? ' · ' + n + ' ' + L(n === 1 ? 'filter' : 'filters', n === 1 ? 'filtro' : 'filtros') : '');
     $('oa-show-all').hidden = !totals; if (totals) { s.textContent = of.n + ' ' + L('records, by ', 'registros, por ') + (totals[0].total === 'region' ? L('region', 'región') : L('country', 'país')); $('oa-show-all').textContent = L('Show each one', 'Mostrar cada uno'); }
     if (window.OAAtlasResearch) window.OAAtlasResearch.changed();
