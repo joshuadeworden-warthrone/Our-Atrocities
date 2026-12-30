@@ -32,7 +32,8 @@
   }
   // How far the outlines can be trusted: 0 today's surveyed shapes, then 1, 2 and 3 for older and vaguer maps. Older lines are drawn softer.
   function vague(y) { return y >= 1946 ? 0 : y >= 1800 ? 1 : y >= 1500 ? 2 : 3; }
-  function fmt(y) { return y < 0 ? -y + ' BCE' : String(y); }
+  var es = function () { return !!(window.OAPrefs && window.OAPrefs.lang && window.OAPrefs.lang() === 'es'); };
+  function fmt(y) { return y < 0 ? -y + (es() ? ' a. C.' : ' BCE') : String(y); }   // parse() reads both
   function parse(text) {
     var m = String(text).trim().match(/^(-?\d{1,4})\s*(bce?|a\.?\s?c\.?|ce|ad)?$/i);
     if (!m) return null;
@@ -221,7 +222,7 @@
   function title(p) { return esc(p.name) + (p.ruler ? '<small>' + esc(T('Ruled or held by')) + ' ' + esc(p.ruler) + '</small>' : '') + (p.status ? '<small class="is-' + p.status + '">' + esc(T(STATUS[p.status])) + '</small>' : ''); }
   function creditHtml(data) {
     var c = data.credit;
-    return esc(T('Source')) + ': <a href="' + esc(c.url) + '" target="_blank" rel="noopener">' + esc(c.name) + '</a>, ' + (c.license_url ? '<a href="' + esc(c.license_url) + '" target="_blank" rel="license noopener">' + esc(c.license) + '</a>' : esc(T(c.license))) + '. ' + esc(T(c.change));
+    return esc(T('Source')) + ': <a href="' + esc(c.url) + '" target="_blank" rel="noopener">' + esc(c.name) + '</a>, ' + (c.license_url ? '<a href="' + esc(c.license_url) + '" target="_blank" rel="license noopener">' + esc(c.license) + '</a>' : esc(T(c.license))) + '. ' + esc(es() && c.change === 'Simplified, and some names corrected.' ? 'Simplificado, con algunos nombres corregidos.' : T(c.change));
   }
   function cautions(y) { return index.cautions.filter(function (c) { return y >= c.from && y <= c.to; }).map(function (c) { return esc(T(c.text)) + ' '; }).join(''); }
   function noteHtml(key) {
