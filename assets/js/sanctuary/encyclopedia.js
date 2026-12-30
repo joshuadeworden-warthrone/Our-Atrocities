@@ -31,7 +31,8 @@ export function encyclopedia(ui) {
     view = { at, id }; stamp++; address(); draw(); page.scrollTop = 0; focus('.y-leaf h2');
   }
   const address = () => { const to = view.at === 'entry' ? '#entry=' + view.id : '#inside=encyclopedia'; if (here && location.hash !== to) history.replaceState(history.state, '', to); };
-  async function show(id) { await Promise.all([style, all || get(DATA.encyclopedia).then(d => { all = d; })]); here = true; ui.close(); await (id ? go('entry', id) : go(view.at, view.id)); }
+  // #inside=objects and #inside=symbols open that part; the Virtual Museum links to the first
+  async function show(id) { await Promise.all([style, all || get(DATA.encyclopedia).then(d => { all = d; })]); here = true; const part = /^#inside=(object|symbol)s$/.exec(location.hash)?.[1]; if (part) { sort = part; kind = asked = ''; view = { at: 'home' }; } ui.close(); await (id ? go('entry', id) : go(view.at, view.id)); }
   const quit = () => { here = false; if (/^#(entry=|inside=encyclopedia)/.test(location.hash)) history.replaceState(history.state, '', '#inside'); };
   const close = () => { quit(); draw(); ui.home(); }, away = f => { quit(); draw(); f(); }, up = () => view.at === 'home' ? close() : go('home');
   function keep(ref) { const k = kept(), i = k.indexOf(ref); if (i < 0 && k.length >= 200) return null; if (i < 0) k.unshift(ref); else k.splice(i, 1); save(); return i < 0; }
