@@ -24,7 +24,7 @@ async function measure(kind) {
   Object.assign(out, await page.evaluate(async () => {
     const mid = a => +a.sort((x, y) => x - y)[a.length >> 1].toFixed(1), wait = ms => new Promise(r => setTimeout(r, ms)), o = {}, $ = s => document.querySelector(s);
     const shown = () => +$('#research-n').textContent.replace(/\D/g, '');
-    $('.first-hint button').click(); await wait(600);
+    $('[data-hint=all]').click(); await wait(600);
     // One filter after another, with every count beside every other choice drawn again.
     $('#toggle-filters').click(); for (let i = 0; i < 200 && !$('[data-k=region]'); i++) await wait(50);
     const pick = (k, v) => { const b = $(`[data-k="${k}"][data-v="${v}"]`), s = performance.now(); b.click(); return performance.now() - s; }, times = [], back = [];
@@ -37,7 +37,7 @@ async function measure(kind) {
     $('#oa-show-all').click(); await wait(400);   // single records in place of totals
     const groups = Array.from(document.querySelectorAll('#oa-map-svg [data-cluster]')), flat = groups.reduce((t, b) => t + +b.dataset.clusterSize, 0) + document.querySelectorAll('#oa-map-svg [role=button]:not([data-cluster])').length;
     o.shared = { n, flat, same: location.hash.replace(/&?(view=map|show=totals)/g, '') === hash.replace(/&?(view=map|show=totals)/g, '') && window.OAAtlas.mode() === 'map' };
-    $('[data-view=globe]').click(); $('#toggle-filters').click(); await wait(200); $('[data-do=clear]').click(); await wait(200); $('#close-filters').click(); $('.first-hint button').click(); await wait(300); $('#oa-show-all').click(); await wait(500);
+    $('[data-view=globe]').click(); $('#toggle-filters').click(); await wait(200); $('[data-do=clear]').click(); await wait(200); $('#close-filters').click(); $('[data-hint=all]').click(); await wait(300); $('#oa-show-all').click(); await wait(500);
     // The timeline moved step by step: how many markers have to be made again.
     $('#discover-period').click(); const t = $('#t-from'), step = v => { t.value = v; const s = performance.now(); t.dispatchEvent(new Event('input')); return performance.now() - s; }, slide = [];
     const seen = new WeakSet(); let made = 0; document.querySelectorAll('#globe .node-anchor, #globe .oa-cluster-anchor').forEach(e => seen.add(e));

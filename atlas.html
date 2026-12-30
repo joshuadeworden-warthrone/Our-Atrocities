@@ -22,13 +22,13 @@
 <meta name="twitter:description" content="A free public 3D globe of documented atrocities, war crimes, covert programs and the good governments did, with every claim linked to its source.">
 <meta name="twitter:image" content="https://joshuadeworden-warthrone.github.io/Our-Atrocities/assets/og/site.jpg">
 <!-- seo:end -->
-<link rel="stylesheet" href="assets/css/site.css?v=20270325b">
-<link rel="stylesheet" href="assets/css/theia.css?v=20270325b">
-<link rel="stylesheet" href="assets/css/institution.css?v=20270325b">
-<link rel="stylesheet" href="assets/css/accountability.css?v=20270325b">
-<link rel="stylesheet" href="assets/css/atlas-history.css?v=20270325b">
-<link rel="stylesheet" href="assets/css/atlas-motion.css?v=20270325b">
-<link rel="stylesheet" href="assets/css/atlas-dock.css?v=20270325b">
+<link rel="stylesheet" href="assets/css/site.css?v=20270326a">
+<link rel="stylesheet" href="assets/css/theia.css?v=20270326a">
+<link rel="stylesheet" href="assets/css/institution.css?v=20270326a">
+<link rel="stylesheet" href="assets/css/accountability.css?v=20270326a">
+<link rel="stylesheet" href="assets/css/atlas-history.css?v=20270326a">
+<link rel="stylesheet" href="assets/css/atlas-motion.css?v=20270326a">
+<link rel="stylesheet" href="assets/css/atlas-dock.css?v=20270326a">
 <link rel="modulepreload" href="assets/vendor/three/three.module.min.js">
 <link rel="modulepreload" href="assets/vendor/three/three.core.min.js">
 <link rel="preload" href="assets/vendor/globe.gl.min.js" as="script">
@@ -63,7 +63,7 @@ window.OAFail=function(){var l=document.getElementById('oa-atlas-loading');if(wi
 h.classList.add('oa-failed');h.classList.remove('oa-fresh');var es=h.lang==='es';
 l.innerHTML='<h2>'+(es?'El Atlas no está disponible':'Atlas unavailable')+'</h2><p>'+(es?'El globo no terminó de cargar. Puedes volver a intentarlo o seguir con los registros.':'The globe did not finish loading. You can try again or carry on with the records.')+'</p><a href="'+location.pathname+location.search+location.hash+'" onclick="location.reload();return false">'+(es?'Reintentar':'Try again')+'</a><a href="index.html">'+(es?'Abrir la Bóveda de evidencias':'Open the Evidence Vault')+'</a><a href="events/index.html">'+(es?'Lista de todos los eventos':'List of every event')+'</a>';};})();
 </script>
-<script src="assets/js/prefs.js?v=20270325b"></script>
+<script src="assets/js/prefs.js?v=20270326a"></script>
 </head>
 <body>
 <a class="skip-link" id="skip-records" href="events/index.html">Skip to the list of records</a>
@@ -119,11 +119,11 @@ window.OAEarly={of:null,keep:function(e){var b=e.target.closest&&e.target.closes
   <div data-way="subject" hidden>
     <h2>Choose a subject</h2>
     <div class="subject-cards">
+      <button type="button" id="toggle-now" class="section-btn" data-section="now" aria-pressed="false"><img src="assets/img/emblems/now-96.webp" alt="" width="64" height="64" loading="lazy"><b>Now</b><span>Current events and cases in court</span></button>
       <button type="button" id="toggle-facts" class="section-btn" data-section="" aria-pressed="false"><img src="assets/img/emblems/histories-96.webp" alt="" width="64" height="64" loading="lazy"><b>History</b><span>Atrocities, wars and repression in the documented record</span></button>
       <button type="button" id="toggle-covert" class="section-btn" data-section="covert" aria-pressed="false"><img src="assets/img/emblems/secrets-96.webp" alt="" width="64" height="64" loading="lazy"><b>Secrets Exposed</b><span>Covert operations and cover-ups</span></button>
       <button type="button" id="toggle-claims" class="section-btn" data-section="claims" aria-pressed="false"><img src="assets/img/emblems/claims-96.webp" alt="" width="64" height="64" loading="lazy"><b>Claims Observatory</b><span>Claims checked against the evidence</span></button>
       <button type="button" id="toggle-good" class="section-btn" data-section="good" aria-pressed="false"><img src="assets/img/emblems/humanity-96.webp" alt="" width="64" height="64" loading="lazy"><b>Acts of Humanity</b><span>Justice, reform, rescue and repair</span></button>
-      <button type="button" id="toggle-now" class="section-btn" data-section="now" aria-pressed="false"><img src="assets/img/emblems/now-96.webp" alt="" width="64" height="64" loading="lazy"><b>Now</b><span>Current events and cases in court</span></button>
     </div>
     <div id="discover-themes"></div>
   </div>
@@ -133,8 +133,7 @@ window.OAEarly={of:null,keep:function(e){var b=e.target.closest&&e.target.closes
   </div>
   <div data-way="journeys" hidden>
     <h2>Follow a guided journey</h2>
-    <div class="cover-row"><h3>Expeditions</h3><button type="button" id="open-expeditions">See all</button><div id="shelf-expeditions" class="covers"></div></div>
-    <div class="cover-row"><h3>Lessons</h3><button type="button" id="start-tour-top">See all</button><div id="shelf-lessons" class="covers"></div></div>
+    <div id="journeys"><p class="notes" role="status">Loading the journeys…</p></div>
     <div id="discover-otd"></div>
   </div>
   <div data-way="narrow" id="shelf-narrow" hidden></div>
@@ -163,6 +162,7 @@ window.OAEarly={of:null,keep:function(e){var b=e.target.closest&&e.target.closes
       </div>
     </div>
     <div id="t-eras" class="t-eras" role="group" aria-label="Eras: choose one to show it"></div>
+    <div id="t-more" class="t-more" tabindex="-1"></div>
     <div id="t-borders-row" class="t-borders-row" hidden>
       <div class="t-borders-line">
         <label class="t-borders-year"><span>Borders in</span><input type="text" id="b-year" inputmode="text" autocomplete="off" title="Type a year, such as 1914 or 200 BCE"></label>
@@ -178,7 +178,7 @@ window.OAEarly={of:null,keep:function(e){var b=e.target.closest&&e.target.closes
   </section>
   <div id="oa-borders-now" class="oa-borders-now" hidden><span>Borders in <b id="oa-borders-now-year"></b></span><button type="button" id="b-off">Show today’s</button></div>
 </main>
-<div id="oa-canvas-tools" class="oa-canvas-tools"><div class="oa-view-switch" role="group" aria-label="View mode"><button data-view="globe" aria-pressed="true">3D</button><button data-view="map" aria-pressed="false">2D</button></div><div class="oa-map-control" role="group" aria-label="Map controls"><button data-map-action="plus" aria-label="Zoom in" title="Zoom in"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg?v=caa99830#add"/></svg></button><button data-map-action="minus" aria-label="Zoom out" title="Zoom out"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg?v=caa99830#remove"/></svg></button><button data-map-action="home" aria-label="Reset map" title="Reset map"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg?v=caa99830#reset"/></svg></button></div><details class="oa-layer-panel" id="oa-layer-panel"><summary aria-label="Atlas layers"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg?v=caa99830#layers"/></svg><span>Layers</span></summary><div class="oa-layer-content"><div class="oa-layer-heading"><h3>Atlas layers</h3><button type="button" id="oa-layer-close" aria-label="Close atlas layers">×</button></div><div id="oal-panel"><h3>What the map shows</h3><p class="oa-layer-hint">Loading the layers…</p></div><h3>Map appearance</h3><div class="oa-look" role="group" aria-label="Map appearance"><button data-map-action="labels" aria-label="Toggle geographic labels" title="Toggle geographic labels" aria-pressed="true"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg?v=caa99830#labels"/></svg><span>Place names</span></button><button data-map-action="borders" aria-label="Toggle present-day borders" title="Toggle present-day borders" aria-pressed="true"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg?v=caa99830#borders"/></svg><span>Present-day borders</span></button><button data-map-action="markers" aria-label="Switch between symbols and 3D icons" title="Toggle 3D marker icons" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg?v=caa99830#place"/></svg><span>3D marker icons</span></button><button data-map-action="rotate" aria-label="Toggle globe rotation" title="Toggle globe rotation" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg?v=caa99830#rotate"/></svg><span>Slow rotation</span></button></div><label>Color markers by<select id="f-color"><option value="type">Type of event</option><option value="party">Responsible party</option></select></label><label>Marker density<select id="oa-layer-density"><option value="balanced">Balanced</option><option value="detailed">Detailed</option><option value="compact">Grouped</option></select></label><label>Place names<select id="oa-layer-names"><option value="balanced">Balanced</option><option value="more">More</option><option value="fewer">Fewer</option></select></label><label>Earth surface<select id="oa-layer-base"><option value="photo">Photographic</option><option value="terrain">Terrain</option></select></label><label class="oa-layer-check"><input type="checkbox" id="oa-layer-precision" checked> Indicate geographic uncertainty</label><p class="oa-layer-hint">From far away a group holds up to 10 records from one country. Closer in, it holds records from one state or area. Laws, worldwide events and subjects with no place of their own get one marker for each country.</p><p class="oa-layer-hint">A solid line is an exact spot. A dashed line is a town or region, a dotted line stands for a wider place, and a dashed line with a halo is approximate. The map does not claim how close a marker is.</p><h3>Your own boundary layer</h3><p class="oa-layer-hint">For borders in a given year, press “Borders by year” above the timeline. To add a map of your own, load a polygon GeoJSON file here. If it has startdate and enddate fields, choose a date (YYYY-MM-DD) to see only matching outlines. Files stay on this device.</p><label>Layer date / year<input id="oa-layer-date" type="text" maxlength="50" placeholder="e.g. 1950-01-01"></label><label>Source / attribution<input id="oa-layer-credit" type="text" maxlength="200" placeholder="Dataset and source"></label><label>GeoJSON file<input id="oa-layer-file" type="file" accept=".json,.geojson,application/json,application/geo+json"></label><div class="oa-layer-actions"><button id="oa-layer-import" type="button">Load outline</button><button id="oa-layer-remove" type="button" disabled>Remove layer</button></div><p id="oa-layer-status" role="status">No layer of your own is loaded.</p></div></details></div>
+<div id="oa-canvas-tools" class="oa-canvas-tools"><div class="oa-view-switch" role="group" aria-label="View mode"><button data-view="globe" aria-pressed="true">3D</button><button data-view="map" aria-pressed="false">2D</button></div><div class="oa-map-control" role="group" aria-label="Map controls"><button data-map-action="plus" aria-label="Zoom in" title="Zoom in"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg?v=caa99830#add"/></svg></button><button data-map-action="minus" aria-label="Zoom out" title="Zoom out"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg?v=caa99830#remove"/></svg></button><button data-map-action="home" aria-label="Reset map" title="Reset map"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg?v=caa99830#reset"/></svg></button></div><details class="oa-layer-panel" id="oa-layer-panel"><summary aria-label="Atlas layers"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg?v=caa99830#layers"/></svg><span>Layers</span></summary><div class="oa-layer-content"><div class="oa-layer-heading"><h3>Atlas layers</h3><button type="button" id="oa-layer-close" aria-label="Close atlas layers">×</button></div><div id="oal-panel"><h3>What the map shows</h3><p class="oa-layer-hint">Loading the layers…</p></div><h3>Map appearance</h3><div class="oa-look" role="group" aria-label="Map appearance"><button data-map-action="labels" aria-label="Toggle geographic labels" title="Toggle geographic labels" aria-pressed="true"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg?v=caa99830#labels"/></svg><span>Place names</span></button><button data-map-action="borders" aria-label="Toggle present-day borders" title="Toggle present-day borders" aria-pressed="true"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg?v=caa99830#borders"/></svg><span>Present-day borders</span></button><button data-map-action="markers" aria-label="Switch between symbols and 3D icons" title="Toggle 3D marker icons" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg?v=caa99830#place"/></svg><span>3D marker icons</span></button><button data-map-action="rotate" aria-label="Toggle globe rotation" title="Toggle globe rotation" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg?v=caa99830#rotate"/></svg><span>Slow rotation</span></button></div><label>Color markers by<select id="f-color"><option value="type">Type of event</option><option value="party">Responsible party</option></select></label><label>Marker density<select id="oa-layer-density"><option value="balanced">Balanced</option><option value="detailed">Detailed</option><option value="compact">Grouped</option></select></label><label>Place names<select id="oa-layer-names"><option value="balanced">Balanced</option><option value="more">More</option><option value="fewer">Fewer</option></select></label><label>Earth surface<select id="oa-layer-base"><option value="photo">Photographic</option><option value="terrain">Terrain</option></select></label><label class="oa-layer-check"><span>Indicate geographic uncertainty</span><input type="checkbox" class="oa-switch" role="switch" id="oa-layer-precision" checked></label><details class="oa-layer-fold"><summary>How to read the markers</summary><p class="oa-layer-hint">From far away a group holds up to 10 records from one country. Closer in, it holds records from one state or area. Laws, worldwide events and subjects with no place of their own get one marker for each country.</p><p class="oa-layer-hint">A solid line is an exact spot. A dashed line is a town or region, a dotted line stands for a wider place, and a dashed line with a halo is approximate. The map does not claim how close a marker is.</p></details><details class="oa-layer-fold"><summary>Add a map layer of your own</summary><p class="oa-layer-hint">For borders in a given year, press “Borders by year” above the timeline. To add a map of your own, load a polygon GeoJSON file here. If it has startdate and enddate fields, choose a date (YYYY-MM-DD) to see only matching outlines. Files stay on this device.</p><label>Layer date / year<input id="oa-layer-date" type="text" maxlength="50" placeholder="e.g. 1950-01-01"></label><label>Source / attribution<input id="oa-layer-credit" type="text" maxlength="200" placeholder="Dataset and source"></label><label>GeoJSON file<input id="oa-layer-file" type="file" accept=".json,.geojson,application/json,application/geo+json"></label><div class="oa-layer-actions"><button id="oa-layer-import" type="button">Load outline</button><button id="oa-layer-remove" type="button" disabled>Remove layer</button></div><p id="oa-layer-status" role="status">No layer of your own is loaded.</p></details></div></details></div>
 <div id="oa-atlas-status" class="oa-atlas-status"><button type="button" id="oa-atlas-status-open" aria-controls="filters"><span class="oa-status-dot"></span><span id="oa-atlas-status-text" role="status">Preparing the atlas…</span></button><button type="button" id="oa-show-all" hidden></button></div>
 <div id="oa-atlas-loading" class="oa-loader" role="status"><span class="oa-loader-ring" aria-hidden="true"></span><h2>Loading the Atlas of Humanity</h2><p>Preparing the globe and its records.</p><a href="index.html">Open the Evidence Vault instead</a></div>
 
@@ -194,20 +194,6 @@ window.OAEarly={of:null,keep:function(e){var b=e.target.closest&&e.target.closes
   <div id="topics-body"></div>
 </aside>
 <button type="button" id="topics-open" class="topics-pill" hidden>Browse topics</button>
-
-<div id="lessons" class="lessons" hidden role="dialog" aria-modal="true" aria-labelledby="lessons-title">
-  <div class="lessons-card">
-    <div class="lessons-head">
-      <div>
-        <span class="eyebrow">Lessons</span>
-        <h2 id="lessons-title">Pick a Collection to Learn</h2>
-        <p class="notes">Each collection is a guided path across the globe. Your progress stays on this device.</p>
-      </div>
-      <button type="button" id="lessons-close" class="icon" aria-label="Close lessons">&times;</button>
-    </div>
-    <div id="lessons-body" class="lesson-grid"></div>
-  </div>
-</div>
 
 <article id="story" class="story" hidden aria-live="polite" tabindex="-1"></article>
 
@@ -258,25 +244,25 @@ window.OAEarly={of:null,keep:function(e){var b=e.target.closest&&e.target.closes
 </noscript>
 
 <script>setTimeout(function(){OAFail();},25000);</script>
-<script type="module" src="assets/js/boot.mjs?v=20270325b" onerror="OAFail()"></script>
+<script type="module" src="assets/js/boot.mjs?v=20270326a" onerror="OAFail()"></script>
 <script nomodule>document.documentElement.className+=' oa-basic';</script>
-<script nomodule src="assets/vendor/globe.gl.min.js?v=20270325b"></script>
-<script nomodule src="assets/vendor/topojson-client.min.js?v=20270325b"></script>
-<script nomodule src="assets/js/map-places.js?v=20270325b"></script>
-<script nomodule src="assets/js/type-icons.js?v=20270325b"></script>
-<script nomodule src="assets/js/borders.js?v=20270325b"></script>
-<script nomodule src="assets/js/textures.js?v=20270325b"></script>
-<script nomodule src="assets/js/atlas-motion.js?v=20270325b"></script>
-<script nomodule src="assets/js/claim-evidence.js?v=20270325b"></script>
-<script nomodule src="assets/js/lesson-lab.js?v=20270325b"></script>
-<script nomodule src="assets/js/share-cards.js?v=20270325b"></script>
-<script nomodule src="assets/js/web-kinds.js?v=20270325b"></script>
-<script nomodule src="assets/js/event-web.js?v=20270325b"></script>
-<script nomodule src="assets/js/lesson-web.js?v=20270325b"></script>
-<script nomodule src="assets/js/classification.js?v=20270325b"></script>
-<script nomodule src="assets/js/story.js?v=20270325b"></script>
-<script nomodule src="assets/js/atlas-facets.js?v=20270325b"></script>
-<script nomodule src="assets/js/app.js?v=20270325b"></script>
-<script nomodule src="assets/js/theia.js?v=20270325b"></script>
+<script nomodule src="assets/vendor/globe.gl.min.js?v=20270326a"></script>
+<script nomodule src="assets/vendor/topojson-client.min.js?v=20270326a"></script>
+<script nomodule src="assets/js/map-places.js?v=20270326a"></script>
+<script nomodule src="assets/js/type-icons.js?v=20270326a"></script>
+<script nomodule src="assets/js/borders.js?v=20270326a"></script>
+<script nomodule src="assets/js/textures.js?v=20270326a"></script>
+<script nomodule src="assets/js/atlas-motion.js?v=20270326a"></script>
+<script nomodule src="assets/js/claim-evidence.js?v=20270326a"></script>
+<script nomodule src="assets/js/lesson-lab.js?v=20270326a"></script>
+<script nomodule src="assets/js/share-cards.js?v=20270326a"></script>
+<script nomodule src="assets/js/web-kinds.js?v=20270326a"></script>
+<script nomodule src="assets/js/event-web.js?v=20270326a"></script>
+<script nomodule src="assets/js/lesson-web.js?v=20270326a"></script>
+<script nomodule src="assets/js/classification.js?v=20270326a"></script>
+<script nomodule src="assets/js/story.js?v=20270326a"></script>
+<script nomodule src="assets/js/atlas-facets.js?v=20270326a"></script>
+<script nomodule src="assets/js/app.js?v=20270326a"></script>
+<script nomodule src="assets/js/theia.js?v=20270326a"></script>
 </body>
 </html>

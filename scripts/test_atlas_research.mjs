@@ -98,7 +98,7 @@ async function steps() {
 async function country() {
   const page = await open('', { width: 1280, height: 800 });
   await press(page, '#discover-place'); await there(page, '#place-find'); await page.fill('#place-find', 'argen'); await press(page, '[data-place-row=Argentina]'); await there(page, '.place-tabs');
-  assert.ok(!page.asked.some(u => /history\.json|web-near|layers\.json|atlas-country/.test(u)), 'nothing but the summary is loaded'); assert.ok(await markers(page) > 0, 'the country brings its records');
+  assert.ok(!page.asked.some(u => /history\.json|web-near|layers\.json|atlas-country/.test(u)), 'nothing but the summary is loaded'); await page.waitForFunction(() => document.querySelectorAll('#globe .node-anchor, #globe .oa-cluster-anchor').length > 0); assert.ok(await markers(page) > 0, 'the country brings its records');
   assert.match(await tab(page, 'land'), /Chile/); await shot(page, 'country'); assert.match(await tab(page, 'links'), /People|Governments/); assert.ok((await tab(page, 'journeys')).length > 40); assert.ok((await tab(page, 'history')).length > 40);
   await tab(page, 'records'); const title = await page.evaluate(() => document.querySelector('#place-panel [data-go]').textContent); await press(page, '#place-panel [data-go]'); await there(page, '.oa-back-to-place'); await page.waitForFunction(t => (document.querySelector('#story h2')?.textContent || '').includes(t.slice(0, 12)), title.trim());
   await press(page, '.oa-back-to-place'); await there(page, '#place-tab-records[aria-selected=true]'); assert.equal(await page.locator('.node-anchor.active').count(), 0, 'no record is left marked');

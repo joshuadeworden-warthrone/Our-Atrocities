@@ -13,7 +13,7 @@
   function records(n) { return num(n) + ' ' + (n === 1 ? T('record', 'registro') : T('records', 'registros')); }
 
   /* ---------- What each filter is called ---------- */
-  var SECTION = { history: ['History', 'Historia'], covert: ['Secrets Exposed', 'Secretos revelados'], claims: ['Claims Observatory', 'Observatorio de afirmaciones'], good: ['Acts of Humanity', 'Actos de humanidad'], now: ['Now', 'Ahora'], all: ['The whole archive', 'Todo el archivo'] };
+  var SECTION = { now: ['Now', 'Ahora'], history: ['History', 'Historia'], covert: ['Secrets Exposed', 'Secretos revelados'], claims: ['Claims Observatory', 'Observatorio de afirmaciones'], good: ['Acts of Humanity', 'Actos de humanidad'], all: ['The whole archive', 'Todo el archivo'] };
   var OUTCOME = { convicted: ['Convicted', 'Condenados'], penalty: ['Paid a penalty', 'Pagaron una multa'], compensated: ['Survivors were paid', 'Se pagó a las víctimas'], apology: ['Official apology', 'Disculpa oficial'], removed: ['Lost their post', 'Perdieron el cargo'], undone: ['Overturned or cut short', 'Anulado o reducido'], pardoned: ['Pardoned', 'Indultados'], nobody: ['Nobody convicted', 'Nadie condenado'] };
   var HAS = { t1: ['A primary record', 'Un documento primario'], dc: ['Declassified records', 'Documentos desclasificados'], doc: ['A document to read in full', 'Un documento para leer completo'], said: ['Words of those responsible', 'Palabras de los responsables'], ps: ['A personal story', 'Una historia personal'], photo: ['Photographs', 'Fotografías'], sub: ['Smaller incidents recorded inside it', 'Incidentes menores registrados dentro'] };
   var CHECKED = { yes: ['Main facts confirmed independently', 'Hechos principales confirmados de forma independiente'], partly: ['Partly confirmed', 'Confirmados en parte'], no: ['Not confirmed independently', 'Sin confirmar de forma independiente'] };
@@ -115,6 +115,7 @@
   // Called after every change of the map, whoever made it.
   function changed() {
     if (H.way() === 'narrow' && asked) { clearTimeout(redraw); redraw = setTimeout(function () { if (H.way() === 'narrow') narrow(); }, 0); }
+    if (window.OAJourneys) window.OAJourneys.changed();
     if (!isOpen()) return;
     $('research-n').textContent = num(H.shown().length);
     $('research-show').textContent = H.state.quiet ? T('Back to the map', 'Volver al mapa') : T('Show ', 'Mostrar ') + records(H.shown().length) + T(' on the map', ' en el mapa');
@@ -235,7 +236,7 @@
   }
 
   /* ---------- The shelf along the bottom: Subject, Place, Journeys, and the questions that follow a choice ---------- */
-  function discover(mode) { if (mode !== 'narrow') asked = null; ({ subject: subjects, place: places, journeys: journeys, narrow: narrow }[mode] || function () {})(); }
+  function discover(mode) { if (mode !== 'narrow') asked = null; ({ subject: subjects, place: places, journeys: journeys, period: period, narrow: narrow }[mode] || function () {})(); }
   function tile(k, v, text, n, most, extra) {
     return '<button type="button" class="shelf-tile" data-pick="' + k + '" data-v="' + esc(v) + '"' + (extra || '') + '><span>' + esc(text) + '</span><b>' + num(n) + '</b><i style="--part:' + Math.max(3, Math.round(n / most * 100)) + '%" aria-hidden="true"></i></button>';
   }
@@ -269,23 +270,14 @@
     var q = plain($('place-find').value.trim()), rows = H.places(), hit = q ? rows.filter(function (r) { return plain(word(r.name)).indexOf(q) !== -1 || plain(r.name).indexOf(q) !== -1; }).sort(function (a, b) { return (plain(word(b.name)).indexOf(q) === 0) - (plain(word(a.name)).indexOf(q) === 0) || b.n - a.n; }).slice(0, 8) : rows.filter(function (r) { return r.kind === 'country'; }).sort(function (a, b) { return b.n - a.n; }).slice(0, 8);
     $('place-found').innerHTML = (q ? '' : '<h3>' + esc(T('Most records', 'Más registros')) + '</h3>') + (hit.length ? '<div>' + hit.map(function (r) { return '<button type="button" data-place-row="' + esc(r.name) + '" data-kind="' + r.kind + '"><span>' + esc(word(r.name)) + (r.kind === 'state' ? ' <i>' + esc(T('U.S. state', 'Estado de EE. UU.')) + '</i>' : r.kind === 'past' ? ' <i>' + esc(T('not on today’s map', 'no está en el mapa actual')) + '</i>' : '') + '</span><small>' + num(r.n) + '</small></button>'; }).join('') + '</div>' : '<p class="notes">' + esc(T('No country or U.S. state on the map has that name.', 'Ningún país ni estado de EE. UU. del mapa tiene ese nombre.')) + '</p>');
   }
-  var journeysIn = false;
-  // An expedition without photographs is shown by its own stops, joined on a plain grid.
-  function drawn(x) {
-    var p = x.stops.map(function (s) { return [((s.lng + 180) / 360 * 236).toFixed(1), ((90 - s.lat) / 180 * 118 + 4).toFixed(1)]; }), grid = '';
-    for (var i = 1; i < 12; i++) grid += 'M' + i * 20 + ' 0V148M0 ' + i * 20 + 'H236';
-    return 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 236 148"><rect width="236" height="148" fill="#17263a"/><path d="' + grid + '" stroke="#ffffff14"/><path d="M' + p.map(function (q) { return q.join(' '); }).join('L') + '" fill="none" stroke="#e0a458" stroke-width="1.6" stroke-dasharray="4 3"/>' + p.map(function (q) { return '<circle cx="' + q[0] + '" cy="' + q[1] + '" r="3.6" fill="#f3dcae"/>'; }).join('') + '</svg>');
+  // Journeys and the listing under the timeline are a part of their own, asked for when one of them first opens.
+  var shelvesIn = null;
+  function shelves() {
+    if (!shelvesIn) { shelvesIn = H.part('atlas-journeys').then(function () { window.OAJourneys.start(H); return window.OAJourneys; }); shelvesIn.catch(function () { shelvesIn = null; }); }
+    return shelvesIn;
   }
-  function journeys() {
-    if (journeysIn) return; journeysIn = true;
-    var card = function (data, picture, name, line) { return '<button type="button" class="cover-card" ' + data + '>' + (picture ? '<img src="' + esc(picture) + '" alt="" loading="lazy" onerror="this.remove()">' : '') + '<b>' + esc(name) + '</b><small>' + esc(line) + '</small></button>'; };
-    H.expeditions().then(function (all) {
-      $('shelf-expeditions').innerHTML = all.map(function (x) { var p = JSON.stringify(x.stops).match(/assets\/expeditions\/[\w-]+\.webp/); return card('data-expedition="' + esc(x.id) + '"', p ? p[0] : drawn(x), T(x.title.en, x.title.es), T('Expedition, ', 'Expedición, ') + T(x.years.en, x.years.es)); }).join('');
-    }).catch(function () { journeysIn = false; });
-    H.lessons().then(function (all) {
-      $('shelf-lessons').innerHTML = all.map(function (l) { return card('data-lesson="' + esc(l.key) + '"', l.cover && l.cover.src.replace(/^(assets\/photos\/.+)\.webp$/, '$1-small.webp'), word(l.title), T('Lesson, ', 'Lección, ') + l.n + T(' stops', ' paradas')); }).join('');
-    }).catch(function () { journeysIn = false; });
-  }
+  function journeys() { shelves().then(function (J) { J.journeys(); }, function () { $('journeys').innerHTML = '<p class="notes" role="alert">' + esc(T('The journeys could not be loaded. Close this and open it again.', 'No se pudieron cargar los recorridos. Cierra esto y ábrelo de nuevo.')) + '</p>'; }); }
+  function period() { shelves().then(function (J) { J.period(); }, function () {}); }
 
   // After a choice the shelf asks one more thing at a time. Every question can be skipped, and the records can be shown at any point.
   var QUESTIONS = [['region', 'Where did it happen?', '¿Dónde ocurrió?'], ['country', 'In which country?', '¿En qué país?'], ['period', 'When?', '¿Cuándo?'], ['types', 'What happened?', '¿Qué ocurrió?'], ['theme', 'Which theme?', '¿Qué tema?']], ENOUGH = 12, asked = null;
@@ -313,7 +305,7 @@
   }
   function onShelf(ev) {
     var b = ev.target.closest('button'); if (!b) return; var d = b.dataset;
-    if (d.lesson) H.lesson(d.lesson); else if (d.expedition) H.expedition(d.expedition); else if (d.open) { H.discover(''); H.open(d.open); }
+    if (d.open) { H.discover(''); H.open(d.open); }
     if (!b.closest('#shelf-narrow')) return;
     if (d.pick) { if (d.pick === 'period') { var p = d.v.split(','); H.period(p[0] === '' ? null : +p[0], p[1] === '' ? null : +p[1]); } else H.choose(d.pick, [d.v]); H.frame(); narrow(); }
     else if (d.drop === 'period') { H.clear([], true); narrow(); }

@@ -14,13 +14,18 @@
 
   // A level begins below `to`, measured in Earth radii above the ground. `go` is where its button takes the camera.
   var LEVELS = [
-    { id: 'world', name: 'World', to: 9, go: 2.3 },
-    { id: 'continent', name: 'Continent', to: 1.5, go: .95 },
-    { id: 'region', name: 'Country', to: .5, go: .2 },
-    { id: 'city', name: 'City', to: .02, go: .0032 },
-    { id: 'site', name: 'Site', to: .0013, go: null },
-    { id: 'look', name: 'On the ground', to: 0, go: null }
+    { id: 'world', name: 'World', to: 9, go: 2.3, says: 'The whole Earth' },
+    { id: 'continent', name: 'Continent', to: 1.5, go: .95, says: 'One side of the globe' },
+    { id: 'region', name: 'Country', to: .5, go: .2, says: 'Borders and single records' },
+    { id: 'city', name: 'City', to: .02, go: .0032, says: 'Real pictures from above' },
+    { id: 'site', name: 'Site', to: .0013, go: null, says: 'Before and after' },
+    { id: 'look', name: 'On the ground', to: 0, go: null, says: 'Look around in a photograph' }
   ];
+  // Where a flight to a part of the world ends. The names are the regions of the filters.
+  var PARTS = [['North America', 44, -101, 1.05], ['Central America & Caribbean', 15, -80, .7], ['South America', -16, -60, 1.05], ['Europe', 50, 14, .7], ['Middle East & North Africa', 28, 34, .9], ['Sub-Saharan Africa', -4, 22, 1.05], ['Central & South Asia', 28, 74, .8], ['East & Southeast Asia', 24, 113, 1.1], ['Oceania & Pacific', -20, 145, 1.05]];
+  // The slider of closeness runs evenly in halvings of the height, from the whole Earth down to a country.
+  var FAR = 2.6, CLOSE = .14;
+  function toSlide(a) { return Math.round(Math.max(0, Math.min(1, Math.log(FAR / a) / Math.log(FAR / CLOSE))) * 100); }
   var host = null, globe = null, places = [], ready = null, near = null, shown = null, flight = 0, travelling = false, close = false, looking = false, waiting = null;
   var narrowed = false, pictures = new Map(), group = null, split = .5, sides = { left: null, right: null };
 
@@ -230,27 +235,44 @@
 
   /* ---------- The ladder: which level this is, and a way to the others ---------- */
   function ladder(v) {
-    var now = level(v.altitude); if (ladder.now === now.id + (near ? near.id : '')) return; ladder.now = now.id + (near ? near.id : '');
+    var now = level(v.altitude); if ($('oam-ladder').classList.contains('is-open')) lens(v); if (ladder.now === now.id + (near ? near.id : '')) return; ladder.now = now.id + (near ? near.id : '');
     $('oam-ladder').querySelectorAll('button[data-level]').forEach(function (b) {
       var on = b.dataset.level === now.id, deep = ['city', 'site', 'look'].indexOf(b.dataset.level) !== -1;
       if (on) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
       b.classList.toggle('is-far', deep && !near);
       b.title = deep && !near ? T('Choose a place that has close-up pictures') : '';
     });
-    $('oam-now').textContent = T(now.name) + (near && now.go !== 2.3 && now.id !== 'continent' && now.id !== 'region' ? ' · ' + near.name : '');
+    $('oam-now').querySelector('span').textContent = T(now.name) + (near && now.go !== 2.3 && now.id !== 'continent' && now.id !== 'region' ? ' · ' + near.name : '');
     $('oam-hint').hidden = !(near && (now.id === 'continent' || now.id === 'region')); if (near) $('oam-hint').textContent = T('Go down to') + ' ' + near.name;
   }
   function pick(id) {
     menu(false);
     var L = LEVELS.find(function (l) { return l.id === id; });
-    if (id === 'world' || id === 'continent' || id === 'region') { if (looking) leaveLook(); height(L.go); return; }
+    if (id === 'world' || id === 'continent' || id === 'region') { menu(innerWidth > 700); if (looking) leaveLook(); height(L.go); return; }
     if (!near) { choose(true); return; }
     if (id === 'look') { if (near.look) look(near); return; }
     if (looking) leaveLook();
     if (id === 'site' && globe.pointOfView().altitude > .02) travel({ place: near.id }); else height(id === 'site' ? fit(near) : L.go, near);
   }
   function choose(open) { $('oam-places').hidden = !open; if (open) $('oam-places').querySelector('button').focus(); }
-  function menu(open) { $('oam-ladder').classList.toggle('is-open', open); $('oam-now').setAttribute('aria-expanded', String(open)); }
+  function menu(open) { $('oam-ladder').classList.toggle('is-open', open); $('oam-now').setAttribute('aria-expanded', String(open)); if (open) { host.room(); lens(globe.pointOfView()); if (window.OAAtlas) window.OAAtlas.closeCluster(false); } }
+  // The small round windows show the place under the camera as it would look from each height.
+  function lens(v) {
+    var slide = $('oam-slide'); if (document.activeElement !== slide || !sliding) slide.value = toSlide(v.altitude); slide.setAttribute('aria-valuetext', T(level(v.altitude).name));
+    var x = ((v.lng + 540) % 360) / 360, y = (90 - v.lat) / 180;
+    $('oam-levels').querySelectorAll('[data-zoom]').forEach(function (i) { var w = 44 * +i.dataset.zoom, h = w / 2; i.style.backgroundSize = w + 'px ' + h + 'px'; i.style.backgroundPosition = (22 - x * w) + 'px ' + Math.min(0, Math.max(44 - h, 22 - y * h)) + 'px'; });
+  }
+  var sliding = 0;
+  function slid(ev) {
+    var a = FAR * Math.pow(CLOSE / FAR, ev.target.value / 100), v = globe.pointOfView(); flight++; host.stop(); clearTimeout(sliding); sliding = setTimeout(function () { sliding = 0; }, 500);
+    if (looking) leaveLook(); globe.controls().minDistance = globe.getGlobeRadius() * 1.0001; globe.pointOfView({ lat: v.lat, lng: v.lng, altitude: a }, 0);
+  }
+  function flyTo(name) {
+    var p = PARTS.find(function (x) { return x[0] === name; }); if (!p) return; if (looking) leaveLook();
+    host.stop(); height(p[3] * (innerWidth <= 700 ? 1.5 : 1), { lat: p[1], lng: p[2] }); say(T('Travelling to') + ' ' + word(name)); if (innerWidth <= 700) menu(false);
+  }
+  function word(s) { return window.OAPrefs && window.OAPrefs.t ? window.OAPrefs.t(s) : s; }
+  function pic(name) { var u = document.querySelector('#discover-place use'); return '<svg class="ico" aria-hidden="true"><use href="' + (u ? u.getAttribute('href').replace(/#.*/, '') : 'assets/img/icons.svg') + '#' + name + '"/></svg>'; }
 
   /* ---------- Named spots on the ground ---------- */
   function drawSpots() {
@@ -362,8 +384,9 @@
   function say(text) { $('oam-say').textContent = text; }
   function build() {
     var el = document.createElement('div'); el.id = 'oam';
-    el.innerHTML = '<nav id="oam-ladder" class="oam-ladder" aria-label="' + esc(T('How close')) + '"><button type="button" id="oam-now" class="oam-now" aria-expanded="false" aria-controls="oam-levels"></button><ol id="oam-levels">' +
-      LEVELS.map(function (l) { return '<li><button type="button" data-level="' + l.id + '">' + esc(T(l.name)) + '</button></li>'; }).join('') + '</ol><button type="button" id="oam-hint" class="oam-hint" hidden></button></nav>' +
+    el.innerHTML = '<nav id="oam-ladder" class="oam-ladder" aria-label="' + esc(T('How close')) + '"><button type="button" id="oam-now" class="oam-now" aria-expanded="false" aria-controls="oam-panel">' + pic('globe') + '<span></span><i aria-hidden="true"></i></button><div id="oam-panel" class="oam-panel"><label class="oam-slide" for="oam-slide"><span>' + esc(T('Far')) + '</span><input type="range" id="oam-slide" min="0" max="100" aria-label="' + esc(T('How close')) + '"><span>' + esc(T('Close up')) + '</span></label><ol id="oam-levels">' +
+      LEVELS.map(function (l) { var z = { world: 2, continent: 5, region: 13 }[l.id]; return '<li><button type="button" data-level="' + l.id + '">' + (z ? '<i class="oam-eye" data-zoom="' + z + '" aria-hidden="true"></i>' : '<i class="oam-eye" aria-hidden="true">' + pic({ city: 'place', site: 'compare', look: 'scenery' }[l.id]) + '</i>') + '<span><b>' + esc(T(l.name)) + '</b><small>' + esc(T(l.says)) + '</small></span></button></li>'; }).join('') +
+      '</ol><h2>' + esc(T('Fly to')) + '</h2><div class="oam-parts">' + PARTS.map(function (p) { return '<button type="button" data-part="' + esc(p[0]) + '">' + esc(word(p[0])) + '</button>'; }).join('') + '</div></div><button type="button" id="oam-hint" class="oam-hint" hidden></button></nav>' +
       '<section id="oam-places" class="oam-places" hidden aria-label="' + esc(T('Places with close-up pictures')) + '"><header><h2>' + esc(T('Places to see from close up')) + '</h2><button type="button" class="oam-x" data-places="close">' + esc(T('Close')) + '</button></header><ul>' +
       places.map(function (p) { return '<li><button type="button" data-place="' + p.id + '"><b>' + esc(p.name) + '</b><span>' + esc(p.region + ', ' + p.year) + '</span></button></li>'; }).join('') + '</ul><p>' + esc(T('A place appears here only when real, licensed pictures of it have been lined up with the ground.')) + '</p></section>' +
       '<div id="oam-spots" class="oam-spots" aria-hidden="true"></div>' +
@@ -374,13 +397,16 @@
     var row = $('t-borders-row'), year = document.createElement('details'); year.id = 'oam-year'; year.className = 'oam-year'; year.hidden = true; if (row) row.appendChild(year);
     el.addEventListener('click', function (ev) {
       var b = ev.target.closest('button'); if (!b) return;
-      if (b.dataset.level) pick(b.dataset.level); else if (b.id === 'oam-now') menu(b.getAttribute('aria-expanded') !== 'true'); else if (b.id === 'oam-hint') travel({ place: near.id });
+      if (b.dataset.level) pick(b.dataset.level); else if (b.dataset.part) flyTo(b.dataset.part); else if (b.id === 'oam-now') menu(b.getAttribute('aria-expanded') !== 'true'); else if (b.id === 'oam-hint') travel({ place: near.id });
       else if (b.dataset.place) { choose(false); travel({ place: b.dataset.place }); } else if (b.dataset.places) { choose(false); $('oam-now').focus(); }
       else if (b.dataset.look === 'close') leaveLook(); else if (b.dataset.look) $('oam-pan').scrollBy({ left: (b.dataset.look === 'left' ? -1 : 1) * innerWidth * .4, behavior: still() ? 'auto' : 'smooth' });
     });
     year.addEventListener('click', function (ev) { var b = ev.target.closest('button'); if (!b) return; if (b.dataset.yearPlace) travel({ place: b.dataset.yearPlace }); else if (!$('b-only').checked) $('b-only').click(); });
+    $('oam-slide').addEventListener('input', slid);
+    document.addEventListener('pointerdown', function (ev) { if ($('oam-ladder').classList.contains('is-open') && !ev.target.closest('#oam-ladder,#globe,#oa-canvas-tools')) menu(false); });
     document.addEventListener('keydown', function (ev) {
       if (ev.key !== 'Escape') return;
+      if ($('oam-ladder').classList.contains('is-open') && !looking) { ev.stopPropagation(); menu(false); $('oam-now').focus(); return; }
       if (looking) { ev.stopPropagation(); leaveLook(); } else if (!$('oam-places').hidden) { ev.stopPropagation(); choose(false); $('oam-now').focus(); } else if (travelling) flight++;
     }, true);
     // Focus stays inside the photograph while it covers the page.

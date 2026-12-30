@@ -22,7 +22,7 @@ async function layout() {
   const page = await open('#from=1992&view=map', { width: 1440, height: 900 });
   await page.waitForSelector('#oa-flat-markers [data-cluster]');
   // Layers sits in the last space of the map buttons on phones, and a panel may cover what it replaces only if that is hidden.
-  const parts = ['#timeline', '#legend', '#oa-atlas-status', '.oa-view-switch', '.oa-map-control', '#oa-layer-panel summary', '#oam-now', '#discover', '#oa-cluster-tray', '#filters.open', '.first-hint', '.foot'];
+  const parts = ['#timeline', '#legend', '#oa-atlas-status', '.oa-view-switch', '.oa-map-control', '#oa-layer-panel>summary', '#oam-now', '#discover', '#oa-cluster-tray', '#filters.open', '.first-hint', '.foot'];
   const bad = [];
   for (const state of ['', 'cluster', 'filters', 'borders', 'borders cluster', 'discover']) {
     await page.setViewportSize({ width: 1440, height: 900 });
@@ -57,11 +57,11 @@ async function layout() {
   for (const [width, height] of [[1440, 900], [1024, 768], [768, 1024], [390, 844]]) for (const what of ['list', 'layers']) {
     await page.setViewportSize({ width, height });
     if (what === 'list') { await page.locator('#oa-atlas-status-open').click(); await page.locator('#oa-atlas-list .oa-record-row').first().waitFor(); }
-    if (what === 'layers') { if (width < 701) continue; await page.locator('#oa-layer-panel summary').click(); }
+    if (what === 'layers') { if (width < 701) continue; await page.locator('#oa-layer-panel>summary').click(); }
     await page.waitForTimeout(300);
     const look = () => page.evaluate(sel => { const a = document.querySelector(sel).getBoundingClientRect(); return ['#timeline', ...(sel === '#filters' && innerWidth > 900 ? ['.oa-view-switch', '#oa-atlas-status'] : [])].filter(s => { const e = document.querySelector(s); if (!e.checkVisibility()) return false; const b = e.getBoundingClientRect(); return Math.min(a.right, b.right) - Math.max(a.left, b.left) > 1 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 1; }); }, what === 'list' ? '#oa-atlas-list' : '.oa-layer-content');
     let hit = await look(); for (let k = 0; hit.length && k < 20; k++) { await page.waitForTimeout(250); hit = await look(); } // a slow machine moves the timeline late. A real overlap stays, and fails
-    if (what === 'layers') await page.locator('#oa-layer-panel summary').evaluate(e => e.parentElement.removeAttribute('open'));
+    if (what === 'layers') await page.locator('#oa-layer-panel>summary').evaluate(e => e.parentElement.removeAttribute('open'));
     if (what === 'list') await page.locator('#close-filters').click();
     assert.deepEqual(hit, [], `${what} at ${width}x${height}`);
   }
@@ -95,9 +95,13 @@ async function globe() {
   const page = await open('#from=1992', { width: 1440, height: 900 });
   await page.locator('#oa-atlas-loading').waitFor({ state: 'hidden' });
   const clear = () => page.evaluateHandle(() => [...document.querySelectorAll('.oa-cluster-anchor:not(.behind) .oa-cluster-button')].find(b => { const r = b.getBoundingClientRect(); return r.width && r.left > 380 && r.right < 900 && b.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)); }));
-  await page.waitForFunction(() => document.querySelectorAll('.oa-cluster-anchor:not(.behind)').length > 2); await page.waitForTimeout(1200);
+  await page.waitForFunction(() => document.querySelectorAll('.oa-cluster-anchor:not(.behind)').length > 2);
+  // Groups that would cover each other step aside after the map is drawn, twice, and a slow machine is seconds late
+  // with that. Aim only when they have all stood still for two seconds.
+  const still = () => page.waitForFunction(() => { const at = [...document.querySelectorAll('.oa-cluster-anchor')].map(e => { const r = e.querySelector('.oa-cluster-button').getBoundingClientRect(); return Math.round(r.x) + ',' + Math.round(r.y); }).join(' '), was = window.__still; if (!was || was.at !== at) { window.__still = { at, since: performance.now() }; return false; } return performance.now() - was.since > 2000; }, null, { polling: 200 });
+  await still();
   let marker = (await clear()).asElement();
-  if (!marker) { await page.locator('[data-map-action=plus]').click(); await page.waitForTimeout(1500); marker = (await clear()).asElement(); }
+  if (!marker) { await page.locator('[data-map-action=plus]').click(); await page.waitForTimeout(500); await still(); marker = (await clear()).asElement(); }
   assert.ok(marker, 'a group in the left half of the globe');
   const box = await marker.boundingBox(), x = box.x + box.width / 2, y = box.y + box.height / 2;
   await page.mouse.move(x - 60, y); await page.mouse.move(x, y, { steps: 3 });
