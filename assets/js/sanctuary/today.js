@@ -1,6 +1,6 @@
 // A short session for today (a question, someone to remember, a quiet moment), and the people the visitor remembers, with their own dates.
 // Every part can be passed over and one press ends it. Nothing is counted, no day is missed, and nobody is asked to come back.
-// The file is fetched only when it is needed, so its words are here in both languages and not in words.js.
+// The file is fetched only when it is needed, so its words are here in both languages and not in spanish.js.
 import { person, candle, entry, freeSpot, clean, MOST, MOST_PEOPLE, MOST_ENTRIES } from './state.js';
 import { shrink } from './altar.js';
 import { marks, key } from './calendar.js';

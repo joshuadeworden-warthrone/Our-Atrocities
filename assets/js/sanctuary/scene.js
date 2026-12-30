@@ -235,7 +235,11 @@ export class Room {
     this.push.multiplyScalar(Math.exp(-dt * 2.2)); this.wind.lerp(this.push, 1 - Math.exp(-dt * 5)); const d = air.draft.value, gust = this.still ? 0 : Math.sin(t * .31) * Math.sin(t * .83 + 1); air.wind.value.set(this.wind.x + gust * .1 * d, this.wind.y + Math.cos(t * .47) * .06 * d);
     if (this.at && !this.at.hall) { if (this.hour === 'clock' && t - (this.told ?? -99) > 60) { this.told = t; this.goal = this.aimed(); } if (this.paint(this.still ? 1 : 1 - Math.exp(-dt * .9))) this.dirty = 3; }
     if (this.friend?.visible && !this.still) { const on = this.items.get(this.held || this.chosen); this.friend.userData.step(dt, t, { eye: this.cam.position, thing: on && (this.seen ??= new T.Vector3()).copy(on.position).setY(TOP + on.position.y + .1), dark: 1 - this.dim * .7 }); }
-    this.burn(dt, t); this.gl.render(this.scene, this.cam); this.after?.();
+    this.burn(dt, t); this.gl.render(this.scene, this.cam); this.soft(); this.after?.();
+  }
+  soft() {  // The soft shade where things meet (depth.js), for a device that shows the finest step without effort. It goes first when the picture has to get simpler.
+    if (this.level !== 'high' && (this.level !== 'auto' || this.modest || this.ratio < this.best)) return;
+    if (this.depth) this.depth.draw(this.gl, this.scene, this.cam, .9); else if (this.depth === undefined) { this.depth = null; late('depth').then(m => { this.depth = new m.Depth(); this.changed(); }, () => {}); }
   }
   burn(dt, t) {  // Share the lamps out among the burning candles, nearest ones together.
     const lit = []; let busy = false;
