@@ -1,0 +1,186 @@
+{
+  "event": "algerian-war-torture",
+  "format": 1,
+  "checked": "2026-12-30",
+  "key_claims_method": "Each main claim was rated from passages in this record's own sources, opened on the checked date. Excerpts are copied word for word. A rating says how strong the opened evidence is for that one claim, not for the whole record.",
+  "key_claims": [
+    {
+      "id": "k1",
+      "claim": "French soldiers arrested the mathematician Maurice Audin in Algiers on June 11, 1957, tortured him, and killed him or tortured him to death.",
+      "label": "well-documented",
+      "why": "France's president acknowledged it in the name of the Republic in 2018. It is an official acknowledgment, not a court's finding, and how exactly he died is still unknown.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "President of France, statement on the death of Maurice Audin, September 13, 2018 (in French)",
+          "excerpt": "Maurice Audin a été torturé puis exécuté ou torturé à mort par des militaires qui l’avaient arrêté à son domicile",
+          "shows": "The acknowledgment: he was tortured, then executed or tortured to death, by soldiers who had arrested him at his home."
+        },
+        {
+          "source": "s1",
+          "locator": "President of France, statement on the death of Maurice Audin, September 13, 2018 (in French)",
+          "excerpt": "Au soir du 11 juin 1957, Maurice Audin, assistant de mathématiques à la Faculté d’Alger, militant du Parti communiste algérien (PCA), est arrêté à son domicile par des militaires.",
+          "shows": "The arrest, on the evening of June 11, 1957."
+        }
+      ],
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "k2",
+      "claim": "Maurice Audin escaped from custody, as the army told his wife and as official reports said for decades.",
+      "label": "disproven",
+      "why": "The French presidency itself says the escape story is not believable and was staged to hide his death.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "President of France, statement on the death of Maurice Audin, September 13, 2018 (in French)",
+          "excerpt": "Le commandement militaire lui livre alors ce qui allait rester pour des décennies la version officielle : son mari s’est évadé.",
+          "shows": "The claim: the military command told her that her husband had escaped."
+        }
+      ],
+      "against": [
+        {
+          "source": "s1",
+          "locator": "President of France, statement on the death of Maurice Audin, September 13, 2018 (in French)",
+          "excerpt": "Il s’agit manifestement d’une mise en scène visant à camoufler sa mort.",
+          "shows": "The presidency: it was plainly staged to hide his death."
+        },
+        {
+          "source": "s1",
+          "locator": "President of France, statement on the death of Maurice Audin, September 13, 2018 (in French)",
+          "excerpt": "indiquent en revanche avec certitude qu’il a été torturé",
+          "shows": "The evidence shows with certainty that he was tortured."
+        }
+      ],
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "k3",
+      "claim": "His death was made possible by a system set up by law: special powers voted in 1956 let the army arrest, hold and question any suspect.",
+      "label": "well-documented",
+      "why": "The French presidency's statement says so and names the law. One source, though the state's own.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "President of France, statement on the death of Maurice Audin, September 13, 2018 (in French)",
+          "excerpt": "elle a néanmoins été rendue possible par un système légalement institué : le système « arrestation-détention »",
+          "shows": "His death was made possible by a legally established system of arrest and detention."
+        },
+        {
+          "source": "s1",
+          "locator": "President of France, statement on the death of Maurice Audin, September 13, 2018 (in French)",
+          "excerpt": "Cette loi, votée par le Parlement en 1956, a donné carte blanche au Gouvernement pour rétablir l’ordre en Algérie.",
+          "shows": "The 1956 law gave the government a free hand."
+        },
+        {
+          "source": "s1",
+          "locator": "President of France, statement on the death of Maurice Audin, September 13, 2018 (in French)",
+          "excerpt": "Elle a permis l’adoption d’un décret autorisant la délégation des pouvoirs de police à l’armée",
+          "shows": "It allowed police powers to be handed to the army."
+        }
+      ],
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "k4",
+      "claim": "Torture spread because it went unpunished, and successive French governments failed to prevent or punish it.",
+      "label": "well-documented",
+      "why": "The French presidency's statement says so in these words. One source.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "President of France, statement on the death of Maurice Audin, September 13, 2018 (in French)",
+          "excerpt": "elle s’est alors développée parce qu’elle restait impunie",
+          "shows": "Torture spread because it went unpunished."
+        },
+        {
+          "source": "s1",
+          "locator": "President of France, statement on the death of Maurice Audin, September 13, 2018 (in French)",
+          "excerpt": "En échouant à prévenir et à punir le recours à la torture, les gouvernements successifs ont mis en péril la survie des hommes et des femmes dont se saisissaient les forces de l’ordre.",
+          "shows": "Successive governments failed to prevent and punish it."
+        }
+      ],
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "k5",
+      "claim": "Disappearances during the war ran into the thousands.",
+      "label": "well-documented",
+      "why": "The presidency's statement says so, of all sides in the conflict, and gives no count. No source read gives a number.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "President of France, statement on the death of Maurice Audin, September 13, 2018 (in French)",
+          "excerpt": "Les « disparitions », qu’on déplore du reste de tous côtés pendant le conflit, se comptent bientôt par milliers.",
+          "shows": "Disappearances, on all sides, soon numbered in the thousands."
+        }
+      ],
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "k6",
+      "claim": "The lawyer Ali Boumendjel was arrested by the French army during the Battle of Algiers, tortured, and murdered on March 23, 1957.",
+      "label": "established",
+      "why": "France's president acknowledged it in 2021, and the historian's report to him had said a French officer threw him from a window.",
+      "evidence": [
+        {
+          "source": "s2",
+          "locator": "President of France, statement on Ali Boumendjel, March 2, 2021 (in French)",
+          "excerpt": "il fut arrêté par l’armée française, placé au secret, torturé, puis assassiné le 23 mars 1957",
+          "shows": "The acknowledgment: arrested, held in secret, tortured, then murdered."
+        },
+        {
+          "source": "s3",
+          "locator": "Benjamin Stora, report to the President of France, January 2021 (in French)",
+          "excerpt": "défenestré par l’officier français, Paul Aussaresses, en mars 1957",
+          "shows": "The report: thrown from a window in March 1957. The report spells his name Boumenjel."
+        }
+      ],
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "k7",
+      "claim": "Ali Boumendjel killed himself, as was said at the time.",
+      "label": "disproven",
+      "why": "France's president told his grandchildren that he did not, and the officer responsible admitted ordering the killing made to look like suicide.",
+      "evidence": [
+        {
+          "source": "s2",
+          "locator": "President of France, statement on Ali Boumendjel, March 2, 2021 (in French)",
+          "excerpt": "de maquiller le crime en suicide",
+          "shows": "The cover story: the crime was to be disguised as suicide."
+        }
+      ],
+      "against": [
+        {
+          "source": "s2",
+          "locator": "President of France, statement on Ali Boumendjel, March 2, 2021 (in French)",
+          "excerpt": "Ali Boumendjel ne s’est pas suicidé. Il a été torturé puis assassiné.",
+          "shows": "The president: he did not kill himself; he was tortured, then murdered."
+        },
+        {
+          "source": "s2",
+          "locator": "President of France, statement on Ali Boumendjel, March 2, 2021 (in French)",
+          "excerpt": "Paul Aussaresses avoua lui-même avoir ordonné à l’un de ses subordonnés de le tuer",
+          "shows": "The officer admitted ordering a subordinate to kill him."
+        }
+      ],
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "k8",
+      "claim": "No one was tried: the case over Audin's disappearance was closed in 1962 under the amnesty decrees.",
+      "label": "well-documented",
+      "why": "The presidency's statement says so. One source.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "President of France, statement on the death of Maurice Audin, September 13, 2018 (in French)",
+          "excerpt": "Celle-ci est définitivement close en 1962 par un non-lieu, en raison des décrets d’amnistie pris à la fin de la guerre d’Algérie, qui ont mis fin à toute possibilité de poursuite.",
+          "shows": "The inquiry was closed in 1962 because of the amnesty decrees, which ended any chance of prosecution."
+        }
+      ],
+      "checked": "2026-12-30"
+    }
+  ]
+}
