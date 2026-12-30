@@ -281,6 +281,14 @@ def exhibition(f, header, seo, version, footer, standards):
 <script defer src="{root}assets/js/research-tools.js?v={version}"></script><script defer src="{root}assets/js/web-save.js?v={stamp(ROOT / "assets/js/web-save.js")}"></script><script defer src="{root}assets/js/cite.js?v={version}"></script><script defer src="{root}assets/js/shared-navigation.js?v={version}"></script><script type="module" src="{root}assets/js/museum/player.js{v}"></script></body></html>
 """
 
+def things():
+    """The way to the object encyclopedia, which is kept in the Sanctuary. Names and pictures come from its own entries (data/encyclopedia), so nothing is written twice."""
+    cards = []
+    for k in ("oil-lamp", "chalice", "prayer-rug", "censer"):
+        o = json.loads((ROOT / f"data/encyclopedia/{k}.json").read_text(encoding="utf-8")); p, t = o["picture"], o["title"]
+        cards.append(f'<li><a href="sanctuary.html#entry={k}"><img src="{p["small"]}" alt="" loading="lazy"><b>{es(*t)}</b></a></li>')
+    return f'''<section class="mu-find-scenes mu-things" aria-labelledby="things-h"><h2 id="things-h">{es("Objects of belief and ritual", "Objetos de la creencia y el ritual")}</h2><p>{es("How they were made and used, how they came to where they are now, and how sure we are of each statement. The object encyclopedia is kept in our Sanctuary.", "Cómo se hicieron y se usaron, cómo llegaron a donde están hoy y qué tan segura es cada afirmación. La enciclopedia de objetos está en nuestro Santuario.")}</p><ul class="mu-cards">{"".join(cards)}</ul><p class="mu-more"><a class="btn" href="sanctuary.html#inside=objects">{es("Open the object encyclopedia", "Abrir la enciclopedia de objetos")}</a></p></section>'''
+
 def lobby(all_films, header, seo, version, footer):
     """The library of exhibitions. Only what can be opened is listed; nothing is announced before it is finished."""
     hall, cards, eras, regions, themes = [], [], [], {}, {}
@@ -303,6 +311,7 @@ def lobby(all_films, header, seo, version, footer):
 <body class="museum-front"><!-- Written by scripts/build_museum.py. Edit that file, not this one. --><a class="skip" href="#main">Skip to content</a>{header}
 <main id="main" class="mu mu-front"><header><h1>{es(title, "El Museo Virtual")}</h1><p>{es(desc, "Exposiciones documentales que puedes ver, explorar y cuestionar, con las pruebas detrás de cada afirmación.")}</p></header>
 {"".join(hall)}
+{things()}
 <section class="mu-find-scenes" aria-labelledby="find-h"><h2 id="find-h">{es("Begin with a time, a place or a theme", "Empieza por una época, un lugar o un tema")}</h2><p>{es("Every scene can be opened by itself.", "Cada escena se puede abrir por separado.")}</p>
 <div class="mu-picker">{pick("era", "Time", "Época", [(k, *t) for k, _, _, t in PERIODS if k in eras])}{pick("region", "Region", "Región", [(k, t["en"], t["es"]) for k, t in regions.items()])}{pick("theme", "Theme", "Tema", [(k, t["en"], t["es"]) for k, t in themes.items()])}<span id="mu-count" role="status"></span></div>
 <ul class="mu-cards" id="mu-cards">{"".join(cards)}</ul><p class="mu-more" id="mu-more-row" hidden><button type="button" class="btn" id="mu-more">{es(f"Show all {len(cards)} scenes", f"Mostrar las {len(cards)} escenas")}</button></p><p id="mu-none" hidden>{es("No scene fits all three. Try setting one of them back to All.", "Ninguna escena cumple las tres condiciones. Prueba a volver una de ellas a Todo.")}</p></section>
