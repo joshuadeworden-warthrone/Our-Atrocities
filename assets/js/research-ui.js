@@ -18,7 +18,7 @@ var mapURL=function(e){return 'atlas.html#event='+encodeURIComponent(e.id);};
 function get(path,required){return fetch(path).then(function(r){if(!r.ok)throw new Error(path);return r.json();}).catch(function(e){if(required)throw e;return null;});}
 function asArray(x,k){return Array.isArray(x)?x:(x&&x[k])||[];}
 function collectionHas(e,c){
- if(!c)return true;if(c.id==='claims')return theory(e);if(theory(e))return false;
+ if(!c)return true;if(c.id==='claims')return theory(e);if(theory(e)||(c.except||[]).includes(e.id))return false;if((c.records||[]).includes(e.id))return true;
  var ty=[e.type.primary].concat(e.type.secondary||[]),key=normalize(e.id+' '+e.title);
  return (c.types||[]).some(function(t){return ty.includes(t);})||(c.keywords||[]).some(function(k){return key.includes(normalize(k));});
 }
@@ -164,7 +164,7 @@ function library(){
  }
  if(themeBox){
   var icon=window.OAExhibitions.icon;
-  $('theme-list').innerHTML=[['systems',tr('Systems and consequences','Sistemas y consecuencias'),['colonialism','labor','displacement','repression','mass-violence','famine','medical','environment']],['rights',tr('Rights, resistance and repair','Derechos, resistencia y reparación'),['rights','justice','prevention','gender','disability']],['evidence',tr('Evidence and accountability','Evidencia y rendición de cuentas'),['documents','claims','press']]].map(function(g){
+  $('theme-list').innerHTML=[['systems',tr('Systems and consequences','Sistemas y consecuencias'),['war','mass-violence','colonialism','labor','displacement','repression','detention','police','famine','medical','environment']],['people',tr('People who were targeted','Personas perseguidas'),['faith','women','children']],['rights',tr('Rights, resistance and repair','Derechos, resistencia y reparación'),['rights','justice','prevention','gender','disability']],['evidence',tr('Evidence and accountability','Evidencia y rendición de cuentas'),['documents','claims','press']]].map(function(g){
    return '<section class="theme-group theme-'+g[0]+'"><h3>'+esc(g[1])+'</h3><ul>'+g[2].map(function(id){var c=collections.find(function(x){return x.id===id;}),n=evs.filter(function(e){return collectionHas(e,c);}).length;
     return '<li><a href="index.html?collection='+esc(id)+'" data-theme-id="'+esc(id)+'" aria-label="'+esc(themeName(c)+', '+n+' '+tr('records','registros'))+'" title="'+esc(tr(c.description,c.description_es||c.description))+'">'+icon(id)+'<span>'+esc(themeName(c))+'</span><small>'+n+'</small></a></li>';}).join('')+'</ul></section>';
   }).join('');
