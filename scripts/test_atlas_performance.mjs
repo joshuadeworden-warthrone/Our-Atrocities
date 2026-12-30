@@ -49,7 +49,9 @@ async function measure(kind) {
     await wait(1500); const cv = $('#globe canvas'); o.fullWidth = Math.floor(innerWidth * Math.min(devicePixelRatio, innerWidth <= 700 ? 1.5 : 2)); const draw = cv.getContext('webgl2') || cv.getContext('webgl'), real = draw.clear.bind(draw); let frames = 0; draw.clear = m => { frames++; return real(m); };
     const rate = async ms => { frames = 0; const s = performance.now(); await wait(ms); return +(frames / (performance.now() - s) * 1000).toFixed(1); };
     const turn = $('[data-map-action=rotate]'); turn.click(); await wait(2500); o.fps = await rate(3000); o.width = cv.width; turn.click(); for (let i = 0; i < 60 && cv.width !== o.fullWidth; i++) await wait(200); o.stillWidth = cv.width;
-    $('#open-about').click(); await wait(1200); o.covered = await rate(1000); $('#about-start').click(); await wait(300); o.uncovered = await rate(1200);
+    $('#open-about').click(); await wait(1200); o.covered = await rate(1000); $('#about-start').click();
+    // Without a graphics card one frame can take longer than a second: wait for the first one.
+    frames = 0; for (let i = 0; i < 100 && !frames; i++) await wait(150); o.uncovered = frames;
     return o;
   }));
   out.afterwards = await memory(); await browser.close();
