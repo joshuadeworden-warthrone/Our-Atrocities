@@ -84,8 +84,8 @@ function photo(e) {
   if (!m) return '';
   // Our own copy (scripts/build_photos.py). Phones get the small one.
   const own = photoFiles[m.src];
-  const src = own ? `src="${esc(m.src)}" srcset="${esc(m.src.replace('.webp', '-small.webp'))} ${Math.round(own.w * Math.min(1, 640 / own.w, 1280 / own.h))}w, ${esc(m.src)} ${own.w}w" sizes="(max-width: 900px) 100vw, 520px" width="${own.w}" height="${own.h}"` : `src="${esc(m.src)}" referrerpolicy="no-referrer"`;
-  return `<figure class="record-photo"><img ${src} alt="${esc(m.alt || '')}" onerror="this.closest('figure').remove()"><figcaption>${esc(m.caption || '')} <a href="${esc(m.link)}" target="_blank" rel="noopener">${esc(m.credit || 'Source')}</a></figcaption></figure>`;
+  const src = own ? `src="${esc(m.src)}" srcset="${esc(m.src.replace('.webp', '-small.webp'))} ${Math.round(own.w * Math.min(1, 640 / own.w, 1280 / own.h))}w, ${esc(m.src)} ${own.w}w" sizes="100vw" width="${own.w}" height="${own.h}" fetchpriority="high"` : `src="${esc(m.src)}" referrerpolicy="no-referrer" fetchpriority="high"`;
+  return `<figure class="record-photo"><img ${src} alt="${esc(m.alt || '')}" onerror="var h=this.closest('header');if(h)h.classList.remove('has-photo');this.closest('figure').remove()"><figcaption>${esc(m.caption || '')} <a href="${esc(m.link)}" target="_blank" rel="noopener">${esc(m.credit || 'Source')}</a></figcaption></figure>`;
 }
 
 const sources_checked = e => ((e.sources || []).find(s => s.id === shared.number_dates[e.id]) || {}).checked;
@@ -119,7 +119,8 @@ function render(e) {
     `<script>window.OARecordBack&&OARecordBack()</script>` +
     `<article id="story" class="story record${note ? ' is-noted' : ''}" data-story="${esc(e.id)}">` +
     (note ? `<script>window.OARecordNote&&OARecordNote()</script>` : '');
-  h += `<header class="record-head"><div class="record-title"><div class="oa-story-tags">${[e.type.primary, ...(e.type.secondary || [])].map(t => { const i = Story.typeInfo[t] || {label: t, color: '#888'}; return `<span class="tag" style="border-color:${i.color}">${esc(i.label)}</span>`; }).join('')}</div>` +
+  // A record with a picture opens on it, full width, with the title over it (Joshua chose this look, Dec 29).
+  h += `<header class="record-head${(media[e.id] || [])[0] ? ' has-photo' : ''}"><div class="record-title"><div class="oa-story-tags">${[e.type.primary, ...(e.type.secondary || [])].map(t => { const i = Story.typeInfo[t] || {label: t, color: '#888'}; return `<span class="tag" style="border-color:${i.color}">${esc(i.label)}</span>`; }).join('')}</div>` +
     `<h1>${esc(e.title)}</h1>` +
     (parent ? `<p class="part-of">Part of <a href="events/${esc(parent.id)}.html">${esc(parent.title)}</a></p>` : '') +
     `<p class="record-when">${esc(e.date.display)} <span aria-hidden="true">·</span> ${esc(e.location.name)}</p>` +
