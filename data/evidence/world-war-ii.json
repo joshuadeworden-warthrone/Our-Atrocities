@@ -1,0 +1,196 @@
+{
+  "event": "world-war-ii",
+  "format": 1,
+  "checked": "2026-12-29",
+  "key_claims_method": "Each main claim was rated from passages in this record's own sources, opened on the checked date. Excerpts are copied word for word. A rating says how strong the opened evidence is for that one claim, not for the whole record.",
+  "key_claims": [
+    {
+      "id": "k1",
+      "claim": "Germany let about 3.3 million of the 5.7 million Soviet soldiers it captured die, as a deliberate policy.",
+      "label": "established",
+      "why": "The Nuremberg tribunal found systematic plans to murder Soviet prisoners, and the Holocaust Memorial Museum gives the numbers and calls it deliberate policy.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Nuremberg judgment, 1946, War Crimes and Crimes Against Humanity",
+          "excerpt": "The treatment of Soviet prisoners of war was characterised by particular inhumanity.",
+          "shows": "The tribunal's finding."
+        },
+        {
+          "source": "s1",
+          "locator": "Nuremberg judgment, 1946, War Crimes and Crimes Against Humanity",
+          "excerpt": "It was the result of systematic plans to murder.",
+          "shows": "The tribunal on the cause."
+        },
+        {
+          "source": "s6",
+          "locator": "United States Holocaust Memorial Museum, Holocaust Encyclopedia",
+          "excerpt": "The remaining 3.3 million, or about 57 percent of those taken prisoner, were dead by the end of the war.",
+          "shows": "The numbers."
+        },
+        {
+          "source": "s6",
+          "locator": "United States Holocaust Memorial Museum, Holocaust Encyclopedia",
+          "excerpt": "It was a deliberate policy of the Nazi state.",
+          "shows": "The museum on the cause."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k2",
+      "claim": "German forces took hostages in very large numbers across occupied countries and shot them.",
+      "label": "well-documented",
+      "why": "The Nuremberg tribunal found it and cited the German order. One source, and a court's judgment.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Nuremberg judgment, 1946, War Crimes and Crimes Against Humanity",
+          "excerpt": "Hostages were taken in very large numbers from the civilian populations in all the occupied countries, and were shot as suited the German purposes.",
+          "shows": "The finding."
+        },
+        {
+          "source": "s1",
+          "locator": "Nuremberg judgment, 1946, War Crimes and Crimes Against Humanity",
+          "excerpt": "spoke in terms of fifty or a hundred lives from the occupied areas of the Soviet Union for one German life taken",
+          "shows": "The order of September 16, 1941."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k3",
+      "claim": "Germany deported whole populations for slave labor.",
+      "label": "well-documented",
+      "why": "The Nuremberg tribunal found it. The record's figure of at least five million was not in the passages read today, so this claim gives no number.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Nuremberg judgment, 1946, War Crimes and Crimes Against Humanity",
+          "excerpt": "Whole populations were deported to Germany for the purposes of slave labour upon defence works, armament production and similar tasks connected with the war effort.",
+          "shows": "The finding."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k4",
+      "claim": "More than 200,000 civilians and prisoners were murdered in and around Nanjing in six weeks.",
+      "label": "well-documented",
+      "why": "The Tokyo tribunal estimated it and pointed to more than 155,000 bodies counted by burial societies. One source here; the number is disputed in Japan and China, and the Nanjing record rates that dispute.",
+      "evidence": [
+        {
+          "source": "s3",
+          "locator": "Tokyo tribunal judgment, 1948, Chapter VIII",
+          "excerpt": "the total number of civilians and prisoners of war murdered in Nanking and its vicinity during the first six weeks of the Japanese occupation was over 200,000",
+          "shows": "The estimate."
+        },
+        {
+          "source": "s3",
+          "locator": "Tokyo tribunal judgment, 1948, Chapter VIII",
+          "excerpt": "burial societies and other organizations counted more than 155,000 bodies which they buried",
+          "shows": "The tribunal's check on it."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k5",
+      "claim": "Twenty-seven percent of American and British prisoners held by Japan died, against 4 percent of those held by Germany and Italy.",
+      "label": "well-documented",
+      "why": "The Tokyo tribunal's judgment gives the counts. The Holocaust Memorial Museum gives a close figure for the German side.",
+      "evidence": [
+        {
+          "source": "s3",
+          "locator": "Tokyo tribunal judgment, 1948, Chapter VIII",
+          "excerpt": "of whom 35,756, or 27 per cent, died in captivity",
+          "shows": "Prisoners of Japan."
+        },
+        {
+          "source": "s3",
+          "locator": "Tokyo tribunal judgment, 1948, Chapter VIII",
+          "excerpt": "of these, 9,348, or 4 percent, died in",
+          "shows": "Prisoners of Germany and Italy. The sentence ends with the word captivity on the next line."
+        },
+        {
+          "source": "s6",
+          "locator": "United States Holocaust Memorial Museum, Holocaust Encyclopedia",
+          "excerpt": "only about 8,300—3.6 percent—died in German custody",
+          "shows": "A close figure from a second source."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k6",
+      "claim": "Sixteen thousand of 46,000 prisoners died building the Burma-Siam railway, and so did at least 60,000 conscripted Asian laborers.",
+      "label": "well-documented",
+      "why": "The Tokyo tribunal's judgment gives both figures. One source.",
+      "evidence": [
+        {
+          "source": "s3",
+          "locator": "Tokyo tribunal judgment, 1948, Chapter VIII",
+          "excerpt": "in eighteen months, 16,000 prisoners out of 46,000 died",
+          "shows": "The prisoners."
+        },
+        {
+          "source": "s3",
+          "locator": "Tokyo tribunal judgment, 1948, Chapter VIII",
+          "excerpt": "At least 60,000 of the 150,000 died during the period of construction.",
+          "shows": "The laborers."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k7",
+      "claim": "Stalin and other Soviet leaders ordered the 1940 execution of more than 20,000 Polish officers at Katyn.",
+      "label": "well-documented",
+      "why": "Russia's own parliament said so in 2010, as reported. The declaration itself is not among the sources.",
+      "evidence": [
+        {
+          "source": "s5",
+          "locator": "The Moscow Times, November 28, 2010",
+          "excerpt": "directly blamed Soviet leader Josef Stalin for the 1940 execution of more than 20,000 Polish officers",
+          "shows": "The declaration, as reported."
+        },
+        {
+          "source": "s5",
+          "locator": "The Moscow Times, November 28, 2010",
+          "excerpt": "secret Kremlin documents show that the massacre was directly ordered by Stalin and other Soviet leaders",
+          "shows": "What it rests on."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k8",
+      "claim": "The German military carried out the Katyn killings, as Soviet governments said for decades.",
+      "label": "disproven",
+      "why": "The Soviet leader acknowledged his country's responsibility in 1990, and Russia's parliament blamed Stalin in 2010.",
+      "evidence": [
+        {
+          "source": "s5",
+          "locator": "The Moscow Times, November 28, 2010",
+          "excerpt": "official Soviet propaganda blamed the German military for the killings",
+          "shows": "The claim, as reported."
+        }
+      ],
+      "against": [
+        {
+          "source": "s5",
+          "locator": "The Moscow Times, November 28, 2010",
+          "excerpt": "In 1990, Mikhail Gorbachev became the first Soviet leader to acknowledge that his country was responsible for Katyn",
+          "shows": "The acknowledgment."
+        },
+        {
+          "source": "s5",
+          "locator": "The Moscow Times, November 28, 2010",
+          "excerpt": "calls the killings committed by Soviet secret police a “crime by the Stalinist regime and the Soviet Union, a totalitarian state.”",
+          "shows": "The parliament's words."
+        }
+      ],
+      "checked": "2026-12-29"
+    }
+  ]
+}

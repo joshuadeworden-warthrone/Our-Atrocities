@@ -1,0 +1,128 @@
+{
+  "event": "russia-ukraine-war",
+  "format": 1,
+  "checked": "2026-12-29",
+  "key_claims_method": "Each main claim was rated from passages in this record's own sources, opened on the checked date. Excerpts are copied word for word. A rating says how strong the opened evidence is for that one claim, not for the whole record.",
+  "key_claims": [
+    {
+      "id": "k1",
+      "claim": "Russia launched a full-scale invasion of Ukraine in February 2022.",
+      "label": "well-documented",
+      "why": "The UN human rights mission states it as fact, and the court's warrants date the alleged crimes from February 24, 2022. Both accounts read today are UN bodies' and neither is Tier 1 here.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "UN Human Rights Monitoring Mission in Ukraine, fact sheet of February 16, 2026 (ReliefWeb)",
+          "excerpt": "Since the Russian Federation launched its full-scale invasion in February 2022",
+          "shows": "The UN mission."
+        },
+        {
+          "source": "s2",
+          "locator": "UN News, March 17, 2023",
+          "excerpt": "The crimes were allegedly committed in Ukrainian occupied territory at least from 24 February 2022",
+          "shows": "The court, as reported."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k2",
+      "claim": "UN monitors verified at least 15,172 civilians killed and 41,378 injured by February 2026.",
+      "label": "well-documented",
+      "why": "The UN mission's fact sheet gives the figures as a minimum. One source.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "UN Human Rights Monitoring Mission in Ukraine, fact sheet of February 16, 2026 (ReliefWeb)",
+          "excerpt": "Conflict-related violence has killed at least 15,172 civilians and injured 41,378 in Ukraine since 24 February 2022.",
+          "shows": "The count."
+        },
+        {
+          "source": "s1",
+          "locator": "UN Human Rights Monitoring Mission in Ukraine, fact sheet of February 16, 2026 (ReliefWeb)",
+          "excerpt": "At least 766 children have been killed and 2,540 injured.",
+          "shows": "The children."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k3",
+      "claim": "On March 17, 2023, the International Criminal Court issued arrest warrants for President Vladimir Putin and Children's Rights Commissioner Maria Lvova-Belova over the unlawful deportation of children.",
+      "label": "well-documented",
+      "why": "The UN's news service reported the court's announcement that day. A warrant is an accusation; no trial has been held.",
+      "evidence": [
+        {
+          "source": "s2",
+          "locator": "UN News, March 17, 2023",
+          "excerpt": "issued an arrest warrant for President Vladimir Putin of Russia on Friday",
+          "shows": "The first warrant."
+        },
+        {
+          "source": "s2",
+          "locator": "UN News, March 17, 2023",
+          "excerpt": "also issued a warrant for the arrest of Russia’s Commissioner for Children’s Rights Maria Alekseyevna Lvova-Belova",
+          "shows": "The second."
+        },
+        {
+          "source": "s2",
+          "locator": "UN News, March 17, 2023",
+          "excerpt": "allegedly responsible for the war crime of unlawful deportation",
+          "shows": "The charge."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k4",
+      "claim": "Russian forces' short-range drone attacks on civilians along the Dnipro River amount to the crimes against humanity of murder and forcible transfer, a UN commission of inquiry concluded.",
+      "label": "well-documented",
+      "why": "The commission's own announcement of its report says so. This rates that the commission concluded it. No court has ruled.",
+      "evidence": [
+        {
+          "source": "s3",
+          "locator": "UN Independent International Commission of Inquiry on Ukraine, October 27, 2025",
+          "excerpt": "The Commission concluded that these drone attacks constitute the crimes against humanity of murder and of forcible transfer of population.",
+          "shows": "The conclusion."
+        },
+        {
+          "source": "s3",
+          "locator": "UN Independent International Commission of Inquiry on Ukraine, October 27, 2025",
+          "excerpt": "The targeted area spans over 300 kilometres along the right bank of the Dnipro River",
+          "shows": "The area."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k5",
+      "claim": "Russian authorities deported or forcibly transferred civilians from occupied parts of Zaporizhzhia region, which the same commission found to be war crimes.",
+      "label": "well-documented",
+      "why": "The commission's announcement says so. One source, and a commission's finding, not a court's.",
+      "evidence": [
+        {
+          "source": "s3",
+          "locator": "UN Independent International Commission of Inquiry on Ukraine, October 27, 2025",
+          "excerpt": "Russian authorities have coordinated actions to deport or transfer civilians from areas that came under their control in Zaporizhzhia Oblast, which amounts to war crimes",
+          "shows": "The finding."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k6",
+      "claim": "Most civilian casualties have been in territory held by Ukraine's government.",
+      "label": "well-documented",
+      "why": "The UN mission's fact sheet gives the share. One source.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "UN Human Rights Monitoring Mission in Ukraine, fact sheet of February 16, 2026 (ReliefWeb)",
+          "excerpt": "The vast majority of casualties (87 per cent) occurred in territory controlled by Ukrainian authorities.",
+          "shows": "The share."
+        }
+      ],
+      "checked": "2026-12-29"
+    }
+  ]
+}

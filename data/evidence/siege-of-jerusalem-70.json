@@ -1,0 +1,166 @@
+{
+  "event": "siege-of-jerusalem-70",
+  "format": 1,
+  "checked": "2026-12-29",
+  "key_claims_method": "Each main claim was rated from passages in this record's own sources, opened on the checked date. Excerpts are copied word for word. A rating says how strong the opened evidence is for that one claim, not for the whole record.",
+  "key_claims": [
+    {
+      "id": "k1",
+      "claim": "In 70 CE Roman forces under Titus besieged and took Jerusalem and destroyed the Temple.",
+      "label": "well-documented",
+      "why": "Two modern scholars state it as settled, and Josephus, who was there, describes the fire. The ancient account is one man's, written under Roman patronage.",
+      "evidence": [
+        {
+          "source": "s4",
+          "locator": "Emily A. Schmidt, The Flavian Triumph and the Arch of Titus, 2010",
+          "excerpt": "In 70 CE the Roman forces besieging Jerusalem gained control of the city and destroyed the Jewish temple.",
+          "shows": "A modern scholar."
+        },
+        {
+          "source": "s3",
+          "locator": "Jodi Magness, Masada, chapter 1",
+          "excerpt": "the siege of the fortress three years after the fall of Jerusalem",
+          "shows": "A second scholar, on the date."
+        },
+        {
+          "source": "s1",
+          "locator": "Josephus, The Wars of the Jews, Book 6 (Whiston translation), 6.271",
+          "excerpt": "WHILE the holy house was on fire, every thing was plundered that came to hand",
+          "shows": "Josephus on the burning."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k2",
+      "claim": "Ten thousand people caught at the burning Temple were killed, with no regard for age.",
+      "label": "well-documented",
+      "why": "Josephus says so. He is the only source, and scholars find his numbers inflated, so the count is his and not a measured one.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Josephus, The Wars of the Jews, Book 6 (Whiston translation), 6.271",
+          "excerpt": "ten thousand of those that were caught were slain; nor was there a commiseration of any age",
+          "shows": "Josephus."
+        },
+        {
+          "source": "s1",
+          "locator": "Josephus, The Wars of the Jews, Book 6 (Whiston translation), 6.271",
+          "excerpt": "children, and old men, and profane persons, and priests were all slain in the same manner",
+          "shows": "Who died."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k3",
+      "claim": "After the city fell, the Romans killed the old and weak, sent people over seventeen to the Egyptian mines or the arenas, and sold those under seventeen as slaves.",
+      "label": "well-documented",
+      "why": "Josephus describes it in detail. He is the only source for it.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Josephus, The Wars of the Jews, Book 6 (Whiston translation), 6.414",
+          "excerpt": "they slew the aged and the infirm",
+          "shows": "The killing."
+        },
+        {
+          "source": "s1",
+          "locator": "Josephus, The Wars of the Jews, Book 6 (Whiston translation), 6.414",
+          "excerpt": "he put them into bonds, and sent them to the Egyptian mines",
+          "shows": "Those over seventeen."
+        },
+        {
+          "source": "s1",
+          "locator": "Josephus, The Wars of the Jews, Book 6 (Whiston translation), 6.414",
+          "excerpt": "those that were under seventeen years of age were sold for slaves",
+          "shows": "The young."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k4",
+      "claim": "More than a million people died in the siege, as Josephus says.",
+      "label": "contested",
+      "why": "Josephus gives the figure. Scholars widely hold that his numbers are inflated, and modern estimates of the city's usual population are far lower. No reliable count exists.",
+      "evidence": [
+        {
+          "source": "s2",
+          "locator": "Craig S. Keener, JGRChJ 7, 2010",
+          "excerpt": "He estimates that over one million in Jerusalem died during the war",
+          "shows": "Josephus's figure, as a scholar reports it."
+        }
+      ],
+      "against": [
+        {
+          "source": "s2",
+          "locator": "Craig S. Keener, JGRChJ 7, 2010",
+          "excerpt": "Josephus’s estimates are routinely inflated",
+          "shows": "The scholarly view."
+        },
+        {
+          "source": "s2",
+          "locator": "Craig S. Keener, JGRChJ 7, 2010",
+          "excerpt": "estimates about 80,000 inhabitants",
+          "shows": "One modern estimate of the city's population."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k5",
+      "claim": "The victory was celebrated in Rome in 71 CE with a parade of the Temple's treasures, which the Arch of Titus shows.",
+      "label": "well-documented",
+      "why": "A scholar's study of the arch and of Josephus's description says so. One source.",
+      "evidence": [
+        {
+          "source": "s4",
+          "locator": "Emily A. Schmidt, The Flavian Triumph and the Arch of Titus, 2010",
+          "excerpt": "Celebrated in 71 CE, the Flavian triumph is described by the Jewish historian, Josephus",
+          "shows": "The date."
+        },
+        {
+          "source": "s4",
+          "locator": "Emily A. Schmidt, The Flavian Triumph and the Arch of Titus, 2010",
+          "excerpt": "This same triumphal procession is depicted on a monument known as the Arch of Titus",
+          "shows": "The arch."
+        },
+        {
+          "source": "s4",
+          "locator": "Emily A. Schmidt, The Flavian Triumph and the Arch of Titus, 2010",
+          "excerpt": "the golden table, the golden menorah and the Torah scrolls",
+          "shows": "The treasures."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k6",
+      "claim": "The last rebels held out at Masada until 73 or 74 CE, where Josephus says 960 people killed one another rather than be taken.",
+      "label": "well-documented",
+      "why": "An archaeologist of Masada gives the dates, and Josephus gives the number. He is the only ancient author who describes that siege.",
+      "evidence": [
+        {
+          "source": "s3",
+          "locator": "Jodi Magness, Masada, chapter 1",
+          "excerpt": "The Roman campaign to Masada took place in the winter-spring of 72–73 or 73–74.",
+          "shows": "The dates."
+        },
+        {
+          "source": "s6",
+          "locator": "Josephus, The Wars of the Jews, 7.400 (Whiston translation)",
+          "excerpt": "Those others were nine hundred and sixty in number, the women and children being withal included in that computation.",
+          "shows": "Josephus's number."
+        },
+        {
+          "source": "s3",
+          "locator": "Jodi Magness, Masada, chapter 1",
+          "excerpt": "the only ancient author who describes the siege of Masada",
+          "shows": "The limit of the evidence."
+        }
+      ],
+      "checked": "2026-12-29"
+    }
+  ]
+}
