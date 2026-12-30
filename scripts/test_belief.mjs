@@ -98,3 +98,4 @@ try{
  const plain=await browser.newPage({javaScriptEnabled:false});await plain.goto(base+'belief.html');assert.equal(await plain.locator('.bp-family:visible').count(),fams.length,'every family can be read without JavaScript');await plain.goto(base+`belief/${data.profiles[0].id}.html`);assert.equal(await plain.locator('.bp-index li:visible').count(),9,'the index works without JavaScript');
  console.log('Belief & Power: all checks pass');
 }finally{await browser.close();}
+await import('./test_belief_timeline.mjs');  // One line of time for all of them

@@ -1,6 +1,6 @@
 """Write belief.html (Belief & Power), belief/<tradition>.html, one full profile for each tradition that has been researched, 
 belief/those-who-said-no.html, the gallery of believers who stood against their own institutions, and a page for each thematic collection
-(belief/paganism.html, belief/witchcraft.html).
+(belief/paganism.html, belief/witchcraft.html). scripts/build_belief_timeline.py adds belief/timeline.html, all of them on one line of time.
 
 Everything shown comes from data/belief.json. A profile always has the nine parts in PARTS, in that order, and the build stops if one is
 missing, if a citation has no source, or if a linked record does not exist. scripts/build_pages.py runs this.
@@ -243,7 +243,7 @@ def main_page(data, records, profiles, header, seo, version):
 <a class="bp-door" href="sanctuary.html"><img src="assets/sanctuary/place-chamber.webp" alt="" width="132" height="88"><span><b data-es="Visitar el Santuario">Visit the Sanctuary</b><span data-es="Un lugar tranquilo para encender una vela, recordar y reflexionar.">A quiet place to light a candle, remember and reflect.</span></span></a></div>
 <p class="bp-caption">{e_(hero["caption"])} {es("Source:", "Fuente:")} {outside(data["hero_source"])}. {es("Photo:", "Foto:")} {by(hero)}</p></section>
 <section class="bp-rule" aria-label="Our rule"><p data-es="La evidencia por encima de la lealtad. Cada tradición, religiosa o no, se estudia con las mismas nueve preguntas. Contamos sus peores capítulos y a quienes, dentro de ella, se opusieron.">Evidence above allegiance. Every tradition, religious or not, is studied in the same nine parts. We tell its worst chapters, and we tell who inside it stood against them.</p></section>
-<section class="bp-families" id="collections" aria-labelledby="families-h"><header><h2 id="families-h" data-es="Elija una tradición">Choose a tradition</h2><p data-es="Todas reciben las mismas partes y las mismas reglas. Dentro de cada familia van por orden alfabético.">Each one gets the same parts and the same rules. Inside a family they stand in alphabetical order.</p></header>
+<section class="bp-families" id="collections" aria-labelledby="families-h"><header><h2 id="families-h" data-es="Elija una tradición">Choose a tradition</h2><p data-es="Todas reciben las mismas partes y las mismas reglas. Dentro de cada familia van por orden alfabético.">Each one gets the same parts and the same rules. Inside a family they stand in alphabetical order.</p><p class="link-row"><a href="belief/timeline.html">{es("See them all on one timeline", "Véalas todas en una línea del tiempo")}</a></p></header>
 <nav class="bp-tabs" aria-label="Families of belief">{tabs}</nav>{panels}</section>
 <section class="bp-archive" id="archive" aria-labelledby="archive-h"><header><h2 id="archive-h" data-es="Ya en el archivo">Already in the archive</h2><p data-es="Registros en los que la creencia tuvo un papel.">Records where belief played a part.</p></header><div>{archive}</div></section>
 <section class="bp-world" id="world" aria-labelledby="world-h"><header><h2 id="world-h" data-es="En qué creía el mundo en {world["year"]}">What the world believed in {world["year"]}</h2><p data-es="Porcentaje de la población mundial.">Share of the world’s people.</p></header><ol class="bp-band">{band}</ol><ul class="bp-small" aria-hidden="true">{thin}</ul>
@@ -287,7 +287,7 @@ def timeline(p):
     key = "".join(f'<li class="is-dark is-{k}">{es(a, b)}</li>' for k, (a, b, _) in ROLES.items() if any(m.get("role") == k for m in dark))
     return f"""<section class="bp-time" id="timeline" aria-labelledby="time-h"><header><h2 id="time-h" data-es="La línea del tiempo">The line of time</h2><p data-es="A escala. Encima de la línea: comienzos, textos, expansión y personas que ayudaron. Debajo: capítulos oscuros.">Drawn to scale. Above the line: beginnings, texts, spread and people who helped. Below it: dark chapters.</p></header>
 <div class="bp-line-box" style="--gw:{gw};--gn:{gn};--dw:{dw};--dn:{dn}">{dots}<i></i>{marks}</div><ul class="bp-line-key">{key}</ul><div class="bp-moment" aria-live="polite" hidden></div>
-<p class="bp-note" data-es="Es una selección de este perfil, no todo lo que ocurrió. El número de puntos no permite comparar religiones.">This is a selection from this profile, not everything that happened. Do not compare religions by counting dots.</p>
+<p class="bp-note" data-es="Es una selección de este perfil, no todo lo que ocurrió. El número de puntos no permite comparar religiones.">This is a selection from this profile, not everything that happened. Do not compare religions by counting dots.</p><p class="bp-note"><a style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid #a3b9f080;border-radius:6px;text-decoration:none" href="belief/timeline.html#of={p['id']}">{es("See it beside the other traditions", "Véala junto a las otras tradiciones")}</a></p>
 <details><summary data-es="Leerla como lista">Read it as a list</summary><ol class="bp-moments">{rows}</ol></details></section>"""
 
 def impact(p):
@@ -432,6 +432,7 @@ def search_index():
     for f in data["families"]:
         names = [t["name"] for g in f["groups"] for t in g["traditions"]]
         out.append({"name": f["name"], "url": f"belief.html#{f['id']}", "find": " ".join([f["es"], *([] if f["id"] in ("compare", "witchcraft-family") else names)]), "note": "A family of traditions in Belief & Power"})
+    out.append({"name": "The timeline of belief", "url": "belief/timeline.html", "find": "línea del tiempo creencias religions history chronology compare lanes", "note": "Many traditions on one line of time"})
     g = data["refusers"]
     out.append({"name": g["title"], "url": GALLERY, "find": f'{g["es"]} reform dissent conscience', "note": "Believers who stood against their own institutions"})
     out += [{"name": p["name"], "url": f'{GALLERY}#{p["id"]}', "find": p["who"], "note": f'{p["who"]}, {p["year"]}'} for p in g["people"]]
@@ -443,7 +444,7 @@ def write(header, seo, version):
     (ROOT / "belief.html").write_text(main_page(data, records, profiles, header, seo(TITLE, DESC, "belief.html"), version), encoding="utf-8")
     out = ROOT / "belief"; out.mkdir(exist_ok=True)
     for old in out.glob("*.html"):
-        if old.stem not in [*profiles, *(c["id"] for c in data["collections"])] and old.name != Path(GALLERY).name: old.unlink()
+        if old.stem not in [*profiles, *(c["id"] for c in data["collections"])] and old.name not in (Path(GALLERY).name, "timeline.html"): old.unlink()
     for i, p in profiles.items():
         path = f"belief/{i}.html"
         (ROOT / path).write_text(profile_page(p, data, records, data["refusers"]["people"], header, seo(p["name"], p["lede"], path), version), encoding="utf-8")
@@ -452,4 +453,6 @@ def write(header, seo, version):
     for c in data["collections"]:
         path = f"belief/{c['id']}.html"
         (ROOT / path).write_text(collection_page(c, data, records, header, seo(c["title"], c["lede"], path), version), encoding="utf-8")
-    return ["belief.html"] + [f"belief/{i}.html" for i in profiles] + [GALLERY] + [f"belief/{c['id']}.html" for c in data["collections"]]
+    import build_belief_timeline
+    time_ = build_belief_timeline.write(data, records, profiles, header, seo, version)
+    return ["belief.html", time_] + [f"belief/{i}.html" for i in profiles] + [GALLERY] + [f"belief/{c['id']}.html" for c in data["collections"]]
