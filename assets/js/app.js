@@ -2848,7 +2848,10 @@
         people.forEach(function(p){if(extra[4]&&extra[4][p.id])p.portrait=extra[4][p.id];});
         patches = extra[1];
         if (!window.OA_WHOLE) main.forEach(function (e) { brief[e.id] = 1; });
-        return allRecords = Story.merge(main, extra[3], extra[0], patches);
+        allRecords = Story.merge(main, extra[3], extra[0], patches);
+        // A link to one record: its file is already on its way (atlas.html), so the record is there when the Atlas opens.
+        var one = /[#&]event=([\w-]+)/.exec(location.hash);
+        return one && brief[one[1]] ? fillRecord(one[1]).then(function () { return allRecords; }, function () { return allRecords; }) : allRecords;
       });
     })
     .then(init)
