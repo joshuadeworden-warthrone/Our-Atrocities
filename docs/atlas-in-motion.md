@@ -82,7 +82,7 @@ An expedition follows one subject across the globe in a chosen order of places. 
 
 ### What a map can show at a stop
 
-Once the camera is there, a stop can play one or both of these (`ACTS` in `expeditions.js`):
+Once the camera is there, a stop can play one or more of these (`ACTS` in `expeditions.js`):
 
 - `years`, such as `[1937, 1946, 1950]`: the borders change from one year to the next, with the year on the map. The first is also the stop's `year`. Look at every year on the globe before you choose it: the border source has gaps, and says nothing about most Native nations.
 - `ways`: lines grow from `a` to `b`, the documented ends of a movement of people. The rules of "Movements of people" above hold here too: a line is never a route. `look` is the point the camera stands over and `wide` how many degrees the flat map shows.
@@ -90,7 +90,10 @@ Once the camera is there, a stop can play one or both of these (`ACTS` in `exped
 
 The panel offers the years as buttons and names every end in words, so nothing can only be seen in motion. With reduced motion the lines are there at once and the borders wait for a button. "Play it again" repeats a stop. Touching the globe ends the playing. `"line": false` on an expedition leaves out the line between its stops, so that it is not taken for a movement.
 
-"People on the Move" takes its facts and lines from `moves.json`. Not built yet: the growth of cities and of civilizations.
+- `follow` with `years`: the land of one power stands out while it changes. `names` are those of a power in `data/borders/powers.json`; `land` is its land in each of the years, and the build stops if it is not what `assets/borders/powers.json` measured. `look` and `wide` as above. The years are those of the source's maps, so a change may have come earlier or later.
+- `counts`, such as `[[1840, 4470], [1890, 1099850]]`, with `counted`, which says who counted and names the source: a disc over the city grows. Its area stands for the people, not for the ground the city covers. Only counts and dated estimates from a named source belong here, and a number is shown only for a year that has one. No data set of historical cities has a license that lets us copy it whole, so take each figure from its own source. Give such a stop no `year`, and the map keeps today's borders.
+
+"People on the Move" takes its facts and lines from `moves.json`. "How Empires and Cities Grew" shows `follow` and `counts`.
 
 ## Documentaries on the globe
 
