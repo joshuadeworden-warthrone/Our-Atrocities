@@ -18,9 +18,9 @@ try{
   // No globe: only the stories matter here, and drawing it would take minutes.
   await page.context().addInitScript(()=>{const get=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(kind,...a){return /webgl/.test(kind)?null:get.call(this,kind,...a);};});
   await page.goto(base+'atlas.html');await page.waitForFunction(()=>window.OurAtrocities&&OurAtrocities.ids().events.length>300);
-  await page.waitForFunction(()=>document.querySelector('#result-count')?.textContent);
+  await page.waitForFunction(()=>/\d/.test(document.querySelector('#oa-atlas-status-text')?.textContent||''));
   const ids=await page.evaluate(()=>OurAtrocities.ids().events);
-  const others=await Promise.all([1,2,3].map(async()=>{const p=await page.context().newPage();await p.goto(base+'atlas.html');await p.waitForFunction(()=>window.OurAtrocities&&document.querySelector('#result-count')?.textContent);return p;})),pages=[page,...others];
+  const others=await Promise.all([1,2,3].map(async()=>{const p=await page.context().newPage();await p.goto(base+'atlas.html');await p.waitForFunction(()=>window.OurAtrocities&&/\d/.test(document.querySelector('#oa-atlas-status-text')?.textContent||''));return p;})),pages=[page,...others];
   const stories=Object.assign({},...await Promise.all(pages.map((p,n)=>p.evaluate(async ids=>{const out={};
    const text=n=>{const w=document.createTreeWalker(n,NodeFilter.SHOW_TEXT),t=[];while(w.nextNode()){const s=w.currentNode.nodeValue.replace(/\s+/g,' ').trim();if(s)t.push(s);}return t;};
    for(const id of ids){const ask=()=>{location.hash='from=all&event='+id;};ask();const until=Date.now()+15000;while(!document.querySelector('#story .oa-story-actions a[href="events/'+id+'.html"]')){if(Date.now()>until)throw Error('the Atlas did not open '+id+' '+location.hash+' '+document.querySelector('#story .oa-story-actions a')?.href);await new Promise(r=>setTimeout(r,5));if(!location.hash.endsWith('event='+id))ask();   // the app was still writing the last story's address

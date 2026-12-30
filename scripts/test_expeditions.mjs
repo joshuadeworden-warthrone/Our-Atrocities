@@ -24,10 +24,10 @@ const near = (a, b, by) => Math.abs(a - b) < by;
 const calm = { reducedMotion: 'reduce' };
 
 async function desktop() {
-  const page = await open(gl, 'atlas.html', { width: 1440, height: 900 }); await loaded(page);
+  const page = await open(gl, 'atlas.html#from=1992', { width: 1440, height: 900 }); await loaded(page);
   assert(!page.asked.some(u => /expedition/.test(u)), 'nothing of an expedition is loaded before a reader asks for one');
   const year = await page.evaluate(() => OABorders.wanted());
-  await page.click('#open-expeditions'); await page.waitForSelector('#oax h2');
+  await page.click('#discover-journeys'); await page.click('#open-expeditions'); await page.waitForSelector('#oax h2');
   assert.equal(await page.locator('#oax [data-pick]').count(), 2 + films.length, 'the expeditions and the documentaries to choose from'); await page.click(`#oax [data-pick="${trip.id}"]`);
   assert.equal(await name(page), trip.title.en); assert.equal(await page.locator('.oax-list li').count(), many);
   assert(!await page.locator('#timeline').isVisible(), 'the timeline steps aside');
@@ -57,15 +57,15 @@ async function link() {
   assert.equal(await name(page), trip.stops[4].name.en); await shot(page, 'link');
   await page.focus('#oax [data-do=next]'); await page.keyboard.press('Enter');
   assert.equal(await page.evaluate(() => OAExpeditions.flying()), false, 'reduced motion: no flight'); await arrived(page, 6);
-  await page.keyboard.press('Escape'); await page.click('#open-expeditions'); await page.click(`#oax [data-pick="${trip.id}"]`);
+  await page.keyboard.press('Escape'); await page.click('#discover-journeys'); await page.click('#open-expeditions'); await page.click(`#oax [data-pick="${trip.id}"]`);
   await page.click('#oax footer .is-main'); await arrived(page, 6);   // "Continue at stop 6"
-  await page.keyboard.press('Escape'); await page.click('#open-expeditions'); await page.click(`#oax [data-pick="${trip.id}"]`); await page.click('#oax [data-do=lessons]');
+  await page.keyboard.press('Escape'); await page.click('#discover-journeys'); await page.click('#open-expeditions'); await page.click(`#oax [data-pick="${trip.id}"]`); await page.click('#oax [data-do=lessons]');
   assert(!await page.locator('#oax').isVisible(), 'the lessons are another thing, and take the place of the expedition');
 }
 
 async function phone() {
   const page = await open(gl, 'atlas.html#expedition=the-road-to-the-bomb.2', { width: 390, height: 844 }, { ...calm, hasTouch: true, isMobile: true }); await loaded(page); await arrived(page, 2);
-  const panel = await page.locator('#oax').boundingBox(), spot = await page.locator('#oax-pins .is-here i').boundingBox(), bar = await page.locator('.oa-mapbar').boundingBox();
+  const panel = await page.locator('#oax').boundingBox(), spot = await page.locator('#oax-pins .is-here i').boundingBox(), bar = await page.locator('.main-row').boundingBox();
   assert(spot.y > bar.y + bar.height && spot.y + spot.height < panel.y, 'the stop can be seen above the panel'); assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 390);
   const flat = await page.evaluate(() => [...document.querySelectorAll('#oax button, #oax footer a')].filter(b => b.offsetParent && b.getBoundingClientRect().height < 36).map(b => b.textContent)); assert.deepEqual(flat, []);
   await page.tap('.oax-min'); assert(!await page.locator('.oax-body').isVisible()); assert(await page.locator('#oa-canvas-tools').isVisible(), 'the map’s buttons are back'); await shot(page, 'phone');

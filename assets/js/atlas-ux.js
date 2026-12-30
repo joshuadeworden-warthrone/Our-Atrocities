@@ -231,8 +231,9 @@
     document.addEventListener('pointerdown',function(e){if(layers.open&&!layers.contains(e.target))layers.open=false;});
     var flat=document.createElement('div');flat.id='oa-flat-map';flat.className='oa-flat-map';flat.hidden=true;
     flat.innerHTML='<div class="oa-map-frame"><svg id="oa-map-svg" viewBox="0 0 1000 500" role="group" tabindex="0" aria-label="Interactive world map. Wheel or pinch to zoom, drag or arrow keys to pan. Plus, minus and Home control the view."><defs><pattern id="oa-hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1" height="3" fill="#fff0d6" opacity=".34"/></pattern></defs><g id="oa-flat-world"></g><g id="oa-flat-today"></g><g id="oa-flat-focus"></g><g id="oa-flat-historical"></g><g id="oa-flat-labels"></g><g id="oa-flat-markers"></g></svg><div class="oa-map-caption">Present-day boundaries · Wheel or pinch to zoom · Drag to move</div></div>';document.body.appendChild(flat);
-    var list=document.createElement('section');list.id='oa-atlas-list';list.className='oa-atlas-list';list.hidden=true;list.setAttribute('aria-label','Current records');
-    list.innerHTML='<header><div class="oa-list-heading"><h2>Records in this view</h2><a href="index.html">Evidence Vault ↗</a></div><label class="oa-theia-search oa-theia-large"><span class="oa-theia-name">Theia</span><input type="search" id="oa-list-query" placeholder="Search these records by title, place, subject or question…" autocomplete="off"></label><p id="oa-list-count" role="status"></p></header><div id="oa-atlas-list-body"></div>';document.body.appendChild(list);
+    // Every record that matches, beside the filters in the research panel: for reading and searching, and the way through the Atlas without a globe or a pointer.
+    var list=document.createElement('section');list.id='oa-atlas-list';list.className='oa-atlas-list';list.setAttribute('aria-label',lang('Matching records','Registros que coinciden'));
+    list.innerHTML='<header><label class="oa-theia-search"><span class="oa-theia-name">Theia</span><input type="search" id="oa-list-query" placeholder="'+lang('Search these records…','Buscar en estos registros…')+'" aria-label="'+lang('Search these records by title, place, subject or question','Buscar en estos registros por título, lugar, tema o pregunta')+'" autocomplete="off"></label><div class="oa-list-line"><p id="oa-list-count" role="status"></p><label>'+lang('Order','Orden')+' <select id="oa-list-sort"><option value="chronological">'+lang('Oldest first','Más antiguos primero')+'</option><option value="recent">'+lang('Newest first','Más recientes primero')+'</option><option value="title">'+lang('By title','Por título')+'</option></select></label></div></header><div id="oa-atlas-list-body"></div>';($('research-records')||document.body).appendChild(list);
     var tray=document.createElement('aside');tray.id='oa-cluster-tray';tray.className='oa-cluster-tray';tray.hidden=true;tray.setAttribute('aria-labelledby','oa-cluster-title');
     tray.innerHTML='<header><div class="oa-inspector-heading"><h2 id="oa-cluster-title"></h2><span id="oa-cluster-note"></span></div><div class="oa-inspector-actions"><button type="button" id="oa-cluster-expand" aria-pressed="false" aria-label="Expand record explorer" title="Expand record explorer">⛶</button><button id="oa-close-cluster" aria-label="Close record group">×</button></div></header><div class="oa-cluster-overview"><div><strong id="oa-cluster-count"></strong><span> records</span></div><div><strong id="oa-cluster-published"></strong><span> published</span></div><button type="button" id="oa-cluster-zoom">◎ Zoom to area</button></div><div class="oa-cluster-tools"><label class="oa-theia-search"><span class="oa-theia-name">Theia</span><input type="search" id="oa-cluster-query" placeholder="Search this group…" autocomplete="off"></label><div class="oa-group-sort"><span id="oa-cluster-results" role="status"></span><label>Sort <select id="oa-cluster-sort"><option value="chronological">Chronological</option><option value="title">Title A–Z</option><option value="recent">Newest first</option></select></label></div></div><div id="oa-cluster-body"></div>';document.body.appendChild(tray);
     ui={loader:loader,tools:maptools,status:status,flat:flat,list:list,tray:tray};
@@ -251,7 +252,7 @@
     $('oa-close-cluster').addEventListener('click',closeGroup);
     $('oa-cluster-expand').addEventListener('click',function(){var expanded=tray.classList.toggle('expanded');document.body.classList.toggle('cluster-expanded',expanded);this.setAttribute('aria-pressed',String(expanded));this.setAttribute('aria-label',expanded?'Return to docked record inspector':'Expand record explorer');this.title=this.getAttribute('aria-label');this.textContent=expanded?'↙':'⛶';});
     tray.addEventListener('keydown',function(e){if(e.key==='Escape'){e.stopPropagation();closeGroup();}});
-    var groupTimer,listTimer;$('oa-cluster-query').addEventListener('input',function(){orderGroup();clearTimeout(groupTimer);groupTimer=setTimeout(renderClusterRows,120);});$('oa-cluster-sort').addEventListener('change',renderClusterRows);$('oa-list-query').addEventListener('input',function(){clearTimeout(listTimer);listTimer=setTimeout(renderList,120);});
+    var groupTimer,listTimer;$('oa-cluster-query').addEventListener('input',function(){orderGroup();clearTimeout(groupTimer);groupTimer=setTimeout(renderClusterRows,120);});$('oa-cluster-sort').addEventListener('change',renderClusterRows);$('oa-list-query').addEventListener('input',function(){clearTimeout(listTimer);listTimer=setTimeout(function(){renderList();},120);});$('oa-list-sort').addEventListener('change',function(){renderList();});
     $('oa-cluster-zoom').addEventListener('click',function(){
       if(currentMode==='map'){flatCenter=ui.clusterCenter;flatScale=Math.min(16,flatScale*1.8);flatMovedByReader=true;renderFlat();}
       else if(currentMode==='globe'&&callbacks.zoomGroup)callbacks.zoomGroup(ui.clusterCenter);
@@ -259,7 +260,8 @@
 
     list.addEventListener('click',selectRecord);tray.addEventListener('click',selectRecord);
     flat.addEventListener('click',function(ev){
-      if(flatMoved&&ev.detail!==0){ev.preventDefault();return;}var c=ev.target.closest('[data-cluster]'),r=ev.target.closest('[data-record]'),p=ev.target.closest('[data-place]');
+      if(flatMoved&&ev.detail!==0){ev.preventDefault();return;}var c=ev.target.closest('[data-cluster]'),r=ev.target.closest('[data-record]'),p=ev.target.closest('[data-place]'),sum=ev.target.closest('[data-total]');
+      if(sum&&ui.flatSums[sum.dataset.total]){if(callbacks.total)callbacks.total(ui.flatSums[sum.dataset.total]);return;}
       if(c&&ui.flatClusterMap[c.dataset.cluster]){var g=ui.flatClusterMap[c.dataset.cluster];openCluster(g.members,c);}
       else if(r)selectRecord(ev);else if(p&&callbacks.place)callbacks.place(p.dataset.place,p.dataset.placeKind);
       else if(flatHistory&&ev.target.closest('[data-border]')&&callbacks.border){var at=flatAt(ev);callbacks.border(flatHistory.features[ev.target.closest('[data-border]').dataset.border]||null,at.lng,at.lat);}
@@ -270,13 +272,13 @@
     });
     ['pointerover','focusin'].forEach(function(name){flat.addEventListener(name,function(ev){var r=ev.target.closest('[data-record]');if(callbacks.area)callbacks.area(r?r.dataset.record:'');});});
     flat.addEventListener('pointerleave',function(){if(callbacks.area)callbacks.area('');if(window.OABorders)window.OABorders.point(null);});
-    flat.addEventListener('keydown',function(ev){if((ev.key==='Enter'||ev.key===' ')&&ev.target.matches('[data-record],[data-cluster],[data-place]')){ev.preventDefault();ev.target.dispatchEvent(new MouseEvent('click',{bubbles:true}));}});
+    flat.addEventListener('keydown',function(ev){if((ev.key==='Enter'||ev.key===' ')&&ev.target.matches('[data-record],[data-cluster],[data-place],[data-total]')){ev.preventDefault();ev.target.dispatchEvent(new MouseEvent('click',{bubbles:true}));}});
     var svg=$('oa-map-svg');
     globalThis.addEventListener('resize',function(){if(currentMode==='map')queueFlatRender();});
     // Handle wheel/pinch on the complete atlas, including HTML markers and side controls
     // that sit outside the WebGL event target. Normal scrolling stays inside reading panels.
     document.addEventListener('wheel',function(ev){
-      if(document.documentElement.classList.contains('text-view')||currentMode==='list'||ev.defaultPrevented)return;
+      if(document.documentElement.classList.contains('text-view')||ev.defaultPrevented)return;
       if(!ev.ctrlKey&&!ev.metaKey&&scrollableOverlay(ev.target))return;
       if(!ev.deltaY)return;
       ev.preventDefault();ev.stopPropagation();
@@ -287,9 +289,9 @@
     // Safari emits proprietary gesture events for trackpad pinch. Keep them local
     // to the interactive map without disabling browser zoom on research/text pages.
     var gestureScale=1;
-    document.addEventListener('gesturestart',function(ev){if(currentMode==='list'||document.documentElement.classList.contains('text-view'))return;ev.preventDefault();gestureScale=1;},{capture:true,passive:false});
-    document.addEventListener('gesturechange',function(ev){if(currentMode==='list'||document.documentElement.classList.contains('text-view'))return;ev.preventDefault();if(Number.isFinite(ev.scale)&&ev.scale>0){atlasZoom(ev.scale/gestureScale,ev.clientX,ev.clientY);gestureScale=ev.scale;}},{capture:true,passive:false});
-    document.addEventListener('gestureend',function(ev){if(currentMode!=='list'&&!document.documentElement.classList.contains('text-view'))ev.preventDefault();},{capture:true,passive:false});
+    document.addEventListener('gesturestart',function(ev){if(document.documentElement.classList.contains('text-view'))return;ev.preventDefault();gestureScale=1;},{capture:true,passive:false});
+    document.addEventListener('gesturechange',function(ev){if(document.documentElement.classList.contains('text-view'))return;ev.preventDefault();if(Number.isFinite(ev.scale)&&ev.scale>0){atlasZoom(ev.scale/gestureScale,ev.clientX,ev.clientY);gestureScale=ev.scale;}},{capture:true,passive:false});
+    document.addEventListener('gestureend',function(ev){if(!document.documentElement.classList.contains('text-view'))ev.preventDefault();},{capture:true,passive:false});
     flat.addEventListener('pointerdown',function(ev){
       if(ev.pointerType==='mouse'&&ev.button!==0)return;
       if(!flatPointers.size){flatMoved=false;flatDrag={x:ev.clientX,y:ev.clientY};}
@@ -327,7 +329,7 @@
     new MutationObserver(function(){if(!$('story').hidden)closeCluster(false);}).observe($('story'),{attributes:true,attributeFilter:['hidden']});
     if(/[?&]view=text\b/.test(location.search))loader.hidden=true;
     // Accessible default even if the script responsible for launching WebGL never completes.
-    ui.timeout=setTimeout(function(){if(!loader.hidden){fail('The globe is taking longer than expected. You can continue in the Evidence Vault or try the list.');}},15000);
+    ui.timeout=setTimeout(function(){if(!loader.hidden){fail('The globe is taking longer than expected. You can continue in the Evidence Vault or browse the records.');}},15000);
   }
   function selectRecord(ev){
     var b=ev.target.closest('[data-record]');if(!b)return;
@@ -421,7 +423,7 @@
     $('oa-cluster-title').textContent=info.title;
     $('oa-cluster-note').textContent=info.area+(info.colocated?' · Same mapped location':'');
     $('oa-cluster-count').textContent=records.length;$('oa-cluster-published').textContent=info.published;
-    $('oa-cluster-query').value='';orderGroup();$('oa-cluster-sort').value='chronological';$('oa-cluster-zoom').hidden=currentMode==='list';
+    $('oa-cluster-query').value='';orderGroup();$('oa-cluster-sort').value='chronological';
     ui.tray.hidden=false;ui.tray.classList.remove('expanded');ui.tray.scrollTop=0;document.body.classList.remove('cluster-expanded');document.body.classList.add('cluster-open');$('oa-cluster-expand').setAttribute('aria-pressed','false');$('oa-cluster-expand').textContent='⛶';$('oa-cluster-expand').setAttribute('aria-label','Expand record explorer');renderClusterRows();$('oa-close-cluster').focus({preventScroll:true});
     if(callbacks.clusterOpen)callbacks.clusterOpen(ui.clusterCenter);
   }
@@ -436,26 +438,25 @@
   }
   function showMode(mode){
     if(!ui.flat)return;carryView(currentMode,mode);flatPointers.clear();flatDrag=null;flatMoved=false;ui.flat.classList.remove('is-dragging');currentMode=mode;document.body.dataset.atlasView=mode; if(ui.loader)ui.loader.hidden=mode!=='globe'||!!ui.loaded;
-    $('globe').hidden=mode!=='globe';ui.flat.hidden=mode!=='map';ui.list.hidden=mode!=='list';
-    $('oa-cluster-zoom').hidden=mode==='list';ui.tools.querySelectorAll('[data-view]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.view===mode));});
-    ui.tools.querySelectorAll('[data-map-action]').forEach(function(b){b.disabled=mode==='list'||(mode==='map'&&['rotate','markers'].includes(b.dataset.mapAction));});
+    $('globe').hidden=mode!=='globe';ui.flat.hidden=mode!=='map';
+    ui.tools.querySelectorAll('[data-view]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.view===mode));});
+    ui.tools.querySelectorAll('[data-map-action]').forEach(function(b){b.disabled=(mode==='map'&&['rotate','markers'].includes(b.dataset.mapAction));});
     if(mode==='map')renderFlat();
-    if(mode==='list')renderList(true);
-    if(callbacks.mode)callbacks.mode(mode,ui.tools);if(callbacks.layers)callbacks.layers(layerOptions,historicalLayer);$('oa-layer-panel').hidden=mode==='list';if(window.OALayers)window.OALayers.moved();
+    if(callbacks.mode)callbacks.mode(mode,ui.tools);if(callbacks.layers)callbacks.layers(layerOptions,historicalLayer);if(window.OALayers)window.OALayers.moved();
   }
-  function update(records, selected){
-    currentRecords=records;ui.selected=selected;if(ui.tray&&!ui.tray.hidden){var ids=new Set(records.map(function(e){return e.id;}));if(ui.clusterRecords.some(function(e){return !ids.has(e.id);}))closeCluster(false);}
+  function update(records, selected, sums){
+    currentRecords=records;ui.sums=sums||null;ui.selected=selected;if(ui.tray&&!ui.tray.hidden){var ids=new Set(records.map(function(e){return e.id;}));if(ui.clusterRecords.some(function(e){return !ids.has(e.id);}))closeCluster(false);}
     if(!ui.status)return;
-    $('oa-atlas-status-text').textContent=records.length+' records in view';
-    if(currentMode==='list')renderList();
+    if(ui.listOpen)renderList();
     if(currentMode==='map')renderFlat();
   }
+  function openList(on){if(!ui.list)return;var was=ui.listOpen;ui.listOpen=on;if(on&&!was)renderList(true);}
   function renderList(toSelected){
-    var request=++listRequest,q=$('oa-list-query').value;
-    withPhotos(scoped(q,currentRecords)).then(function(records){if(request!==listRequest)return;
-      $('oa-list-count').textContent=records.length+' of '+currentRecords.length+' records in view';
+    var request=++listRequest,q=$('oa-list-query').value,from=callbacks.list?callbacks.list():{all:currentRecords},how=$('oa-list-sort').value;
+    withPhotos(scoped(q,from.all)).then(function(records){if(request!==listRequest)return;
+      $('oa-list-count').textContent=records.length+' '+(q.trim()?lang('of','de')+' '+from.all.length+' ':'')+(records.length===1?lang('record','registro'):lang('records','registros'));
       var body=$('oa-atlas-list-body'),at=body.contains(document.activeElement)&&document.activeElement.dataset.record; // redrawing must not lose the reader's place
-      body.innerHTML=records.length?(q.trim()?records:records.sort(byDate)).map(recordRow).join('')+photoCredits(records):'<p class="oa-empty">No matching records. Adjust your search or atlas filters.</p>';
+      body.innerHTML=records.length?(q.trim()&&how==='chronological'?records:records.sort(how==='title'?function(a,b){return a.title.localeCompare(b.title);}:how==='recent'?function(a,b){return byDate(b,a);}:byDate)).map(recordRow).join('')+photoCredits(records):'<p class="oa-empty">'+lang('No matching records. Change your search, or take a filter away.','Ningún registro coincide. Cambia la búsqueda o quita un filtro.')+'</p>';
       var chosen=ui.selected&&Array.from(body.querySelectorAll('[data-record]')).find(function(r){return r.dataset.record===ui.selected;});
       if(chosen){chosen.setAttribute('aria-current','true');if(toSelected)chosen.scrollIntoView({block:'center'});}
       if(at){var row=Array.from(body.querySelectorAll('[data-record]')).find(function(r){return r.dataset.record===at;});if(row)row.focus({preventScroll:true});}
@@ -464,8 +465,8 @@
   function ready(){ui.loaded=true;if(ui.loader)ui.loader.hidden=true;clearTimeout(ui.timeout);}
   function fail(message){
     ui.loaded=false;if(!ui.loader)return;clearTimeout(ui.timeout);
-    ui.loader.innerHTML='<h2>Globe unavailable</h2><p>'+esc(message)+'</p><div><button data-fallback="map">Try 2D map</button> <button data-fallback="list">Browse list</button></div><a href="index.html">Open the Evidence Vault</a>';
-    ui.loader.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){ui.loader.hidden=true;showMode(b.dataset.fallback);});});
+    ui.loader.innerHTML='<h2>Globe unavailable</h2><p>'+esc(message)+'</p><div><button data-fallback="map">Try 2D map</button> <button data-fallback="list">Browse the records</button></div><a href="index.html">Open the Evidence Vault</a>';
+    ui.loader.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){ui.loader.hidden=true;if(b.dataset.fallback==='list'){showMode('map');if(callbacks.records)callbacks.records();}else showMode(b.dataset.fallback);});});
     ui.loader.hidden=currentMode!=='globe';
   }
   function setFeatures(features,labels,states){flatFeatures=(features||[]).concat(states||[]);modernLabelsFlat=labels||[];if(!flatHistory)flatLabels=modernLabelsFlat;if($('oa-flat-world'))$('oa-flat-world').textContent='';if(currentMode==='map')renderFlat();}
@@ -580,10 +581,17 @@
     var entries=c.singles.map(function(e){return {id:e.id,p:proj(e.location.lat,e.location.lng),r:units*1.15,e:e,priority:e.id===ui.selected?3:1};}).concat(c.clusters.map(function(g,i){ui.flatClusterMap[i]=g;return {id:g.id,p:proj(g.location.lat,g.location.lng),r:units*1.8,g:g,i:i,priority:2};}));
     var points=entries.filter(function(m){return m.p[0]>=v.x&&m.p[0]<=v.x+v.w&&m.p[1]>=v.y&&m.p[1]<=v.y+v.h;}).map(function(m){return {id:m.id,x:(m.p[0]-v.x)*pixelScale,y:(m.p[1]-v.y)*pixelScale,r:m.r*pixelScale,priority:m.priority};});
     var offsets=separateMarkers(points,{left:0,top:0,right:v.w*pixelScale,bottom:v.h*pixelScale});
-    var perDegree=pixelScale*1000/360,laid=show?placeLabels(flatLabels.filter(function(l){return l.kind!=='state'||flatScale>=3;}).map(function(l){var p=proj(l.lat,l.lng);return {name:l.name,area:l.area,kind:l.kind,x:(p[0]-v.x)*pixelScale,y:(p[1]-v.y)*pixelScale};}),
+    var perDegree=pixelScale*1000/360,laid=show&&!(ui.sums&&!ui.noEvents)?placeLabels(flatLabels.filter(function(l){return l.kind!=='state'||flatScale>=3;}).map(function(l){var p=proj(l.lat,l.lng);return {name:l.name,area:l.area,kind:l.kind,x:(p[0]-v.x)*pixelScale,y:(p[1]-v.y)*pixelScale};}),
       points.map(function(p){var d=offsets.get(p.id);return {x:p.x+d.dx,y:p.y+d.dy,r:p.r};}),{perDegree:perDegree,detail:layerOptions.names,bounds:{left:0,top:0,right:v.w*pixelScale,bottom:v.h*pixelScale}}):[];
     labels.innerHTML=laid.map(function(o){return '<text x="'+(v.x+o.x/pixelScale).toFixed(2)+'" y="'+(v.y+o.y/pixelScale).toFixed(2)+'" dy=".35em" class="oa-map-label" font-size="'+(o.size/pixelScale).toFixed(3)+'">'+esc(o.label.name)+'</text>';}).join('');
-    markers.innerHTML=entries.map(function(m){
+    var sums=ui.noEvents?[]:ui.sums||[];ui.flatSums=sums;
+    // Totals step up or down until none covers another.
+    var f=12.5/pixelScale,laidSums=[];sums.forEach(function(t){
+      var word=window.OAPrefs&&OAPrefs.t?OAPrefs.t(t.name):t.name,p=proj(t.location.lat,t.location.lng),w=Math.max(String(t.n).length*f*.72,word.length*f*.54)+f*1.6,y=p[1];
+      [0,1,-1,2,-2,3,-3].some(function(k){y=p[1]+k*f*3.8;return !laidSums.some(function(q){return Math.abs(q.x-p[0])<(q.w+w)/2+f*.3&&Math.abs(q.y-y)<f*3.7;});});
+      laidSums.push({x:p[0],y:y,w:w,word:word,n:t.n});
+    });
+    markers.innerHTML=laidSums.map(function(t,i){return '<g data-total="'+i+'" class="oa-flat-total" role="button" tabindex="0" aria-label="'+esc(t.word+': '+t.n)+'" transform="translate('+t.x+','+t.y+')"><rect x="'+-t.w/2+'" y="'+-f*1.75+'" width="'+t.w+'" height="'+f*3.5+'" rx="'+f*.6+'"/><text dy="'+-f*.25+'" font-size="'+f*1.25+'" class="is-n">'+t.n+'</text><text dy="'+f*1.05+'" font-size="'+f*.95+'">'+esc(t.word)+'</text></g>';}).join('')+entries.map(function(m){
       var shift=offsets.get(m.id)||{dx:0,dy:0},dx=shift.dx/pixelScale,dy=shift.dy/pixelScale;
       var line=dx||dy?'<line x1="0" y1="0" x2="'+dx+'" y2="'+dy+'" class="oa-flat-marker-leader"/>':'';
       var e=m.e,g=m.g;
@@ -592,7 +600,7 @@
   }
   var progressCleanup=null;
   function enrichStory(el){
-    if(!el||el.hidden)return;
+    if(!el||el.hidden||el.querySelector('.place-tabs'))return;
     var headings=Array.from(el.querySelectorAll('h3'));
     if(headings.length<3 || el.querySelector('.oa-story-contents'))return;
     if(progressCleanup)progressCleanup();
@@ -630,7 +638,7 @@
     progressCleanup=function(){target.removeEventListener('scroll',update);window.removeEventListener('resize',update);progressCleanup=null;};
     requestAnimationFrame(update);
   }
-  globalThis.OAAtlas={closeGroup:function(){if(ui.tray&&!ui.tray.hidden)closeCluster(false);},placeLabels:placeLabels,summaryLine:summaryLine,markOpenGroup:markOpenGroup,groupKey:groupKey,quietTips:quietTips,
+  globalThis.OAAtlas={list:openList,closeGroup:function(){if(ui.tray&&!ui.tray.hidden)closeCluster(false);},placeLabels:placeLabels,summaryLine:summaryLine,markOpenGroup:markOpenGroup,groupKey:groupKey,quietTips:quietTips,
     globeCenter:function(){return callbacks.center?callbacks.center():null;},look:function(){return callbacks.view?callbacks.view():null;},
     openGroup:function(){return ui.tray&&!ui.tray.hidden?ui.clusterRecords:null;},
     flatView:function(){return {lat:flatCenter.lat,lng:flatCenter.lng,scale:flatScale};},

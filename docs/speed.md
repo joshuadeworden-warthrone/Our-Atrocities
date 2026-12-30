@@ -21,6 +21,8 @@ Targets, on a middling phone: the main content shows within 2.5 seconds, a tap a
 
 All three run on every pull request. They measure size and movement, not seconds, because test machines differ.
 
+The Atlas has its own: `node scripts/test_atlas_performance.mjs` (see `docs/atlas-research.md`).
+
 ## Not measured
 
 Frames per second of the 3D pages on real phones, and loading in Safari. The test machines have no graphics card.

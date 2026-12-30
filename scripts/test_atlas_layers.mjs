@@ -112,7 +112,6 @@ async function flat() {
   // A line ends on its place, by the same ruler.
   await page.evaluate(() => OALayers.open('moves:indenture-mauritius')); await page.waitForFunction(() => document.querySelector('#oal-ways .is-open .oal-way')); await page.waitForTimeout(400); await shot(page, 'layers-flat-moves');
   const miss = await page.evaluate(() => { const m = document.querySelector('#oa-map-svg').getScreenCTM(), e = document.querySelector('#oal-ways .is-open .oal-way').getAttribute('d').split('L').pop().split(' ').map(Number); return Math.hypot(e[0] - ((57.5 + 180) / .36 * m.a + m.e), e[1] - ((90 + 20.17) / .36 * m.d + m.f)); }); assert(miss < 1.5, 'the line ends off by ' + miss);
-  await page.click('[data-view=list]'); await page.waitForFunction(() => !document.querySelector('.oal-mark:not(.is-away)'));
 }
 async function phone() {
   const page = await open('#at=35,20,1.6&layers=memorials.sites', { width: 390, height: 844 }, { hasTouch: true, isMobile: true }); await has(page, 'sites'); await apart(page, 24);

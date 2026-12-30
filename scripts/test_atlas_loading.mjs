@@ -27,12 +27,13 @@ try{await Promise.all([
     await p.addInitScript(()=>{let a;Object.defineProperty(window,'OAAtlas',{configurable:true,get:()=>a,set:v=>{const r=v.ready;v.ready=function(){window.oaUp();return r.apply(this,arguments);};a=v;}});});
     await p.goto(base+'atlas.html');await ready(p);await p.waitForLoadState('networkidle').catch(e=>{throw new Error(`${e.message} Still open: ${[...open].map(r=>r.url()).join(', ')||'nothing'}`);});
     assert.deepEqual([...seen].filter(([,q])=>q.size>1).map(([f])=>f),[],'the same file was fetched under two addresses');
+    assert.ok(![...seen.keys()].some(x=>x.endsWith('history.json')),'the histories wait until a place\'s History is chosen');
     assert.deepEqual(tooSoon,[],'these should wait until the globe is on screen');
-    for(const f of ['earth-blue-marble.webp','earth-water.png','earth-topology.jpg','history.json']){for(let i=0;i<100&&![...seen.keys()].some(x=>x.endsWith(f));i++)await p.waitForTimeout(100);assert.ok([...seen.keys()].some(x=>x.endsWith(f)),f+' never arrives');}
+    for(const f of ['earth-blue-marble.webp','earth-water.png','earth-topology.jpg']){for(let i=0;i<100&&![...seen.keys()].some(x=>x.endsWith(f));i++)await p.waitForTimeout(100);assert.ok([...seen.keys()].some(x=>x.endsWith(f)),f+' never arrives');}
   }),
   run('a place opened before the histories arrive gets its history when they do',browser,async p=>{
     let go;const gate=new Promise(r=>{go=r;});await p.route('**/data/history.json',async r=>{await gate;await r.continue();});
-    await p.goto(base+'atlas.html');await ready(p);await p.waitForFunction(()=>window.OurAtrocities.openPlace('Germany'),null,{timeout:20000});
+    await p.goto(base+'atlas.html');await ready(p);await p.waitForFunction(()=>window.OurAtrocities.openPlace('Germany'),null,{timeout:20000});await p.click('#place-tab-history');
     assert.equal(await p.locator('#story .place-history li').count(),0);go();
     await p.locator('#story .place-history li').first().waitFor({timeout:20000});
   }),
