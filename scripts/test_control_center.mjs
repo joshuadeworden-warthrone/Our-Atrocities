@@ -93,7 +93,7 @@ const PARTS = {
     page = await visit('about.html'); await open(page); assert.equal(await page.locator('.cc').getByText('On this page').count(), 0); await page.context().close();
   },
   async atlas() {
-    const page = await visit('atlas.html'); await page.waitForFunction(() => document.querySelector('#oa-atlas-loading')?.hidden, null, {timeout: 90000}); await open(page); assert.deepEqual(await names(page, '.cc-own .cc-chip'), ['Map layers', 'Borders by year', 'Filters', 'Flat map']);
+    const page = await visit('atlas.html'); await page.waitForFunction(() => document.querySelector('#oa-atlas-loading')?.hidden, null, {timeout: 90000}); await open(page); assert.deepEqual(await names(page, '.cc-own .cc-chip'), ['Map layers', 'Borders by year', 'Research', 'Flat map']);
     await page.click('.cc-chip:has-text("Borders by year")'); await page.waitForFunction(() => document.querySelector('#t-borders').getAttribute('aria-pressed') === 'true' && document.querySelector('#t-borders-row').getClientRects().length, null, {timeout: 60000}); await open(page);
     await page.click('.cc-chip:has-text("Map layers")'); await page.waitForSelector('#oa-layer-panel[open]'); assert.equal(await page.locator('[data-map-action] .ico').count(), 7, 'the map buttons use the site\'s icons'); assert.deepEqual(page.errors, []);
   },

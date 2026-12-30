@@ -32,6 +32,8 @@ async function desk() {
   assert.equal(await markers(page), 0, 'no markers'); for (const s of ['#timeline', '#filters.open', '#discover', '#legend', '.oa-layer-content', '#topics']) assert.equal(await seen(page, s), false, s + ' stays closed');
   assert.ok(await seen(page, '.first-hint button')); assert.equal(await hash(page), '');
   assert.ok(!page.asked.some(u => /atlas-research|atlas-country|research\.json|data\/history\.json|web-near/.test(u)), 'research, histories and connections wait until they are wanted'); await shot(page, 'open');
+  assert.match(await page.innerText('[data-hint=records]'), /^Browse all \d+ records$/); assert.equal(await seen(page, '#oa-atlas-status'), false, 'the way to all records stands in the tip, and only there');
+  await press(page, '[data-hint=records]'); await there(page, '#oa-atlas-list-body [data-record]'); assert.ok(await seen(page, '#research-tab-records[aria-selected=true]')); assert.equal(await markers(page), 0, 'reading the list leaves the Earth clean'); await press(page, '#close-filters');
   // Each way in shows only its own choices.
   for (const way of ['subject', 'place', 'journeys']) { await press(page, '#discover-' + way); await there(page, `[data-way=${way}]`); assert.equal(await page.evaluate(() => [...document.querySelectorAll('[data-way]')].filter(d => !d.hidden).length), 1); assert.equal(await seen(page, '#timeline'), false); }
   await press(page, '#discover-period'); await there(page, '#timeline'); assert.equal(await seen(page, '#discover'), false); await press(page, '#discover-period'); assert.equal(await seen(page, '#timeline'), false);
@@ -39,7 +41,7 @@ async function desk() {
   await there(page, '#shelf-narrow .shelf-tile'); await page.waitForFunction(() => document.querySelectorAll('#globe .oa-total').length > 4); assert.match(await hash(page), /theme=repression/);
   assert.equal(await page.evaluate(() => document.querySelectorAll('#globe .oa-cluster-anchor').length), 0, 'totals stand in place of a crowd of markers'); await press(page, '[data-discover-close]');
   // The person's own example: South America, the twentieth century, political repression.
-  await press(page, '#toggle-filters'); await there(page, '.research-count'); await pick(page, 'region', 'South America'); await group(page, 'period'); await press(page, '[data-span="1901,2000"]');
+  await press(page, '#toggle-filters'); await press(page, '#research-tab-filters'); await there(page, '.research-count'); await pick(page, 'region', 'South America'); await group(page, 'period'); await press(page, '[data-span="1901,2000"]');
   const n = await count(page), records = JSON.parse(await (await page.request.get(base + 'data/events-list.json')).text()); assert.ok(n > 2 && n < 40, 'records: ' + n);
   await group(page, 'subject'); await group(page, 'entities'); await group(page, 'accountability');
   assert.equal(await page.evaluate(() => [...document.querySelectorAll('#research-body .research-option:not(.is-on) b')].filter(b => b.textContent === '0').length), 0, 'a choice that would leave nothing is not offered');
@@ -57,6 +59,8 @@ async function desk() {
   await press(page, '#research-tab-records'); await page.waitForFunction(n => document.querySelectorAll('#oa-atlas-list-body [data-record]').length === n, n); await shot(page, 'records');
   await page.focus('#oa-atlas-list-body [data-record]'); const row = await page.evaluate(() => document.activeElement.dataset.record); await page.keyboard.press('Enter'); await there(page, '#story h2'); await page.keyboard.press('Escape');
   await page.waitForFunction(r => document.activeElement?.dataset.record === r, row);
+  // What is chosen stands above the list, and one press takes a choice away.
+  assert.equal(await page.locator('#research-now [data-drop]').count(), 4); await press(page, '#research-now [data-drop=region]'); await page.waitForFunction(n => +document.querySelector('#research-n').textContent > n, n); assert.ok(!/region=/.test(await hash(page))); await press(page, '#research-tab-filters'); await press(page, '[data-do=undo]'); assert.equal(await count(page), n);
   // To the Vault, and into the visitor's own research.
   await press(page, '#research-tab-filters');
   const go = await page.evaluate(() => { const p = new URL(OAAtlasResearch.vault(), document.baseURI); return { path: p.pathname, ids: p.searchParams.get('records').split(','), label: p.searchParams.get('label'), from: p.searchParams.get('from') }; });
@@ -113,21 +117,36 @@ async function phone() {
   const bar = await page.evaluate(() => [...document.querySelectorAll('.oa-mapbar [data-discover], #toggle-filters, #more-btn')].map(e => { const r = e.getBoundingClientRect(); return [e.id, r.left, r.right, r.height]; }));
   assert.ok(bar.every(b => b[1] >= 0 && b[2] <= 391 && b[3] >= 36), 'the whole bar fits: ' + JSON.stringify(bar)); assert.ok(bar.slice(1).every((b, i) => b[1] >= bar[i][2] - 1), 'nothing in the bar overlaps');
   for (const w of ['subject', 'place', 'journeys']) { await press(page, '#discover-' + w); await page.waitForTimeout(400); assert.ok(await wide()); await shot(page, 'phone-' + w); assert.doesNotMatch(await page.innerText('#discover'), /\b(Choose|Lessons|Whole|records|region)\b/, w + ' is in Spanish'); }
-  await press(page, '#toggle-filters'); await there(page, '.research-count'); await pick(page, 'region', 'Europe'); await shot(page, 'phone-filters'); assert.ok(await wide()); assert.doesNotMatch(await page.innerText('#filters'), /\b(Filters|Records|Clear|Undo|Show|Scope|Region|matches)\b/, 'the panel is in Spanish');
+  await press(page, '#toggle-filters'); await press(page, '#research-tab-filters'); await there(page, '.research-count'); await pick(page, 'region', 'Europe'); await shot(page, 'phone-filters'); assert.ok(await wide()); assert.doesNotMatch(await page.innerText('#filters'), /\b(Filters|Records|Clear|Undo|Show|Scope|Region|matches)\b/, 'the panel is in Spanish');
   const n = await count(page); assert.match(await page.innerText('#research-show'), new RegExp(String(n))); await press(page, '#research-show'); assert.equal(await seen(page, '#filters.open'), false); await page.waitForFunction(() => document.querySelector('#globe .oa-total'));
   // 2D stands on the same records.
   await press(page, '[data-view=map]'); assert.match(await page.innerText('#oa-atlas-status-text'), new RegExp('^' + n + ' '));
   await page.evaluate(() => OurAtrocities.openPlace('Germany')); await there(page, '.place-tabs'); assert.ok(await wide()); await shot(page, 'phone-country');
   console.log('ok   phone, in Spanish'); await page.context().close();
 }
+// A long list has the whole panel: the bar steps aside on the way down and comes back on the way up. A record gives the place in the list back.
+async function room() {
+  for (const [w, h, more] of [[1280, 800, {}], [390, 844, { isMobile: true, hasTouch: true }]]) {
+    const page = await open('', { width: w, height: h }, more), is = () => page.evaluate(() => { const r = document.querySelector('#research-records'), p = r.getBoundingClientRect(), hit = document.elementFromPoint(p.left + 60, p.top + 30); return { bar: !!hit?.closest('.filters-head'), top: r.scrollTop, tall: p.height, low: document.body.classList.contains('research-low'), open: document.querySelector('#filters').classList.contains('open') }; });
+    const go = async to => { await page.evaluate(to => document.querySelector('#research-records').scrollTo(0, to), to); await page.waitForTimeout(400); };
+    await press(page, '[data-hint=records]'); await there(page, '#oa-atlas-list-body [data-record]'); assert.ok((await is()).bar); const first = await is(); assert.ok(first.tall > (w > 900 ? 500 : 600), 'the list has the panel to itself: ' + first.tall);
+    await go(3000); assert.equal((await is()).bar, false, 'on the way down the bar is away'); await go(2900); assert.ok((await is()).bar, 'one move up brings it back'); await go(3000);
+    const id = await page.evaluate(() => { const p = document.querySelector('#research-records').getBoundingClientRect(), r = document.elementFromPoint(p.left + 150, p.top + 300).closest('[data-record]'); r.click(); return r.dataset.record; }); await there(page, '#story h2'); await page.waitForTimeout(400);
+    if (w < 700) { assert.equal((await is()).open, false); await there(page, '.oa-back-to-group'); await press(page, '.oa-back-to-group'); } else await press(page, '#story .close');
+    await page.waitForFunction(id => document.activeElement?.dataset.record === id, id); const again = await is(); assert.ok(again.open && Math.abs(again.top - 3000) < 3, 'back at the same place: ' + JSON.stringify(again));
+    if (w < 700) { await press(page, '#research-grip'); await page.waitForTimeout(400); assert.ok((await is()).tall < first.tall - 150, 'half of the screen for the map'); await press(page, '#research-grip'); await page.waitForTimeout(400); assert.ok((await is()).tall >= first.tall - 2); }
+    await press(page, '#research-tab-filters'); await press(page, '#research-tab-records'); assert.ok(Math.abs((await is()).top - 3000) < 3, 'each side keeps its place'); await page.context().close();
+  }
+  console.log('ok   the research panel: room to scroll, and back to the same place');
+}
 async function links() {   // addresses shared before
   // A button pressed while the page is still loading is answered as soon as it can be.
   const slow = await (await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' })).newPage(); let go; const held = new Promise(r => go = r);
-  await slow.route(/assets\/js\/app\.js/, async r => { await held; await r.continue(); }); await slow.goto(base + 'atlas.html', { waitUntil: 'commit' }); await slow.waitForSelector('#oa-atlas-status-open'); await press(slow, '#oa-atlas-status-open'); go(); await there(slow, '#oa-atlas-list-body [data-record]'); await slow.context().close();
+  await slow.route(/assets\/js\/app\.js/, async r => { await held; await r.continue(); }); await slow.goto(base + 'atlas.html', { waitUntil: 'commit' }); await slow.waitForSelector('#toggle-filters'); await press(slow, '#toggle-filters'); go(); await there(slow, '#oa-atlas-list-body [data-record]'); await slow.context().close();
   const list = await open('#view=list', { width: 1280, height: 800 }); await there(list, '#oa-atlas-list-body [data-record]'); assert.ok(await seen(list, '#research-tab-records[aria-selected=true]')); assert.match(await hash(list), /from=1992/); await list.context().close();
   const old = await open('#type=genocide&region=Europe&from=1900&to=1950&us=response', { width: 1000, height: 800 }); assert.match(await old.innerText('#oa-atlas-status-text'), /^\d+ records? of/); assert.equal(await old.evaluate(() => document.querySelector('#filter-count').textContent), '4'); await old.context().close();
   const quiet = await open('#from=none&at=10,20,2', { width: 1000, height: 800 }); assert.equal(await markers(quiet), 0); await quiet.context().close();
   const event = await open('#event=my-lai-massacre', { width: 1000, height: 800 }); await there(event, '#story h2'); assert.ok(await markers(event) >= 1); await event.context().close();
   console.log('ok   older addresses still lead to what they meant');
 }
-try { for (const [k, f] of Object.entries({ desk, steps, country, phone, links })) if (!only || only === k) await f(); assert.deepEqual(errors, []); } finally { await browser.close(); }
+try { for (const [k, f] of Object.entries({ desk, steps, country, phone, room, links })) if (!only || only === k) await f(); assert.deepEqual(errors, []); } finally { await browser.close(); }

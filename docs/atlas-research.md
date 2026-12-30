@@ -19,7 +19,7 @@ A collection, a theme or a region leads to `narrow()` in `atlas-research.js`: wh
 
 **Totals.** More than 40 records (`CROWD`) are shown as one number for each region, or for each country inside a region. `makeTotals()` counts them, `tidyTotals()` keeps them off each other, and the flat map draws the same ones. "Show each one" puts every marker on the map. The address says `show=totals`; a link without it shows markers, so links shared earlier look as they did.
 
-**Research** opens the filters and the list of records. **Layers** holds everything about how the map looks (labels, borders, marker icons, rotation, marker colors), apart from the filters.
+**Research** opens the list of records and the filters. **Layers** holds everything about how the map looks (labels, borders, marker icons, rotation, marker colors), apart from the filters.
 
 In `app.js` the clean opening is `state.quiet`. It ends with the first filter, collection, period or search, and an address that carries any of those never starts quiet. Links shared before this change that carry a position but no years still mean "since 1992". A view shared from a clean Earth says `from=none`.
 
@@ -30,6 +30,9 @@ There is one filter state, `state` in `app.js`. The globe, the flat map, the tim
 - `assets/js/atlas-facets.js` counts. Each choice of each filter is a row of bits, one bit for each record. A choice's number is how many records it would leave, given every other active filter. One change with every count takes well under a millisecond, so there is no background worker: it would cost more than it saves.
 - `FACETS` in `app.js` names the filters, how each reads a record, and how it is written in the address.
 - `assets/js/atlas-research.js` draws the panel. It loads when the panel, Subject or Place first opens.
+- The panel has two sides, **Records** (first) and **Filters**. The bar with both names lies over the top of what scrolls: it steps aside on the way down and comes back at the first move up (`scrolled()`), and so does the button along the bottom on phones. Nothing else is pinned, so a list has the whole panel. Pressing the open side again goes to its top. Each side keeps its place until the records change.
+- What is chosen stands above the list as one line of names, each with a cross (`drawNow()`).
+- On phones the panel fills the space between the header and the menu. Its grip can be pulled down, or pressed, to leave part of the screen to the map (`low()`), and pulled down again to close. Nothing is drawn behind the full panel. A record opened from the list takes the panel's place, and closing it brings the list back at the same record (`back()`).
 - `data/atlas/research.json` holds what the short list of records does not: themes, outcomes, and the people, institutions and investigations connected to each record. `scripts/build_atlas_research.py` writes it from `collections.json`, `vault-tags.json`, `web.json`, `people.json`, `documents.json` and `media.json`, and `build_pages.py` runs it.
 
 **And, or.** A record must match every filter. Inside one filter, choices mean "any of these", except "The record includes", which means "all of these". With two or more choices the visitor can switch, and the address keeps it (`join=party.all`).
@@ -64,4 +67,4 @@ Both are in `assets/js/atlas-journeys.js` and `assets/css/atlas-journeys.css`, l
 
 The well-known periods (`NAMED`) and the maps of earlier years (`MAPS`) are short lists at the top of the second half of that file. A period only chooses years. It shows every record from those years, anywhere in the world, and the page says so: do not write that the records belong to the event named.
 
-The tip on opening leads to Subject. In Subject, Now stands first and History second.
+The tip on opening leads to Subject, and to every record as a list in Research ("Browse all … records"). On a clean Earth that button is the only one of its kind: the mark at the top left (`#oa-atlas-status`) shows once there are records on the map. "Show all of them on the map" stands above the list. In Subject, Now stands first and History second.
