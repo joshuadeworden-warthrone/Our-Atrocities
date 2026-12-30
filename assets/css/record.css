@@ -206,9 +206,10 @@ html:not(.js) .verify{display:block;position:static;width:auto;height:auto;margi
 
 /* A record with a picture opens on it: the photograph fills the width and the title sits over it (Joshua chose this look, Dec 29).
    Until a content note is read the picture stays hidden, so the heading keeps its plain card until then. */
-html.record-page{overflow-x:clip}
+/* --sbw is the width of a classic scrollbar (record.js), which 100vw counts but the page does not. site.css sets overflow:auto!important on .text-view. */
+html.text-view.record-page{overflow-x:clip!important}
 /* --z is the larger-text zoom on .record-main, so the full width stays the screen's width at every text size. */
-.record-head.has-photo{--z:1;--vw:calc(100vw / var(--z));position:relative;isolation:isolate;overflow:hidden;margin-inline:calc(50% - var(--vw) / 2);border-radius:0;background:var(--oa-background);
+.record-head.has-photo{--z:1;--vw:calc((100vw - var(--sbw, 0px)) / var(--z));position:relative;isolation:isolate;overflow:hidden;margin-inline:calc(50% - var(--vw) / 2);border-radius:0;background:var(--oa-background);
   --hero-pad:max(clamp(16px,3.2vw,40px),calc((var(--vw) - 1240px)/2 + clamp(16px,3.2vw,40px)))}
 .oa-text-large.record-page .record-head.has-photo{--z:1.12}.oa-text-xl.record-page .record-head.has-photo{--z:1.26}
 .record-head.has-photo .oa-story-tags .tag{background:#0b0b0acc;backdrop-filter:blur(4px)}
