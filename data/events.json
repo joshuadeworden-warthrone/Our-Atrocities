@@ -27379,6 +27379,10 @@
       {
         "date": "2026-12-27",
         "change": "Added the Congressional Research Service report (R48887) and the UN human rights office’s release (both Tier 1), and two casualty compilations by the BBC and Al Jazeera. Death toll changed from more than 1,700 civilians to 3,527 to 3,636 people killed in Iran, of whom 1,460 to 1,701 were civilians. The timeline now gives the April 7 ceasefire, the June 17 memorandum and its collapse. The record no longer says that nuclear sites were hit in 2026 or that the ceasefire was mediated by Pakistan, and the Council on Foreign Relations tracker was removed because it was not reopened. Cited each sentence. Published."
+      },
+      {
+        "date": "2026-12-30",
+        "change": "Added the damage to Golestan Palace and other historic sites, from an Associated Press report."
       }
     ],
     "id": "iran-war-2026",
@@ -27442,7 +27446,7 @@
     "content_warning": true,
     "sections": {
       "what_happened": "On February 28, 2026, United States and Israeli forces began striking targets in Iran [s4]. Israel killed Supreme Leader Ali Khamenei and dozens of other senior Iranian leaders [s4]. Iran launched hundreds of missiles and thousands of drones at Israel and at Gulf states, including bases where U.S. forces were present, and attacked commercial shipping in the Strait of Hormuz [s4]. On April 7 the United States and Iran agreed to a two-week ceasefire, which was later extended [s4]. The two presidents signed a memorandum of understanding on June 17, but it collapsed weeks later amid renewed fighting and expired in August [s4]. The two sides traded attacks through July 23, and the United States reinstated a naval blockade of Iran on July 14 [s4].",
-      "who_was_affected": "Iran’s government counted at least 3,468 people killed as of mid-April, 1,460 of them civilians and 2,008 military personnel [s6]. The rights group HRANA counted 3,636 killed, 1,701 of them civilians, including 307 children, and called its figures absolute minimums [s6]. Israeli authorities said that 60 people had been killed as of June 18, among them 21 civilians killed in Iranian missile strikes [s6]. By late August official figures gave 3,527 killed in Iran and 28 in Gulf states [s7]. Eighteen U.S. service members had been killed and 824 wounded as of September 15, 2026 [s4]. The deadliest single incident documented so far is the strike on a primary school in Minab on the first day, which killed over 150 people, including approximately 120 girls and boys [s5].",
+      "who_was_affected": "Iran’s government counted at least 3,468 people killed as of mid-April, 1,460 of them civilians and 2,008 military personnel [s6]. The rights group HRANA counted 3,636 killed, 1,701 of them civilians, including 307 children, and called its figures absolute minimums [s6]. Israeli authorities said that 60 people had been killed as of June 18, among them 21 civilians killed in Iranian missile strikes [s6]. By late August official figures gave 3,527 killed in Iran and 28 in Gulf states [s7]. Eighteen U.S. service members had been killed and 824 wounded as of September 15, 2026 [s4]. The deadliest single incident documented so far is the strike on a primary school in Minab on the first day, which killed over 150 people, including approximately 120 girls and boys [s5]. The war also damaged places of world heritage. UNESCO verified damage at four or more historic sites in Iran by mid-March, among them Golestan Palace in Tehran, where mirrored ceilings, archways and windows were broken [s8]. The Associated Press reported that it was unclear whether U.S. or Israeli strikes caused the damage [s8].",
       "what_the_records_show": "The UN Independent International Fact-Finding Mission on Iran reported on September 17, 2026 [s5]. It found reasonable grounds to believe that United States strikes in Minab and in Lamerd amounted to the war crimes of making a civilian object the object of an attack and launching an indiscriminate attack, respectively [s5]. The mission said that the United States failed in its obligation to do everything feasible to verify that the school in Minab was a military objective [s3]. The strike in Lamerd killed 22 civilians [s5]. The United States denied carrying out any strike near Lamerd on February 28 [s1]. The same report found that Iran’s government committed crimes against humanity in its earlier crackdown on protests [s5]. In the U.S. Congress, the House approved three resolutions directing the removal of U.S. forces from hostilities with Iran, and the Senate approved one [s4]. The Congressional Research Service put the cost of U.S. military operations at $33.4 billion as of June 29 [s4].",
       "what_those_responsible_said": [
         {
@@ -27551,6 +27555,16 @@
         "archived_url": "",
         "checked": "2026-12-27",
         "link_status": "opened and read (the section on deaths); claims checked 2026-12-27"
+      },
+      {
+        "id": "s8",
+        "tier": 2,
+        "title": "U.S. and Israeli strikes are damaging Iranian historical sites, by Farnoush Amiri, Associated Press (March 12, 2026)",
+        "publisher": "PBS News",
+        "url": "https://www.pbs.org/newshour/world/u-s-and-israeli-strikes-are-damaging-iranian-historical-sites",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "opened and read; claims checked 2026-12-30"
       }
     ],
     "current": {
@@ -79720,7 +79734,8 @@
       "tartaria-mud-flood",
       "ancient-astronauts",
       "atlantis-lost-civilizations",
-      "orphanage-trafficking"
+      "orphanage-trafficking",
+      "nubians-aswan-high-dam"
     ],
     "last_checked": "2026-12-30",
     "verified_on": "2026-12-30",
@@ -79742,6 +79757,10 @@
       {
         "date": "2026-12-30",
         "change": "Linked the new record on the orphan trains."
+      },
+      {
+        "date": "2026-12-30",
+        "change": "Linked the new record on the Nubians moved for the Aswan High Dam."
       }
     ],
     "context": [
@@ -80503,6 +80522,280 @@
       "Read the Arizona Supreme Court’s own 1905 opinion; it is known here through the U.S. Supreme Court and the hospital’s archive guide.",
       "Add riders’ stories to Human Cost, after checking what their families wish.",
       "The main claims are not rated one by one yet."
+    ],
+    "verified_on": "2026-12-30"
+  },
+  {
+    "status": "published",
+    "related": [
+      "seventy-year-reset-claims"
+    ],
+    "last_checked": "2026-12-30",
+    "changelog": [
+      {
+        "date": "2026-12-30",
+        "change": "Created while checking online claims about dams. Sources opened and claims checked."
+      }
+    ],
+    "id": "nubians-aswan-high-dam",
+    "title": "Nubians forced from their homeland by the Aswan High Dam",
+    "summary": "Between 1963 and 1965 Egypt and Sudan moved about 100,000 Nubians so that a reservoir could cover their villages. In Egypt, deaths rose sharply in the new settlements. Many families still ask to return.",
+    "location": {
+      "name": "Old Nubia, along the Nile in southern Egypt and northern Sudan (marker on the Egyptian side)",
+      "country": "Egypt",
+      "lat": 22.9,
+      "lng": 32.3,
+      "precision": "representative"
+    },
+    "date": {
+      "start": "1963",
+      "end": "1965",
+      "display": "1963 to 1965"
+    },
+    "responsible": [
+      {
+        "party": "Egypt",
+        "unit": "Built the dam and resettled Egyptian Nubians at Kom Ombo"
+      },
+      {
+        "party": "Sudan",
+        "unit": "Agreed to the reservoir in 1959 and resettled Sudanese Nubians at Khashm el Girba"
+      }
+    ],
+    "type": {
+      "primary": "forced-removal",
+      "secondary": []
+    },
+    "classification": {
+      "subject": "policy",
+      "misconduct": [
+        {
+          "kind": "removal",
+          "quote": "moved about 50,000 Egyptian Nubians"
+        },
+        {
+          "kind": "failure",
+          "quote": "only about 10 percent of the land set aside was ready to farm"
+        }
+      ]
+    },
+    "scale": {
+      "killed": null,
+      "affected": "About 100,000 people in Egypt and Sudan",
+      "notes": "About 50,000 in each country [s2][s3]. A 2018 article gives a higher figure, 135,000, for Nubians in Egypt [s6]. The rise in deaths in Egypt was measured as a rate; no source read here gives a number of people who died because of the move [s1]."
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "Egypt began building the Aswan High Dam in 1960 [s4]. Its reservoir, Lake Nasser, would cover the Nile valley where Nubians lived. In 1963 and 1964 the government moved about 50,000 Egyptian Nubians to Kom Ombo, north of Aswan [s1][s4]. Sudan moved about the same number from the Wadi Halfa district to Khashm el Girba, a farming project far to the southeast [s2][s3]. That move ran from 1963 to 1965, despite demonstrations in Wadi Halfa [s11].",
+      "who_was_affected": "In Egypt, families who had lived along about 220 miles of river were packed into a strip about 30 miles long [s4]. Crowding rose from 0.7 to 1.7 people per room [s1][s4]. When people arrived, only about 10 percent of the land set aside was ready to farm [s1]. Food ran short, and infants and older people were hit hardest by disease [s1]. The linguist Herman Bell, who took the two-day train journey to Khashm el Girba in 1964, wrote that people left “their boats, their fields by the river, their graveyards and the shrines of their saints” [s10].",
+      "what_the_records_show": "A 1975 study by Hussein Fahim found that the yearly death rate among resettled Egyptian Nubians rose from 13.6 per 1,000 people in 1963 to 23.6 in 1965. It had fallen to 17 by 1974, still above Egypt's national rate of 14.5 [s1]. Both governments set up committees to plan the move, and no Nubians sat on them [s4]. Sudanese Nubians opposed the site chosen for them, and a promise to move them only with their agreement was broken [s4].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "How many Nubians were moved in Egypt?",
+          "positions": [
+            {
+              "view": "The American University in Cairo, which surveyed the villages before the flooding, says over 50,000 [s2].",
+              "source_id": "s2"
+            },
+            {
+              "view": "A 2018 article for the Carnegie Endowment says about 135,000 people from 44 villages [s6].",
+              "source_id": "s6"
+            }
+          ]
+        }
+      ]
+    },
+    "timeline": [
+      {
+        "date": "1902",
+        "event": "The first dam at Aswan begins to push Nubians from their land. It is raised in 1912 and 1933.",
+        "source_id": "s6"
+      },
+      {
+        "date": "1959",
+        "event": "Egypt and Sudan sign the Nile Waters Agreement, which allows the High Dam.",
+        "source_id": "s3"
+      },
+      {
+        "date": "1960-03-08",
+        "event": "UNESCO launches a campaign to save Nubia's monuments.",
+        "source_id": "s5"
+      },
+      {
+        "date": "1961-02",
+        "event": "Researchers from Cairo begin recording life in the villages before they are flooded.",
+        "source_id": "s2"
+      },
+      {
+        "date": "1964-06",
+        "event": "The move of Egyptian Nubians to Kom Ombo is complete.",
+        "source_id": "s1"
+      },
+      {
+        "date": "2014",
+        "event": "Egypt's new constitution promises projects to bring Nubians back within ten years. A decree the same year makes 16 former village areas a military zone.",
+        "source_id": "s6"
+      },
+      {
+        "date": "2017-09-03",
+        "event": "Police arrest 24 men at a protest in Aswan for the right to return.",
+        "source_id": "s7"
+      }
+    ],
+    "accountability": {
+      "warnings": [
+        {
+          "when": "Before the move",
+          "who": "Sudanese Nubians",
+          "text": "They warned of crime and malaria at Khashm el Girba and opposed the site. [s4]",
+          "then": "The government chose it anyway. [s4]"
+        }
+      ],
+      "after": {
+        "changed": [
+          {
+            "when": "2014",
+            "text": "Article 236 of Egypt's constitution told the state to carry out projects that return Nubians to their original lands. [s7][s6]"
+          }
+        ],
+        "never": [
+          "The ten-year deadline passed in January 2024 without the promised return. [s8]"
+        ]
+      }
+    },
+    "context": [
+      {
+        "title": "The temples were saved, with the world watching",
+        "text": "UNESCO's campaign cut the temples of Abu Simbel into more than 1,000 blocks and rebuilt them 64 meters higher and 180 meters inland. It cost 80 million dollars, and about 50 countries gave half [s5]. The villages had no campaign of that size."
+      },
+      {
+        "title": "Was the dam built to hide an older world?",
+        "text": "One video channel says that the dam was built to drown ancient sites, and that Abu Simbel today is a fake [s9]. The move of the temples was public, photographed and paid for by dozens of countries [s5]. The channel is right that many sites were lost under the water. The people who lost their homes are a larger part of the story, and their villages were studied and photographed before the flooding [s2]."
+      }
+    ],
+    "questions_to_consider": [
+      "Why did the temples get a worldwide rescue while the people were moved by committee?",
+      "Who should decide when a dam that helps millions costs others their homes?"
+    ],
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "Community-Health Aspects of Nubian Resettlement in Egypt, by Hussein M. Fahim (drafted in 1975)",
+        "publisher": "Kroeber Anthropological Society Papers, University of California, Berkeley",
+        "url": "https://digitalassets.lib.berkeley.edu/anthpubs/ucb/text/kas055_056-007.pdf",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "opened in part; the passages cited here were read, not the whole document 2026-12-30"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "Documenting Nubian Culture and Traditions",
+        "publisher": "Social Research Center, American University in Cairo",
+        "url": "https://www1.aucegypt.edu/src/nubia.htm",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "opened and read; claims checked 2026-12-30"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "Section 3.2, Khashm el Girba settlement scheme",
+        "publisher": "United Nations University Press",
+        "url": "https://archive.unu.edu/unupress/unupbooks/80042e/80042E05.htm",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "opened in part; the passages cited here were read, not the whole document 2026-12-30"
+      },
+      {
+        "id": "s4",
+        "tier": 2,
+        "title": "The Effects of Relocation on Nubian Women's Health, by Hanna Paesler, Dotawo: A Journal of Nubian Studies, vol. 5 (2018)",
+        "publisher": "eScholarship, University of California",
+        "url": "https://escholarship.org/content/qt0j704606/qt0j704606.pdf",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "opened in part; the passages cited here were read, not the whole document 2026-12-30"
+      },
+      {
+        "id": "s5",
+        "tier": 1,
+        "title": "The Rescue of Nubian Monuments and Sites: Abu Simbel",
+        "publisher": "UNESCO World Heritage Centre",
+        "url": "https://whc.unesco.org/en/story-abu-simbel",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "opened and read; claims checked 2026-12-30"
+      },
+      {
+        "id": "s6",
+        "tier": 2,
+        "title": "Dashing Nubians' Hopes of Returning Home, by Khaled Mahmoud (August 13, 2018)",
+        "publisher": "Carnegie Endowment for International Peace",
+        "url": "https://carnegieendowment.org/sada/2018/08/dashing-nubians-hopes-of-returning-home",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "opened and read; claims checked 2026-12-30"
+      },
+      {
+        "id": "s7",
+        "tier": 2,
+        "title": "Egypt: Release 24 Nubian activists detained after protest calling for respect of their cultural rights (September 12, 2017)",
+        "publisher": "Amnesty International",
+        "url": "https://www.amnesty.org/en/latest/news/2017/09/egypt-release-24-nubian-activists-detained-after-protest-calling-for-respect-of-their-cultural-rights/",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "opened and read; claims checked 2026-12-30"
+      },
+      {
+        "id": "s8",
+        "tier": 2,
+        "title": "Nubians in Egypt",
+        "publisher": "Minority Rights Group",
+        "url": "https://minorityrights.org/communities/nubians/",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "opened and read; claims checked 2026-12-30"
+      },
+      {
+        "id": "s9",
+        "tier": 3,
+        "title": "Dams Destroyed Egypt, My Lunch Break (April 12, 2025), transcript",
+        "publisher": "YouTube",
+        "url": "https://www.youtube.com/watch?v=zcslLsQ-mBg",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "relevant parts of the transcript read; used only for what the channel claims 2026-12-30"
+      },
+      {
+        "id": "s10",
+        "tier": 2,
+        "title": "Paradise Lost: Nubia before the 1964 Exodus, by Herman Bell, Sudan & Nubia, no. 10 (2006)",
+        "publisher": "Sudan Archaeological Research Society",
+        "url": "https://www.sudarchrs.org.uk/wp-content/uploads/2019/03/SARS_SN10-Bell_opt.pdf",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "opened and read; claims checked 2026-12-30"
+      },
+      {
+        "id": "s11",
+        "tier": 2,
+        "title": "How Egypt’s Aswan Dam Washed Away Nubian Heritage, by William Carruthers (February 24, 2023)",
+        "publisher": "New Lines Magazine",
+        "url": "https://newlinesmag.com/essays/how-egypts-aswan-dam-washed-away-nubian-heritage/",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "opened and read; claims checked 2026-12-30"
+      }
+    ],
+    "review_notes": [],
+    "additions": [
+      "Find a dated source for the 1960 protests in Wadi Halfa.",
+      "Look for testimony from Nubians who made the journey.",
+      "Check whether anything has been done since the 2024 deadline."
     ],
     "verified_on": "2026-12-30"
   }

@@ -42,6 +42,7 @@
   "tigray-war": {"kind": "area", "areas": ["ET-TI"]},
   "american-revolutionary-war": {"kind": "area", "areas": ["US-NH", "US-MA", "US-RI", "US-CT", "US-NY", "US-NJ", "US-PA", "US-DE", "US-MD", "US-VA", "US-NC", "US-SC", "US-GA"]},
   "war-of-1812": {"kind": "several"},
+  "nubians-aswan-high-dam": {"kind": "policy", "areas": ["EGY", "SDN"]},
   "american-civil-war": {"kind": "area", "areas": ["USA"]},
   "spanish-american-war": {"kind": "several", "areas": ["CUB", "PRI", "PHL"]},
   "panama-invasion-1989": {"kind": "area"},
