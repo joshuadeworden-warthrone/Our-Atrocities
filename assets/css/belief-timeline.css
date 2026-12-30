@@ -1,0 +1,40 @@
+/* belief/timeline.html: one line of time for every tradition. The colors of the marks are the ones on the profiles (belief.css). */
+.bt-head,.bt-app,.bt-journeys,.bt-list{padding:0 var(--edge)}
+.bt-head{padding-top:clamp(28px,4vw,56px)}.bt-head h1{font-size:clamp(36px,4.4vw,64px);line-height:1.02;margin:10px 0 14px}
+.bt-app{margin-top:30px;scroll-margin-top:90px}.bt-app[hidden],.bt-journeys[hidden]{display:none}
+.bt-tools,.bt-play{display:flex;flex-wrap:wrap;align-items:end;gap:14px 18px}
+.bt-app button,.bt-app select,.bt-of summary{min-height:44px;padding:0 16px;border:1px solid #c9a46a66;border-radius:4px;background:#1c1a18;color:#f3ecdf;font:600 15px/1.2 var(--sans,inherit);cursor:pointer}
+.bt-app button:hover,.bt-app select:hover,.bt-of summary:hover{border-color:#d8b878}
+.bt-app button[aria-pressed=true]{background:#d8b878;border-color:#d8b878;color:#14110d}
+.bt-app :is(button,select,summary,input):focus-visible,.bt-scroll:focus-visible,.bt-journeys button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.bt-eras{display:flex;flex-wrap:wrap;gap:8px}
+.bt-zoom{display:flex;align-items:center;gap:8px}.bt-zoom input{width:130px;height:44px;accent-color:#d8b878}.bt-zoom button{width:44px;padding:0;font-size:21px}
+.bt-pick{display:grid;gap:5px;font-size:13.5px;font-weight:600;color:var(--muted)}.bt-pick select{max-width:min(270px,82vw)}
+.bt-of{position:relative}.bt-of summary{display:flex;align-items:center;gap:6px;list-style:none}.bt-of summary::-webkit-details-marker{display:none}
+.bt-of>div{position:absolute;z-index:6;right:0;top:calc(100% + 6px);width:min(330px,86vw);max-height:60vh;overflow:auto;padding:10px 16px 14px;border:1px solid #c9a46a66;border-radius:4px;background:#171513;box-shadow:0 18px 40px #000a}
+.bt-of label{display:flex;align-items:center;gap:12px;min-height:44px;font-size:15.5px;cursor:pointer}.bt-of input{width:20px;height:20px;accent-color:#d8b878}.now-page .bt-of p{display:flex;gap:8px;margin-top:8px}
+.bt-scroll{position:relative;margin-top:22px;overflow:auto;max-height:clamp(300px,52vh,620px);border-block:1px solid var(--line);background:linear-gradient(#151412,#100f0e);overscroll-behavior-x:contain;cursor:grab;scrollbar-color:#c9a46a #1c1a18}
+.bt-strip{position:relative;min-width:100%}.bt-axis{position:sticky;z-index:4;bottom:0;height:30px;background:#171512;border-top:1px solid #c9a46a55}.bt-axis span{position:absolute;top:7px;padding-left:6px;font-size:12.5px;line-height:1.2;white-space:nowrap;color:#cbbfa9;font-variant-numeric:tabular-nums}
+.bt-lane{position:relative;border-top:1px solid #ffffff14}.bt-lane:first-of-type{border-top:0}
+.bt-lane>b{position:sticky;left:0;z-index:3;display:inline-block;max-width:80vw;padding:7px 12px 0 10px;font:600 14px/1.25 var(--sans,inherit);color:#e8dcc4;pointer-events:none;text-shadow:0 0 4px #100f0e,0 0 4px #100f0e,0 0 8px #100f0e}
+.bt-lane a{--dot:#d8b878;position:absolute;z-index:1;display:block;height:26px;min-width:26px}
+.bt-lane a::before{content:"";position:absolute;inset:6px 6px;border-radius:7px;background:var(--dot);border:2px solid var(--dot);box-sizing:border-box}
+.bt-lane a.is-dark{--dot:#c4423f}.bt-lane a.is-about::before{background:#100f0e}
+.bt-lane a:hover,.bt-lane a[aria-current]{z-index:2}.bt-lane a:hover::before{box-shadow:0 0 0 2px #100f0e,0 0 0 3px #f7f2e6}
+.bt-lane a[aria-current]::before{box-shadow:0 0 0 2px #100f0e,0 0 0 4px #fff}
+.bt-lane a:focus-visible{outline:2px solid #fff;outline-offset:-1px;border-radius:8px}
+.bt-mark{position:absolute;top:0;bottom:0;border-left:1px solid #c9a46a33;pointer-events:none}
+.now-page .bt-key{display:flex;flex-wrap:wrap;gap:6px 22px;margin:14px 0 20px;font-size:13.5px;color:#cec6b9}.bt-key li{--dot:#d8b878;display:flex;align-items:center;gap:8px}
+.bt-key li::before{content:"";box-sizing:border-box;width:13px;height:13px;border-radius:7px;background:var(--dot);border:2px solid var(--dot)}.bt-key .is-dark{--dot:#c4423f}.bt-key .is-about::before{background:#11100f}.bt-key .is-long::before{width:30px}
+.now-page .bt-count{align-self:center;margin:0;font-size:14.5px;color:var(--muted)}.bt-play [data-play]{min-width:128px}
+.bt-now{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:0 40px;align-items:start}.bt-now .bp-moment{max-width:none}
+.bp-moment:focus{outline:0}.now-page .bt-more{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:12px;font-size:15px}.bt-more a{display:inline-flex;align-items:center;min-height:44px;color:var(--lapis);font-weight:600}
+.bt-same{padding-top:26px}.bt-same h3{font-size:21px}.now-page .bt-same>p{margin:6px 0 8px;font-size:14px;color:var(--muted)}
+.now-page .bt-same button{display:grid;grid-template-columns:9.5em 1fr;gap:2px 14px;width:100%;padding:9px 0;border:0;border-top:1px solid var(--line);border-radius:0;background:none;text-align:left;font-weight:500}.bt-same button span{color:#d8b878;font-variant-numeric:tabular-nums}.bt-same button small{grid-column:2;font-size:13px;color:var(--muted)}.bt-same button:hover b{text-decoration:underline}
+.bt-journeys{margin-top:clamp(40px,5vw,72px)}.bt-journeys h2,.bt-list h2{font-size:clamp(29px,3vw,44px);line-height:1.1}
+.bt-journeys ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:0 40px;margin-top:16px}
+.bt-journeys button{display:flex;flex-direction:column;align-items:flex-start;width:100%;height:100%;padding:18px 0 20px;border:0;border-top:1px solid #c9a46a88;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.now-page .bt-journeys b,.now-page .bt-journeys b span{margin:0;color:inherit;font:500 24px/1.2 var(--serif);color:#f3ecdf}.bt-journeys button:hover b,.bt-journeys button[aria-pressed=true] b{color:#d8b878;text-decoration:underline;text-underline-offset:.16em;text-decoration-thickness:1px}.bt-journeys button>span{margin:8px 0;font-size:15.5px;line-height:1.55;color:#cec6b9}.bt-journeys small{font-size:13.5px;color:#d8b878}
+.bt-list{margin-top:clamp(40px,5vw,72px);margin-bottom:40px}.bt-list summary{padding:10px 0;cursor:pointer}.bt-list h2{display:inline}.bt-list li{scroll-margin-top:90px}.bt-list li[hidden]{display:none}
+@media(max-width:860px){.bt-now{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.bt-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.bt-eras,.bt-zoom{grid-column:1/-1}.bt-eras{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(var(--edge)*-1);padding:3px var(--edge);scrollbar-width:none}.bt-eras button{flex:none}.bt-zoom input{flex:1}.bt-tools select,.bt-of summary{width:100%;max-width:none}.bt-of>div{right:0}.bt-play [data-step]{flex:1}}
