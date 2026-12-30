@@ -1,0 +1,171 @@
+{
+ "id": "wedjat",
+ "sort": "symbol",
+ "group": "protection",
+ "title": [
+  "The wedjat, the eye of Horus",
+  "El udyat, el ojo de Horus"
+ ],
+ "line": [
+  "An eye that was torn out and made whole again, worn by the living and laid on the dead.",
+  "Un ojo arrancado y vuelto a completar, que llevaban los vivos y se ponía a los muertos."
+ ],
+ "also": [
+  {
+   "name": "wedjat",
+   "lang": "egy",
+   "means": [
+    "“the whole one”, also written udjat",
+    "«el completo», también escrito udjat"
+   ]
+  }
+ ],
+ "where": [
+  "Egypt and its neighbors",
+  "Egipto y sus vecinos"
+ ],
+ "when": [
+  "From the late Old Kingdom to Roman times",
+  "Desde finales del Reino Antiguo hasta época romana"
+ ],
+ "year": -2300,
+ "forms": [
+  {
+   "name": [
+    "The eye and its marks",
+    "El ojo y sus marcas"
+   ],
+   "text": [
+    "A brow, an eye, the mark of a falcon’s cheek, and a curl.",
+    "Una ceja, un ojo, la marca de la mejilla de un halcón y una espiral."
+   ],
+   "items": [{"t":"area","x":505.0,"y":287.9,"c":"#2a1c12","d":[[-375.0,22.1,-336.4,-5.7,-293.6,-29.3,-247.1,-48.7,-197.4,-63.8,-145.0,-74.8,-90.3,-81.5,-33.8,-84.1,24.2,-82.6,83.0,-77.0,142.3,-67.2,201.7,-53.4,260.5,-35.6,318.4,-13.7,375.0,12.1,375.0,74.1,318.7,49.9,261.6,29.3,203.8,12.6,145.8,-0.3,88.0,-9.5,30.5,-14.7,-26.2,-16.1,-81.9,-13.6,-136.2,-7.2,-188.7,3.1,-239.2,17.4,-287.3,35.6,-332.7,57.9,-375.0,84.1]]},{"t":"area","x":510.0,"y":451.6,"c":"#2a1c12","d":[[-380.0,18.4,-346.0,-7.8,-308.5,-30.5,-268.3,-49.7,-225.9,-65.2,-181.8,-77.0,-136.8,-85.0,-91.2,-89.1,-45.9,-89.3,-1.3,-85.3,42.0,-77.3,83.4,-64.9,122.2,-48.3,158.0,-27.2,190.0,-1.6,202.9,6.5,215.7,13.7,228.7,20.1,241.7,25.8,254.7,30.6,267.9,34.8,281.2,38.4,294.7,41.3,308.4,43.6,322.2,45.4,336.3,46.8,350.6,47.7,365.1,48.2,380.0,48.4,380.0,88.4,361.2,89.1,343.2,89.3,326.1,88.8,309.7,87.7,294.1,86.1,279.2,83.8,265.0,80.9,251.4,77.3,238.3,73.2,225.8,68.5,213.7,63.1,202.1,57.1,190.9,50.6,180.0,43.4,150.2,19.7,117.0,0.1,80.7,-15.6,41.9,-27.4,1.0,-35.4,-41.5,-39.7,-85.0,-40.4,-129.2,-37.6,-173.4,-31.3,-217.4,-21.7,-260.5,-8.9,-302.3,7.2,-342.3,26.3,-380.0,48.4]]},{"t":"area","x":432.5,"y":545.0,"c":"#2a1c12","d":[[-302.5,-75.0,-264.8,-48.8,-224.7,-26.2,-182.9,-7.1,-139.6,8.3,-95.5,19.9,-50.9,27.6,-6.2,31.2,37.9,30.8,81.1,26.1,123.0,17.0,163.0,3.5,200.8,-14.7,235.7,-37.4,267.5,-65.0,302.5,-40.0,269.3,-8.4,232.3,18.0,191.9,39.2,148.9,55.5,103.7,66.7,57.0,73.2,9.4,75.0,-38.7,72.2,-86.5,64.9,-133.6,53.2,-179.3,37.3,-223.1,17.2,-264.3,-6.9,-302.5,-35.0]]},{"t":"circle","x":440,"y":482,"c":"#2a1c12","w":0,"h":[98,98],"b":"#2a1c12"},{"t":"area","x":426.3,"y":740.0,"c":"#2a1c12","d":[[-26.3,-140.0,35.7,-134.0,34.1,-113.9,32.2,-93.9,30.1,-74.1,27.7,-54.3,25.0,-34.6,22.1,-15.0,19.0,4.5,15.5,24.0,11.8,43.4,7.7,62.8,3.4,82.1,-1.2,101.4,-6.1,120.7,-11.3,140.0,-15.5,122.6,-19.5,104.5,-23.2,86.0,-26.5,67.0,-29.4,47.5,-31.9,27.7,-33.8,7.5,-35.1,-13.0,-35.7,-33.8,-35.6,-54.8,-34.6,-75.9,-32.8,-97.2,-30.1,-118.6,-26.3,-140.0]]},{"t":"pen","x":715.0,"y":692.5,"c":"#2a1c12","w":38,"p":[-155.0,-107.5,50,-146.9,-86.1,50,-137.7,-65.2,50,-127.4,-45.0,50,-116.1,-25.4,50,-103.8,-6.7,50,-90.5,11.1,50,-76.3,27.7,50,-61.3,43.1,50,-45.4,57.2,50,-28.7,69.8,50,-11.4,80.8,50,6.7,90.1,50,25.4,97.5,50,44.7,103.0,50,64.6,106.3,50,85.0,107.5,50,99.3,106.3,50,112.1,102.8,50,123.4,97.3,50,133.0,90.3,50,141.0,82.0,50,147.3,72.7,50,151.8,62.8,50,154.4,52.5,50,155.0,42.2,50,153.7,32.3,50,150.3,23.0,50,144.7,14.7,50,137.0,7.7,50,127.0,2.2,50,114.7,-1.3,50,100.0,-2.5,50,90.3,-1.8,50,81.9,0.3,50,74.8,3.5,50,68.9,7.6,50,64.2,12.4,50,60.8,17.8,50,58.5,23.5,50,57.5,29.4,50,57.6,35.2,50,58.9,40.7,50,61.3,45.8,50,64.8,50.2,50,69.5,53.8,50,75.2,56.4,50,82.1,57.7,50,90.0,57.5,50]}]
+  }
+ ],
+ "claims": {
+  "first": [
+   {
+    "proof": "found",
+    "text": [
+     "Amulets of the eye appear in the late Old Kingdom, and were made until Roman times [1].",
+     "Los amuletos del ojo aparecen a finales del Reino Antiguo y se hicieron hasta época romana [1]."
+    ]
+   },
+   {
+    "proof": "found",
+    "text": [
+     "The Pyramid Texts, of the same age, tell how Set stole the eye of Horus, and how Horus took it back [1].",
+     "Los Textos de las Pirámides, de la misma época, cuentan cómo Set robó el ojo de Horus y cómo este lo recuperó [1]."
+    ]
+   }
+  ],
+  "kinds": [
+   {
+    "proof": "scholar",
+    "text": [
+     "It is a human eye with the marks of an animal. The mark on the cheek is like that of a falcon. The curl may come from the face of a cheetah [1].",
+     "Es un ojo humano con las marcas de un animal. La marca de la mejilla es como la de un halcón. La espiral puede venir de la cara de un guepardo [1]."
+    ]
+   }
+  ],
+  "aim": [
+   {
+    "proof": "belief",
+    "text": [
+     "In later texts the god Thoth heals the eye. What was broken is whole, and so it protects and gives new strength [1][2].",
+     "En textos posteriores el dios Tot cura el ojo. Lo roto está entero, y por eso protege y da nueva fuerza [1][2]."
+    ]
+   }
+  ],
+  "seen": [
+   {
+    "proof": "found",
+    "text": [
+     "Coffins of the First Intermediate Period and the Middle Kingdom often have a pair of eyes painted on the left side [1].",
+     "Los ataúdes del Primer Período Intermedio y del Reino Medio suelen llevar un par de ojos pintados en el lado izquierdo [1]."
+    ]
+   },
+   {
+    "proof": "found",
+    "text": [
+     "A woman named Djedmutesankh was buried in Thebes about 1000 to 945 BCE with a wedjat less than two centimeters wide on her left arm [2].",
+     "Una mujer llamada Djedmutesankh fue enterrada en Tebas hacia 1000 a 945 a. C. con un udyat de menos de dos centímetros en el brazo izquierdo [2]."
+    ]
+   }
+  ],
+  "care": [
+   {
+    "proof": "found",
+    "text": [
+     "The eye on the dollar bill, in a triangle, is another sign with another history.",
+     "El ojo del billete de dólar, dentro de un triángulo, es otro signo con otra historia."
+    ]
+   }
+  ],
+  "limits": [
+   {
+    "proof": "disputed",
+    "text": [
+     "It is often said that the parts of the eye were the Egyptian signs for fractions: a half, a quarter and so on. Jim Ritter showed in 2002 that the older the signs for fractions are, the less they look like the eye [1].",
+     "Se dice a menudo que las partes del ojo eran los signos egipcios de las fracciones: un medio, un cuarto y así. Jim Ritter mostró en 2002 que cuanto más antiguos son los signos de las fracciones, menos se parecen al ojo [1]."
+    ]
+   }
+  ]
+ },
+ "sources": [
+  {
+   "title": "Eye of Horus",
+   "who": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Eye_of_Horus",
+   "kind": "reference",
+   "read": "2026-12-29",
+   "for": [
+    "the myth, the amulets and the dispute over fractions, for the works it cites",
+    "el mito, los amuletos y la disputa sobre las fracciones, por las obras que cita"
+   ]
+  },
+  {
+   "title": "Wedjat Eye Amulet",
+   "who": "The Metropolitan Museum of Art",
+   "url": "https://www.metmuseum.org/art/collection/search/587566",
+   "kind": "object",
+   "read": "2026-12-29",
+   "for": [
+    "where an amulet lay on a mummy",
+    "dónde estaba un amuleto sobre una momia"
+   ]
+  }
+ ],
+ "refs": [
+  "entry:opening-of-the-mouth",
+  "entry:hamsa"
+ ],
+ "practices": [],
+ "links": [],
+ "history": [
+  {
+   "date": "2026-12-29",
+   "what": [
+    "Written",
+    "Escrito"
+   ]
+  }
+ ],
+ "picture": {
+  "src": "assets/sanctuary/encyclopedia/wedjat.webp",
+  "small": "assets/sanctuary/encyclopedia/wedjat-sign.webp",
+  "w": 900,
+  "h": 600,
+  "alt": [
+   "A bright blue amulet of an eye with a black brow, a small winged figure below it",
+   "Amuleto azul vivo de un ojo con ceja negra y una figurita alada debajo"
+  ],
+  "text": [
+   "Faience, glazed blue, about 1080 to 664 BCE, 6.5 cm long. We found no record of where it was dug up.",
+   "Fayenza con esmalte azul, hacia 1080 a 664 a. C., 6,5 cm de largo. No encontramos ningún dato de dónde se halló."
+  ],
+  "link": "https://www.metmuseum.org/art/collection/search/561047",
+  "credit": "The Metropolitan Museum of Art, New York",
+  "license": "CC0"
+ }
+}

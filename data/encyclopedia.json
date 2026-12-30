@@ -1,12 +1,12 @@
 {
- "_note": "The Sanctuary's encyclopedia: what its front page says, its sorts (rituals, objects), the kinds of each, and the order of the entries. Each entry is data/encyclopedia/<id>.json. How to write one: docs/encyclopedia.md.",
+ "_note": "The Sanctuary's encyclopedia: what its front page says, its sorts (rituals, objects, symbols), the kinds of each, and the order of the entries. Each entry is data/encyclopedia/<id>.json. How to write one: docs/encyclopedia.md.",
  "name": [
   "Encyclopedia",
   "Enciclopedia"
  ],
  "line": [
-  "What people have done and the things they did it with, why they say they did it, and how we know. Each sentence says what it rests on.",
-  "Qué ha hecho la gente y con qué cosas, por qué dice que lo hizo y cómo lo sabemos. Cada frase dice en qué se apoya."
+  "What people have done, the things they did it with and the signs they drew, why they say they did it, and how we know. Each sentence says what it rests on.",
+  "Qué ha hecho la gente, con qué cosas y qué signos ha dibujado, por qué dice que lo hizo y cómo lo sabemos. Cada frase dice en qué se apoya."
  ],
  "proof": {
   "found": [
@@ -91,6 +91,17 @@
    "all": [
     "All objects",
     "Todos los objetos"
+   ]
+  },
+  {
+   "id": "symbol",
+   "name": [
+    "Symbols",
+    "Símbolos"
+   ],
+   "all": [
+    "All symbols",
+    "Todos los símbolos"
    ]
   }
  ],
@@ -341,6 +352,51 @@
     "Hallazgos de la tierra"
    ],
    "practices": []
+  },
+  {
+   "id": "faith",
+   "sort": "symbol",
+   "name": [
+    "Signs of a faith",
+    "Signos de una fe"
+   ],
+   "practices": []
+  },
+  {
+   "id": "life",
+   "sort": "symbol",
+   "name": [
+    "Life, time and the whole",
+    "La vida, el tiempo y el todo"
+   ],
+   "practices": []
+  },
+  {
+   "id": "protection",
+   "sort": "symbol",
+   "name": [
+    "Signs that protect",
+    "Signos que protegen"
+   ],
+   "practices": []
+  },
+  {
+   "id": "magic",
+   "sort": "symbol",
+   "name": [
+    "Signs of magic",
+    "Signos de la magia"
+   ],
+   "practices": []
+  },
+  {
+   "id": "older",
+   "sort": "symbol",
+   "name": [
+    "Older than their stories",
+    "Más antiguos que sus relatos"
+   ],
+   "practices": []
   }
  ],
  "entries": [
@@ -368,6 +424,18 @@
   "benin-heads",
   "sami-drum",
   "pilgrim-badge",
-  "nebra-disc"
+  "nebra-disc",
+  "cross",
+  "star-of-david",
+  "crescent",
+  "dharma-wheel",
+  "ankh",
+  "yin-yang",
+  "ouroboros",
+  "wedjat",
+  "hamsa",
+  "pentagram",
+  "triple-spiral",
+  "thors-hammer"
  ]
 }

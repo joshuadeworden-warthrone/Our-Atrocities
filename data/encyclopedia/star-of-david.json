@@ -1,0 +1,229 @@
+{
+ "id": "star-of-david",
+ "sort": "symbol",
+ "group": "faith",
+ "title": [
+  "The Star of David",
+  "La estrella de David"
+ ],
+ "line": [
+  "Two triangles that decorated many peoples’ walls before they became the sign of one.",
+  "Dos triángulos que adornaron los muros de muchos pueblos antes de ser el signo de uno."
+ ],
+ "also": [
+  {
+   "name": "מָגֵן דָּוִד",
+   "lang": "he",
+   "means": [
+    "magen David, “shield of David”",
+    "maguén David, «escudo de David»"
+   ]
+  },
+  {
+   "name": "Seal of Solomon",
+   "lang": "en",
+   "means": [
+    "an older name for the same shape",
+    "un nombre más antiguo de la misma figura"
+   ]
+  }
+ ],
+ "where": [
+  "Many countries; as a Jewish sign, first in Prague",
+  "Muchos países; como signo judío, primero en Praga"
+ ],
+ "when": [
+  "The shape since the Bronze Age, the Jewish sign since the 14th century",
+  "La figura desde la Edad del Bronce, el signo judío desde el siglo XIV"
+ ],
+ "year": 1354,
+ "forms": [
+  {
+   "name": [
+    "Two triangles",
+    "Dos triángulos"
+   ],
+   "text": [
+    "Six points at equal distances on a circle. Every second one is joined.",
+    "Seis puntos a igual distancia en un círculo. Se unen uno sí y otro no."
+   ],
+   "items": [{"t":"line","x":673.2,"y":400.0,"c":"#2a1c12","w":34,"h":[173.2,300.0]},{"t":"line","x":500.0,"y":700.0,"c":"#2a1c12","w":34,"h":[-346.4,0.0]},{"t":"line","x":326.8,"y":400.0,"c":"#2a1c12","w":34,"h":[173.2,-300.0]},{"t":"line","x":673.2,"y":600.0,"c":"#2a1c12","w":34,"h":[-173.2,300.0]},{"t":"line","x":326.8,"y":600.0,"c":"#2a1c12","w":34,"h":[-173.2,-300.0]},{"t":"line","x":500.0,"y":300.0,"c":"#2a1c12","w":34,"h":[346.4,0.0]}],
+   "lines": [{"t":"circle","x":500,"y":500,"c":"#7c1d20","w":5,"h":[400,400]},{"t":"line","x":500.0,"y":300.0,"c":"#7c1d20","w":5,"h":[0.0,-200.0]},{"t":"line","x":673.2,"y":400.0,"c":"#7c1d20","w":5,"h":[173.2,-100.0]},{"t":"line","x":673.2,"y":600.0,"c":"#7c1d20","w":5,"h":[173.2,100.0]},{"t":"line","x":500.0,"y":700.0,"c":"#7c1d20","w":5,"h":[0.0,200.0]},{"t":"line","x":326.8,"y":600.0,"c":"#7c1d20","w":5,"h":[-173.2,100.0]},{"t":"line","x":326.8,"y":400.0,"c":"#7c1d20","w":5,"h":[-173.2,-100.0]}]
+  },
+  {
+   "name": [
+    "Woven",
+    "Entrelazada"
+   ],
+   "text": [
+    "The same lines. Each passes once over and once under.",
+    "Las mismas líneas. Cada una pasa una vez por encima y otra por debajo."
+   ],
+   "items": [{"t":"line","x":548.7,"y":184.4,"c":"#2a1c12","w":34,"h":[48.7,84.4]},{"t":"line","x":739.9,"y":515.6,"c":"#2a1c12","w":34,"h":[106.5,184.4]},{"t":"line","x":749.0,"y":700.0,"c":"#2a1c12","w":34,"h":[-97.5,0.0]},{"t":"line","x":366.5,"y":700.0,"c":"#2a1c12","w":34,"h":[-212.9,0.0]},{"t":"line","x":202.3,"y":615.6,"c":"#2a1c12","w":34,"h":[48.7,-84.4]},{"t":"line","x":393.5,"y":284.4,"c":"#2a1c12","w":34,"h":[106.5,-184.4]},{"t":"line","x":797.7,"y":384.4,"c":"#2a1c12","w":34,"h":[-48.7,84.4]},{"t":"line","x":606.5,"y":715.6,"c":"#2a1c12","w":34,"h":[-106.5,184.4]},{"t":"line","x":451.3,"y":815.6,"c":"#2a1c12","w":34,"h":[-48.7,-84.4]},{"t":"line","x":260.1,"y":484.4,"c":"#2a1c12","w":34,"h":[-106.5,-184.4]},{"t":"line","x":251.0,"y":300.0,"c":"#2a1c12","w":34,"h":[97.5,0.0]},{"t":"line","x":633.5,"y":300.0,"c":"#2a1c12","w":34,"h":[212.9,0.0]}],
+   "lines": [{"t":"circle","x":500,"y":500,"c":"#7c1d20","w":5,"h":[400,400]},{"t":"line","x":500.0,"y":300.0,"c":"#7c1d20","w":5,"h":[0.0,-200.0]},{"t":"line","x":673.2,"y":400.0,"c":"#7c1d20","w":5,"h":[173.2,-100.0]},{"t":"line","x":673.2,"y":600.0,"c":"#7c1d20","w":5,"h":[173.2,100.0]},{"t":"line","x":500.0,"y":700.0,"c":"#7c1d20","w":5,"h":[0.0,200.0]},{"t":"line","x":326.8,"y":600.0,"c":"#7c1d20","w":5,"h":[-173.2,100.0]},{"t":"line","x":326.8,"y":400.0,"c":"#7c1d20","w":5,"h":[-173.2,-100.0]}]
+  },
+  {
+   "name": [
+    "Filled",
+    "Rellena"
+   ],
+   "text": [
+    "Only the outline is left, with twelve sides.",
+    "Solo queda el contorno, de doce lados."
+   ],
+   "items": [{"t":"star","x":500,"y":500,"c":"#2a1c12","w":0,"h":[400,400],"b":"#2a1c12","n":6,"q":0.58}],
+   "lines": [{"t":"circle","x":500,"y":500,"c":"#7c1d20","w":5,"h":[400,400]}]
+  }
+ ],
+ "claims": {
+  "first": [
+   {
+    "proof": "found",
+    "text": [
+     "The figure is found in many places since the Bronze Age, from Mesopotamia to Britain. The oldest sure Jewish example is a seal of the 7th century BCE, found in Sidon [1].",
+     "La figura aparece en muchos lugares desde la Edad del Bronce, de Mesopotamia a Gran Bretaña. El ejemplo judío seguro más antiguo es un sello del siglo VII a. C. hallado en Sidón [1]."
+    ]
+   },
+   {
+    "proof": "found",
+    "text": [
+     "In the synagogue of Capernaum, of the 2nd or 3rd century CE, it is one ornament among others [1].",
+     "En la sinagoga de Cafarnaún, del siglo II o III d. C., es un adorno entre otros [1]."
+    ]
+   }
+  ],
+  "grew": [
+   {
+    "proof": "found",
+    "text": [
+     "On amulets it was a sign against demons. From 1300 to 1700 “shield of David” and “seal of Solomon” were two names for the same thing [1].",
+     "En los amuletos era un signo contra los demonios. De 1300 a 1700 «escudo de David» y «sello de Salomón» fueron dos nombres de lo mismo [1]."
+    ]
+   },
+   {
+    "proof": "found",
+    "text": [
+     "In 1354 Emperor Charles IV allowed the Jews of Prague a flag, and the star was on it. From there it spread. In 1655 it was on the seal of the community of Vienna [1].",
+     "En 1354 el emperador Carlos IV concedió una bandera a los judíos de Praga, y llevaba la estrella. De allí se extendió. En 1655 estaba en el sello de la comunidad de Viena [1]."
+    ]
+   },
+   {
+    "proof": "scholar",
+    "text": [
+     "In the 19th century it spread widely. Jews wanted a sign that would stand for Judaism as the cross stands for Christianity [1].",
+     "En el siglo XIX se difundió mucho. Los judíos querían un signo que representara el judaísmo como la cruz representa el cristianismo [1]."
+    ]
+   }
+  ],
+  "kinds": [
+   {
+    "proof": "found",
+    "text": [
+     "It is drawn as two flat triangles, or woven, so that each goes over and under the other. Christians used it too, in churches of the Middle Ages, and kings of Navarre on their seals [1].",
+     "Se dibuja con dos triángulos planos o entrelazados, de modo que cada uno pasa por encima y por debajo del otro. También lo usaron cristianos, en iglesias medievales, y reyes de Navarra en sus sellos [1]."
+    ]
+   }
+  ],
+  "aim": [
+   {
+    "proof": "belief",
+    "text": [
+     "In 1921 the philosopher Franz Rosenzweig summed up in it his thoughts on the meaning of Judaism, in a book called The Star of Redemption [1].",
+     "En 1921 el filósofo Franz Rosenzweig resumió en ella sus ideas sobre el sentido del judaísmo, en un libro llamado La estrella de la redención [1]."
+    ]
+   }
+  ],
+  "power": [
+   {
+    "proof": "found",
+    "text": [
+     "Badges for Jews are old: a church council ordered Jews and Muslims to dress differently in 1215, and England demanded a yellow patch in 1274 [2].",
+     "Las marcas para judíos son antiguas: un concilio ordenó en 1215 que judíos y musulmanes vistieran distinto, e Inglaterra exigió un parche amarillo en 1274 [2]."
+    ]
+   },
+   {
+    "proof": "found",
+    "text": [
+     "On September 1, 1941, a police order signed by Reinhard Heydrich forced every Jew over six in the German Reich to wear the star, with the word “Jude” [2]. It marked people for deportation and murder.",
+     "El 1 de septiembre de 1941 una orden policial firmada por Reinhard Heydrich obligó a todo judío mayor de seis años en el Reich alemán a llevar la estrella con la palabra «Jude» [2]. Señalaba a las personas para la deportación y el asesinato."
+    ]
+   }
+  ],
+  "today": [
+   {
+    "proof": "found",
+    "text": [
+     "It is on the flag of Israel, while the state’s emblem is the menorah [1].",
+     "Está en la bandera de Israel, mientras que el emblema del Estado es la menorá [1]."
+    ]
+   }
+  ],
+  "care": [
+   {
+    "proof": "found",
+    "text": [
+     "The yellow star is not a costume. Those who were made to wear it had names, and most were killed.",
+     "La estrella amarilla no es un disfraz. Quienes fueron obligados a llevarla tenían nombre, y a la mayoría la mataron."
+    ]
+   }
+  ],
+  "limits": [
+   {
+    "proof": "found",
+    "text": [
+     "The story of King David’s magic shield had at first nothing to do with this figure. Before the Middle Ages only one case is known where it stands beside the name David, on a tombstone of the 6th century in Taranto [1].",
+     "La historia del escudo mágico del rey David no tenía al principio nada que ver con esta figura. Antes de la Edad Media solo se conoce un caso en que está junto al nombre David, en una lápida del siglo VI en Tarento [1]."
+    ]
+   }
+  ]
+ },
+ "sources": [
+  {
+   "title": "Magen David",
+   "who": "Encyclopaedia Judaica, at the Jewish Virtual Library",
+   "url": "https://www.jewishvirtuallibrary.org/magen-david",
+   "kind": "reference",
+   "read": "2026-12-29",
+   "for": [
+    "its whole history, with dates",
+    "toda su historia, con fechas"
+   ]
+  },
+  {
+   "title": "Yellow badge",
+   "who": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Yellow_badge",
+   "kind": "reference",
+   "read": "2026-12-29",
+   "for": [
+    "the badges forced on Jews, for the works it cites",
+    "las marcas impuestas a los judíos, por las obras que cita"
+   ]
+  }
+ ],
+ "refs": [
+  "about:symbol-david",
+  "faith:judaism",
+  "entry:pentagram",
+  "entry:torah-scroll"
+ ],
+ "practices": [],
+ "links": [
+  [
+   "belief/judaism.html",
+   [
+    "Judaism",
+    "Judaísmo"
+   ]
+  ]
+ ],
+ "history": [
+  {
+   "date": "2026-12-29",
+   "what": [
+    "Written",
+    "Escrito"
+   ]
+  }
+ ]
+}

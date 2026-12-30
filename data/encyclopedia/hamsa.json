@@ -1,0 +1,235 @@
+{
+ "id": "hamsa",
+ "sort": "symbol",
+ "group": "protection",
+ "title": [
+  "The hamsa",
+  "La jamsa"
+ ],
+ "line": [
+  "An open hand against the evil eye, shared by Muslims, Jews and Christians, and once forbidden in Spain.",
+  "Una mano abierta contra el mal de ojo, compartida por musulmanes, judíos y cristianos, y prohibida un tiempo en España."
+ ],
+ "also": [
+  {
+   "name": "خمسة",
+   "lang": "ar",
+   "means": [
+    "khamsa, “five”",
+    "jamsa, «cinco»"
+   ]
+  },
+  {
+   "name": "חמסה",
+   "lang": "he",
+   "means": [
+    "hamsa, from the Arabic",
+    "hamsa, del árabe"
+   ]
+  },
+  {
+   "name": "Hand of Fatima",
+   "lang": "en",
+   "means": [
+    "a name made popular by the French in North Africa",
+    "nombre que difundieron los franceses en el norte de África"
+   ]
+  },
+  {
+   "name": "Hand of Miriam",
+   "lang": "en",
+   "means": [
+    "a name among Jews",
+    "un nombre entre judíos"
+   ]
+  }
+ ],
+ "where": [
+  "North Africa, the Middle East and Spain",
+  "Norte de África, Oriente Próximo y España"
+ ],
+ "when": [
+  "In Jewish sources from the 13th century; the hand itself is older",
+  "En fuentes judías desde el siglo XIII; la mano misma es más antigua"
+ ],
+ "year": 1250,
+ "forms": [
+  {
+   "name": [
+    "With two thumbs",
+    "Con dos pulgares"
+   ],
+   "text": [
+    "Both sides are the same. The eye in the palm is common, not required.",
+    "Los dos lados son iguales. El ojo en la palma es frecuente, no obligado."
+   ],
+   "items": [{"t":"area","x":500.0,"y":525.0,"c":"#2a1c12","d":[[-170.0,235.0,-190.8,225.8,-210.4,215.5,-228.8,204.0,-245.9,191.4,-261.8,177.7,-276.5,163.1,-290.0,147.5,-302.2,131.0,-313.3,113.6,-323.1,95.3,-331.6,76.3,-339.0,56.6,-345.1,36.1,-350.0,15.0,-353.1,2.5,-354.0,-9.3,-352.9,-20.1,-350.0,-29.9,-345.6,-38.4,-339.9,-45.6,-333.1,-51.2,-325.5,-55.2,-317.3,-57.3,-308.7,-57.4,-299.9,-55.4,-291.2,-51.1,-282.8,-44.4,-275.0,-35.0,-269.6,-24.7,-264.0,-15.4,-258.2,-6.9,-252.3,0.7,-246.2,7.5,-239.9,13.5,-233.4,18.8,-226.7,23.2,-219.8,26.9,-212.7,29.9,-205.4,32.1,-197.8,33.7,-190.0,34.7,-182.0,35.0,-174.0,15.0,-174.0,-233.0,-172.9,-242.3,-169.8,-251.2,-164.8,-259.2,-158.2,-265.8,-150.2,-270.8,-141.3,-273.9,-132.0,-275.0,-122.7,-273.9,-113.8,-270.8,-105.8,-265.8,-99.2,-259.2,-94.2,-251.2,-91.1,-242.3,-90.0,-233.0,-90.0,15.0,-46.0,15.0,-46.0,-309.0,-44.8,-319.2,-41.4,-329.0,-36.0,-337.7,-28.7,-345.0,-20.0,-350.4,-10.2,-353.8,0.0,-355.0,10.2,-353.8,20.0,-350.4,28.7,-345.0,36.0,-337.7,41.4,-329.0,44.8,-319.2,46.0,-309.0,46.0,15.0,90.0,15.0,90.0,-233.0,91.1,-242.3,94.2,-251.2,99.2,-259.2,105.8,-265.8,113.8,-270.8,122.7,-273.9,132.0,-275.0,141.3,-273.9,150.2,-270.8,158.2,-265.8,164.8,-259.2,169.8,-251.2,172.9,-242.3,174.0,-233.0,174.0,15.0,182.0,35.0,190.0,34.7,197.8,33.7,205.4,32.1,212.7,29.9,219.8,26.9,226.7,23.2,233.4,18.8,239.9,13.5,246.2,7.5,252.3,0.7,258.2,-6.9,264.0,-15.4,269.6,-24.7,275.0,-35.0,282.8,-44.4,291.2,-51.1,299.9,-55.4,308.7,-57.4,317.3,-57.3,325.5,-55.2,333.1,-51.2,339.9,-45.6,345.6,-38.4,350.0,-29.9,352.9,-20.1,354.0,-9.3,353.1,2.5,350.0,15.0,345.1,36.1,339.0,56.6,331.6,76.3,323.1,95.3,313.3,113.6,302.2,131.0,290.0,147.5,276.5,163.1,261.8,177.7,245.9,191.4,228.8,204.0,210.4,215.5,190.8,225.8,170.0,235.0,170.0,235.0,161.1,253.4,151.7,270.0,141.6,284.9,131.0,298.1,119.9,309.8,108.3,320.0,96.2,328.8,83.7,336.1,70.7,342.2,57.3,347.0,43.5,350.6,29.4,353.1,14.8,354.5,0.0,355.0,-14.8,354.5,-29.4,353.1,-43.5,350.6,-57.3,347.0,-70.7,342.2,-83.7,336.1,-96.2,328.8,-108.3,320.0,-119.9,309.8,-131.0,298.1,-141.6,284.9,-151.7,270.0,-161.1,253.4,-170.0,235.0],[-100.0,125.0,-88.6,113.1,-75.8,103.0,-62.0,94.7,-47.2,88.3,-31.9,83.7,-16.0,80.9,0.0,80.0,16.0,80.9,31.9,83.7,47.2,88.3,62.0,94.7,75.8,103.0,88.6,113.1,100.0,125.0,88.6,136.9,75.8,147.0,62.0,155.3,47.2,161.7,31.9,166.3,16.0,169.1,0.0,170.0,-16.0,169.1,-31.9,166.3,-47.2,161.7,-62.0,155.3,-75.8,147.0,-88.6,136.9,-100.0,125.0]]},{"t":"circle","x":500,"y":650,"c":"#2a1c12","w":0,"h":[30,30],"b":"#2a1c12"}],
+   "lines": [{"t":"line","x":500.0,"y":510.0,"c":"#7c1d20","w":5,"h":[0.0,430.0]}]
+  },
+  {
+   "name": [
+    "As a hand is",
+    "Como es una mano"
+   ],
+   "text": [
+    "A plain open hand, like the one over the gate of the Alhambra.",
+    "Una mano abierta sencilla, como la de la puerta de la Alhambra."
+   ],
+   "items": [{"t":"area","x":584.6,"y":515.0,"c":"#2a1c12","d":[[-254.6,285.0,-260.7,276.1,-266.2,266.6,-271.2,256.3,-275.6,245.3,-279.5,233.6,-282.9,221.0,-285.8,207.5,-288.3,193.1,-290.3,177.7,-291.9,161.4,-293.1,144.0,-293.9,125.5,-294.4,105.8,-294.6,85.0,-294.6,25.0,-294.6,-175.0,-293.6,-183.9,-290.6,-192.4,-285.8,-199.9,-279.5,-206.3,-271.9,-211.0,-263.5,-214.0,-254.6,-215.0,-245.7,-214.0,-237.2,-211.0,-229.6,-206.3,-223.3,-199.9,-218.5,-192.4,-215.6,-183.9,-214.6,-175.0,-214.6,25.0,-199.6,25.0,-199.6,-282.0,-198.5,-291.6,-195.3,-300.7,-190.2,-308.8,-183.4,-315.6,-175.2,-320.7,-166.1,-323.9,-156.6,-325.0,-147.0,-323.9,-137.9,-320.7,-129.8,-315.6,-123.0,-308.8,-117.8,-300.7,-114.7,-291.6,-113.6,-282.0,-113.6,25.0,-99.6,25.0,-99.6,-320.0,-98.4,-330.0,-95.1,-339.5,-89.8,-348.1,-82.6,-355.2,-74.1,-360.5,-64.6,-363.9,-54.6,-365.0,-44.6,-363.9,-35.1,-360.5,-26.5,-355.2,-19.4,-348.1,-14.0,-339.5,-10.7,-330.0,-9.6,-320.0,-9.6,25.0,5.4,25.0,5.4,-273.0,6.5,-282.3,9.6,-291.2,14.6,-299.2,21.2,-305.8,29.2,-310.8,38.1,-313.9,47.4,-315.0,56.8,-313.9,65.6,-310.8,73.6,-305.8,80.3,-299.2,85.3,-291.2,88.4,-282.3,89.4,-273.0,89.4,25.0,89.4,85.0,99.2,84.1,108.8,81.5,118.3,77.3,127.8,71.7,137.1,64.8,146.5,56.7,155.9,47.5,165.4,37.4,175.0,26.6,184.6,15.0,194.5,3.0,204.6,-9.5,214.9,-22.2,225.4,-35.0,234.1,-42.4,242.9,-47.4,251.6,-50.4,260.1,-51.3,268.0,-50.4,275.3,-47.9,281.7,-43.8,287.0,-38.3,291.1,-31.6,293.6,-23.8,294.6,-15.1,293.6,-5.6,290.7,4.5,285.4,15.0,274.3,38.4,262.3,61.4,249.5,84.0,236.2,106.1,222.2,127.7,207.8,148.6,192.9,168.8,177.8,188.2,162.4,206.8,146.9,224.5,131.4,241.2,115.9,256.9,100.6,271.5,85.4,285.0,85.4,285.0,76.6,295.4,67.1,305.2,57.1,314.3,46.5,322.7,35.4,330.5,23.8,337.5,11.7,343.8,-0.9,349.3,-13.9,354.0,-27.3,357.9,-41.1,361.0,-55.2,363.2,-69.7,364.5,-84.6,365.0,-99.4,364.5,-113.9,363.2,-128.1,361.0,-141.9,357.9,-155.3,354.0,-168.3,349.3,-180.8,343.8,-192.9,337.5,-204.5,330.5,-215.6,322.7,-226.2,314.3,-236.2,305.2,-245.7,295.4,-254.6,285.0]]}]
+  }
+ ],
+ "claims": {
+  "first": [
+   {
+    "proof": "found",
+    "text": [
+     "There are few early records. Shalom Sabar names a Hebrew text of the 13th century, and a plate from Valencia, of the 14th, that may have belonged to a Jewish home [1].",
+     "Hay pocos testimonios antiguos. Shalom Sabar cita un texto hebreo del siglo XIII y un plato de Valencia, del XIV, que pudo ser de una casa judía [1]."
+    ]
+   },
+   {
+    "proof": "disputed",
+    "text": [
+     "An open hand is cut into a tomb of the Iron Age at Khirbet el-Qom. Most think that it was meant to protect. That it is the same sign is not shown [2].",
+     "En una tumba de la Edad del Hierro, en Khirbet el-Qom, hay una mano abierta grabada. La mayoría cree que debía proteger. No está demostrado que sea el mismo signo [2]."
+    ]
+   }
+  ],
+  "aim": [
+   {
+    "proof": "belief",
+    "text": [
+     "It turns away the evil eye, the harm that envy can do with a look [1].",
+     "Aparta el mal de ojo, el daño que la envidia puede hacer con la mirada [1]."
+    ]
+   },
+   {
+    "proof": "belief",
+    "text": [
+     "Jews tied it to the blessing of the priests, and to the letter he, which also stands for five [1].",
+     "Los judíos la vincularon con la bendición de los sacerdotes y con la letra he, que también vale cinco [1]."
+    ]
+   }
+  ],
+  "people": [
+   {
+    "proof": "found",
+    "text": [
+     "Christians of the Levant call it the hand of Mary [2].",
+     "Los cristianos de Levante la llaman mano de María [2]."
+    ]
+   }
+  ],
+  "seen": [
+   {
+    "proof": "found",
+    "text": [
+     "A hand is carved over the Gate of Justice of the Alhambra, built in 1348. The palace’s own guides call it an Islamic symbol and do not say what it means [3].",
+     "Sobre la Puerta de la Justicia de la Alhambra, de 1348, hay una mano tallada. El propio Patronato la llama símbolo islámico y no dice qué significa [3]."
+    ]
+   }
+  ],
+  "power": [
+   {
+    "proof": "found",
+    "text": [
+     "In 1526 a church commission called by Emperor Charles V forbade the hand in Spain. A synod at Guadix repeated the ban in 1554 [2].",
+     "En 1526 una comisión eclesiástica convocada por el emperador Carlos V prohibió la mano en España. Un sínodo en Guadix repitió la prohibición en 1554 [2]."
+    ]
+   },
+   {
+    "proof": "found",
+    "text": [
+     "In Israel of the 1950s the customs of Jews from Muslim countries were often looked down on, and the hamsa almost went out of use [1].",
+     "En el Israel de los años cincuenta se despreciaban a menudo las costumbres de los judíos de países musulmanes, y la jamsa casi dejó de usarse [1]."
+    ]
+   }
+  ],
+  "today": [
+   {
+    "proof": "found",
+    "text": [
+     "From the 1970s it came back, on walls, key rings and car mirrors. In 2006 Israel put it on stamps [1].",
+     "Desde los años setenta volvió, en paredes, llaveros y espejos de coche. En 2006 Israel la puso en sellos [1]."
+    ]
+   }
+  ],
+  "care": [
+   {
+    "proof": "found",
+    "text": [
+     "It belongs to more than one people. A label that gives it to only one of them leaves the others out.",
+     "Pertenece a más de un pueblo. Una etiqueta que se la da a uno solo deja fuera a los demás."
+    ]
+   }
+  ],
+  "limits": [
+   {
+    "proof": "disputed",
+    "text": [
+     "Did Jews carry it out of Spain in 1492? Sabar finds that plausible and hard to prove: none has turned up among those who went to Italy, Holland or England [1].",
+     "¿La sacaron los judíos de España en 1492? A Sabar le parece posible y difícil de probar: no ha aparecido ninguna entre quienes fueron a Italia, Holanda o Inglaterra [1]."
+    ]
+   },
+   {
+    "proof": "disputed",
+    "text": [
+     "Some read the five fingers at the Alhambra as the five pillars of Islam. That was proposed in modern times [3].",
+     "Hay quien lee los cinco dedos de la Alhambra como los cinco pilares del islam. Es una propuesta moderna [3]."
+    ]
+   }
+  ]
+ },
+ "sources": [
+  {
+   "title": "From Sacred Symbol to Key Ring: The Hamsa in Jewish and Israeli Societies",
+   "who": "Shalom Sabar, 2010",
+   "url": "https://www.academia.edu/37491713/Shalom_Sabar_From_Sacred_Symbol_to_Key_Ring_The_Hamsa_in_Jewish_and_Israeli_Societies_in_Simon_J_Bronner_ed_Jews_at_Home_The_Domestication_of_Identity_Oxford_Littman_Library_of_Jewish_Civilization_2010_140_162",
+   "kind": "study",
+   "read": "2026-12-29",
+   "for": [
+    "its history among Jews and in Israel",
+    "su historia entre los judíos y en Israel"
+   ]
+  },
+  {
+   "title": "Hamsa",
+   "who": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Hamsa",
+   "kind": "reference",
+   "read": "2026-12-29",
+   "for": [
+    "names, older hands and the ban in Spain, for the works it cites",
+    "nombres, manos más antiguas y la prohibición en España, por las obras que cita"
+   ]
+  },
+  {
+   "title": "The Hand and Key Above the Alhambra Door",
+   "who": "Explore Granada",
+   "url": "https://www.exploregranada.org/articles/gate-of-justice-hand-and-key-meaning",
+   "kind": "reference",
+   "read": "2026-12-29",
+   "for": [
+    "the Gate of Justice and what has been said of it",
+    "la Puerta de la Justicia y lo que se ha dicho de ella"
+   ]
+  }
+ ],
+ "refs": [
+  "about:symbol-hand",
+  "entry:wedjat",
+  "faith:judaism",
+  "faith:islam"
+ ],
+ "practices": [],
+ "links": [],
+ "history": [
+  {
+   "date": "2026-12-29",
+   "what": [
+    "Written",
+    "Escrito"
+   ]
+  }
+ ]
+}

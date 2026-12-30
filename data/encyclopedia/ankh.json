@@ -1,0 +1,211 @@
+{
+ "id": "ankh",
+ "sort": "symbol",
+ "group": "life",
+ "title": [
+  "The ankh",
+  "El anj"
+ ],
+ "line": [
+  "The Egyptian sign for “life”, held by gods to the noses of kings. Nobody is sure what it is a picture of.",
+  "El signo egipcio de «vida», que los dioses acercaban a la nariz de los reyes. Nadie sabe con seguridad qué representa."
+ ],
+ "also": [
+  {
+   "name": "ꜥnḫ",
+   "lang": "egy",
+   "means": [
+    "“life”, as the consonants are written today",
+    "«vida», como se escriben hoy sus consonantes"
+   ]
+  },
+  {
+   "name": "crux ansata",
+   "lang": "la",
+   "means": [
+    "“cross with a handle”, the Christian form",
+    "«cruz con asa», la forma cristiana"
+   ]
+  }
+ ],
+ "where": [
+  "Egypt, and later the Christians of Egypt",
+  "Egipto, y después los cristianos de Egipto"
+ ],
+ "when": [
+  "From about the 30th century BCE",
+  "Desde hacia el siglo XXX a. C."
+ ],
+ "year": -3000,
+ "forms": [
+  {
+   "name": [
+    "The Egyptian sign",
+    "El signo egipcio"
+   ],
+   "text": [
+    "A drop, a crossbar and a stem, in line on one axis.",
+    "Una gota, un travesaño y un pie, sobre un mismo eje."
+   ],
+   "items": [{"t":"area","x":500.0,"y":300.0,"c":"#2a1c12","d":[[0.0,210.0,-17.4,186.9,-34.3,164.6,-50.5,143.1,-65.8,122.4,-80.3,102.3,-93.7,82.7,-105.9,63.8,-116.9,45.2,-126.6,27.1,-134.7,9.3,-141.2,-8.3,-146.0,-25.6,-149.0,-42.8,-150.0,-60.0,-149.0,-81.6,-146.0,-101.4,-141.2,-119.4,-134.7,-135.7,-126.6,-150.2,-116.9,-163.1,-105.9,-174.4,-93.7,-184.0,-80.3,-192.1,-65.8,-198.6,-50.5,-203.7,-34.3,-207.2,-17.4,-209.3,0.0,-210.0,17.4,-209.3,34.3,-207.2,50.5,-203.7,65.8,-198.6,80.3,-192.1,93.7,-184.0,105.9,-174.4,116.9,-163.1,126.6,-150.2,134.7,-135.7,141.2,-119.4,146.0,-101.4,149.0,-81.6,150.0,-60.0,149.0,-42.8,146.0,-25.6,141.2,-8.3,134.7,9.3,126.6,27.1,116.9,45.2,105.9,63.8,93.7,82.7,80.3,102.3,65.8,122.4,50.5,143.1,34.3,164.6,17.4,186.9,0.0,210.0],[0.0,125.0,-10.7,101.9,-21.0,80.0,-30.9,59.5,-40.4,40.7,-49.2,23.9,-57.5,9.2,-65.0,-3.1,-71.7,-12.7,-77.6,-19.4,-82.6,-22.9,-86.6,-22.9,-89.6,-19.3,-91.4,-11.8,-92.0,0.0,-91.4,-21.6,-89.6,-41.4,-86.6,-59.4,-82.6,-75.7,-77.6,-90.2,-71.7,-103.1,-65.0,-114.4,-57.5,-124.0,-49.2,-132.1,-40.4,-138.6,-30.9,-143.7,-21.0,-147.2,-10.7,-149.3,0.0,-150.0,10.7,-149.3,21.0,-147.2,30.9,-143.7,40.4,-138.6,49.2,-132.1,57.5,-124.0,65.0,-114.4,71.7,-103.1,77.6,-90.2,82.6,-75.7,86.6,-59.4,89.6,-41.4,91.4,-21.6,92.0,0.0,91.4,-11.8,89.6,-19.3,86.6,-22.9,82.6,-22.9,77.6,-19.4,71.7,-12.7,65.0,-3.1,57.5,9.2,49.2,23.9,40.4,40.7,30.9,59.5,21.0,80.0,10.7,101.9,0.0,125.0]]},{"t":"area","x":366.0,"y":480.0,"c":"#2a1c12","d":[[126.0,-25.0,-126.0,-55.0,-126.0,55.0,126.0,25.0]]},{"t":"area","x":634.0,"y":480.0,"c":"#2a1c12","d":[[-126.0,-25.0,126.0,-55.0,126.0,55.0,-126.0,25.0]]},{"t":"area","x":500.0,"y":690.0,"c":"#2a1c12","d":[[-22.0,-220.0,22.0,-220.0,60.0,220.0,-60.0,220.0]]}],
+   "lines": [{"t":"line","x":500.0,"y":500.0,"c":"#7c1d20","w":5,"h":[0.0,450.0]},{"t":"line","x":500.0,"y":480.0,"c":"#7c1d20","w":5,"h":[300.0,0.0]},{"t":"circle","x":500,"y":270,"c":"#7c1d20","w":5,"h":[150,150]}]
+  },
+  {
+   "name": [
+    "The Christian form",
+    "La forma cristiana"
+   ],
+   "text": [
+    "A ring set on a T.",
+    "Un anillo sobre una T."
+   ],
+   "items": [{"t":"circle","x":500,"y":270,"c":"#2a1c12","w":46,"h":[140,140]},{"t":"line","x":500.0,"y":480.0,"c":"#2a1c12","w":46,"h":[240.0,0.0]},{"t":"line","x":500.0,"y":655.0,"c":"#2a1c12","w":46,"h":[0.0,245.0]}],
+   "lines": [{"t":"line","x":500.0,"y":500.0,"c":"#7c1d20","w":5,"h":[0.0,450.0]},{"t":"line","x":500.0,"y":480.0,"c":"#7c1d20","w":5,"h":[300.0,0.0]},{"t":"circle","x":500,"y":270,"c":"#7c1d20","w":5,"h":[140,140]}]
+  }
+ ],
+ "claims": {
+  "first": [
+   {
+    "proof": "found",
+    "text": [
+     "It appears from the First Dynasty, about the 30th to 29th century BCE [1].",
+     "Aparece desde la Primera Dinastía, hacia los siglos XXX a XXIX a. C. [1]."
+    ]
+   }
+  ],
+  "grew": [
+   {
+    "proof": "found",
+    "text": [
+     "The historian Socrates of Constantinople wrote that in 391 Christians found signs like crosses in the temple of Serapis in Alexandria. Both sides claimed them. Pagans said that the sign meant “life to come” [1].",
+     "El historiador Sócrates de Constantinopla escribió que en 391 los cristianos hallaron signos parecidos a cruces en el templo de Serapis en Alejandría. Ambos bandos los reclamaron. Los paganos decían que el signo significaba «vida venidera» [1]."
+    ]
+   },
+   {
+    "proof": "found",
+    "text": [
+     "Christians in Egypt had already begun to use it. The oldest known case is in a copy of the Gospel of Judas, of the 3rd or early 4th century [1].",
+     "Los cristianos de Egipto ya habían empezado a usarlo. El caso más antiguo que se conoce está en una copia del Evangelio de Judas, del siglo III o principios del IV [1]."
+    ]
+   }
+  ],
+  "kinds": [
+   {
+    "proof": "found",
+    "text": [
+     "The Egyptian loop is shaped like a drop. The Christian one is often a plain ring [1].",
+     "El lazo egipcio tiene forma de gota. El cristiano suele ser un simple anillo [1]."
+    ]
+   }
+  ],
+  "aim": [
+   {
+    "proof": "found",
+    "text": [
+     "In writing it stands for “life”. In pictures the gods hold it out to the king, often to his nose, and so give him life [1].",
+     "En la escritura significa «vida». En las imágenes los dioses se lo tienden al rey, a menudo a la nariz, y así le dan vida [1]."
+    ]
+   },
+   {
+    "proof": "found",
+    "text": [
+     "It could also stand for air and water: in some scenes of washing, little ankhs flow where the water should be [1].",
+     "También podía representar el aire y el agua: en algunas escenas de purificación corren pequeños anjs en lugar del agua [1]."
+    ]
+   }
+  ],
+  "seen": [
+   {
+    "proof": "found",
+    "text": [
+     "A clay mold for ankh amulets, two and a half centimeters high, was dug up at Malqata in Thebes [2].",
+     "En Malqata, en Tebas, se excavó un molde de barro para amuletos en forma de anj, de dos centímetros y medio de alto [2]."
+    ]
+   }
+  ],
+  "today": [
+   {
+    "proof": "found",
+    "text": [
+     "Some people of African descent wear it as a sign of where they come from. It is also the sign of Kemetism, which takes up the old Egyptian religion, and is popular among goths [1].",
+     "Algunas personas de ascendencia africana lo llevan como signo de su origen. Es también el signo del kemetismo, que retoma la antigua religión egipcia, y gusta entre los góticos [1]."
+    ]
+   }
+  ],
+  "care": [
+   {
+    "proof": "found",
+    "text": [
+     "Those who wear it may mean faith, descent or style. Ask before you assume.",
+     "Quien lo lleva puede expresar fe, origen o estilo. Pregunta antes de suponer."
+    ]
+   }
+  ],
+  "limits": [
+   {
+    "proof": "disputed",
+    "text": [
+     "A sandal strap, a knot, a mirror, a bone from the spine of a bull: scholars have proposed all of these for its shape, and have not agreed [1].",
+     "La correa de una sandalia, un nudo, un espejo, una vértebra de toro: los especialistas han propuesto todo eso para su forma y no se han puesto de acuerdo [1]."
+    ]
+   }
+  ]
+ },
+ "sources": [
+  {
+   "title": "Ankh",
+   "who": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Ankh",
+   "kind": "reference",
+   "read": "2026-12-29",
+   "for": [
+    "origin theories and later use, for the works it cites",
+    "teorías sobre el origen y uso posterior, por las obras que cita"
+   ]
+  },
+  {
+   "title": "Mold for an Ankh Amulet",
+   "who": "The Metropolitan Museum of Art",
+   "url": "https://www.metmuseum.org/art/collection/search/559134",
+   "kind": "object",
+   "read": "2026-12-29",
+   "for": [
+    "the mold in the picture",
+    "el molde de la imagen"
+   ]
+  }
+ ],
+ "refs": [
+  "about:symbol-ankh",
+  "entry:cross",
+  "entry:opening-of-the-mouth"
+ ],
+ "practices": [],
+ "links": [],
+ "history": [
+  {
+   "date": "2026-12-29",
+   "what": [
+    "Written",
+    "Escrito"
+   ]
+  }
+ ],
+ "picture": {
+  "src": "assets/sanctuary/encyclopedia/ankh.webp",
+  "small": "assets/sanctuary/encyclopedia/ankh-sign.webp",
+  "w": 851,
+  "h": 920,
+  "alt": [
+   "An oval of red clay with the shape of an ankh pressed into it",
+   "Óvalo de barro rojo con la forma de un anj hundida"
+  ],
+  "text": [
+   "A mold for ankh amulets, 2.5 cm high, about 1386 to 1347 BCE. Dug up by the museum at Malqata in Thebes, probably in 1910 or 1911.",
+   "Molde para amuletos en forma de anj, 2,5 cm de alto, hacia 1386 a 1347 a. C. Lo excavó el museo en Malqata, en Tebas, probablemente en 1910 o 1911."
+  ],
+  "link": "https://www.metmuseum.org/art/collection/search/559134",
+  "credit": "The Metropolitan Museum of Art, New York",
+  "license": "CC0"
+ }
+}

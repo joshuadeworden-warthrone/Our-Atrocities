@@ -1,0 +1,204 @@
+{
+ "id": "pentagram",
+ "sort": "symbol",
+ "group": "magic",
+ "title": [
+  "The pentagram",
+  "El pentagrama"
+ ],
+ "line": [
+  "Five lines, drawn without lifting the hand. It has been health, a knight’s honor, a ward against evil, and evil.",
+  "Cinco líneas sin levantar la mano. Ha sido la salud, el honor de un caballero, una defensa contra el mal, y el mal."
+ ],
+ "also": [
+  {
+   "name": "πεντάγραμμον",
+   "lang": "grc",
+   "means": [
+    "“of five lines”",
+    "«de cinco líneas»"
+   ]
+  },
+  {
+   "name": "pentacle",
+   "lang": "en",
+   "means": [
+    "mostly the star in a circle",
+    "sobre todo la estrella dentro de un círculo"
+   ]
+  }
+ ],
+ "where": [
+  "Mesopotamia, Greece, Europe, and now everywhere",
+  "Mesopotamia, Grecia, Europa, y hoy todas partes"
+ ],
+ "when": [
+  "From about 3500 BCE",
+  "Desde hacia 3500 a. C."
+ ],
+ "year": -3500,
+ "forms": [
+  {
+   "name": [
+    "One line",
+    "Una sola línea"
+   ],
+   "text": [
+    "Five points on a circle. Join every second one, and you come back to the start.",
+    "Cinco puntos en un círculo. Une uno sí y otro no y vuelves al principio."
+   ],
+   "items": [{"t":"line","x":614.6,"y":482.8,"c":"#2a1c12","w":30,"h":[114.6,352.8]},{"t":"line","x":570.8,"y":617.5,"c":"#2a1c12","w":30,"h":[-300.1,218.0]},{"t":"line","x":429.2,"y":617.5,"c":"#2a1c12","w":30,"h":[-300.1,-218.0]},{"t":"line","x":385.4,"y":482.8,"c":"#2a1c12","w":30,"h":[114.6,-352.8]},{"t":"line","x":500.0,"y":399.5,"c":"#2a1c12","w":30,"h":[370.9,-0.0]}],
+   "lines": [{"t":"circle","x":500,"y":520,"c":"#7c1d20","w":5,"h":[390,390]},{"t":"polygon","x":500,"y":520,"c":"#7c1d20","w":5,"h":[390,390],"n":5}]
+  },
+  {
+   "name": [
+    "In a circle",
+    "En un círculo"
+   ],
+   "text": [
+    "Usually called a pentacle.",
+    "Suele llamarse pentáculo."
+   ],
+   "items": [{"t":"line","x":602.9,"y":466.6,"c":"#2a1c12","w":26,"h":[102.9,316.6]},{"t":"line","x":563.6,"y":587.5,"c":"#2a1c12","w":26,"h":[-269.3,195.7]},{"t":"line","x":436.4,"y":587.5,"c":"#2a1c12","w":26,"h":[-269.3,-195.7]},{"t":"line","x":397.1,"y":466.6,"c":"#2a1c12","w":26,"h":[102.9,-316.6]},{"t":"line","x":500.0,"y":391.8,"c":"#2a1c12","w":26,"h":[332.9,0.0]},{"t":"circle","x":500,"y":500,"c":"#2a1c12","w":26,"h":[378,378]}],
+   "lines": [{"t":"circle","x":500,"y":500,"c":"#7c1d20","w":5,"h":[350,350]},{"t":"polygon","x":500,"y":500,"c":"#7c1d20","w":5,"h":[350,350],"n":5}]
+  },
+  {
+   "name": [
+    "Point down",
+    "Con la punta hacia abajo"
+   ],
+   "text": [
+    "The same star, turned by half a circle.",
+    "La misma estrella, girada media vuelta."
+   ],
+   "items": [{"t":"line","x":385.4,"y":517.2,"c":"#2a1c12","w":30,"h":[-114.6,-352.8]},{"t":"line","x":429.2,"y":382.5,"c":"#2a1c12","w":30,"h":[300.1,-218.0]},{"t":"line","x":570.8,"y":382.5,"c":"#2a1c12","w":30,"h":[300.1,218.0]},{"t":"line","x":614.6,"y":517.2,"c":"#2a1c12","w":30,"h":[-114.6,352.8]},{"t":"line","x":500.0,"y":600.5,"c":"#2a1c12","w":30,"h":[-370.9,0.0]}],
+   "lines": [{"t":"circle","x":500,"y":480,"c":"#7c1d20","w":5,"h":[390,390]},{"t":"polygon","x":500,"y":480,"c":"#7c1d20","w":5,"h":[390,390],"n":5,"a":180}]
+  }
+ ],
+ "claims": {
+  "first": [
+   {
+    "proof": "found",
+    "text": [
+     "It is on pottery from Ur of about 3500 BCE, and on early pottery of Egypt [1].",
+     "Está en cerámica de Ur de hacia 3500 a. C. y en cerámica temprana de Egipto [1]."
+    ]
+   },
+   {
+    "proof": "found",
+    "text": [
+     "The followers of Pythagoras are said to have known each other by it, and it stood for being well [1].",
+     "Se dice que los seguidores de Pitágoras se reconocían por él, y representaba estar bien [1]."
+    ]
+   }
+  ],
+  "grew": [
+   {
+    "proof": "found",
+    "text": [
+     "Agrippa’s book of magic, printed in 1533, ties it to the five elements and to the human body [1].",
+     "El libro de magia de Agrippa, impreso en 1533, lo une a los cinco elementos y al cuerpo humano [1]."
+    ]
+   },
+   {
+    "proof": "found",
+    "text": [
+     "That a star on its point is evil goes back to the French writer Éliphas Lévi, in the 1850s. The Church of Satan took it up in the 1960s, with the head of a goat [1].",
+     "Que la estrella sobre su punta sea mala procede del escritor francés Éliphas Lévi, en la década de 1850. La Iglesia de Satán la adoptó en los años sesenta, con una cabeza de cabra [1]."
+    ]
+   }
+  ],
+  "kinds": [
+   {
+    "proof": "found",
+    "text": [
+     "Stars with the point down are thought to be part of a Mormon temple of 1846, taken from the Book of Revelation [1]. That is an older use than any Satanist one.",
+     "Se cree que un templo mormón de 1846 tenía estrellas con la punta hacia abajo, tomadas del Apocalipsis [1]. Es un uso anterior a cualquiera satanista."
+    ]
+   }
+  ],
+  "aim": [
+   {
+    "proof": "found",
+    "text": [
+     "In the English poem of Sir Gawain, of the 14th century, it is on the knight’s shield. Its five points stand for five sets of five virtues [1].",
+     "En el poema inglés de sir Gawain, del siglo XIV, está en el escudo del caballero. Sus cinco puntas representan cinco grupos de cinco virtudes [1]."
+    ]
+   },
+   {
+    "proof": "belief",
+    "text": [
+     "For Wiccans the points are earth, air, fire, water and spirit [2]. Bahá’ís call the five-pointed star the haykal, or temple. For the Serer of West Africa it is the universe [1].",
+     "Para los wiccanos las puntas son tierra, aire, fuego, agua y espíritu [2]. Los bahaíes llaman a la estrella de cinco puntas haykal, o templo. Para los serer de África occidental es el universo [1]."
+    ]
+   }
+  ],
+  "power": [
+   {
+    "proof": "found",
+    "text": [
+     "On April 24, 2007, after requests by ten families, the United States allowed the pentacle on the graves of its fallen soldiers [1][2].",
+     "El 24 de abril de 2007, tras las peticiones de diez familias, Estados Unidos permitió el pentáculo en las tumbas de sus soldados caídos [1][2]."
+    ]
+   }
+  ],
+  "care": [
+   {
+    "proof": "found",
+    "text": [
+     "People have lost work and friends over this star. Ask the one who wears it what it means.",
+     "Hay quien ha perdido el trabajo y a sus amigos por esta estrella. Pregunta a quien la lleva qué significa."
+    ]
+   }
+  ],
+  "limits": [
+   {
+    "proof": "disputed",
+    "text": [
+     "That it was the sign of Pythagoras’s followers rests on reports [1]. We have not checked how much later they were written.",
+     "Que fuera el signo de los seguidores de Pitágoras se apoya en relatos [1]. No hemos comprobado cuánto después se escribieron."
+    ]
+   }
+  ]
+ },
+ "sources": [
+  {
+   "title": "Pentagram",
+   "who": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Pentagram",
+   "kind": "reference",
+   "read": "2026-12-29",
+   "for": [
+    "its history, for the works it cites",
+    "su historia, por las obras que cita"
+   ]
+  },
+  {
+   "title": "Wiccan symbol OK on military headstones",
+   "who": "NBC News, 2007",
+   "url": "https://www.nbcnews.com/id/wbna18274639",
+   "kind": "press",
+   "read": "2026-12-29",
+   "for": [
+    "what the points mean to Wiccans, and the graves",
+    "qué significan las puntas para los wiccanos, y las tumbas"
+   ]
+  }
+ ],
+ "refs": [
+  "about:symbol-pentacle",
+  "faith:paganism",
+  "entry:star-of-david"
+ ],
+ "practices": [],
+ "links": [],
+ "history": [
+  {
+   "date": "2026-12-29",
+   "what": [
+    "Written",
+    "Escrito"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,248 @@
+{
+ "id": "cross",
+ "sort": "symbol",
+ "group": "faith",
+ "title": [
+  "The cross",
+  "La cruz"
+ ],
+ "line": [
+  "A tool of execution that became a sign of hope, and that others have met as a sign of conquest.",
+  "Un instrumento de ejecución que se volvió signo de esperanza, y que otros han conocido como signo de conquista."
+ ],
+ "also": [
+  {
+   "name": "σταυρός",
+   "lang": "grc",
+   "means": [
+    "stauros, the word in the Gospels",
+    "staurós, la palabra de los Evangelios"
+   ]
+  },
+  {
+   "name": "crux",
+   "lang": "la",
+   "means": [
+    "cross",
+    "cruz"
+   ]
+  }
+ ],
+ "where": [
+  "The Roman world, then every continent",
+  "El mundo romano, y después todos los continentes"
+ ],
+ "when": [
+  "In Christian writing from the 2nd or 3rd century",
+  "En escritos cristianos desde el siglo II o III"
+ ],
+ "year": 200,
+ "forms": [
+  {
+   "name": [
+    "Latin",
+    "Latina"
+   ],
+   "text": [
+    "The crossbar sits above the middle.",
+    "El travesaño queda por encima del centro."
+   ],
+   "items": [{"t":"area","x":500.0,"y":500.0,"c":"#2a1c12","d":[[-45.0,-410.0,45.0,-410.0,45.0,-200.0,255.0,-200.0,255.0,-110.0,45.0,-110.0,45.0,410.0,-45.0,410.0,-45.0,-110.0,-255.0,-110.0,-255.0,-200.0,-45.0,-200.0]]}],
+   "lines": [{"t":"line","x":500.0,"y":500.0,"c":"#7c1d20","w":5,"h":[0.0,450.0]},{"t":"line","x":500.0,"y":345.0,"c":"#7c1d20","w":5,"h":[300.0,0.0]}]
+  },
+  {
+   "name": [
+    "Greek",
+    "Griega"
+   ],
+   "text": [
+    "Four equal arms, which fit into a circle.",
+    "Cuatro brazos iguales, que caben en un círculo."
+   ],
+   "items": [{"t":"area","x":500.0,"y":500.0,"c":"#2a1c12","d":[[-55.0,-370.0,55.0,-370.0,55.0,-55.0,370.0,-55.0,370.0,55.0,55.0,55.0,55.0,370.0,-55.0,370.0,-55.0,55.0,-370.0,55.0,-370.0,-55.0,-55.0,-55.0]]}],
+   "lines": [{"t":"line","x":500.0,"y":500.0,"c":"#7c1d20","w":5,"h":[0.0,450.0]},{"t":"line","x":500.0,"y":500.0,"c":"#7c1d20","w":5,"h":[450.0,0.0]},{"t":"circle","x":500,"y":500,"c":"#7c1d20","w":5,"h":[370,370]}]
+  },
+  {
+   "name": [
+    "With three bars",
+    "De tres travesaños"
+   ],
+   "text": [
+    "Known from Orthodox churches. The lowest bar slants.",
+    "Conocida en iglesias ortodoxas. El travesaño inferior va inclinado."
+   ],
+   "items": [{"t":"line","x":500.0,"y":500.0,"c":"#2a1c12","w":50,"h":[0.0,420.0]},{"t":"line","x":500.0,"y":210.0,"c":"#2a1c12","w":50,"h":[100.0,0.0]},{"t":"line","x":500.0,"y":370.0,"c":"#2a1c12","w":50,"h":[230.0,0.0]},{"t":"line","x":500.0,"y":695.0,"c":"#2a1c12","w":50,"h":[110.0,45.0]}],
+   "lines": [{"t":"line","x":500.0,"y":500.0,"c":"#7c1d20","w":5,"h":[0.0,460.0]}]
+  },
+  {
+   "name": [
+    "The staurogram",
+    "El estaurograma"
+   ],
+   "text": [
+    "The Greek letters T and R on one stem.",
+    "Las letras griegas T y R sobre un mismo palo."
+   ],
+   "items": [{"t":"line","x":500.0,"y":510.0,"c":"#2a1c12","w":44,"h":[0.0,390.0]},{"t":"line","x":500.0,"y":400.0,"c":"#2a1c12","w":44,"h":[240.0,0.0]},{"t":"pen","x":552.5,"y":225.0,"c":"#2a1c12","w":44,"p":[-52.5,-105.0,50,-43.3,-104.6,50,-34.3,-103.4,50,-25.3,-101.4,50,-16.6,-98.7,50,-8.1,-95.2,50,0.0,-90.9,50,7.7,-86.0,50,15.0,-80.4,50,21.7,-74.2,50,27.9,-67.5,50,33.5,-60.2,50,38.4,-52.5,50,42.7,-44.4,50,46.2,-35.9,50,48.9,-27.2,50,50.9,-18.2,50,52.1,-9.2,50,52.5,0.0,50,52.1,9.2,50,50.9,18.2,50,48.9,27.2,50,46.2,35.9,50,42.7,44.4,50,38.4,52.5,50,33.5,60.2,50,27.9,67.5,50,21.7,74.2,50,15.0,80.4,50,7.7,86.0,50,0.0,90.9,50,-8.1,95.2,50,-16.6,98.7,50,-25.3,101.4,50,-34.3,103.4,50,-43.3,104.6,50,-52.5,105.0,50]}]
+  }
+ ],
+ "claims": {
+  "first": [
+   {
+    "proof": "found",
+    "text": [
+     "In 204 Tertullian wrote that Christians traced the cross on their foreheads, and that this was already a custom [1].",
+     "En 204 Tertuliano escribió que los cristianos se trazaban la cruz en la frente y que ya era costumbre [1]."
+    ]
+   },
+   {
+    "proof": "scholar",
+    "text": [
+     "In some of the oldest copies of the Gospels the word “cross” is shortened with a sign made of the Greek letters T and R. Larry Hurtado saw in it a small picture of a man on a cross, the oldest we have [2].",
+     "En algunas de las copias más antiguas de los Evangelios la palabra «cruz» se abrevia con un signo hecho de las letras griegas T y R. Larry Hurtado vio en él una pequeña imagen de un hombre en la cruz, la más antigua que tenemos [2]."
+    ]
+   }
+  ],
+  "grew": [
+   {
+    "proof": "found",
+    "text": [
+     "The cross with the figure of Jesus on it, the crucifix, is not known to have been used until the 6th century [1].",
+     "No se sabe que se usara la cruz con la figura de Jesús, el crucifijo, hasta el siglo VI [1]."
+    ]
+   }
+  ],
+  "kinds": [
+   {
+    "proof": "found",
+    "text": [
+     "The Latin cross has a longer foot; the arms of the Greek one are equal [1].",
+     "La cruz latina tiene el pie más largo; los brazos de la griega son iguales [1]."
+    ]
+   }
+  ],
+  "aim": [
+   {
+    "proof": "belief",
+    "text": [
+     "For Christians it stands for the death of Jesus and for his victory over death. Many have believed that it protects [3].",
+     "Para los cristianos representa la muerte de Jesús y su victoria sobre la muerte. Muchos han creído que protege [3]."
+    ]
+   }
+  ],
+  "people": [
+   {
+    "proof": "found",
+    "text": [
+     "Not all Christians use it. Jehovah’s Witnesses hold that Jesus died on a single stake, and count the cross as idolatry. In the 16th century some Reformed Christians removed it from churches [1].",
+     "No todos los cristianos la usan. Los testigos de Jehová sostienen que Jesús murió en un solo madero y consideran la cruz idolatría. En el siglo XVI algunos cristianos reformados la quitaron de las iglesias [1]."
+    ]
+   }
+  ],
+  "seen": [
+   {
+    "proof": "found",
+    "text": [
+     "A silver cross of about 500 to 700, with arms that flare out, is like those given to churches in thanks or with a prayer [3].",
+     "Una cruz de plata de hacia 500 a 700, con brazos que se ensanchan, es como las que se regalaban a las iglesias en agradecimiento o con una súplica [3]."
+    ]
+   }
+  ],
+  "care": [
+   {
+    "proof": "found",
+    "text": [
+     "For one person it is comfort. For another it recalls a crusade, a mission school or a burning cross on a lawn. Both are telling the truth.",
+     "Para una persona es consuelo. A otra le recuerda una cruzada, un internado misionero o una cruz ardiendo en un jardín. Las dos dicen la verdad."
+    ]
+   }
+  ],
+  "limits": [
+   {
+    "proof": "disputed",
+    "text": [
+     "What exactly the wood looked like is not certain. The Greek word stauros could mean a single post, which is why Jehovah’s Witnesses read it so [1].",
+     "No se sabe con certeza qué forma tenía el madero. La palabra griega staurós podía significar un solo poste, y por eso los testigos de Jehová la leen así [1]."
+    ]
+   }
+  ]
+ },
+ "sources": [
+  {
+   "title": "Christian cross",
+   "who": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Cross_(Christianity)",
+   "kind": "reference",
+   "read": "2026-12-29",
+   "for": [
+    "early writers, the crucifix and those who reject the cross, for the works it cites",
+    "autores antiguos, el crucifijo y quienes rechazan la cruz, por las obras que cita"
+   ]
+  },
+  {
+   "title": "The Staurogram",
+   "who": "Biblical Archaeology Society, on the work of Larry Hurtado",
+   "url": "https://www.biblicalarchaeology.org/daily/biblical-topics/crucifixion/the-staurogram/",
+   "kind": "study",
+   "read": "2026-12-29",
+   "for": [
+    "the sign in the oldest manuscripts",
+    "el signo en los manuscritos más antiguos"
+   ]
+  },
+  {
+   "title": "Silver Cross",
+   "who": "The Metropolitan Museum of Art",
+   "url": "https://www.metmuseum.org/art/collection/search/468507",
+   "kind": "object",
+   "read": "2026-12-29",
+   "for": [
+    "the cross in the picture",
+    "la cruz de la imagen"
+   ]
+  }
+ ],
+ "refs": [
+  "about:symbol-cross",
+  "faith:christianity",
+  "entry:chalice",
+  "entry:rosary",
+  "entry:ankh"
+ ],
+ "practices": [],
+ "links": [
+  [
+   "belief/christianity.html",
+   [
+    "Christianity",
+    "Cristianismo"
+   ]
+  ]
+ ],
+ "history": [
+  {
+   "date": "2026-12-29",
+   "what": [
+    "Written",
+    "Escrito"
+   ]
+  }
+ ],
+ "picture": {
+  "src": "assets/sanctuary/encyclopedia/cross.webp",
+  "small": "assets/sanctuary/encyclopedia/cross-sign.webp",
+  "w": 752,
+  "h": 920,
+  "alt": [
+   "A silver cross whose arms grow wider, with small knobs at the corners",
+   "Cruz de plata cuyos brazos se ensanchan, con bolitas en las esquinas"
+  ],
+  "text": [
+   "Byzantine silver, 500 to 700 CE, 10 cm high. Crosses like it were given to churches and shrines. We found no record of where it was dug up.",
+   "Plata bizantina, 500 a 700 d. C., 10 cm de alto. Cruces así se regalaban a iglesias y santuarios. No encontramos ningún dato de dónde se halló."
+  ],
+  "link": "https://www.metmuseum.org/art/collection/search/468507",
+  "credit": "The Metropolitan Museum of Art, New York",
+  "license": "CC0"
+ }
+}

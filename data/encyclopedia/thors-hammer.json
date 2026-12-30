@@ -1,0 +1,189 @@
+{
+ "id": "thors-hammer",
+ "sort": "symbol",
+ "group": "older",
+ "title": [
+  "Thor’s hammer",
+  "El martillo de Thor"
+ ],
+ "line": [
+  "Worn small, on a cord, in the last years of the old gods of the North. One of them says in runes what it is.",
+  "Se llevaba pequeño, en un cordón, en los últimos años de los antiguos dioses del Norte. Uno dice en runas lo que es."
+ ],
+ "also": [
+  {
+   "name": "Mjǫllnir",
+   "lang": "non",
+   "means": [
+    "the name of the hammer in the stories",
+    "el nombre del martillo en los relatos"
+   ]
+  }
+ ],
+ "where": [
+  "Scandinavia, the British Isles, the Baltic and Russia",
+  "Escandinavia, las islas británicas, el Báltico y Rusia"
+ ],
+ "when": [
+  "Mostly the 9th to 11th centuries",
+  "Sobre todo los siglos IX a XI"
+ ],
+ "year": 900,
+ "forms": [
+  {
+   "name": [
+    "A broad head",
+    "De cabeza ancha"
+   ],
+   "text": [
+    "The pendant hangs with its head down. This shape is ours, after the type.",
+    "El colgante cuelga con la cabeza hacia abajo. Esta figura es nuestra, según el tipo."
+   ],
+   "items": [{"t":"circle","x":500,"y":140,"c":"#2a1c12","w":26,"h":[46,46]},{"t":"area","x":500.0,"y":517.5,"c":"#2a1c12","d":[[-38.0,-332.5,38.0,-332.5,48.0,42.5,290.0,42.5,330.0,102.5,330.0,222.5,140.0,272.5,0.0,332.5,-140.0,272.5,-330.0,222.5,-330.0,102.5,-290.0,42.5,-48.0,42.5]]}],
+   "lines": [{"t":"line","x":500.0,"y":500.0,"c":"#7c1d20","w":5,"h":[0.0,440.0]}]
+  },
+  {
+   "name": [
+    "A plain one",
+    "Uno sencillo"
+   ],
+   "text": [
+    "A short bar on a handle, as most of them are.",
+    "Una barra corta en un mango, como la mayoría."
+   ],
+   "items": [{"t":"circle","x":500,"y":190,"c":"#2a1c12","w":24,"h":[40,40]},{"t":"area","x":500.0,"y":484.0,"c":"#2a1c12","d":[[-32.0,-256.0,32.0,-256.0,38.0,116.0,220.0,116.0,220.0,256.0,-220.0,256.0,-220.0,116.0,-38.0,116.0]]}],
+   "lines": [{"t":"line","x":500.0,"y":500.0,"c":"#7c1d20","w":5,"h":[0.0,440.0]}]
+  }
+ ],
+ "claims": {
+  "first": [
+   {
+    "proof": "found",
+    "text": [
+     "About a thousand hammer pendants are known, of silver, gold, bronze and iron. Most are from the graves of women [1].",
+     "Se conocen unos mil colgantes en forma de martillo, de plata, oro, bronce y hierro. La mayoría son de tumbas de mujeres [1]."
+    ]
+   },
+   {
+    "proof": "found",
+    "text": [
+     "One found in 2014 at Købelev in Denmark has runes that read “hmar is”: “hammer is” [1].",
+     "Uno hallado en 2014 en Købelev, en Dinamarca, tiene runas que dicen «hmar is»: «martillo es» [1]."
+    ]
+   }
+  ],
+  "kinds": [
+   {
+    "proof": "found",
+    "text": [
+     "Most are plain. About a hundred carry fine ornament [2].",
+     "La mayoría son sencillos. Unos cien llevan adornos finos [2]."
+    ]
+   }
+  ],
+  "aim": [
+   {
+    "proof": "scholar",
+    "text": [
+     "They were worn above all in the last years before the North became Christian, perhaps as an answer to the crosses that Christians wore [1][2].",
+     "Se llevaban sobre todo en los últimos años antes de que el Norte se hiciera cristiano, quizá como respuesta a las cruces de los cristianos [1][2]."
+    ]
+   }
+  ],
+  "seen": [
+   {
+    "proof": "found",
+    "text": [
+     "A stone mold from Trendgården in Jutland, of the later 10th century, could cast hammers and crosses [1].",
+     "Un molde de piedra de Trendgården, en Jutlandia, de finales del siglo X, servía para fundir martillos y cruces [1]."
+    ]
+   }
+  ],
+  "power": [
+   {
+    "proof": "found",
+    "text": [
+     "Neo-Nazis and other white supremacists use it too. The Anti-Defamation League adds that one should never assume that the hammer alone means racism, and that most who follow the religion are not racist [3].",
+     "También lo usan neonazis y otros supremacistas blancos. La Liga Antidifamación añade que nunca se debe suponer que el martillo por sí solo signifique racismo, y que la mayoría de quienes siguen la religión no son racistas [3]."
+    ]
+   }
+  ],
+  "today": [
+   {
+    "proof": "found",
+    "text": [
+     "It is the sign most often worn by people who follow the old Norse gods today. The United States allows it on the graves of veterans [2].",
+     "Es el signo que más llevan quienes siguen hoy a los antiguos dioses nórdicos. Estados Unidos lo permite en las tumbas de veteranos [2]."
+    ]
+   }
+  ],
+  "care": [
+   {
+    "proof": "found",
+    "text": [
+     "Look at what stands beside it before you judge the person who wears it.",
+     "Mira qué hay a su lado antes de juzgar a quien lo lleva."
+    ]
+   }
+  ],
+  "limits": [
+   {
+    "proof": "disputed",
+    "text": [
+     "That it answered the cross is a proposal. Rings with small hammers are older than most crosses in the North [2].",
+     "Que respondiera a la cruz es una propuesta. En el Norte hay anillos con martillitos más antiguos que la mayoría de las cruces [2]."
+    ]
+   }
+  ]
+ },
+ "sources": [
+  {
+   "title": "Thorshammer",
+   "who": "Else Roesdahl, Lex, the Danish national encyclopedia",
+   "url": "https://lex.dk/thorshammer",
+   "kind": "reference",
+   "read": "2026-12-29",
+   "for": [
+    "the finds and their dates",
+    "los hallazgos y sus fechas"
+   ]
+  },
+  {
+   "title": "Mjölnir",
+   "who": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Mj%C3%B6lnir",
+   "kind": "reference",
+   "read": "2026-12-29",
+   "for": [
+    "the pendants and their use today, for the works it cites",
+    "los colgantes y su uso actual, por las obras que cita"
+   ]
+  },
+  {
+   "title": "Thor’s Hammer",
+   "who": "Anti-Defamation League",
+   "url": "https://www.adl.org/resources/hate-symbol/thors-hammer",
+   "kind": "reference",
+   "read": "2026-12-29",
+   "for": [
+    "its misuse, and a warning not to assume",
+    "su mal uso, y la advertencia de no dar nada por supuesto"
+   ]
+  }
+ ],
+ "refs": [
+  "about:symbol-hammer",
+  "entry:cross"
+ ],
+ "practices": [],
+ "links": [],
+ "history": [
+  {
+   "date": "2026-12-29",
+   "what": [
+    "Written",
+    "Escrito"
+   ]
+  }
+ ]
+}
