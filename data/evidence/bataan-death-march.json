@@ -1,0 +1,180 @@
+{
+  "event": "bataan-death-march",
+  "format": 1,
+  "checked": "2026-12-30",
+  "key_claims_method": "Each main claim was rated from passages in this record's own sources, opened on the checked date. Excerpts are copied word for word. A rating says how strong the opened evidence is for that one claim, not for the whole record.",
+  "key_claims": [
+    {
+      "id": "k1",
+      "claim": "After the surrender on Bataan in April 1942, more than 70,000 American and Filipino prisoners were marched about 65 miles up the peninsula.",
+      "label": "established",
+      "why": "The American Battle Monuments Commission gives the number and the distance, and the trial account gives the same number.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "American Battle Monuments Commission, April 10, 2017",
+          "excerpt": "After General King’s surrender, more than 70,000 American and Filipino troops became Japanese prisoners of war. Soon the Japanese began to march them up the peninsula.",
+          "shows": "The number of prisoners."
+        },
+        {
+          "source": "s1",
+          "locator": "American Battle Monuments Commission, April 10, 2017",
+          "excerpt": "more than 70,000 Americans and Filipinos would endure unimaginable cruelty with the 65-mile Bataan Death March",
+          "shows": "The distance."
+        },
+        {
+          "source": "s3",
+          "locator": "Hampton Sides, The Trial of General Homma, American Heritage, February/March 2007",
+          "excerpt": "as 70,000 Americans and Filipinos dragged themselves past",
+          "shows": "The prosecutor's figure at the trial."
+        }
+      ],
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "k2",
+      "claim": "Guards denied the prisoners food and water and killed those who fell behind.",
+      "label": "established",
+      "why": "The Commission says so, with a survivor's words, and the trial heard a week of witnesses.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "American Battle Monuments Commission, April 10, 2017",
+          "excerpt": "Denied food and water in the blistering heat and humidity of the tropical island, prisoners who straggled along the route were shot or bayoneted by Japanese guards.",
+          "shows": "The Commission's account."
+        },
+        {
+          "source": "s1",
+          "locator": "American Battle Monuments Commission, April 10, 2017",
+          "excerpt": "Once anybody collapsed, the Japanese immediately killed them.",
+          "shows": "A survivor of the march."
+        },
+        {
+          "source": "s3",
+          "locator": "Hampton Sides, The Trial of General Homma, American Heritage, February/March 2007",
+          "excerpt": "It was a week of sickening testimony—with descriptions of beheadings, live burials, rapes, massacres, and acts of gratuitous torture.",
+          "shows": "The testimony at the trial."
+        }
+      ],
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "k3",
+      "claim": "Thousands of prisoners died on the march, most of them Filipino. No official count exists.",
+      "label": "established",
+      "why": "The Commission says thousands died and that there are no official figures. The trial account puts the deaths at nearly 10,000.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "American Battle Monuments Commission, April 10, 2017",
+          "excerpt": "While there are no official figures of those who died during the Bataan Death March, thousands of prisoners, the majority of them Filipino, lost their lives.",
+          "shows": "The Commission."
+        },
+        {
+          "source": "s3",
+          "locator": "Hampton Sides, The Trial of General Homma, American Heritage, February/March 2007",
+          "excerpt": "the deaths of nearly 10,000 starving American and Filipino prisoners who were marched in sweltering heat from Bataan to squalid concentration camps in central Luzon",
+          "shows": "The figure in the trial account."
+        }
+      ],
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "k4",
+      "claim": "A United States military commission in Manila found General Masaharu Homma guilty on February 11, 1946, and he was shot on April 3, 1946.",
+      "label": "established",
+      "why": "The Supreme Court refused to stop the commission's sentence the same day as the verdict, and the trial account gives the verdict, the review and the execution.",
+      "evidence": [
+        {
+          "source": "s2",
+          "locator": "Homma v. Patterson, 327 U.S. 759, February 11, 1946",
+          "excerpt": "The motion for leave to file petition for writ of habeas corpus and writ of prohibition is denied and the petition for writ of certiorari is also denied on authority of Application of Yamashita",
+          "shows": "The Supreme Court's order."
+        },
+        {
+          "source": "s3",
+          "locator": "Hampton Sides, The Trial of General Homma, American Heritage, February/March 2007",
+          "excerpt": "“Upon secret written ballot, two-thirds or more of the members concurring, the Commission finds you guilty.”",
+          "shows": "The verdict."
+        },
+        {
+          "source": "s3",
+          "locator": "Hampton Sides, The Trial of General Homma, American Heritage, February/March 2007",
+          "excerpt": "Just before 1:00 a.m. on April 3,1946, a group of MPs appeared in Masaharu Homma’s room and handcuffed him.",
+          "shows": "The night of the execution."
+        }
+      ],
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "k5",
+      "claim": "Homma knew of the killings on the march.",
+      "label": "contested",
+      "why": "The prosecutor said he must have known, because his headquarters stood beside the route. The trial account says no evidence showed that he knew, and he was convicted as the commander who should have known. A Supreme Court justice wrote that the Court had no chance to examine the evidence.",
+      "evidence": [
+        {
+          "source": "s3",
+          "locator": "Hampton Sides, The Trial of General Homma, American Heritage, February/March 2007",
+          "excerpt": "He had knowledge of this crime because his headquarters was 500 yards from the ‘death march’",
+          "shows": "The prosecutor."
+        },
+        {
+          "source": "s2",
+          "locator": "Homma v. Patterson, 327 U.S. 759, February 11, 1946",
+          "excerpt": "It may well be that the evidence of his guilt under the law of war is more direct and clear than in the case of General Yamashita, though this could be determined only by an examination of the evidence such as we have had no opportunity to make.",
+          "shows": "Justice Murphy, dissenting."
+        }
+      ],
+      "against": [
+        {
+          "source": "s3",
+          "locator": "Hampton Sides, The Trial of General Homma, American Heritage, February/March 2007",
+          "excerpt": "On the other hand, no evidence was ever presented that showed Homma knew about any of these atrocities.",
+          "shows": "The trial account."
+        },
+        {
+          "source": "s3",
+          "locator": "Hampton Sides, The Trial of General Homma, American Heritage, February/March 2007",
+          "excerpt": "even if he was technically innocent, he should have known what was happening and done something to stop it",
+          "shows": "The ground on which he was held liable."
+        }
+      ],
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "k6",
+      "claim": "Homma received a fair trial.",
+      "label": "contested",
+      "why": "General MacArthur, who confirmed the sentence, said no trial could have been fairer. Two Supreme Court justices dissented, pointing to haste, fifteen days to prepare a defense, and rules that let in forced confessions.",
+      "evidence": [
+        {
+          "source": "s3",
+          "locator": "Hampton Sides, The Trial of General Homma, American Heritage, February/March 2007",
+          "excerpt": "that no trial could have been fairer than this one. No accused was ever given a more complete opportunity for defense. No judicial process was ever freer from prejudice.",
+          "shows": "MacArthur's review."
+        }
+      ],
+      "against": [
+        {
+          "source": "s2",
+          "locator": "Homma v. Patterson, 327 U.S. 759, February 11, 1946",
+          "excerpt": "But neither clearer proof of guilt nor the acts of atrocity of the Japanese troops could excuse the undue haste with which the trial was conducted",
+          "shows": "Justice Murphy, dissenting."
+        },
+        {
+          "source": "s2",
+          "locator": "Homma v. Patterson, 327 U.S. 759, February 11, 1946",
+          "excerpt": "permits trial for a capital offense under a binding procedure which allows forced confessions to be received in evidence",
+          "shows": "Justice Rutledge, dissenting."
+        },
+        {
+          "source": "s2",
+          "locator": "Homma v. Patterson, 327 U.S. 759, February 11, 1946",
+          "excerpt": "the time allowed for preparation of the defense was cut from the three weeks given to Yamashita to fifteen days between arraignment and the beginning of trial",
+          "shows": "Justice Rutledge on the time allowed."
+        }
+      ],
+      "checked": "2026-12-30"
+    }
+  ]
+}

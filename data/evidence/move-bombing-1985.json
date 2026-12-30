@@ -1,0 +1,226 @@
+{
+  "event": "move-bombing-1985",
+  "format": 1,
+  "checked": "2026-12-30",
+  "key_claims_method": "Each main claim was rated from passages in this record's own sources, opened on the checked date. Excerpts are copied word for word. A rating says how strong the opened evidence is for that one claim, not for the whole record.",
+  "key_claims": [
+    {
+      "id": "k1",
+      "claim": "On May 13, 1985, Philadelphia police dropped a bomb from a helicopter onto the MOVE row house at 6221 Osage Avenue.",
+      "label": "established",
+      "why": "The city's own 2022 investigation says so, and so does every other source read.",
+      "evidence": [
+        {
+          "source": "s5",
+          "locator": "Independent investigation for the City of Philadelphia, June 2022",
+          "excerpt": "dropped a satchel bomb—an improvised demolition device that contained Tovex and C-4 explosives",
+          "shows": "The city's investigation."
+        },
+        {
+          "source": "s5",
+          "locator": "Independent investigation for the City of Philadelphia, June 2022",
+          "excerpt": "from a helicopter onto the roof of the MOVE house to try to dislodge the bunker on the roof",
+          "shows": "From the air."
+        },
+        {
+          "source": "s1",
+          "locator": "WHYY, May 12, 2025",
+          "excerpt": "the city of Philadelphia used a helicopter to drop a bomb the size of a backpack on a group of residents",
+          "shows": "WHYY."
+        },
+        {
+          "source": "s6",
+          "locator": "Associated Press in The Spokesman-Review, June 25, 1996",
+          "excerpt": "police dropped a bomb on the MOVE rowhouse, starting a fire that killed 11 people and destroyed a neighborhood",
+          "shows": "The Associated Press."
+        }
+      ],
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "k2",
+      "claim": "Eleven people in the house died, five of them children, and 61 homes burned.",
+      "label": "established",
+      "why": "The city's investigation and the Inquirer give these numbers. The Associated Press in 1996 counted six children and five adults; the city's report names the eleven and counts five children.",
+      "evidence": [
+        {
+          "source": "s5",
+          "locator": "Independent investigation for the City of Philadelphia, June 2022",
+          "excerpt": "Eleven people, including five children, were killed",
+          "shows": "The city's investigation."
+        },
+        {
+          "source": "s5",
+          "locator": "Independent investigation for the City of Philadelphia, June 2022",
+          "excerpt": "Sixty-one homes were destroyed, 100 homes were damaged, and 250 residents were left homeless.",
+          "shows": "The neighborhood."
+        },
+        {
+          "source": "s4",
+          "locator": "The Philadelphia Inquirer, May 4, 1988",
+          "excerpt": "ended in the deaths of five children and six MOVE members and the destruction of 61 homes by fire",
+          "shows": "The Inquirer, 1988."
+        }
+      ],
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "k3",
+      "claim": "City officials knew children were in the house before the assault.",
+      "label": "established",
+      "why": "The city's investigation says officials had identified the children. The 1986 commission faulted the mayor for going on when he knew.",
+      "evidence": [
+        {
+          "source": "s5",
+          "locator": "Independent investigation for the City of Philadelphia, June 2022",
+          "excerpt": "City officials were well aware that children were among the occupants of the house and had even identified the children present",
+          "shows": "The city's investigation."
+        },
+        {
+          "source": "s2",
+          "locator": "West Philadelphia Collaborative History, University of Pennsylvania",
+          "excerpt": "failure to call a halt of the operation on May 12th, when he knew that children were in the house",
+          "shows": "The commission's finding."
+        }
+      ],
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "k4",
+      "claim": "Police and fire officials let the fire burn, using it as a weapon.",
+      "label": "established",
+      "why": "The 1986 commission found this, and the city's 2022 investigation repeats it.",
+      "evidence": [
+        {
+          "source": "s5",
+          "locator": "Independent investigation for the City of Philadelphia, June 2022",
+          "excerpt": "Subsequent investigations found that Fire and Police officials used the fire as a tactical weapon by letting it burn until it raged out of control.",
+          "shows": "The city's investigation."
+        },
+        {
+          "source": "s5",
+          "locator": "Independent investigation for the City of Philadelphia, June 2022",
+          "excerpt": "A fire engulfed the home and was allowed to burn unabated for over an hour.",
+          "shows": "How long."
+        },
+        {
+          "source": "s2",
+          "locator": "West Philadelphia Collaborative History, University of Pennsylvania",
+          "excerpt": "“hasty, reckless and irresponsible decision to use the fire as a tactical weapon,” that is, to let the fire burn",
+          "shows": "The commission's words."
+        }
+      ],
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "k5",
+      "claim": "Police gunfire kept some of the people in the house from escaping the fire.",
+      "label": "contested",
+      "why": "The 1986 commission concluded this, with one member dissenting strongly. The 1988 grand jury said police fired only at people who were shooting at them.",
+      "evidence": [
+        {
+          "source": "s2",
+          "locator": "West Philadelphia Collaborative History, University of Pennsylvania",
+          "excerpt": "“police gunfire prevented some occupants of 6221 Osage from escaping from the burning house to the rear alley.”",
+          "shows": "The commission's conclusion."
+        }
+      ],
+      "against": [
+        {
+          "source": "s4",
+          "locator": "The Philadelphia Inquirer, May 4, 1988",
+          "excerpt": "“Gunfire was directed only at combatants and only while they fired on police.”",
+          "shows": "The grand jury's report."
+        },
+        {
+          "source": "s2",
+          "locator": "West Philadelphia Collaborative History, University of Pennsylvania",
+          "excerpt": "vigorously dissented from by one member",
+          "shows": "The dissent inside the commission."
+        }
+      ],
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "k6",
+      "claim": "The city's 1986 commission called the bombing unconscionable and found top officials grossly negligent.",
+      "label": "well-documented",
+      "why": "Three sources report the findings. The commission's report itself was not among the sources read.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "WHYY, May 12, 2025",
+          "excerpt": "the MOVE Commission determined the city’s bombing was an “unconscionable” act",
+          "shows": "WHYY."
+        },
+        {
+          "source": "s6",
+          "locator": "Associated Press in The Spokesman-Review, June 25, 1996",
+          "excerpt": "a special commission finding that top city officials were “grossly negligent”",
+          "shows": "The Associated Press."
+        },
+        {
+          "source": "s2",
+          "locator": "West Philadelphia Collaborative History, University of Pennsylvania",
+          "excerpt": "were all held responsible for the “reckless,” “unconscionable” bombing of the rowhouse",
+          "shows": "The Penn history."
+        }
+      ],
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "k7",
+      "claim": "No city official was ever charged with a crime. A grand jury in 1988 condemned the officials and recommended no charges.",
+      "label": "well-documented",
+      "why": "The Inquirer reported the grand jury's words the next day, and the Associated Press confirmed in 1996 that no one was charged.",
+      "evidence": [
+        {
+          "source": "s4",
+          "locator": "The Philadelphia Inquirer, May 4, 1988",
+          "excerpt": "“Our investigation has revealed considerable incompetence and ineptitude. It has not, however, disclosed any actions which we believe warrant the filing of criminal charges.”",
+          "shows": "The grand jury."
+        },
+        {
+          "source": "s2",
+          "locator": "West Philadelphia Collaborative History, University of Pennsylvania",
+          "excerpt": "“We do not exonerate the men responsible for this disaster.",
+          "shows": "The grand jury on the officials."
+        },
+        {
+          "source": "s6",
+          "locator": "Associated Press in The Spokesman-Review, June 25, 1996",
+          "excerpt": "no one from city government ever was charged",
+          "shows": "The Associated Press."
+        }
+      ],
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "k8",
+      "claim": "In 1996 a federal jury found that the city used excessive force and awarded 1.5 million dollars to a survivor and the relatives of two of the dead.",
+      "label": "well-documented",
+      "why": "The Associated Press reported the verdict and the Penn history confirms it.",
+      "evidence": [
+        {
+          "source": "s6",
+          "locator": "Associated Press in The Spokesman-Review, June 25, 1996",
+          "excerpt": "the jury found the city used excessive force and violated MOVE’s constitutional protection against unreasonable search and seizure",
+          "shows": "The verdict."
+        },
+        {
+          "source": "s6",
+          "locator": "Associated Press in The Spokesman-Review, June 25, 1996",
+          "excerpt": "a jury ordered the city and two former officials Monday to pay $1.5 million to a survivor and relatives of two dead members of the radical group",
+          "shows": "The award."
+        },
+        {
+          "source": "s2",
+          "locator": "West Philadelphia Collaborative History, University of Pennsylvania",
+          "excerpt": "The jury ruled in Ramona Africa’s favor, awarding her $1.5 million",
+          "shows": "The Penn history."
+        }
+      ],
+      "checked": "2026-12-30"
+    }
+  ]
+}
