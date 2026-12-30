@@ -1,5 +1,6 @@
 // Belief & Power and its profiles: the collections, the nine parts, the citations and the index that follows the reader.
 // Run: python3 -m http.server 8765 (repo root), then node scripts/test_belief.mjs
+import {menuLanguage} from './menu_language.mjs';
 import assert from 'node:assert/strict';
 import {readFileSync,existsSync} from 'node:fs';
 import {chromium} from 'playwright';
@@ -73,7 +74,7 @@ try{
  await page.goto(base+`belief/${data.profiles.at(-1).id}.html`);
  await page.setViewportSize({width:390,height:844});await page.reload();assert.equal(await page.locator('.bp-index ol').isVisible(),false,'the index starts folded on a phone');
  await page.click('.bp-index summary');await page.click('.bp-index a >> nth=6');await page.waitForFunction(()=>!document.querySelector('.bp-index details').open);
- await page.goto(base+'belief.html');await page.selectOption('#now-language','es');await page.waitForFunction(()=>document.querySelector('h1').textContent==='Creencia y poder');
+ await page.goto(base+'belief.html');await menuLanguage(page);await page.waitForFunction(()=>document.querySelector('h1').textContent==='Creencia y poder');
  // The site's search finds a profile, or the one chapter asked for, and leaves an ordinary search alone.
  await page.evaluate(()=>localStorage.clear());await page.setViewportSize({width:1366,height:900});
  // Those who said no: everyone has their words, what it cost and a source, and every link to a person or a chapter lands.

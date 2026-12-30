@@ -42,7 +42,7 @@ def check_came_out(events):
     bad += [f"vault-tags: {rid}: unknown record or topic" for rid, tags in vault.get("topic", {}).items() if rid not in known or not set(tags) <= TOPICS]
     if bad: raise SystemExit("\n".join(bad))
 
-ASSET_V = "20270310a"
+ASSET_V = "20270313a"
 e_ = lambda s: html.escape(str(s if s is not None else ""))
 US_ROLES = {"perpetrated": "Perpetrated by the U.S.", "backed": "U.S.-backed or complicit",
             "response": "U.S. witness, relief or response", "none": "Little or no U.S. role"}
@@ -121,7 +121,7 @@ def page(title, desc, body, canonical):
 <link rel="icon" href="../assets/img/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="../assets/img/favicon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png"><link rel="stylesheet" href="../assets/css/site-header.css?v={ASSET_V}">
 </head><body>
 {site_header("../")}
-<p><a href="../atlas.html">&larr; Back to the map</a></p>
+<p class="link-row"><a href="../atlas.html">&larr; Back to the map</a></p>
 {body}
 </body></html>
 """
@@ -471,17 +471,17 @@ def index_body(events):
     good = [e for e in events if e.get("kind") in ("good", "positive")]
     rest = sorted([e for e in events if e not in good], key=year)
     counts = {k: sum(1 for e in rest if (e.get("us_role") or {}).get("bucket") == k) for k in US_ROLES}
-    b = ["<h1>All events</h1><p><a href='../index.html'>Open the Evidence Vault</a></p>", "<p class='note'>" + " · ".join(f"{e_(v)}: {counts[k]}" for k, v in US_ROLES.items()) + "</p>",
-         "<p>" + " · ".join(f"<a href='#era-{i}'>{e_(n)}</a>" for i, (_, _, n) in enumerate(ERAS)) + " · <a href='#good'>The good</a></p>"]
+    b = ["<h1>All events</h1><p class='link-row'><a href='../index.html'>Open the Evidence Vault</a></p>", "<p class='note'>" + " · ".join(f"{e_(v)}: {counts[k]}" for k, v in US_ROLES.items()) + "</p>",
+         "<p class='link-row'>" + " ".join(f"<a href='#era-{i}'>{e_(n)}</a>" for i, (_, _, n) in enumerate(ERAS)) + " <a href='#good'>The good</a></p>"]
     for i, (lo, hi, name) in enumerate(ERAS):
         evs = [e for e in rest if lo <= year(e) <= hi]
         if not evs: continue
         b.append(f"<h2 id='era-{i}'>{e_(name)} ({len(evs)})</h2>")
         for k, label in list(US_ROLES.items()) + [("", "U.S. relationship not yet set")]:
             grp = [e for e in evs if (e.get("us_role") or {}).get("bucket", "") == k]
-            if grp: b.append(f"<h3>{e_(label)}</h3><ul>" + "".join(row(e) for e in grp) + "</ul>")
+            if grp: b.append(f"<h3>{e_(label)}</h3><ul class='all-events'>" + "".join(row(e) for e in grp) + "</ul>")
     if good:
-        b.append(f"<h2 id='good'>The good ({len(good)})</h2><ul>" + "".join(row(e) for e in sorted(good, key=year)) + "</ul>")
+        b.append(f"<h2 id='good'>The good ({len(good)})</h2><ul class='all-events'>" + "".join(row(e) for e in sorted(good, key=year)) + "</ul>")
     return "\n".join(b)
 
 def last_change(x):
@@ -757,7 +757,7 @@ def main():
     histories = write_histories(base)
     killers = write_killers(base)
     belief = write_belief(base)
-    (OUT / "index.html").write_text(page("All events", "Every documented event on the Our Atrocities map, by era and by U.S. relationship.", "<p><a href='../index.html'>Search the Evidence Vault →</a></p>" + index_body(events), "events/index.html"), encoding="utf-8")
+    (OUT / "index.html").write_text(page("All events", "Every documented event on the Our Atrocities map, by era and by U.S. relationship.", index_body(events), "events/index.html"), encoding="utf-8")
     urls = [base] + [f"{base}events/{e['id']}.html" for e in events] + [f"{base}people/{p['id']}.html" for p in people + leaders] + [f"{base}events/index.html", f"{base}research.html", f"{base}report.html", f"{base}corrections.html", f"{base}gaza-timeline.html", f"{base}about.html", f"{base}start.html", f"{base}support.html", f"{base}guardians.html", f"{base}give-to-humanity.html", f"{base}funding.html", f"{base}places/hiroshima.html", f"{base}places/nagasaki.html", f"{base}expeditions/the-road-to-the-bomb.html", f"{base}atlas.html", f"{base}web.html", f"{base}people/index.html", f"{base}power.html", f"{base}people/names.html", f"{base}transparency.html", f"{base}methodology.html", f"{base}now.html", f"{base}sky-laboratory.html", f"{base}celestial-globe.html", f"{base}progress.html", f"{base}workspace.html", f"{base}teachers.html", f"{base}glossary.html", f"{base}source.html", f"{base}sanctuary.html", f"{base}museum.html", f"{base}observatory.html", f"{base}sky-through-time.html", f"{base}sky-and-power.html", f"{base}sky-lessons.html", f"{base}two-skies.html", f"{base}sacred-sky.html", f"{base}age-of-discovery.html", f"{base}beyond-earth.html", f"{base}celestial-sanctuary.html", f"{base}celestial-codex.html"] + [base + path for path in __import__("build_academy").paths()] + [base + path for path in __import__("build_compare").paths()] + [base + path for path in __import__("build_documents").paths()] + [f"{base}codex/{p.stem}.html" for p in sorted((ROOT / "codex").glob("*.html"))] + [f"{base}museum/{p.stem}.html" for p in sorted((ROOT / "data/museum").glob("*.json"))] + [f"{base}web/{p.stem}.html" for p in sorted((ROOT / "data/network").glob("*.json"))] + [base + path for path in histories + killers + belief]
     (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
         "".join(f"  <url><loc>{e_(u)}</loc></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")

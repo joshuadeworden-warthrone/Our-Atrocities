@@ -12,8 +12,6 @@
     all('main [data-es]').forEach(function (el) { el.textContent = el.dataset.es; });
     $('cmp-asks').setAttribute('aria-label', $('cmp-asks').dataset.esLabel);
   }
-  $('cmp-language').value = spanish ? 'es' : 'en';
-  $('cmp-language').addEventListener('change', function () { if (R.write(R.keys.lang, this.value)) location.reload(); });
 
   var X = JSON.parse($('cmp-data').textContent), ids = X.accounts.map(function (a) { return a.id; }), who = {}, key = 'oa-compare-' + X.id;
   X.accounts.forEach(function (a) { who[a.id] = a; });

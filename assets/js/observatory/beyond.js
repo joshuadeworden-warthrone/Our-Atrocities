@@ -10,7 +10,6 @@ import { date, clock } from './words.js';
 
 const R = window.OAResearch, ES = R.lang() === 'es', L = ES ? 'es' : 'en', tr = (en, es) => ES ? es : en, $ = id => document.getElementById(id), all = (q, from = document) => [...from.querySelectorAll(q)];
 if (ES) { document.documentElement.lang = 'es'; for (const e of all('[data-es]')) e.textContent = e.dataset.es; for (const e of all('[data-es-label]')) { e.setAttribute('aria-label', e.dataset.esLabel); if (e.title) e.title = e.dataset.esLabel; } }
-$('tt-lang').value = L; $('tt-lang').addEventListener('change', e => { if (R.write(R.keys.lang, e.target.value)) location.reload(); });
 const stage = $('tt-stage'), view = $('tt-view'), bench = $('be-bench'), slide = $('tt-slide'), calm = matchMedia('(prefers-reduced-motion: reduce)'), S = { stop: null, choice: null, mode: 'fly', v: 7.4, beat: 0, L, playing: false, still: calm.matches, flight: null }; let list = [], space, dirty = true, turned = [0, 0], crowd = [], hold = null, settle = 0;
 const num = S.num = (v, k = 0) => v.toLocaleString(L, { minimumFractionDigits: k, maximumFractionDigits: k }), three = v => num(+v.toPrecision(3), v < 10 ? 2 : v < 100 ? 1 : 0), big = v => v >= 1e9 ? tr(`${three(v / 1e9)} billion`, `${three(v / 1e9)} mil millones de`) : v >= 1e6 ? tr(`${three(v / 1e6)} million`, `${three(v / 1e6)} millones de`) : v >= 1000 ? num(+v.toPrecision(3)) : three(v);
 

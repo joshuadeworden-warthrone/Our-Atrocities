@@ -9,7 +9,6 @@ import { guess } from './places.js';
 
 const R = window.OAResearch, ES = R.lang() === 'es', L = ES ? 'es' : 'en', tr = (en, es) => ES ? es : en, $ = id => document.getElementById(id), all = (q, from = document) => [...from.querySelectorAll(q)];
 if (ES) { document.documentElement.lang = 'es'; for (const e of all('[data-es]')) e.textContent = e.dataset.es; for (const e of all('[data-es-label]')) { e.setAttribute('aria-label', e.dataset.esLabel); if (e.title) e.title = e.dataset.esLabel; } }
-$('tt-lang').value = L; $('tt-lang').addEventListener('change', e => { if (R.write(R.keys.lang, e.target.value)) location.reload(); });
 const stage = $('tt-stage'), view = $('tt-view'), calm = matchMedia('(prefers-reduced-motion: reduce)'), clamp = (v, a, b) => Math.max(a, Math.min(b, v)), wrap = (v, n) => (v % n + n) % n;
 const S = { x: null, set: null, pick: null, playing: false }; let list = [], globe, data, dirty = false, glide = null, spin = 0, hold = null, said = '';
 const num = (v, k = 0) => v.toLocaleString(L, { minimumFractionDigits: k, maximumFractionDigits: k }), clock = h => new Date(Date.UTC(2000, 0, 1, 0, Math.round(h * 60) % 1440)).toLocaleTimeString(ES ? 'es' : 'en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'UTC' }), date = d => new Date(Date.UTC(2027, 0, 1 + Math.round(d))).toLocaleDateString(ES ? 'es' : 'en-US', { day: 'numeric', month: 'long', timeZone: 'UTC' });

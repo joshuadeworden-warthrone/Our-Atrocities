@@ -1,3 +1,4 @@
+import {menuLanguage} from './menu_language.mjs';
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
@@ -205,10 +206,10 @@ try{
  await page.locator('[data-desk-tab=notes]').click();await visible('#desk-items textarea');
  assert.equal(await page.locator('#desk-items textarea').first().inputValue(),'Private test note');
  await open('glossary.html');await visible('#glossary-results article');
- await page.locator('#desk-language').selectOption('es');await visible('#glossary-query');
+ await menuLanguage(page);await visible('#glossary-query');
  await page.waitForFunction(()=>document.documentElement.lang==='es');
  await page.locator('#glossary-query').fill('fuente primaria');await page.waitForFunction(()=>document.querySelector('#glossary-results')?.innerText.includes('Fuente primaria'));
- await page.locator('#desk-language').selectOption('en');await page.waitForFunction(()=>document.documentElement.lang==='en');
+ await menuLanguage(page);await page.waitForFunction(()=>document.documentElement.lang==='en');
  console.log('Exhibitions, primary-source viewer, timeline, saved workspace, citation download and bilingual glossary passed.');
  // Human Cost: survivors and victims come first, no office holders. The ten sections are tested in test_people.mjs.
  const readData=n=>JSON.parse(fs.readFileSync('data/'+n+'.json','utf8')),stories=readData('people').people,allLeaders=readData('leaders').leaders,voices=allLeaders.filter(l=>l.spoke_up);

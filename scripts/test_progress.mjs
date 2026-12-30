@@ -1,5 +1,6 @@
 // Acts of Humanity: its opening picture, the chart of dots, the answers, the people and the filter bar it shares with the Now page.
 // Run: python3 -m http.server 8765 (repo root), then node scripts/test_progress.mjs
+import {menuLanguage} from './menu_language.mjs';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {chromium} from 'playwright';
@@ -59,7 +60,7 @@ try{
  for(const [old,now] of [['progress.html?category=covert','index.html?category=covert'],['progress.html?country=Japan','index.html?country=Japan&category=good']]){
   await page.goto('about:blank');await page.goto(base+old,{waitUntil:'commit'});const want=new URL(base+now);
   await page.waitForURL(u=>u.pathname===want.pathname&&[...want.searchParams].every(([k,v])=>u.searchParams.get(k)===v),{timeout:10000,waitUntil:'commit'});}
- await page.goto(base+'progress.html');await page.selectOption('#now-language','es');await page.waitForFunction(()=>document.querySelector('h1').textContent==='Actos de humanidad');
+ await page.goto(base+'progress.html');await menuLanguage(page);await page.waitForFunction(()=>document.querySelector('h1').textContent==='Actos de humanidad');
  const plain=await browser.newPage({javaScriptEnabled:false});await plain.goto(base+'progress.html');assert.equal(await shown(plain),total,'every act shows without scripts');
  console.log('Passed Acts of Humanity.');
 }finally{await browser.close();}

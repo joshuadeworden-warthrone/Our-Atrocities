@@ -1,5 +1,6 @@
 // The Now page: its map, updates, dates, court cases and the filter bar over the records.
 // Run: python3 -m http.server 8765 (repo root), then node scripts/test_now.mjs
+import {menuLanguage} from './menu_language.mjs';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {chromium} from 'playwright';
@@ -46,7 +47,7 @@ try{
  for(const [old,now] of [['now.html?category=covert','index.html?category=covert'],['now.html?country=Sudan','index.html?country=Sudan&category=now'],['now.html?category=now&sort=updates','now.html']]){
   await page.goto('about:blank');await page.goto(base+old,{waitUntil:'commit'});const want=new URL(base+now);
   await page.waitForURL(u=>u.pathname===want.pathname&&[...want.searchParams].every(([k,v])=>u.searchParams.get(k)===v),{timeout:10000,waitUntil:'commit'});}
- await page.goto(base+'now.html');await page.selectOption('#now-language','es');await page.waitForFunction(()=>document.querySelector('h1').textContent==='Ahora');
+ await page.goto(base+'now.html');await menuLanguage(page);await page.waitForFunction(()=>document.querySelector('h1').textContent==='Ahora');
  const plain=await browser.newPage({javaScriptEnabled:false});await plain.goto(base+'now.html');assert.equal(await shown(plain),total,'every record shows without scripts');
  console.log('Passed the Now page.');
 }finally{await browser.close();}

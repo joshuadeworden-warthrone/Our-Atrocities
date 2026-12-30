@@ -10,9 +10,6 @@
     all('main [data-es-alt]').forEach(function (el) { el.alt = el.dataset.esAlt; });
     all('main [data-es-label]').forEach(function (el) { el.setAttribute('aria-label', el.dataset.esLabel); });
   }
-  var menu = $('pl-language');
-  menu.value = spanish ? 'es' : 'en';
-  menu.addEventListener('change', function () { if (R.write(R.keys.lang, this.value)) location.reload(); });
 
   var lens = $('pl-lens'), line = $('pl-line'), says = spanish ? line.dataset.esSays : line.dataset.says;
   function move() { lens.style.setProperty('--x', line.value + '%'); line.setAttribute('aria-valuetext', says.replace('{n}', line.value)); }

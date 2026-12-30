@@ -11,7 +11,6 @@ import { stand, key, age, moments, measure, range, depth, markAt, AGES } from '.
 
 const R = window.OAResearch, ES = R.lang() === 'es', L = ES ? 'es' : 'en', tr = (en, es) => ES ? es : en, $ = id => document.getElementById(id), all = (q, from = document) => [...from.querySelectorAll(q)];
 if (ES) { document.documentElement.lang = 'es'; for (const e of all('[data-es]')) e.textContent = e.dataset.es; for (const e of all('[data-es-label]')) { e.setAttribute('aria-label', e.dataset.esLabel); if (e.title) e.title = e.dataset.esLabel; } }
-$('tt-lang').value = L; $('tt-lang').addEventListener('change', e => { if (R.write(R.keys.lang, e.target.value)) location.reload(); });
 
 const stage = $('tt-stage'), view = $('tt-view'), slide = $('tt-slide'), calm = matchMedia('(prefers-reduced-motion: reduce)'), touch = matchMedia('(pointer: coarse)').matches, light = touch && Math.min(screen.width, screen.height) < 700 || navigator.connection?.saveData;
 const n = (v, k = 0) => v.toLocaleString(ES ? 'es' : 'en', { minimumFractionDigits: k, maximumFractionDigits: k });

@@ -83,7 +83,7 @@ def page(ctx, x):
 <section class="cmp-people" aria-labelledby="people-h"><h2 id="people-h" data-es="Quién habla">Who is speaking</h2><ul>{people}</ul></section>
 <section class="cmp-whole" aria-labelledby="whole-h"><h2 id="whole-h">The whole comparison</h2>{whole}</section>
 <section class="cmp-doubt" aria-labelledby="doubt-h"><div><h2 id="doubt-h" data-es="Duda de esta comparación">Doubt this comparison</h2><ul>{"".join(tag("li", t) for t in x["doubt"])}</ul></div>
-<div><h2 data-es="Fuentes">Sources</h2><ul>{srcs}</ul><p class="cmp-small"><label class="cmp-language">Language / Idioma <select id="cmp-language"><option value="en">English</option><option value="es">Español</option></select></label></p></div></section>
+<div><h2 data-es="Fuentes">Sources</h2><ul>{srcs}</ul></div></section>
 <script type="application/json" id="cmp-data">{data}</script></main>
 {FOOT.format(r=root)}<script defer src="{root}assets/js/research-tools.js{v}"></script><script defer src="{root}assets/js/compare.js{v}"></script><script defer src="{root}assets/js/shared-navigation.js{v}"></script></body></html>
 '''

@@ -94,7 +94,6 @@
 .mis-family a{display:block;padding:8px 0;color:var(--muted);text-decoration:none;font-size:15px;line-height:1.5}
 .mis-family b{display:block;font:500 23px/1.25 var(--serif);color:var(--text);margin-bottom:3px}
 .mis-family a:hover b{color:#f1d4a8;text-decoration:underline;text-decoration-thickness:1px}
-.mis-family .now-language{display:inline-block;margin-top:26px}
 
 /* One quiet way to the form from anywhere on a phone. It steps aside while the form is on screen. */
 .mis-bar.btn{display:none}

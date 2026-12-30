@@ -32,7 +32,7 @@
 /* film */
 .kn-film{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px 32px;align-items:center;text-decoration:none}.kn-film img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:3px}.kn-film b{display:block;font:500 26px/1.2 var(--serif);text-decoration:underline;text-decoration-color:var(--bronze);text-decoration-thickness:1px;text-underline-offset:5px}.kn-film b+span{display:block;margin-top:10px;color:#d1c9bd;font-size:16px;line-height:1.55}
 /* ways into other parts */
-.kn-doors{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:22px 40px}.kn-doors a{display:block;min-height:44px;text-decoration:none}.kn-doors b{display:block;font:500 20px/1.28 var(--serif);text-decoration:underline;text-decoration-color:var(--bronze);text-decoration-thickness:1px;text-underline-offset:4px}.kn-where{display:block;margin-bottom:2px;font-size:14px;color:var(--dim)}.kn-doors p{margin-top:5px;font-size:15.5px;line-height:1.55;color:#d1c9bd}
+.kn-doors{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:22px 40px}.kn-doors a{display:block;min-height:44px;text-decoration:none}.kn-doors b{display:block;font:500 20px/1.28 var(--serif);color:var(--lit)}.kn-where{display:block;margin-bottom:2px;font-size:14px;color:var(--dim)}.kn-doors p{margin-top:5px;font-size:15.5px;line-height:1.55;color:#d1c9bd}
 /* claims, with the film's own labels */
 .kn-claim{display:grid;grid-template-columns:132px minmax(0,1fr);gap:2px 26px;padding:18px 0;border-top:1px solid #a5824c22}
 .kn-sort{font-size:14.5px;line-height:1.75;font-weight:600;color:#a9c7b2}.is-reading .kn-sort{color:#a9c1d9}.is-contested .kn-sort{color:#e3b98a}.is-unsupported .kn-sort{color:#e59a8c}
