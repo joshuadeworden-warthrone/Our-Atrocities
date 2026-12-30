@@ -239,7 +239,11 @@ def check_calendar(c, traditions):
 
 def calendar(c):
     """assets/sanctuary/calendar.json: the days of the traditions, and the days of remembrance that the Eternal Flame also shows."""
-    out = {k: c[k] for k in ("from", "until", "sky", "faiths", "days")} | {"remember": read("sanctuary-flame.json")["days"]}
+    known = {"guide:" + r["id"]: [r["title"], r["es"]] for r in read("sanctuary-practices.json")["rituals"]} | {"lesson:" + l["id"]: l["title"] for v in read("grimoire.json")["volumes"] for l in volume(v)} | {"entry:" + e["id"]: e["title"] for e in entries()}
+    def named(refs):  # What someone can do or read on that day, with its name in both languages
+        if set(refs) - set(known): raise SystemExit(f"sanctuary-calendar.json: a day names what does not exist: {sorted(set(refs) - set(known))}")
+        return [[r, *known[r]] for r in refs]
+    out = {k: c[k] for k in ("from", "until", "sky", "faiths")} | {"days": [d | {"with": named(d["with"])} if "with" in d else d for d in c["days"]], "full": named(c["full"]), "remember": read("sanctuary-flame.json")["days"]}
     text = json.dumps(out, ensure_ascii=False, separators=(",", ":")); (ROOT / "assets/sanctuary/calendar.json").write_text(text, encoding="utf-8")
     return hashlib.sha256(text.encode()).hexdigest()[:10]
 

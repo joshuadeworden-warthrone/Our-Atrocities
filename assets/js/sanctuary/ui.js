@@ -256,14 +256,19 @@ function learn(id) {  // The history of a thing, by its id, or of a practice, as
 const reading = () => !!document.querySelector('dialog[open]'), study = research({ el, btn, iconBtn, say, DATA, draw: () => draw() });
 $('#s-learn').addEventListener('click', e => { if (e.target.id === 's-learn') e.target.close(); });
 
-const ritual = practices({ drawn: key => sketched(key), drawings: async () => (await late('drawing')).keep.list(), room: scene, lift: id => room?.remove(id), show: name => { panel = name; draw(); $('.s-panel .s-view', app)?.focus({ preventScroll: true }); }, card: c => cards.one(c), today: () => session(), sound, level: () => sound.level(S.volume, S.mute), chime: () => { sound.level(S.volume, S.mute); sound.chime(); }, research: study, reading, el, btn, icon, iconBtn, choice, DATA, app, save, toast, draw, change, act, relay, learn, say, live, state: () => S, inside: () => inside,
+const ritual = practices({ plan: (ref, title) => { days.plan(ref, title); panel = 'calendar'; draw(); $('.s-panel h2', app)?.focus({ preventScroll: true }); },  drawn: key => sketched(key), drawings: async () => (await late('drawing')).keep.list(), room: scene, lift: id => room?.remove(id), show: name => { panel = name; draw(); $('.s-panel .s-view', app)?.focus({ preventScroll: true }); }, card: c => cards.one(c), today: () => session(), sound, level: () => sound.level(S.volume, S.mute), chime: () => { sound.level(S.volume, S.mute); sound.chime(); }, research: study, reading, el, btn, icon, iconBtn, choice, DATA, app, save, toast, draw, change, act, relay, learn, say, live, state: () => S, inside: () => inside,
   add: o => { S.things.push(o); room?.add(o); save(); }, bell: () => { sound.level(S.volume, S.mute); sound.bell(); }, close: () => { panel = null; }, home: () => (S.flat ? $('.s-panel h2', app) : $('#s-canvas')).focus({ preventScroll: true }) });
 
 const cards = oracles({ el, range, btn, icon, iconBtn, choice, DATA, app, save, toast, draw, learn, say, live, still, state: () => S, inside: () => inside, close: () => { panel = null; }, home: () => { panel = 'cards'; draw(); $('.s-panel h2', app)?.focus({ preventScroll: true }); }, out: () => $('.s-bar:not([hidden]) [data-panel=cards]', app)?.focus({ preventScroll: true }), journal: (k, o) => book.about(k, o) });
 
 const book = journal({ el, btn, icon, iconBtn, DATA, app, save, toast, draw, say, live, state: () => S, free: () => inside && !S.session && !cards.on() && !hall.on(), kept: () => store.kept, close: () => { panel = null; asked = null; }, home: () => $('.s-bar:not([hidden]) [data-panel=journal]', app)?.focus({ preventScroll: true }),
   reading: r => cards.tellReading(r), cast: c => cards.tell(c), called, keep: () => { book.reset(); panel = null; open('keep'); }, practice: i => { ritual.show(i); panel = null; open('practice'); }, relay: (k, o) => k === 'readings' ? cards.reading(o) : cards.relay(o), altar: a => { panel = null; openSaved(a); $('.s-bar:not([hidden]) [data-panel=journal]', app)?.focus({ preventScroll: true }); } });
-const days = calendar({ el, btn, icon, iconBtn, choice, give, DATA, app, save, toast, draw, learn, say, live, state: () => S, inside: () => inside, pages: () => book.pages(), write: more => book.write(more), people: id => people(id) });
+const days = calendar({ el, btn, icon, iconBtn, choice, give, DATA, app, save, toast, draw, learn, say, live, state: () => S, inside: () => inside, pages: () => book.pages(), write: more => book.write(more), people: id => people(id), go: ref => leadTo(ref) });
+function leadTo(ref) {  // What a day in the calendar is for
+  const i = ref.indexOf(':'), k = ref.slice(0, i), v = ref.slice(i + 1), a = k === 'altar' && S.saved.find(x => x.key === v), n = k === 'ritual' ? S.rituals.findIndex(x => x.key === v) : -1;
+  if (k === 'lesson') return lessons(v); if (k === 'entry') return entries(v); if (a) { panel = null; openSaved(a); $('.s-bar:not([hidden]) [data-panel=calendar]', app)?.focus({ preventScroll: true }); return; }
+  if (n >= 0) ritual.show(n); else if (k === 'ritual' || k === 'altar' || !ritual.find(v)) return; panel = null; open('practice');
+}
 Object.assign(PANELS, days.PANELS);
 // The session for today and the people the visitor remembers (today.js), fetched the first time either is opened.
 async function daily() {
