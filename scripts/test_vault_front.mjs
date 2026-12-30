@@ -17,7 +17,7 @@ try{
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,`no sideways scrolling at ${width}`);
   // It opens on Now, the first collection: that is where to begin, not a filter. The address stays clean and the totals are the whole archive's.
   const tiles=page.locator('#library-categories button'),shown=()=>page.locator('#library-count').textContent().then(t=>parseInt(t)),every=JSON.parse(readFileSync(new URL('../data/archive-stats.json',import.meta.url))).records;
-  assert.deepEqual(await tiles.evaluateAll(l=>l.map(b=>b.dataset.libraryCategory+(b.getAttribute('aria-pressed')==='true'?'*':''))),['now*','history','covert','claims','good','killers']);
+  assert.deepEqual(await tiles.evaluateAll(l=>l.map(b=>b.dataset.libraryCategory+(b.getAttribute('aria-pressed')==='true'?'*':''))),['now*','history','genocide','slavery','covert','claims','good','killers']);
   assert.equal(await shown(),await tiles.first().locator('small').textContent().then(Number));assert.equal(new URL(page.url()).search,'');assert.equal(await page.locator('#active-filters button').count(),0);assert(await page.locator('.vault-whole').isVisible());
   // One document a day, with its line marked on the page, a way to its record and to the whole of it.
   assert.equal(await page.locator('.vault-paper-day:visible').count(),1);assert(await page.locator('.vault-paper-day:visible i').count()>0);assert.equal(await page.locator('.vault-paper-day:visible .vault-paper-go a.btn').count(),2);
@@ -108,17 +108,17 @@ try{
   await page.goto('about:blank');await page.goto(base+old,{waitUntil:'commit'});await page.waitForURL(u=>u.href.startsWith(base+now.split('#')[0])&&(!now.includes('#')||u.hash===('#'+now.split('#')[1])),{timeout:15000,waitUntil:'commit'});
  }
  await page.goto('about:blank');await page.goto(base+'#main');await page.waitForTimeout(300);assert(!at(page).startsWith('atlas'),'the skip link stays on the Vault');
- // Secrets Exposed and the Claims Observatory live here, with the records by era: each number is the number of records its link opens, and both still lead to the Atlas.
+ // Secrets Exposed and the Claims Observatory live here, with the records by era: each number is the number of records its link opens, and both still lead to the Atlas. The two collections made from the records' own types lead to their theme.
  await page.goto('about:blank');await page.goto(base);
  await page.waitForFunction(()=>document.querySelector('[data-library-category="claims"] small').textContent);
- const doors=[...await page.locator('#library-categories button').evaluateAll(l=>l.map(e=>['index.html?category='+e.dataset.libraryCategory,parseInt(e.querySelector('small').textContent)]).filter(d=>/covert|claims/.test(d[0]))),...await page.locator('.vault-eras li').evaluateAll(l=>l.map(e=>[e.querySelector('a').getAttribute('href'),Number(e.querySelector('small').textContent)]))];
- assert.deepEqual(doors.map(d=>d[0]),['category=covert','category=claims','period=ancient','period=early','period=1800','period=1900','period=cold','period=modern'].map(q=>'index.html?'+q));
+ const doors=[...await page.locator('#library-categories button').evaluateAll(l=>l.map(e=>['index.html?category='+e.dataset.libraryCategory,parseInt(e.querySelector('small').textContent)]).filter(d=>/genocide|slavery|covert|claims/.test(d[0]))),...await page.locator('.vault-eras li').evaluateAll(l=>l.map(e=>[e.querySelector('a').getAttribute('href'),Number(e.querySelector('small').textContent)]))];
+ assert.deepEqual(doors.map(d=>d[0]),['category=genocide','category=slavery','category=covert','category=claims','period=ancient','period=early','period=1800','period=1900','period=cold','period=modern'].map(q=>'index.html?'+q));
  for(const [href,n] of doors){
   await page.goto(base+href);await page.waitForSelector('#library-results .event-card, #library-results article');
   await page.waitForFunction(n=>parseInt(document.querySelector('#library-count').textContent)===n,n,{timeout:15000}).catch(async()=>assert.fail(`${href}: the front page says ${n}, the page ${await page.locator('#library-count').textContent()}`));
   assert(await page.locator('.vault-lead').isHidden(),'a filtered link opens on its results');
   const kind=href.split('category=')[1];assert.equal(await page.locator('#home-note').isVisible(),!!kind,href+': heading');
-  if(kind)assert.equal(await page.locator('#home-note a').getAttribute('href'),'atlas.html#section='+kind);
+  if(kind)assert.equal(await page.locator('#home-note a').getAttribute('href'),{genocide:'collections.html?collection=mass-violence',slavery:'collections.html?collection=labor'}[kind]||'atlas.html#section='+kind);
  }
  await page.click('[data-library-category="claims"]');await page.waitForFunction(()=>/Claims Observatory/.test(document.querySelector('#home-note').textContent));
  await page.close();
