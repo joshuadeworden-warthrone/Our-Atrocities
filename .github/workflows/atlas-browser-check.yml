@@ -267,7 +267,8 @@ jobs:
           node scripts/test_sanctuary.mjs tarot signs flame sit
   sanctuary-grimoire:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    # On a slow machine the lessons alone can take eleven minutes, so 20 minutes cut the last parts off.
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
