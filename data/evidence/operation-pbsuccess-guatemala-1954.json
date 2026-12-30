@@ -1,0 +1,169 @@
+{
+  "event": "operation-pbsuccess-guatemala-1954",
+  "format": 1,
+  "checked": "2026-12-30",
+  "key_claims_method": "Each main claim was rated from passages in this record's own sources, opened on the checked date. Excerpts are copied word for word. A rating says how strong the opened evidence is for that one claim, not for the whole record.",
+  "key_claims": [
+    {
+      "id": "k1",
+      "claim": "The CIA removed Guatemala's elected president, Jacobo Arbenz, in June 1954.",
+      "label": "established",
+      "why": "The State Department's own documentary history says so, and a Harvard historian and the National Security Archive agree.",
+      "evidence": [
+        {
+          "source": "s4",
+          "locator": "Foreign Relations of the United States, 1952–1954, Guatemala, preface",
+          "excerpt": "The role of the Central Intelligence Agency in the ouster of Guatemala’s elected president, Jacobo Arbenz Guzmán, was not documented in the volume.",
+          "shows": "The State Department's historians, on what their earlier volume left out."
+        },
+        {
+          "source": "s3",
+          "locator": "John Coatsworth, ReVista (Harvard), 2005",
+          "excerpt": "C.I.A.-organized armed force ousts Pres. Arbenz",
+          "shows": "The historian's table, under Guatemala 1954."
+        },
+        {
+          "source": "s1",
+          "locator": "National Security Archive, Electronic Briefing Book No. 4, 1997",
+          "excerpt": "after the CIA installed Castillo Armas in power",
+          "shows": "The National Security Archive."
+        }
+      ],
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "k2",
+      "claim": "President Eisenhower authorized the operation, called PBSUCCESS, in August 1953 with a budget of 2.7 million dollars.",
+      "label": "well-documented",
+      "why": "The National Security Archive reports it from the CIA's released records. One source.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "National Security Archive, Electronic Briefing Book No. 4, 1997",
+          "excerpt": "PBSUCCESS, authorized by President Eisenhower in August 1953, carried a $2.7 million budget",
+          "shows": "The authorization."
+        }
+      ],
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "k3",
+      "claim": "The CIA drew up lists of Guatemalans to be killed and trained for assassination, starting in 1952.",
+      "label": "well-documented",
+      "why": "The National Security Archive reports it from the CIA's own 1995 history and the released documents. One source.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "National Security Archive, Electronic Briefing Book No. 4, 1997",
+          "excerpt": "CIA headquarters began compiling lists of individuals in Arbenz's government \"to eliminate immediately in event of [a] successful anti-Communist coup.\"",
+          "shows": "The CIA historian's conclusion."
+        },
+        {
+          "source": "s1",
+          "locator": "National Security Archive, Electronic Briefing Book No. 4, 1997",
+          "excerpt": "Planning for assassination included budgeting, training programs, creation of hit teams, drafting of target lists of persons, and transfer of armaments.",
+          "shows": "What the planning included."
+        },
+        {
+          "source": "s1",
+          "locator": "National Security Archive, Electronic Briefing Book No. 4, 1997",
+          "excerpt": "The \"A\" list of those to be assassinated contained 58 names",
+          "shows": "One list."
+        }
+      ],
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "k4",
+      "claim": "The CIA did not carry out those assassination plans.",
+      "label": "unproven",
+      "why": "The CIA's own history says it did not. The names on the lists were removed from the released documents, so no one outside can check whether any of those people were killed. What is missing is the names.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "National Security Archive, Electronic Briefing Book No. 4, 1997",
+          "excerpt": "The CIA, according to this history, did not implement its assassination strategy.",
+          "shows": "The CIA's account."
+        },
+        {
+          "source": "s1",
+          "locator": "National Security Archive, Electronic Briefing Book No. 4, 1997",
+          "excerpt": "have deleted the names of the targeted individuals, making it impossible to verify that none of them were killed during or in the aftermath of the coup",
+          "shows": "Why it cannot be checked."
+        }
+      ],
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "k5",
+      "claim": "After the coup, hundreds of Guatemalans were rounded up and killed.",
+      "label": "well-documented",
+      "why": "The National Security Archive says so. One source, and it gives no count or list.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "National Security Archive, Electronic Briefing Book No. 4, 1997",
+          "excerpt": "hundreds of Guatemalans were rounded up and killed",
+          "shows": "After Castillo Armas took power."
+        },
+        {
+          "source": "s1",
+          "locator": "National Security Archive, Electronic Briefing Book No. 4, 1997",
+          "excerpt": "the last stage of PBSUCCESS called for \"roll-up of Communists and collaborators.\"",
+          "shows": "What the plan called for."
+        }
+      ],
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "k6",
+      "claim": "The U.S. government kept the CIA's part out of its official published record for decades.",
+      "label": "established",
+      "why": "The State Department's historians say their 1983 volume was incomplete and distorted because the references were refused, and the National Security Archive describes the CIA's standing refusal to confirm records.",
+      "evidence": [
+        {
+          "source": "s4",
+          "locator": "Foreign Relations of the United States, 1952–1954, Guatemala, preface",
+          "excerpt": "He inserted references to the covert operation into the Guatemala compilation, but they were denied in the declassification process.",
+          "shows": "The State Department's historians."
+        },
+        {
+          "source": "s4",
+          "locator": "Foreign Relations of the United States, 1952–1954, Guatemala, preface",
+          "excerpt": "the published documentation on Guatemala provided an incomplete and distorted history",
+          "shows": "Their judgment of the 1983 volume."
+        },
+        {
+          "source": "s1",
+          "locator": "National Security Archive, Electronic Briefing Book No. 4, 1997",
+          "excerpt": "\"we can neither confirm nor deny that such records exist,\"",
+          "shows": "The CIA's standard answer before 1997."
+        }
+      ],
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "k7",
+      "claim": "The coup was carried out to protect the United Fruit Company.",
+      "label": "contested",
+      "why": "A Harvard historian says nearly every decision maker had a tie to the company, and calls this the best evidence for that explanation. The same historian says the government would probably not have intervened without other concerns.",
+      "evidence": [
+        {
+          "source": "s3",
+          "locator": "John Coatsworth, ReVista (Harvard), 2005",
+          "excerpt": "Except for President Dwight Eisenhower, every significant decision maker in this case had a family, business or professional tie to the United Fruit Company",
+          "shows": "The evidence for it."
+        }
+      ],
+      "against": [
+        {
+          "source": "s3",
+          "locator": "John Coatsworth, ReVista (Harvard), 2005",
+          "excerpt": "the U.S. government would probably not have resorted to intervention in the absence of other concerns",
+          "shows": "The same historian's caution."
+        }
+      ],
+      "checked": "2026-12-30"
+    }
+  ]
+}
