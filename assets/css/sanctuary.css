@@ -91,7 +91,7 @@ html:has(.s-page){background:var(--soot,#0d0a08)}
 .s-moves{display:flex;flex-wrap:wrap;gap:6px}.s-moves .s-icon{background:#ffffff0a}.s-moves .s-icon:hover{border-color:var(--gold)}
 .s-field{display:grid;gap:6px;font-weight:600;font-size:14px}
 .s-field small{font-weight:400;font-size:13px;color:var(--dim)}
-.s-field input,.s-field textarea{width:100%;min-height:46px;padding:10px 12px;border:1px solid #ffffff3d;border-radius:5px;background:#060403;font:400 16px/1.5 var(--serif)!important;resize:vertical}
+.s-field input,.s-spots input,.s-field textarea{width:100%;min-height:46px;padding:10px 12px;border:1px solid #ffffff3d;border-radius:5px;background:#060403;font:400 16px/1.5 var(--serif)!important;resize:vertical}
 .s-choice{border:0;margin:0;padding:0;min-width:0}.s-choice legend{padding:0;margin-bottom:9px;font:500 19px/1.3 var(--serif)}
 .s-controls .s-choice legend,.s-card .s-choice legend{font:600 14px/1.4 var(--sans);margin-bottom:6px}
 .s-choice>div{display:flex;flex-wrap:wrap;gap:8px}
@@ -595,3 +595,4 @@ html:has(.s-page){background:var(--soot,#0d0a08)}
  .s-panel:is([data-is=light],[data-is=place],[data-is=altar]) .s-choice:not(.a-mode) label{flex:none;white-space:nowrap}
 }
 @media(max-width:640px) and (max-height:480px){#s-app .s-panel .s-jump{display:none!important}}
+.s-spots{margin-top:18px}.s-spots h4{margin:0 0 4px;font:600 14px/1.4 var(--sans);color:var(--gold)}.s-spots .s-saved{margin-bottom:12px}

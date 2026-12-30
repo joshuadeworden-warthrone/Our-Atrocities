@@ -196,6 +196,8 @@ export class Room {
       seat: { turn: 0, up: 1.27, far: 1, seat: 1 }, film: { turn: Math.min(.2, l.turn), up: 1.33, far: Math.min(2.5, l.far) } }[name] }, true);
     this.film = name === 'film'; this.filmed = air.time.value; this.named = name;
   }
+  spot() { const { turn, up, far } = this.look; return { turn, up, far }; }  // Where the visitor stands now, to keep
+  stand(v) { this.near(null); this.aim({ seat: 0, turn: v.turn, up: v.up, far: v.far }); this.named = 'own'; }
   // A slow walk past the altar: the view drifts from side to side and a little nearer and further, never faster than about two degrees a second, and never when movement is turned off.
   stroll(t) { if (!this.film || this.still || this.at?.hall) return; const l = this.limit, s = t - this.filmed, w = Math.min(.24, l.turn * .8), k = this.look; k.seat = 0;
     k.turn = Math.cos(s * .085) * w * (.2 / .24) + Math.sin(s * .031) * w * .2; k.up = T.MathUtils.clamp(1.33 + Math.sin(s * .052) * .06, l.high * .62, l.low); k.far = T.MathUtils.clamp(2.35 + Math.sin(s * .041 + 1) * .35 + .15, l.near, l.far); this.dirty = 3; }

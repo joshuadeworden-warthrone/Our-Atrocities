@@ -188,6 +188,9 @@ export function reminder(r) { const d = day(r?.day), title = words(r?.title, 80)
 // The lights of the Celestial Sanctuary (celestial-sanctuary.html): a star whose light set out when someone was here, or when something happened.
 // star: its number in the Hipparcos catalogue. of: a record of the archive, or nothing when only the visitor knows. A year below 1 is written as astronomers do. month and day are 0 when they are not known.
 export const MOST_LIGHTS = 200;
+// A place to stand that the visitor chose: how far around the altar, how high and how near. Each place in the Sanctuary still keeps its own limits (scene.js).
+export const MOST_SPOTS = 6;
+const spot = v => [v?.turn, v?.up, v?.far].every(Number.isFinite) ? { id: newId(), name: label(v.name, 40), turn: num(v.turn, -3.2, 3.2, 0), up: num(v.up, .3, 1.7, 1.43), far: num(v.far, .5, 9, 2.95) } : null;
 export function light(l) {
   const whole = (v, a, b) => Number.isInteger(v) && v >= a && v <= b ? v : 0, star = whole(l?.star, 1, 130000), year = Number.isInteger(l?.year) && l.year >= -3000 && l.year <= 3000 ? l.year : null; if (!star || year === null) return null;
   const month = whole(l.month, 1, 12), of = typeof l.of === 'string' && /^[a-z0-9-]{1,80}$/.test(l.of) ? l.of : ''; return { id: newId(), star, of, name: words(l.name, 120), text: words(l.text, 600), year, month, day: month ? whole(l.day, 1, 31) : 0, when: day(l.when) };
@@ -226,7 +229,7 @@ function cleaned(s) {
     tarot: { deck: one(s.tarot?.deck, DECKS, 'smith'), reversed: s.tarot?.reversed !== false, spread: typeof s.tarot?.spread === 'string' && /^[a-z]{1,20}$/.test(s.tarot.spread) ? s.tarot.spread : 'one', question: words(s.tarot?.question, 300), view: one(s.tarot?.view, ['angle', 'above'], 'angle') },
     spreads: lone(list(s.spreads, MOST_SPREADS).map(spread).filter(x => x.places.length)), readings: lone(list(s.readings, MOST_READINGS).map(reading).filter(r => r && r.cards.length === r.spread.places.length)), table: table(s.table),
     candles: candles(s.candles), cast: cast(s.cast), casts: lone(list(s.casts, MOST_CASTS).map(cast).filter(c => c && done(c))),
-    entries: entries(s.entries), folders: folders(s.folders), reminders: list(s.reminders, MOST_REMINDERS).map(reminder).filter(Boolean), lights: list(s.lights, MOST_LIGHTS).map(light).filter(Boolean), people: list(s.people, MOST_PEOPLE).map(person).filter(Boolean),
+    entries: entries(s.entries), folders: folders(s.folders), reminders: list(s.reminders, MOST_REMINDERS).map(reminder).filter(Boolean), lights: list(s.lights, MOST_LIGHTS).map(light).filter(Boolean), people: list(s.people, MOST_PEOPLE).map(person).filter(Boolean), spots: list(s.spots, MOST_SPOTS).map(spot).filter(Boolean),
     leaves: apiece(list(s.leaves, MOST_LEAVES).map(leaf)), chapters: chapters(s.chapters), book: { last: refs(s.book?.last, 6) }, learn: { last: slug(s.learn?.last), read: [...new Set((Array.isArray(s.learn?.read) ? s.learn.read : []).slice(0, 300).map(slug).filter(Boolean))] }, books: { last: slug(s.books?.last), marks: refs(s.books?.marks, 300).filter(r => r.startsWith('page:')), far: s.books?.far === true },
     calendar: { hide: [...new Set((Array.isArray(s.calendar?.hide) ? s.calendar.hide : []).slice(0, 60).filter(ofOurs))] }, copied: day(s.copied), sit: sit(s.sit), familiar: familiar(s.familiar) };
 }
@@ -234,8 +237,8 @@ function cleaned(s) {
 // The same visitor may have the Sanctuary open in several tabs, and one of them may run an older copy of this file. So a tab never writes its whole
 // memory over what is saved: it writes the parts that it changed and leaves the rest as it finds it, parts that it does not know included.
 // Give a new kind of data its own key at the top level. Raise V only when an older copy of this file must stop saving, and let needs() say when that is.
-const LISTS = ['saved', 'rituals', 'notes', 'spreads', 'readings', 'candles', 'casts', 'entries', 'folders', 'reminders', 'lights', 'people', 'blocks', 'leaves', 'chapters'], SINGLE = ['draft', 'tarot', 'table', 'cast', 'calendar', 'copied', 'desk', 'book', 'learn', 'books', 'familiar'], ALTAR = ['things', 'cloth', 'surface', 'session'];  // What tabs share as it happens. The other keys are settings, and each tab keeps its own until it is opened again.
-const LIMIT = { saved: MOST_SAVED, rituals: MOST_RITUALS, notes: MOST_NOTES, spreads: MOST_SPREADS, readings: MOST_READINGS, candles: MOST_CANDLES, casts: MOST_CASTS, entries: MOST_ENTRIES, folders: MOST_FOLDERS, reminders: MOST_REMINDERS, lights: MOST_LIGHTS, people: MOST_PEOPLE, blocks: MOST_BLOCKS, leaves: MOST_LEAVES, chapters: MOST_CHAPTERS };
+const LISTS = ['saved', 'rituals', 'notes', 'spreads', 'readings', 'candles', 'casts', 'entries', 'folders', 'reminders', 'lights', 'people', 'blocks', 'leaves', 'chapters', 'spots'], SINGLE = ['draft', 'tarot', 'table', 'cast', 'calendar', 'copied', 'desk', 'book', 'learn', 'books', 'familiar'], ALTAR = ['things', 'cloth', 'surface', 'session'];  // What tabs share as it happens. The other keys are settings, and each tab keeps its own until it is opened again.
+const LIMIT = { saved: MOST_SAVED, rituals: MOST_RITUALS, notes: MOST_NOTES, spreads: MOST_SPREADS, readings: MOST_READINGS, candles: MOST_CANDLES, casts: MOST_CASTS, entries: MOST_ENTRIES, folders: MOST_FOLDERS, reminders: MOST_REMINDERS, lights: MOST_LIGHTS, people: MOST_PEOPLE, blocks: MOST_BLOCKS, leaves: MOST_LEAVES, chapters: MOST_CHAPTERS, spots: MOST_SPOTS };
 export const BIGGEST = 7e7;  // The largest file we open. The browser keeps about five million characters of this and forty million of drawings, so our own files are always smaller.
 export const plain = v => JSON.stringify(v, (k, x) => k === 'id' ? undefined : x);  // Ids are made anew in every tab, so they never count as a change.
 const parts = s => Object.fromEntries(Object.entries(clean(s)).map(([k, v]) => [k, plain(v)]));
