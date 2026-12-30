@@ -73,3 +73,41 @@
  .main-row::after{right:0;background:linear-gradient(270deg,#100f0e,#100f0e00)}
  .main-row.more-left::before,.main-row.more-right::after{opacity:1}
 }
+
+/* ---------- Links that act as buttons ----------
+   A link that stands on its own is a button; a link inside a sentence or a source citation keeps its underline, so readers can tell it leads somewhere.
+   Three groups, written once for every page. To make a new row of links into buttons, give the row class="link-row".
+   The unused #oa#oa in each list only lifts these rules above the page styles. The Vault (vault.css), Start Here (start.css) and the Sanctuary keep their own. */
+
+/* 1. Actions: the outlined button. Its line and tint come from the words' own color, so it fits dark pages and paper alike. */
+:is(#oa#oa,.link-row a,.abt-links a,.abt-off a,.mis-pick,.bp-practice a,.bp-scope a,.bp-records a,.bp-met a,.bp-person-more a,.kn-act>a,.kn-up a,.kn-index a,.kn-chips a,.cx-up a,.cx-doors a,.rd-crumb a,.rd-link,.aca-crumb a,.ob-foot a,.ob-link,.ad-more a,.sp-links a,
+ .cs-row button,.cs-links button,.cs-links a,#cs-undo,.mu-row>a,.cite-row>a,.mu-link,.t-go a:not(.btn),.t-act2 a:not(.btn),.t-decks li>a,.room-link,.mini-chart b,.ch-more a,.ch-others a,.sk-from a,.sk-unheard li>a,.src-links a,.ex-links a,.pl-ask li a,.pl summary,
+ .pf-groups a,.people-more a,.people-also a,.community-who a,.act-of a,.act-to a,.act-more a,.gt-meta a,.gt-year-events button,.w-first>div p a,.w-lessons-all a,.w-lessons em,.w-case em,.w-cases em,.w-try a,.ask-try button,.desk-status button,.desk-glossary .panel>a.small,
+ .record-hint[href],.oa-evidence-explainer>a,.oa-source-links a:not(.oa-source-view),.oa-proof-share,.oa-proof-actions a,.oa-institution .link,.cover-row>button,.research .link,.research .topics-pill,.web-allkinds,#web-examples button,.web-linkbtn[data-review],.cc-told button,.kn-foot>a,.ch-hows>div>a,.act-harm>a,
+ /* a second sentence that is really an action */ .mis-duty>div>p>a,.mis-closed>a,.mis-fine>a,.oa-inquiry-note>a,.cmp-top .cmp-small>a,.pl-sources .pl-small>a,.record-sources>.notes>a,.report-warn p>a,.dashboard-grid .panel>.small>a){
+ display:inline-flex;align-items:center;gap:4px 8px;box-sizing:border-box;width:auto;max-width:100%;min-height:36px;margin:0;padding:6px 13px;border:1px solid color-mix(in srgb,currentColor 48%,transparent);border-radius:7px;background:color-mix(in srgb,currentColor 5%,transparent);
+ font-weight:600;line-height:1.35;text-align:left;text-decoration:none;cursor:pointer;
+ &:hover{border-color:currentColor;background:color-mix(in srgb,currentColor 14%,transparent);text-decoration:none}
+ @media(pointer:coarse),(max-width:700px){min-height:44px}
+}
+.link-row{display:flex;flex-wrap:wrap}
+/* Room between the buttons, where the page left room for words. */
+:is(#oa#oa,.link-row,.abt-links,.kn-act,.kn-index,.kn-chips,.cx-doors,.ob-foot,.mu-row,.t-go,.sk-from,.src-links,.ex-links,.pf-groups,.people-also,.w-first>div p){gap:8px 10px}
+:is(#oa#oa,.bp-records,.bp-met,.ch-others,.act-to,.act-more,.community-who,.gt-meta>span,.oa-source-links,.oa-proof-actions,.act-harm,.mis-duty>div>p,.mis-closed,.mis-fine,.oa-inquiry-note,.cmp-small,.pl-small,.record-sources>.notes,.report-warn p,.kn-foot)>:is(a,span>a){margin:4px 6px 4px 0}
+:is(#oa#oa,.kn-index,.kn-chips) li,.pl-ask li{margin:0}
+/* An action after a sentence takes its own line. */
+:is(#oa#oa,.mis-duty>div>p,.mis-closed,.mis-fine,.oa-inquiry-note,.cmp-top .cmp-small,.pl-sources .pl-small,.record-sources>.notes,.report-warn p)>a{display:flex;width:fit-content;margin:10px 0 0}
+:is(#oa#oa,.mis-duty) .mis-pick{margin-top:16px}
+:is(#oa#oa,.w-lessons,.w-case,.w-cases) em{justify-self:start;align-self:start;width:fit-content;margin-top:14px}
+.ask-try{margin-top:10px!important}
+:is(#oa#oa,.bp-scope) a,.act-harm>a{margin-top:6px}
+.oa-source-links .oa-source-view{display:inline-block}
+.gt-meta a+a::before{content:none!important}
+.cx-doors a{flex-direction:column;align-items:flex-start!important}
+:is(#oa#oa,.kn-index a,.kn-chips a,.cx-doors b,.kn-doors b){text-decoration:none}
+
+/* 2. Names in a long list, titles of cards, and the foot of the page: no line until pointed at. A box round each of 500 names would be harder to read. */
+:is(#oa#oa,.footer nav a,.record-foot nav a,.foot a,.bp-traditions h4 a,.bp-found a,[id^=area-] li>a,.abt-help h3 a,.kn-doors b,.kn-film b,.kn-doors~ul a,.tw-subjects b,.wall-unnamed a,.queue-row a,.web-linkbtn:not([data-review]),.all-events a,.pow-tags button,.pow-lines li a,.pow-col li a,.is-outside li>a,.is-answer>a,.bp-bar li>a,.kn li li>a,.act-endings li li>a:not(.now-source),.w-q li a,#gt-year-events h3 a){
+ text-decoration:none;
+ &:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+}

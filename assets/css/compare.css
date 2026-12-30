@@ -93,7 +93,6 @@
 .cmp-doubt{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:34px clamp(28px,5vw,72px);border-bottom:0}
 .cmp-doubt li{margin-top:12px;font-size:16px;line-height:1.55;color:#dcd4c9}
 .cmp-doubt .cmp-small{margin-top:24px}
-.cmp-language{display:inline-flex;align-items:center;gap:10px}
 
 @media(max-width:900px){
   .cmp-top,.cmp-said,#cmp-find,.cmp-doubt{grid-template-columns:minmax(0,1fr)}
@@ -117,4 +116,4 @@
   .cmp-seam:empty{height:14px}
 }
 @media(prefers-reduced-motion:no-preference){.cmp-sheet mark{animation:cmp-mark .5s ease-out}@keyframes cmp-mark{from{background-color:transparent;box-shadow:.1em 0 transparent,-.1em 0 transparent}}}
-@media print{.cmp-judge,.cmp-go,.cmp-language,.cmp-asks{display:none!important}}
+@media print{.cmp-judge,.cmp-go,.cmp-asks{display:none!important}}

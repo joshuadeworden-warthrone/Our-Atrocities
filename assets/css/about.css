@@ -122,7 +122,6 @@ a:hover>.abt-frame img,a.abt-frame:hover img{filter:brightness(1.12)}
 .abt-support div>p:first-child{font-size:17px}
 .abt-support .abt-links{margin:20px 0 14px}
 .abt-page .abt-small{font-size:13px;color:var(--muted)}
-.abt-support .now-language{margin-top:26px}
 
 @media(max-width:1100px){.abt-standard ul{grid-template-columns:repeat(3,minmax(0,1fr))}.abt-method ol{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:44px}.abt-limits ul{grid-template-columns:repeat(2,minmax(0,1fr))}.abt-inside{grid-template-columns:repeat(2,minmax(0,1fr))}.abt-inside h2{grid-column:1/-1}}
 @media(max-width:1100px) and (min-width:761px){.abt-standard ul{grid-template-columns:repeat(4,minmax(0,1fr))}}

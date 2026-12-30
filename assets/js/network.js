@@ -11,8 +11,6 @@
     all('[data-es-label]').forEach(function (e) { e.setAttribute('aria-label', e.getAttribute('data-es-label')); });
     all('[data-es-alt]').forEach(function (e) { e.alt = e.getAttribute('data-es-alt'); });
   }
-  $('kn-lang').value = tr('en', 'es');
-  $('kn-lang').addEventListener('change', function (e) { if (R.write(R.keys.lang, e.target.value)) location.reload(); });
 
   function draw(b) {
     var on = W.has(b.dataset.href);

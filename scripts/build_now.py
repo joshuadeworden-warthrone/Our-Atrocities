@@ -229,8 +229,7 @@ def build(header, seo, version):
 <div class="now-none" hidden><p data-es="Ningún registro en desarrollo coincide.">No developing record matches that.</p><a id="now-vault" href="index.html" data-es="Buscar en toda la Bóveda">Search the whole Evidence Vault</a></div></section>
 <section class="now-how" aria-labelledby="how-h"><h2 id="how-h" data-es="Cómo se mantiene esta página">How this page is kept</h2><dl>{"".join(f"<div><dt>{badge(k)}</dt><dd>{STATUS[k][2]}</dd></div>" for k in STATUS)}</dl>
 <div><p>We last checked these records between {span}. Things may have changed since. {waiting} of the {len(records)} are still under review, which means we have not finished checking every sentence.</p>
-<p><a href="report.html">Report a mistake</a> <a href="corrections.html">See our corrections</a> <a href="methodology.html">How we check records</a></p>
-<label class="now-language">Language / Idioma <select id="now-language"><option value="en">English</option><option value="es">Español</option></select></label></div></section>
+<p class="link-row"><a href="report.html">Report a mistake</a> <a href="corrections.html">See our corrections</a> <a href="methodology.html">How we check records</a></p></div></section>
 </main><footer class="footer"><span>Our Atrocities · Independent, evidence-led public archive</span><nav aria-label="Footer"><a href="methodology.html">Methodology</a><a href="transparency.html">Transparency</a><a href="research.html">Research sources</a><a href="support.html">Support</a><a href="report.html">Report a mistake</a><a href="corrections.html">Corrections</a></nav></footer><script defer src="assets/js/research-tools.js{v}"></script><script defer src="assets/js/theia.js{v}"></script><script defer src="assets/js/now.js{v}"></script><script defer src="assets/js/shared-navigation.js{v}"></script></body></html>
 """
 

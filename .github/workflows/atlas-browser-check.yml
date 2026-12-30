@@ -127,6 +127,7 @@ jobs:
           python -m http.server 8765 --bind 127.0.0.1 >/tmp/oa-server-11.log 2>&1 &
           sleep 1
           node scripts/test_about.mjs
+          node scripts/test_link_buttons.mjs
           node scripts/test_mission.mjs
           node scripts/test_academy.mjs
           node scripts/test_documents.mjs
@@ -266,7 +267,8 @@ jobs:
           node scripts/test_sanctuary.mjs tarot signs flame sit
   sanctuary-grimoire:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    # On a slow machine the lessons alone can take eleven minutes, so 20 minutes cut the last parts off.
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -280,7 +282,7 @@ jobs:
         run: |
           python -m http.server 8765 --bind 127.0.0.1 >/tmp/oa-server-sanctuary-grimoire.log 2>&1 &
           sleep 1
-          node scripts/test_sanctuary.mjs desk draw tome learn books encyclopedia sheet familiar
+          node scripts/test_sanctuary.mjs familiar desk draw tome learn books encyclopedia sheet
   # The Virtual Museum plays its film with sound in a browser without a graphics card.
   museum:
     runs-on: ubuntu-latest

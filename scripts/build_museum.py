@@ -253,8 +253,7 @@ def exhibition(f, header, seo, version, footer, standards):
 <label>{es("Journey", "Recorrido")}<select id="set-journey">{"".join(f'<option value="{x["id"]}" data-es="{e_(x["title"]["es"])}">{e_(x["title"]["en"])}</option>' for x in f["journeys"])}</select></label>
 <label>{es("Speed", "Velocidad")}<select id="set-rate">{option([("0.75", "0.75×"), ("1", "1×"), ("1.25", "1.25×"), ("1.5", "1.5×")])}</select></label><label>{es("Volume", "Volumen")}<input type="range" id="set-volume" min="0" max="1" step="0.05"></label><label>{es("Quiet sound under the voice", "Sonido suave bajo la voz")}<input type="range" id="set-music" min="0" max="1" step="0.05"></label>
 <p class="mu-switches"><button type="button" class="btn" id="mu-music" aria-pressed="true">{es("Quiet sound", "Sonido suave")}</button><button type="button" class="btn" id="mu-audio" aria-pressed="false">{es("Listen only", "Solo escuchar")}</button><button type="button" class="btn" id="mu-help">{es("Keyboard", "Teclado")}</button></p>
-{tick("still", "Keep the camera still", "Mantener la cámara quieta")}{tick("flat", "Drawings instead of 3D", "Dibujos en lugar de 3D")}{tick("hard", "Show pictures of human remains", "Mostrar imágenes de restos humanos")}{tick("describe", "Describe the pictures aloud", "Describir las imágenes en voz alta")}{tick("each", "Stop after every scene", "Parar tras cada escena")}{tick("opening", "Play the opening before the film", "Reproducir la apertura antes de la película") if f.get("opening") else ""}
-<label>Language / Idioma<select id="set-lang">{option([("en", "English"), ("es", "Español")])}</select></label><button type="button" class="mu-link" id="mu-forget">{es("Forget my place and bookmarks", "Olvidar mi lugar y mis marcadores")}</button></div></details>
+{tick("still", "Keep the camera still", "Mantener la cámara quieta")}{tick("flat", "Drawings instead of 3D", "Dibujos en lugar de 3D")}{tick("hard", "Show pictures of human remains", "Mostrar imágenes de restos humanos")}{tick("describe", "Describe the pictures aloud", "Describir las imágenes en voz alta")}{tick("each", "Stop after every scene", "Parar tras cada escena")}{tick("opening", "Play the opening before the film", "Reproducir la apertura antes de la película") if f.get("opening") else ""}<button type="button" class="mu-link" id="mu-forget">{es("Forget my place and bookmarks", "Olvidar mi lugar y mis marcadores")}</button></div></details>
 {button("full", "Full screen", "Pantalla completa", icon(part("fullscreen")))}
 </div>
 </div>
@@ -277,10 +276,18 @@ def exhibition(f, header, seo, version, footer, standards):
 <details id="sources"><summary><h2>{es("Sources", "Fuentes")} <span class="mu-count">{len(S)}</span></h2></summary><ol class="mu-sources">{sources}</ol>{take(("sources", "Download the list", "Descargar la lista"), ("ris", "For Zotero or EndNote", "Para Zotero o EndNote"))}</details>
 <details id="credits"><summary><h2>{es("Pictures, drawings and voice", "Imágenes, dibujos y voz")}</h2></summary><p>{two(f["voice"]["note"])} {es("The voice model is Kokoro, which is open source.", "El modelo de voz es Kokoro, de código abierto.")}</p>{"".join(f"<p>{two(t)}</p>" for t in f["making"])}<p>{es("The Spanish text is our own translation.", "El texto en español es traducción nuestra.")}</p><ul>{credits}</ul></details>
 <p class="mu-small">{state(f)}</p>
-{f'<p><a href="{home[0]}">{es(*home[1:])}</a></p>' if home else ""}<p class="cite-row"><button type="button" class="btn" data-cite-title="{e_(f["title"]["en"])}" data-cite-path="museum/{f["id"]}.html" data-cite-date="{f["checked"]}">{es("Cite this film", "Citar esta película")}</button> <a href="{root}museum.html">{es("The Virtual Museum", "El Museo Virtual")}</a> <a href="{root}report.html">{es("Report a mistake", "Informar de un error")}</a></p></section>
+{f'<p class="link-row"><a href="{home[0]}">{es(*home[1:])}</a></p>' if home else ""}<p class="cite-row"><button type="button" class="btn" data-cite-title="{e_(f["title"]["en"])}" data-cite-path="museum/{f["id"]}.html" data-cite-date="{f["checked"]}">{es("Cite this film", "Citar esta película")}</button> <a href="{root}museum.html">{es("The Virtual Museum", "El Museo Virtual")}</a> <a href="{root}report.html">{es("Report a mistake", "Informar de un error")}</a></p></section>
 </main>{foot(root, footer)}
 <script defer src="{root}assets/js/research-tools.js?v={version}"></script><script defer src="{root}assets/js/web-save.js?v={stamp(ROOT / "assets/js/web-save.js")}"></script><script defer src="{root}assets/js/cite.js?v={version}"></script><script defer src="{root}assets/js/shared-navigation.js?v={version}"></script><script type="module" src="{root}assets/js/museum/player.js{v}"></script></body></html>
 """
+
+def things():
+    """The way to the object encyclopedia, which is kept in the Sanctuary. Names and pictures come from its own entries (data/encyclopedia), so nothing is written twice."""
+    cards = []
+    for k in ("oil-lamp", "chalice", "prayer-rug", "censer"):
+        o = json.loads((ROOT / f"data/encyclopedia/{k}.json").read_text(encoding="utf-8")); p, t = o["picture"], o["title"]
+        cards.append(f'<li><a href="sanctuary.html#entry={k}"><img src="{p["small"]}" alt="" loading="lazy"><b>{es(*t)}</b></a></li>')
+    return f'''<section class="mu-find-scenes mu-things" aria-labelledby="things-h"><h2 id="things-h">{es("Objects of belief and ritual", "Objetos de la creencia y el ritual")}</h2><p>{es("How they were made and used, how they came to where they are now, and how sure we are of each statement. The object encyclopedia is kept in our Sanctuary.", "Cómo se hicieron y se usaron, cómo llegaron a donde están hoy y qué tan segura es cada afirmación. La enciclopedia de objetos está en nuestro Santuario.")}</p><ul class="mu-cards">{"".join(cards)}</ul><p class="mu-more"><a class="btn" href="sanctuary.html#inside=objects">{es("Open the object encyclopedia", "Abrir la enciclopedia de objetos")}</a></p></section>'''
 
 def lobby(all_films, header, seo, version, footer):
     """The library of exhibitions. Only what can be opened is listed; nothing is announced before it is finished."""
@@ -304,11 +311,12 @@ def lobby(all_films, header, seo, version, footer):
 <body class="museum-front"><!-- Written by scripts/build_museum.py. Edit that file, not this one. --><a class="skip" href="#main">Skip to content</a>{header}
 <main id="main" class="mu mu-front"><header><h1>{es(title, "El Museo Virtual")}</h1><p>{es(desc, "Exposiciones documentales que puedes ver, explorar y cuestionar, con las pruebas detrás de cada afirmación.")}</p></header>
 {"".join(hall)}
+{things()}
 <section class="mu-find-scenes" aria-labelledby="find-h"><h2 id="find-h">{es("Begin with a time, a place or a theme", "Empieza por una época, un lugar o un tema")}</h2><p>{es("Every scene can be opened by itself.", "Cada escena se puede abrir por separado.")}</p>
 <div class="mu-picker">{pick("era", "Time", "Época", [(k, *t) for k, _, _, t in PERIODS if k in eras])}{pick("region", "Region", "Región", [(k, t["en"], t["es"]) for k, t in regions.items()])}{pick("theme", "Theme", "Tema", [(k, t["en"], t["es"]) for k, t in themes.items()])}<span id="mu-count" role="status"></span></div>
 <ul class="mu-cards" id="mu-cards">{"".join(cards)}</ul><p class="mu-more" id="mu-more-row" hidden><button type="button" class="btn" id="mu-more">{es(f"Show all {len(cards)} scenes", f"Mostrar las {len(cards)} escenas")}</button></p><p id="mu-none" hidden>{es("No scene fits all three. Try setting one of them back to All.", "Ninguna escena cumple las tres condiciones. Prueba a volver una de ellas a Todo.")}</p></section>
 <section class="mu-ways"><h2>{es("Three ways to look", "Tres formas de mirar")}</h2><ul>{"".join(f"<li><h3>{es(a, b)}</h3><p>{es(c, d)}</p></li>" for a, b, c, d in ways)}</ul></section>
-<p class="mu-row"><a href="methodology.html">{es("How we weigh evidence", "Cómo evaluamos las pruebas")}</a> <a href="teachers.html">{es("Teach This History", "Enseñar esta historia")}</a> <label class="mu-lang">Language / Idioma <select id="mu-lang"><option value="en">English</option><option value="es">Español</option></select></label></p></main>{footer}
+<p class="mu-row"><a href="methodology.html">{es("How we weigh evidence", "Cómo evaluamos las pruebas")}</a> <a href="teachers.html">{es("Teach This History", "Enseñar esta historia")}</a></p></main>{footer}
 <script defer src="assets/js/research-tools.js?v={version}"></script><script defer src="assets/js/shared-navigation.js?v={version}"></script><script type="module" src="assets/js/museum/lobby.js?v={stamp(ROOT / "assets/js/museum/lobby.js", ROOT / "assets/js/museum/store.js")}"></script></body></html>
 """
 

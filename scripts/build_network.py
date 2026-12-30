@@ -229,7 +229,7 @@ def page(ctx, s):
 <figure><img src="{root}{big[0]}" srcset="{root}{mid[0]} {mid[1]}w, {root}{big[0]} {big[1]}w" sizes="(max-width:760px) 44vw, 400px" width="{big[1]}" height="{big[2]}" fetchpriority="high" alt="{e_(p["alt"]["en"])}" data-es-alt="{e_(p["alt"]["es"])}"><figcaption>{two(s["caption"])} <a href="{e_(p["link"])}" rel="noopener">{license(p)}</a></figcaption></figure></header>
 {body}
 <section class="kn-part" id="sources" aria-labelledby="kn-h-sources"><header><h2 id="kn-h-sources">{es("Sources", "Fuentes")}</h2><p>{state(s)}</p></header><ol class="kn-sources">{"".join(listed(i + 1, k) for i, k in enumerate(used))}</ol></section>
-<p class="kn-foot"><a href="{root}methodology.html">{es("How we weigh evidence", "Cómo evaluamos las pruebas")}</a> <a href="{root}report.html">{es("Report a mistake", "Informar de un error")}</a> <label>Language / Idioma <select id="kn-lang"><option value="en">English</option><option value="es">Español</option></select></label></p>
+<p class="kn-foot"><a href="{root}methodology.html">{es("How we weigh evidence", "Cómo evaluamos las pruebas")}</a> <a href="{root}report.html">{es("Report a mistake", "Informar de un error")}</a></p>
 <p class="kn-said" id="kn-said" role="status"></p></main>{foot(root, ctx["footer"])}
 <script defer src="{root}assets/js/research-tools.js?v={v}"></script><script defer src="{root}assets/js/web-save.js?v={stamp(ROOT / "assets/js/web-save.js")}"></script><script defer src="{root}assets/js/shared-navigation.js?v={v}"></script><script defer src="{root}assets/js/network.js?v={js}"></script></body></html>
 '''

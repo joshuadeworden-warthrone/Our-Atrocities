@@ -1,5 +1,6 @@
 // Country Histories: the map, the comparison, the list and every country and state page.
 // Run: python3 -m http.server 8765 (repo root), then node scripts/test_history.mjs
+import {menuLanguage} from './menu_language.mjs';
 import assert from 'node:assert/strict';
 import {readFileSync,readdirSync,existsSync} from 'node:fs';
 import {chromium} from 'playwright';
@@ -53,7 +54,7 @@ try{
  await page.goto(base+'history/united-states.html');
  const off=await page.evaluate(()=>[...document.querySelectorAll('.ch-dot .now-tip')].filter(t=>{const r=t.getBoundingClientRect();return r.left<0||r.right>innerWidth;}).length);assert.equal(off,0);
  await page.locator('.ch-turn').first().click();assert.match(page.url(),/#t0$/);
- await page.goto(base+'history/index.html');await page.selectOption('#now-language','es');await page.waitForFunction(()=>document.querySelector('h1').textContent==='Historias por país');
+ await page.goto(base+'history/index.html');await menuLanguage(page);await page.waitForFunction(()=>document.querySelector('h1').textContent==='Historias por país');
  const plain=await browser.newPage({javaScriptEnabled:false});await plain.goto(base+'history/index.html');assert.equal(await plain.locator('.ch-row:visible').count(),countries.length,'the list shows without scripts');assert(!await plain.locator('#compare').isVisible());
  assert.deepEqual(errors,[]);console.log(`Passed Country Histories: ${countries.length} countries, 50 states.`);
 }finally{await browser.close();}

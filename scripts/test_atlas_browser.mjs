@@ -1,3 +1,4 @@
+import {menuLanguage} from './menu_language.mjs';
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
@@ -136,10 +137,9 @@ try{
  async function checkLibraryControls(){
   const result=await page.evaluate(()=>{
    const input=document.querySelector('#library-query').getBoundingClientRect(),eye=document.querySelector('.theia-input-wrap .theia-eye').getBoundingClientRect();
-   const select=document.querySelector('.library-language-field select').getBoundingClientRect(),arrow=document.querySelector('.library-language-chevron').getBoundingClientRect();
-   return {eye:eye.left>=input.left&&eye.right<=input.right&&eye.top>=input.top&&eye.bottom<=input.bottom,arrow:arrow.left>=select.left&&arrow.right<select.right&&select.right<=innerWidth};
+   return {eye:eye.left>=input.left&&eye.right<=input.right&&eye.top>=input.top&&eye.bottom<=input.bottom,language:!!document.querySelector('main .library-language-control,main .collection-language')};
   });
-  assert.ok(result.eye,'Theia eye is inside the search input');assert.ok(result.arrow,'language chevron remains inset and visible');
+  assert.ok(result.eye,'Theia eye is inside the search input');assert.ok(!result.language,'the language is chosen in the menu, not on the page');
  }
  await checkLibraryControls();
  await visible('.record-card .record-summary');
@@ -206,10 +206,10 @@ try{
  await page.locator('[data-desk-tab=notes]').click();await visible('#desk-items textarea');
  assert.equal(await page.locator('#desk-items textarea').first().inputValue(),'Private test note');
  await open('glossary.html');await visible('#glossary-results article');
- await page.locator('#desk-language').selectOption('es');await visible('#glossary-query');
+ await menuLanguage(page);await visible('#glossary-query');
  await page.waitForFunction(()=>document.documentElement.lang==='es');
  await page.locator('#glossary-query').fill('fuente primaria');await page.waitForFunction(()=>document.querySelector('#glossary-results')?.innerText.includes('Fuente primaria'));
- await page.locator('#desk-language').selectOption('en');await page.waitForFunction(()=>document.documentElement.lang==='en');
+ await menuLanguage(page);await page.waitForFunction(()=>document.documentElement.lang==='en');
  console.log('Exhibitions, primary-source viewer, timeline, saved workspace, citation download and bilingual glossary passed.');
  // Human Cost: survivors and victims come first, no office holders. The ten sections are tested in test_people.mjs.
  const readData=n=>JSON.parse(fs.readFileSync('data/'+n+'.json','utf8')),stories=readData('people').people,allLeaders=readData('leaders').leaders,voices=allLeaders.filter(l=>l.spoke_up);

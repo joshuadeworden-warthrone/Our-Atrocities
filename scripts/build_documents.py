@@ -10,7 +10,6 @@ from build_academy import FOOT, OUT, tag, two
 
 HOLD = [("As written", "Tal como está"), ("Both", "Ambos")]
 SVG = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">{}</svg>'
-def language(): return '<label class="rd-language">Language / Idioma <select id="rd-language"><option value="en">English</option><option value="es">Español</option></select></label>'
 def meaning(d): return ("In plain English", "En español") if d["read_as"] == "plain" else ("In English", "En español")
 
 
@@ -122,7 +121,7 @@ def page(ctx, d):
 <div class="rd-end"><section aria-labelledby="from-h"><h2 id="from-h" data-es="De dónde viene">Where it comes from</h2><p lang="en" id="rd-cite">{e_(d["cite"])}</p><p>{two(d["rights"])}</p>
 <p class="rd-go"><a class="btn primary" href="{e_(d["url"])}"{OUT} data-es="Verlo en los Archivos Nacionales">See it at the National Archives</a><button type="button" class="btn secondary" id="rd-copy" hidden data-es="Copiar la cita">Copy the citation</button></p></section>
 <section aria-labelledby="src-h"><h2 id="src-h" data-es="Fuentes de nuestras notas">Sources for our notes</h2><ul class="rd-sources">{srcs}</ul><p class="rd-small">{es("The scan was read line by line for this page. No archivist or historian has reviewed our reading yet.", "La imagen se leyó línea por línea para esta página. Ningún archivero ni historiador ha revisado todavía nuestra lectura.")}</p></section>
-<section aria-labelledby="rec-h"><h2 id="rec-h" data-es="El registro completo">The full record</h2><p><a href="{root}events/{e_(ev["id"])}.html" lang="en">{e_(ev["title"])}</a></p><p class="rd-go"><a class="btn secondary" href="{root}documents.html" data-es="Todos los documentos">All documents</a>{language()}</p></section></div>
+<section aria-labelledby="rec-h"><h2 id="rec-h" data-es="El registro completo">The full record</h2><p class="link-row"><a href="{root}events/{e_(ev["id"])}.html" lang="en">{e_(ev["title"])}</a></p><p class="rd-go"><a class="btn secondary" href="{root}documents.html" data-es="Todos los documentos">All documents</a></p></section></div>
 <noscript><p class="rd-small">Without JavaScript the scans, the transcription and the notes are all shown. Zooming and your own notes need it.</p></noscript></main>
 ''' + tail(ctx, root)
 
@@ -139,7 +138,7 @@ def home(ctx, docs):
 <p data-es="Lea los propios papeles. Acérquese a la tinta, siga cada línea y vea qué dice y qué calla.">Read the papers themselves. Get close to the ink, follow every line, and see what it says and what it leaves out.</p></header>
 <ul class="rd-shelf">{"".join(card(d) for d in docs)}</ul>
 <section class="rd-how" aria-labelledby="how-h"><h2 id="how-h" data-es="Cómo elegimos los documentos">How we choose documents</h2><p>{es("Each one is an original whose keeper allows it to be shown, and each belongs to a record in this archive. We say where it comes from, who made our reading, and which words we are unsure of.", "Cada uno es un original cuyo custodio permite mostrarlo, y cada uno pertenece a un registro de este archivo. Decimos de dónde viene, quién hizo nuestra lectura y de qué palabras dudamos.")}</p>
-<p class="rd-go"><a class="btn secondary" href="workspace.html" data-es="Espacio de investigación">Research Workspace</a>{language()}</p></section></main>
+<p class="rd-go"><a class="btn secondary" href="workspace.html" data-es="Espacio de investigación">Research Workspace</a></p></section></main>
 ''' + tail(ctx, "")
 
 

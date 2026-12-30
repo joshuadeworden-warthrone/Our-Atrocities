@@ -1,5 +1,81 @@
 {
-  "_note": "What the Evidence Vault front page shows. scripts/build_pages.py writes it into index.html, and scripts/build_vault_wall.py makes the two pictures from the wall and human_cost lists. Records and people must be published. A photo must be one kept in assets/cards (data/card-photos.json), never one on that file's skip list. One record and one person show each day, in this order. scripts/test_vault_front.mjs checks that each question finds its record first.",
+  "_note": "What the Evidence Vault and Start Here show. scripts/build_pages.py writes it into index.html and start.html, and scripts/build_vault_wall.py makes the two pictures from the wall and human_cost lists. Records and people must be published. A photo must be one kept in assets/cards (data/card-photos.json), never one on that file's skip list. One record and one person show each day, in this order. scripts/test_vault_front.mjs checks that each question finds its record first.",
+  "papers": {
+    "_note": "The document of the day on the Evidence Vault, one a day in this order. Each is a page from the Historical Document Reader (data/documents/): the page, the line that is marked (first and last), and the words on it. Its record must be published. Documents with hateful speech in them stay in the reader, where notes answer them. scripts/build_vault_wall.py cuts the pictures.",
+    "list": [
+      {
+        "id": "annie-davis-letter",
+        "page": 0,
+        "lines": [
+          7,
+          8
+        ],
+        "across": [
+          4,
+          97
+        ],
+        "says": "you will please let me know if we are free",
+        "es": "por favor, hágame saber si somos libres"
+      },
+      {
+        "id": "executive-order-9066",
+        "page": 0,
+        "lines": [
+          20,
+          20
+        ],
+        "across": [
+          20,
+          85
+        ],
+        "says": "any or all persons may be excluded",
+        "es": "cualquier persona, o todas, puede ser excluida"
+      },
+      {
+        "id": "ara-lee-settle-letter",
+        "page": 1,
+        "lines": [
+          22,
+          22
+        ],
+        "across": [
+          8,
+          96
+        ],
+        "says": "Once more, Mr. Harding, we are looking to you, to you, to you.",
+        "es": "Una vez más, señor Harding, esperamos en usted, en usted, en usted."
+      },
+      {
+        "id": "order-to-use-the-atomic-bomb",
+        "page": 0,
+        "lines": [
+          9,
+          10
+        ],
+        "across": [
+          20,
+          81
+        ],
+        "says": "one of the targets: Hiroshima, Kokura, Niigata and Nagasaki",
+        "es": "uno de los objetivos: Hiroshima, Kokura, Niigata y Nagasaki"
+      },
+      {
+        "id": "nuremberg-blood-law",
+        "page": 0,
+        "lines": [
+          11,
+          12
+        ],
+        "across": [
+          16,
+          96
+        ],
+        "says": "Marriages between Jews and citizens of German or related blood are forbidden.",
+        "es": "Se prohíben los matrimonios entre judíos y ciudadanos de sangre alemana o afín.",
+        "translated": true
+      }
+    ]
+  },
   "records": [
     "march-on-washington-and-selma",
     "federal-indian-boarding-schools",

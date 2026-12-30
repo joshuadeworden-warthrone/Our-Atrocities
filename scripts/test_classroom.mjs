@@ -1,5 +1,6 @@
 // The classroom side of the Research Workspace: guides, assignments in a link, the evidence board, handouts and "Cite this page".
 // Run: python3 -m http.server 8765 (repo root), then node scripts/test_classroom.mjs. OA_SHOTS=folder saves pictures.
+import {menuLanguage} from './menu_language.mjs';
 import assert from 'node:assert/strict';
 import {readFileSync, mkdirSync} from 'node:fs';
 import {chromium} from 'playwright';
@@ -114,7 +115,7 @@ try{
   for(const k of Object.keys(slides))for(let n=1;n<7;n++)assert(readFileSync(new URL(`../assets/slides/${k}-${n}.webp`,import.meta.url)).length>1000);
  });
  await run('the letter to principals and parents fits one page in both languages',laptop,async page=>{
-  for(const l of ['en','es']){await page.goto(base+'teachers.html#print/letter');await page.waitForSelector('#paper .p-letter');if(l==='es'){await page.goto(base+'teachers.html');await page.waitForSelector('#t-form');await Promise.all([page.waitForEvent('load'),page.selectOption('.desk-language select','es')]);await page.goto(base+'teachers.html#print/letter');await page.waitForFunction(()=>/A la dirección/.test(document.querySelector('#paper')?.textContent));}
+  for(const l of ['en','es']){await page.goto(base+'teachers.html#print/letter');await page.waitForSelector('#paper .p-letter');if(l==='es'){await page.goto(base+'teachers.html');await page.waitForSelector('#t-form');await Promise.all([page.waitForEvent('load'),menuLanguage(page)]);await page.goto(base+'teachers.html#print/letter');await page.waitForFunction(()=>/A la dirección/.test(document.querySelector('#paper')?.textContent));}
    const pdf=(await page.pdf({format:'Letter',preferCSSPageSize:true})).toString('latin1');assert.equal((pdf.match(/\/Type\s*\/Page\b/g)||[]).length,1,l);}
  });
  await run('a teacher can say how it went, and is never quoted without asking',phone,async page=>{

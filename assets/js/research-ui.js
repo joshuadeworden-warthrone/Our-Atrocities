@@ -22,7 +22,12 @@ function collectionHas(e,c){
  var ty=[e.type.primary].concat(e.type.secondary||[]),key=normalize(e.id+' '+e.title);
  return (c.types||[]).some(function(t){return ty.includes(t);})||(c.keywords||[]).some(function(k){return key.includes(normalize(k));});
 }
-function categoryHas(e,c){if(!c)return true;if(c==='claims')return theory(e);if(c==='covert')return covert(e);if(c==='good')return good(e);if(c==='killers')return !!e.murder;if(c==='now')return !!(e.current&&e.current.status);return !theory(e)&&!good(e);}
+// Two collections gather records by what the records already say; the same record stays in History (docs/vault.md).
+// A killing known to have taken fewer than ten lives is not called a mass killing.
+function typed(e,ids){return !theory(e)&&!good(e)&&[e.type.primary].concat(e.type.secondary||[]).some(function(t){return ids.includes(t);});}
+function massKilling(e){var k=(e.scale||{}).killed;return typed(e,['genocide','massacre'])&&!(k&&k.high!=null&&k.high<10);}
+function enslaved(e){return typed(e,['enslavement-forced-labor'])||!theory(e)&&!good(e)&&((e.classification||{}).misconduct||[]).some(function(m){return m.kind==='slavery';});}
+function categoryHas(e,c){if(!c)return true;if(c==='claims')return theory(e);if(c==='covert')return covert(e);if(c==='good')return good(e);if(c==='killers')return !!e.murder;if(c==='genocide')return massKilling(e);if(c==='slavery')return enslaved(e);if(c==='now')return !!(e.current&&e.current.status);return !theory(e)&&!good(e);}
 function option(select,value,label){var o=document.createElement('option');o.value=value;o.textContent=label||value;select.appendChild(o);}
 function periodHas(e,p){if(!p)return true;var y=year(e),ranges={ancient:[-99999,1499],early:[1500,1799],1800:[1800,1899],1900:[1900,1945],cold:[1946,1991],modern:[1992,99999]};return y!==null&&ranges[p]&&y>=ranges[p][0]&&y<=ranges[p][1];}
 var tags={justice:{},topic:{}};
@@ -37,7 +42,7 @@ function searchText(e){
 function relevance(e,q){if(!q)return (e.status==='published'?4:0)-(theory(e)?3:good(e)?1:0);var t=normalize(e.title),w=q.split(/\s+/);return (t===q?100:0)+(t.includes(q)?30:0)+w.filter(function(x){return t.includes(x);}).length*8+(e.status==='published'?2:0);}
 function picture(p,full){var m=portraits[p.id];if(!m)return '<div class="person-portrait portrait-missing" aria-label="Portrait not yet cleared"><span>Portrait pending</span></div>';
  return '<figure class="person-portrait"><img src="'+esc(m.src)+'" alt="'+esc(m.alt)+'" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span hidden class="portrait-missing">Image unavailable</span><figcaption><a href="'+esc(m.link)+'" target="_blank" rel="noopener">'+esc(m.credit)+'</a> · '+(m.license_url?'<a href="'+esc(m.license_url)+'" target="_blank" rel="noopener">'+esc(m.license)+'</a>':esc(m.license))+'</figcaption></figure>';}
-function sectionLabel(id){return {'history':'History','covert':'Secrets Exposed','claims':'Claims Observatory','good':'Acts of Humanity','now':'Now','killers':'Stolen Lives'}[id]||'All records';}
+function sectionLabel(id){return {'history':'History','genocide':'Genocide and Mass Killing','slavery':'Slavery and Forced Labor','covert':'Secrets Exposed','claims':'Claims Observatory','good':'Acts of Humanity','now':'Now','killers':'Stolen Lives'}[id]||'All records';}
 
 try{saved=new Set(JSON.parse(localStorage.getItem('oa-saved-records')||'[]'));}catch(e){}
 function recordImage(e){
@@ -94,15 +99,17 @@ function library(){
  if(handed&&handed.ids.size){evs=evs.filter(function(e){return handed.ids.has(e.id);});murders={cases:[],kinds:murders.kinds,outcomes:murders.outcomes,whys:murders.whys};}
  var filters=['collection','category','country','period','evidence','status','source','saved'];
  var R=window.OAResearch,tr=R?R.tr:function(en){return en;},top=document.querySelector('.library-top-tools');if(top){var work=document.createElement('a');work.className='btn';work.href='workspace.html';work.textContent=tr('Research workspace','Espacio de investigación');work.title=tr('Open your saved records, sources and research notes','Abrir registros, fuentes y notas guardados');top.appendChild(work);
- if(R){var language=document.createElement('label');language.className=page==='library'?'collection-language library-language-control':'collection-language';language.innerHTML=page==='library'?'<span class="library-language-label">'+tr('Language','Idioma')+'</span><span class="library-language-field"><select aria-label="'+tr('Research interface language','Idioma de la interfaz')+'"><option value="en">English</option><option value="es">Español</option></select><span class="library-language-chevron" aria-hidden="true"></span></span>':'Language / Idioma <select aria-label="Research interface language"><option value="en">English</option><option value="es">Español</option></select>';language.querySelector('select').value=R.lang();language.addEventListener('change',function(e){if(R.write(R.keys.lang,e.target.value))location.reload();});if(page==='library')top.insertBefore(language,$('copy-library-view'));else top.appendChild(language);}}
+ }
  if(R&&R.lang()==='es'){
-  var translations={'All records':'Todos los registros','History':'Historia','Secrets Exposed':'Secretos revelados','Claims Observatory':'Observatorio de afirmaciones','Acts of Humanity':'Actos de humanidad','Now':'Ahora','Stolen Lives':'Vidas robadas','Copy view link':'Copiar enlace','Filters':'Filtros','Refine results':'Refinar resultados','Theme':'Tema','Record category':'Categoría','Country':'País','Historical period':'Período histórico','Evidence strength':'Solidez de la evidencia','Editorial review':'Revisión editorial','Source availability':'Disponibilidad de fuentes','Saved records':'Registros guardados','All themes':'Todos los temas','All categories':'Todas las categorías','All countries':'Todos los países','All periods':'Todos los períodos','Grid':'Cuadrícula','Table':'Tabla','Previous':'Anterior','Next':'Siguiente','Search the archive':'Buscar en el archivo','Search':'Buscar','Sort':'Ordenar','Reset filters':'Restablecer filtros','View results':'Ver resultados','Published':'Publicado','Under review':'En revisión','Any status':'Cualquier estado','Relevance / published first':'Relevancia / publicados primero','Name A–Z':'Nombre A–Z','Oldest first':'Más antiguos','Newest first':'Más recientes','Recently checked':'Revisados recientemente','Recently recorded update':'Actualización reciente'};
+  var translations={'All records':'Todos los registros','History':'Historia','Genocide and Mass Killing':'Genocidio y matanzas masivas','Slavery and Forced Labor':'Esclavitud y trabajo forzado','Secrets Exposed':'Secretos revelados','Claims Observatory':'Observatorio de afirmaciones','Acts of Humanity':'Actos de humanidad','Now':'Ahora','Stolen Lives':'Vidas robadas','Copy view link':'Copiar enlace','Filters':'Filtros','Refine results':'Refinar resultados','Theme':'Tema','Record category':'Categoría','Country':'País','Historical period':'Período histórico','Evidence strength':'Solidez de la evidencia','Editorial review':'Revisión editorial','Source availability':'Disponibilidad de fuentes','Saved records':'Registros guardados','All themes':'Todos los temas','All categories':'Todas las categorías','All countries':'Todos los países','All periods':'Todos los períodos','Grid':'Cuadrícula','Table':'Tabla','Previous':'Anterior','Next':'Siguiente','Search the archive':'Buscar en el archivo','Search':'Buscar','Sort':'Ordenar','Reset filters':'Restablecer filtros','View results':'Ver resultados','Published':'Publicado','Under review':'En revisión','Any status':'Cualquier estado','Relevance / published first':'Relevancia / publicados primero','Name A–Z':'Nombre A–Z','Oldest first':'Más antiguos','Newest first':'Más recientes','Recently checked':'Revisados recientemente','Recently recorded update':'Actualización reciente'};
   document.querySelectorAll('.library-top-tools button,#library-filter-label,#library-filter-done,.filter-panel h2,.filter-panel option,.filter-caption,.result-bar label,.result-bar option,.result-bar button,.pagination button,#mobile-filters,#filters-reset,.theia-identity span,.searchbar button').forEach(function(el){if(el.classList.contains('filter-caption')){Array.from(el.childNodes).filter(function(n){return n.nodeType===3;}).forEach(function(n){var t=n.textContent.trim();if(translations[t])n.textContent=translations[t];});}else if(el.id!=='mobile-filters'||!el.classList.contains('library-filter-trigger'))if(translations[el.textContent.trim()])el.textContent=translations[el.textContent.trim()];});
   $('library-query').placeholder='Pregunte a Theia o busque registros…';
   var title=document.querySelector('.hero h1');if(title&&page==='library')title.textContent='Bóveda de evidencias';
  }
 
  var defaults=page==='now'?'now':page==='progress'?'good':'';
+ // The Vault opens on Now. That is a starting point, not a filter: a search, a theme or any other choice looks through every record (settle, below).
+ var opening=false,every=false,ownSort=false;
  // Every main category can be narrowed by its own tags. Each tag of the first two rests on words quoted from the record.
  var facets=[
   {k:'out',cat:'covert',title:tr('How it came out','Cómo salió a la luz'),any:tr('Any way','Cualquiera'),opts:R?R.cameOut:[],has:cameBy},
@@ -116,7 +123,7 @@ function library(){
   {k:'how',cat:'killers',title:tr('The Warnings Missed','Las advertencias ignoradas'),any:tr('Any reason','Cualquiera'),opts:Object.keys(murders.whys).map(function(k){var w=murders.whys[k];return [k,tr(w[0],w[1]),w[2]];}),has:function(e,x){return (e.murder.how||[]).some(function(h){return h.why===x;});}}
  ]:[]),after=$('library-categories');
  // The five separate fields of a record's classification (classification.js). These are lists in the filter panel, without a row of buttons.
- var K=window.OAClasses,past=['','history','covert','now'],any=tr('Any','Cualquiera');
+ var K=window.OAClasses,past=['','history','genocide','slavery','covert','now'],any=tr('Any','Cualquiera');
  if(K)facets=[
   {k:'subject',cats:past,title:tr('Subject type','Tipo de tema'),any:any,list:K.SUBJECTS,has:function(e,x){return K.of(e).subject===x;}},
   {k:'conduct',cats:past,title:tr('Documented misconduct','Conducta indebida documentada'),any:any,list:K.CONDUCT,has:function(e,x){return K.conduct(e).some(function(m){return m.kind===x;});}},
@@ -132,7 +139,10 @@ function library(){
  });
  // Secrets Exposed and the Claims Observatory live in the Vault: opened, each has its own heading above its records.
  var homes={covert:['secrets','Secrets Exposed','Secretos revelados','Secret programs, interventions and cover-ups, and the records that brought them to light.','Programas secretos, intervenciones y encubrimientos, y los documentos que los sacaron a la luz.'],
-  claims:['claims','Claims Observatory','Observatorio de afirmaciones','Theories, allegations and mysteries, checked against the evidence. A record here does not mean the claim is true.','Teorías, acusaciones y misterios, contrastados con la evidencia. Que haya un registro aquí no significa que la afirmación sea cierta.']},homeNote=null;
+  claims:['claims','Claims Observatory','Observatorio de afirmaciones','Theories, allegations and mysteries, checked against the evidence. A record here does not mean the claim is true.','Teorías, acusaciones y misterios, contrastados con la evidencia. Que haya un registro aquí no significa que la afirmación sea cierta.'],
+  // The last entry names the theme whose page has the questions and primary sources: these two are not sections of the Atlas.
+  genocide:['flame','Genocide and Mass Killing','Genocidio y matanzas masivas','Genocides, massacres, and the wars and conquests they were part of. A record is here because of how this archive classifies it, which is not always how a court ruled. The record itself sets out the evidence.','Genocidios, masacres y las guerras y conquistas de las que formaron parte. Un registro está aquí por cómo lo clasifica este archivo, que no siempre coincide con lo que decidió un tribunal. El propio registro expone la evidencia.','mass-violence'],
+  slavery:['people','Slavery and Forced Labor','Esclavitud y trabajo forzado','People owned, sold, or made to work by force, from ancient conquests to the present day. Some records are about slavery itself; in others it was one part of a war or a conquest.','Personas poseídas, vendidas u obligadas a trabajar por la fuerza, desde las conquistas antiguas hasta hoy. Algunos registros tratan de la esclavitud misma; en otros fue parte de una guerra o una conquista.','labor']},homeNote=null;
  if(page==='library'){homeNote=document.createElement('section');homeNote.className='theme-note home-note';homeNote.id='home-note';homeNote.hidden=true;homeNote.setAttribute('aria-labelledby','home-note-h');$('themes').before(homeNote);}
  // The seven questions, above the results when the Claims Observatory is open.
  var claimsNote=null;
@@ -163,8 +173,8 @@ function library(){
   top.after(themeNote);
   if(handed){
    var setNote=document.createElement('section');setNote.className='theme-note set-note';setNote.id='set-note';setNote.setAttribute('aria-labelledby','set-note-h');
-   var back=handed.from?'<a href="'+esc(handed.from)+'">'+(handed.ids.size?tr('Change this selection on the Atlas','Cambiar esta selección en el Atlas'):tr('Make this selection again on the Atlas','Volver a hacer esta selección en el Atlas'))+'</a>':'';
-   setNote.innerHTML='<img src="assets/img/emblems/'+(handed.from?'atlas':'vault')+'-96.webp" alt="" width="48" height="48"><div><h2 id="set-note-h">'+esc(handed.label||tr('A selection of records','Una selección de registros'))+'</h2><p>'+(handed.ids.size?(handed.from?tr('Sent from the Atlas.','Enviado desde el Atlas.')+' ':'')+tr('Everything on this page now works inside these','Todo en esta página funciona ahora dentro de estos')+' '+handed.ids.size+' '+tr('records.','registros.'):tr('This selection was kept in another browser, or a newer one has replaced it. All the records are shown instead.','Esta selección se guardó en otro navegador, o una más reciente la reemplazó. Se muestran todos los registros.'))+'</p><p class="theme-note-links">'+back+'<a href="index.html">'+tr('Leave this selection','Salir de esta selección')+'</a></p></div>';
+   var back=handed.from?'<a class="btn" href="'+esc(handed.from)+'">'+(handed.ids.size?tr('Change this selection on the Atlas','Cambiar esta selección en el Atlas'):tr('Make this selection again on the Atlas','Volver a hacer esta selección en el Atlas'))+'</a>':'';
+   setNote.innerHTML='<img src="assets/img/emblems/'+(handed.from?'atlas':'vault')+'-96.webp" alt="" width="48" height="48"><div><h2 id="set-note-h">'+esc(handed.label||tr('A selection of records','Una selección de registros'))+'</h2><p>'+(handed.ids.size?(handed.from?tr('Sent from the Atlas.','Enviado desde el Atlas.')+' ':'')+tr('Everything on this page now works inside these','Todo en esta página funciona ahora dentro de estos')+' '+handed.ids.size+' '+tr('records.','registros.'):tr('This selection was kept in another browser, or a newer one has replaced it. All the records are shown instead.','Esta selección se guardó en otro navegador, o una más reciente la reemplazó. Se muestran todos los registros.'))+'</p><p class="theme-note-links">'+back+'<a class="btn" href="index.html">'+tr('Leave this selection','Salir de esta selección')+'</a></p></div>';
    document.querySelector('.vault-shelf').before(setNote);
   }
   themeNote.addEventListener('click',function(ev){if(ev.target.closest('button'))pickTheme('');});
@@ -195,6 +205,7 @@ function library(){
 
  $('library-query').value=url.get('q')||'';
  if(url.has('sort'))$('library-sort').value=url.get('sort');else if(page==='now')$('library-sort').value='updates';
+ if(page==='library'){every=url.has('category')&&!url.get('category');ownSort=url.has('sort');}
  var renderVersion=0,searched=false;
  // On the home page a search puts the results straight under the search box. They stay there until the reader goes back to the front page.
  function showResults(){if(page!=='library')return;var root=document.documentElement;if(!root.classList.contains('vault-browsing')){root.classList.add('vault-browsing');window.scrollTo(0,0);}}
@@ -208,7 +219,7 @@ function library(){
  function showBeside(id,title,rows,all,more){
   var box=$(id);if(!box){box=document.createElement('section');box.id=id;box.className='library-cases';box.setAttribute('aria-labelledby',id+'-h');$('library-results').before(box);}
   box.hidden=!rows.length;if(!rows.length){box.innerHTML='';return;}
-  box.innerHTML='<h2 id="'+id+'-h">'+title+'</h2><ul>'+rows.slice(0,4).map(function(r){return '<li><a href="'+esc(r.url)+'">'+esc(r.name)+'</a><span>'+esc(r.note)+'</span></li>';}).join('')+'</ul><a class="library-cases-all" href="'+all+'">'+more+'</a>';
+  box.innerHTML='<h2 id="'+id+'-h">'+title+'</h2><ul>'+rows.slice(0,4).map(function(r){return '<li><a href="'+esc(r.url)+'">'+esc(r.name)+'</a><span>'+esc(r.note)+'</span></li>';}).join('')+'</ul><a class="library-cases-all btn" href="'+all+'">'+more+'</a>';
  }
  function showPeopleFound(found){
   var power=found.length&&found.every(function(p){return p.leader;});
@@ -257,8 +268,8 @@ function library(){
   var parts=[['library-sources',src.length,src.length===1?tr('source','fuente'):tr('sources','fuentes')],['library-sections',secs.length,secs.length===1?tr('page elsewhere on the site','página en otra parte del sitio'):tr('pages elsewhere on the site','páginas en otras partes del sitio')],['library-related',rel?rel.list.length:0,rel&&rel.list.length===1?tr('related record','registro relacionado'):tr('related records','registros relacionados')]].filter(function(x){return x[1];});
   // A page named for the whole search, when no record is ("Oklahoma City bombing"), is linked by its name.
   var page1=a&&a.named;
-  line.innerHTML=page1?tr('On another page of the site','En otra página del sitio')+': <a data-out href="'+esc(page1.url)+'">'+esc(tr(page1.name,page1.es||page1.name))+'</a>. ':'';
-  line.hidden=!parts.length;line.innerHTML+=parts.length?tr('Also found, below the records','También hay, debajo de los registros')+': '+parts.map(function(x){return '<a href="#'+x[0]+'">'+x[1]+' '+x[2]+'</a>';}).join(', ')+'.':'';
+  line.innerHTML=page1?tr('On another page of the site','En otra página del sitio')+' <a class="btn" data-out href="'+esc(page1.url)+'">'+esc(tr(page1.name,page1.es||page1.name))+'</a> ':'';
+  line.hidden=!parts.length;line.innerHTML+=parts.length?tr('Also found, below the records','También hay, debajo de los registros')+' '+parts.map(function(x){return '<a class="btn" href="#'+x[0]+'">'+x[1]+' '+x[2]+'</a>';}).join(' '):'';
  }
  // How to search exactly, folded away beside the way back to the front page. Each example runs when it is chosen.
  function searchTips(){
@@ -272,7 +283,7 @@ function library(){
  function showStats(list,killers){
   var box=$('vault-counts');if(!box)return;var n={total:0,primary:0},pub=0;list.forEach(function(e){var c=countSources(e);n.total+=c.total;n.primary+=c.primary;if(e.status==='published')pub++;});
   var num=function(x){return '<b>'+x.toLocaleString('en-US')+'</b> ';},all=killers?cases.length:whole;
-  box.innerHTML=[num(list.length)+(list.length<all?tr('of','de')+' '+all.toLocaleString('en-US')+' ':'')+(killers?tr('cases','casos'):tr('records','registros')),num(n.total)+tr('source citations','citas de fuentes'),num(n.primary)+tr('from primary sources','de fuentes primarias'),num(pub)+tr('published','publicados')].concat(pub<list.length?[num(list.length-pub)+tr('under review','en revisión')]:[]).join(' · ');
+  box.innerHTML=(opening?'<span class="vault-whole">'+tr('The whole archive:','Todo el archivo:')+'</span> ':'')+[num(list.length)+(list.length<all?tr('of','de')+' '+all.toLocaleString('en-US')+' ':'')+(killers?tr('cases','casos'):tr('records','registros')),num(n.total)+tr('source citations','citas de fuentes'),num(n.primary)+tr('from primary sources','de fuentes primarias'),num(pub)+tr('published','publicados')].concat(pub<list.length?[num(list.length-pub)+tr('under review','en revisión')]:[]).join(' · ');
  }
  // Suggestions that belong to what is listed: the themes, places and periods found most often in it. Each one leaves fewer records, never none.
  function showNarrow(list,f,active,killers){
@@ -289,7 +300,7 @@ function library(){
   box.hidden=!groups.length;
   box.innerHTML=groups.length?'<h2 id="library-narrow-h">'+tr('Look closer at these','Mirar estos más de cerca')+' '+list.length+' '+tr('records','registros')+'</h2>'+groups.map(function(g){return '<div role="group" aria-label="'+esc(g[1])+'"><h3>'+esc(g[1])+'</h3>'+g[2].map(function(r){return '<button type="button" data-k="'+g[0]+'" data-v="'+esc(r[0])+'">'+esc(r[1])+' <small>'+r[2]+'</small></button>';}).join('')+'</div>';}).join(''):'';
   // The line above the records leads down to them, as it does to the sources.
-  var line=$('theia-more');if(groups.length&&line){line.insertAdjacentHTML('beforeend',(line.innerHTML?' ':'')+'<a href="#library-narrow">'+tr('Look closer by','Mirar más de cerca por')+' '+groups.map(function(g){return g[1].toLowerCase();}).join(', ').replace(/, ([^,]*)$/,' '+tr('or','o')+' $1')+'</a>');line.hidden=false;}
+  var line=$('theia-more');if(groups.length&&line){line.insertAdjacentHTML('beforeend',(line.innerHTML?' ':'')+'<a class="btn" href="#library-narrow">'+tr('Look closer by','Mirar más de cerca por')+' '+groups.map(function(g){return g[1].toLowerCase();}).join(', ').replace(/, ([^,]*)$/,' '+tr('or','o')+' $1')+'</a>');line.hidden=false;}
  }
  // The table compares many records by their evidence; the cards are for looking through them. A heading sorts by its column.
  var STRENGTH={established:'Establecido','well-documented':'Bien documentado',contested:'En disputa',unproven:'Afirmación sin pruebas',disproven:'Afirmación refutada'};
@@ -302,9 +313,17 @@ function library(){
     cell(N[3],'<span><b>'+c.total+'</b>, '+c.primary+' '+tr('primary',c.primary===1?'primaria':'primarias')+'</span>')+cell(N[4],esc(e.last_checked||'')||'<span class="vault-none">'+tr('Not recorded','No consta')+'</span>')+cell(N[5],esc(e.status==='published'?tr('Published','Publicado'):tr('Under review','En revisión')))+
     '<td class="record-row-do">'+(m?'':'<button type="button" class="save" data-save="'+esc(e.id)+'" aria-pressed="'+saved.has(e.id)+'" aria-label="'+(saved.has(e.id)?'Remove saved record':'Save to research workspace')+'">'+(saved.has(e.id)?'Saved ✓':'Save record')+'</button><button type="button" class="citation-copy" data-citation="'+esc(e.id)+'">Copy citation</button>')+'</td></tr>';}).join('')+'</tbody></table>';
  }
+ function settle(){
+  if(page!=='library')return;
+  var cat=$('filter-category'),sort=$('library-sort'),narrowed=!!handed||!!$('library-query').value.trim()||filters.some(function(k){return k!=='category'&&!!$('filter-'+k).value;});
+  if(opening&&(narrowed||cat.value!=='now')){opening=false;if(cat.value==='now')cat.value='';if(!ownSort)sort.value='relevance';}
+  if(narrowed)every=false;
+  else if(!cat.value&&!every){opening=true;cat.value='now';if(!ownSort)sort.value='updates';}
+ }
  async function render(reset){
   var version=++renderVersion;
   if(reset)currentPage=1;
+  settle();
   var q=normalize($('library-query').value.trim()),c=collections.find(function(x){return x.id===$('filter-collection').value;}),f={};
   placeThemes(!!q);
   filters.forEach(function(k){f[k]=$('filter-'+k).value;});
@@ -348,18 +367,18 @@ function library(){
   var museum=q&&!killers&&window.Theia&&Theia.museum?await Theia.museum($('library-query').value).catch(function(){return [];}):[];
   if(version!==renderVersion)return;
   showAnswer(read);showPeopleFound(read?read.people:[]);showCases(found);showProfiles(belief);showSanctuary(sacred);showMuseum(museum);showResearch(read,q);
-  if(page==='library'){showStats(results,killers);showNarrow(results,f,!!q||!!(handed&&handed.ids.size)||filters.some(function(k){return !!f[k];}),killers);}
+  if(page==='library'){showStats(opening?evs:results,killers);showNarrow(results,f,!opening&&(!!q||!!(handed&&handed.ids.size)||filters.some(function(k){return !!f[k];})),killers);}
   $('library-count').textContent=results.length+' '+(killers?results.length===1?tr('case','caso'):tr('cases','casos'):results.length===1?tr('record','registro'):tr('records','registros'))+(c?' · '+themeName(c):'');
-  var active=$('active-filters');active.innerHTML=filters.filter(function(k){return !!f[k];}).map(function(k){var select=$('filter-'+k),label=select.options[select.selectedIndex].textContent;return '<button type="button" data-clear="'+k+'" class="filter-chip">'+esc(label)+' <span aria-hidden="true">×</span></button>';}).join('')+(q?'<button type="button" class="filter-chip" data-clear="q">Search: '+esc($('library-query').value)+' ×</button>':'');
-  var indicator=$('library-filter-count');if(indicator){var n=filters.filter(function(k){return !!f[k];}).length;indicator.textContent=n;indicator.hidden=!n;}
+  var chosen=filters.filter(function(k){return !!f[k]&&!(opening&&k==='category');}),active=$('active-filters');active.innerHTML=chosen.map(function(k){var select=$('filter-'+k),label=select.options[select.selectedIndex].textContent;return '<button type="button" data-clear="'+k+'" class="filter-chip">'+esc(label)+' <span aria-hidden="true">×</span></button>';}).join('')+(q?'<button type="button" class="filter-chip" data-clear="q">Search: '+esc($('library-query').value)+' ×</button>':'');
+  var indicator=$('library-filter-count');if(indicator){var n=chosen.length;indicator.textContent=n;indicator.hidden=!n;}
   if(themeNote){
    themeNote.hidden=!c;
    themeBox.querySelectorAll('[data-theme-id]').forEach(function(a){if(c&&a.dataset.themeId===c.id)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');});
-   if(c)themeNote.innerHTML='<span class="collection-symbol" aria-hidden="true">'+window.OAExhibitions.icon(c.id)+'</span><div><h2 id="theme-note-h">'+esc(themeName(c))+'</h2><p>'+esc(tr(c.description,c.description_es||c.description))+'</p><p class="theme-note-links"><a href="collections.html?collection='+encodeURIComponent(c.id)+'">'+tr('Questions and primary sources for this theme','Preguntas y fuentes primarias de este tema')+'</a><button type="button">'+tr('Leave this theme','Salir de este tema')+'</button></p></div>';
+   if(c)themeNote.innerHTML='<span class="collection-symbol" aria-hidden="true">'+window.OAExhibitions.icon(c.id)+'</span><div><h2 id="theme-note-h">'+esc(themeName(c))+'</h2><p>'+esc(tr(c.description,c.description_es||c.description))+'</p><p class="theme-note-links"><a class="btn" href="collections.html?collection='+encodeURIComponent(c.id)+'">'+tr('Questions and primary sources for this theme','Preguntas y fuentes primarias de este tema')+'</a><button class="btn" type="button">'+tr('Leave this theme','Salir de este tema')+'</button></p></div>';
   }
   if(homeNote){
    var home=homes[f.category];homeNote.hidden=!home;
-   homeNote.innerHTML=home?'<img src="assets/img/emblems/'+home[0]+'-192.webp" alt="" width="96" height="96"><div><h2 id="home-note-h">'+tr(home[1],home[2])+'</h2><p>'+tr(home[3],home[4])+'</p><p class="theme-note-links"><a href="atlas.html#section='+f.category+'">'+tr('See them on the Atlas','Verlos en el Atlas')+'</a></p></div>':'';
+   homeNote.innerHTML=home?'<img src="assets/img/emblems/'+home[0]+'-192.webp" alt="" width="96" height="96"><div><h2 id="home-note-h">'+tr(home[1],home[2])+'</h2><p>'+tr(home[3],home[4])+'</p><p class="theme-note-links"><a class="btn" href="'+(home[5]?'collections.html?collection='+home[5]+'">'+tr('Questions and primary sources','Preguntas y fuentes primarias'):'atlas.html#section='+f.category+'">'+tr('See them on the Atlas','Verlos en el Atlas'))+'</a></p></div>':'';
   }
   document.querySelectorAll('[data-era]').forEach(function(a){if(a.dataset.era===f.period)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');});
   if(claimsNote)claimsNote.hidden=f.category!=='claims';
@@ -373,14 +392,18 @@ function library(){
   bindRecordImages($('library-results'));
   $('library-page').textContent=tr('Page','Página')+' '+currentPage+' / '+pages;
   $('library-prev').disabled=currentPage===1;$('library-next').disabled=currentPage===pages;
-  var p=new URLSearchParams();if(handed&&handed.ids.size){p.set('records',handed.asked);if(handed.label)p.set('label',handed.label);if(handed.from)p.set('from',handed.from);}if(defaults&&!f.category)p.set('category','');if($('library-query').value.trim())p.set('q',$('library-query').value.trim());filters.forEach(function(k){if(f[k])p.set(k,f[k]);});if(sort!=='relevance')p.set('sort',sort);if(layout!=='grid')p.set('layout',layout);if(currentPage>1)p.set('page',String(currentPage));history.replaceState(null,'',location.pathname+(p.size?'?'+p.toString():''));
+  var p=new URLSearchParams();if(handed&&handed.ids.size){p.set('records',handed.asked);if(handed.label)p.set('label',handed.label);if(handed.from)p.set('from',handed.from);}if((defaults||every)&&!f.category)p.set('category','');if($('library-query').value.trim())p.set('q',$('library-query').value.trim());filters.forEach(function(k){if(f[k]&&!(opening&&k==='category'))p.set(k,f[k]);});if(sort!==(opening?'updates':'relevance'))p.set('sort',sort);if(layout!=='grid')p.set('layout',layout);if(currentPage>1)p.set('page',String(currentPage));history.replaceState(null,'',location.pathname+(p.size?'?'+p.toString():''));
  }
+ $('library-sort').addEventListener('change',function(){ownSort=true;});
+ $('filter-category').addEventListener('change',function(){every=!this.value;});
  ['library-sort'].concat(filters.map(function(k){return 'filter-'+k;})).forEach(function(id){$(id).addEventListener('change',function(){render(true);});});
  $('library-search').addEventListener('submit',function(e){e.preventDefault();render(true);});
  var timer; $('library-query').addEventListener('input',function(){clearTimeout(timer);timer=setTimeout(function(){render(true);},180);});
- $('filters-reset').addEventListener('click',function(){filters.forEach(function(k){$('filter-'+k).value='';});$('filter-category').value=defaults;$('library-query').value='';$('library-sort').value='relevance';render(true);});
- $('active-filters').addEventListener('click',function(ev){var b=ev.target.closest('[data-clear]');if(!b)return;if(b.dataset.clear==='q')$('library-query').value='';else $('filter-'+b.dataset.clear).value='';render(true);});
- $('library-categories').addEventListener('click',function(ev){var b=ev.target.closest('[data-library-category]');if(!b)return;$('filter-category').value=b.dataset.libraryCategory;render(true);});
+ $('filters-reset').addEventListener('click',function(){filters.forEach(function(k){$('filter-'+k).value='';});$('filter-category').value=defaults;$('library-query').value='';$('library-sort').value='relevance';every=ownSort=false;render(true);});
+ $('active-filters').addEventListener('click',function(ev){var b=ev.target.closest('[data-clear]');if(!b)return;if(b.dataset.clear==='q')$('library-query').value='';else{$('filter-'+b.dataset.clear).value='';if(b.dataset.clear==='category')every=true;}render(true);});
+ $('library-categories').addEventListener('click',function(ev){var b=ev.target.closest('[data-library-category]');if(!b)return;var c=$('filter-category'),again=!opening&&c.value===b.dataset.libraryCategory;
+  // Now is the opening view again, unless something else is chosen too. A chosen collection inside a search is left by choosing it once more.
+  every=false;c.value=again||b.dataset.libraryCategory==='now'&&page==='library'&&!$('library-query').value.trim()&&!handed&&filters.every(function(k){return k==='category'||!$('filter-'+k).value;})?'':b.dataset.libraryCategory;render(true);});
  var filterTrigger=$('mobile-filters'),panel=$('library-filters');
  if(panel&&panel.tagName==='DIALOG'){
   filterTrigger.addEventListener('click',function(){if(!panel.open){panel.showModal();filterTrigger.setAttribute('aria-expanded','true');$('library-filter-close').focus();}});
@@ -394,7 +417,7 @@ function library(){
  $('copy-library-view').addEventListener('click',function(){var b=this;if(navigator.clipboard)navigator.clipboard.writeText(location.href).then(function(){b.textContent='Link copied';setTimeout(function(){b.textContent='Copy view link';},1800);}).catch(function(){prompt('Copy view link',location.href);});else prompt('Copy view link',location.href);});
 
  ['grid','table'].forEach(function(k){$('library-'+k).addEventListener('click',function(){layout=k;['grid','table'].forEach(function(m){$('library-'+m).setAttribute('aria-pressed',String(k===m));});render(true);});});
- $('library-results').addEventListener('click',function(ev){var b=ev.target.closest('[data-sort]');if(!b)return;var by=b.dataset.sort,s=$('library-sort');s.value=by==='date'?(s.value==='oldest'?'newest':'oldest'):by;render(true).then(function(){var again=$('library-results').querySelector('[data-sort="'+by+'"]');if(again)again.focus();});});
+ $('library-results').addEventListener('click',function(ev){var b=ev.target.closest('[data-sort]');if(!b)return;var by=b.dataset.sort,s=$('library-sort');ownSort=true;s.value=by==='date'?(s.value==='oldest'?'newest':'oldest'):by;render(true).then(function(){var again=$('library-results').querySelector('[data-sort="'+by+'"]');if(again)again.focus();});});
  $('library-prev').addEventListener('click',function(){currentPage--;render(false);$('library-count').scrollIntoView({block:'start'});});
  $('library-next').addEventListener('click',function(){currentPage++;render(false);$('library-count').scrollIntoView({block:'start'});});
  $('library-results').addEventListener('click',function(ev){var cite=ev.target.closest('button[data-citation]');if(cite){var e=evs.find(function(x){return x.id===cite.dataset.citation;});if(e){var str='Our Atrocities. “'+e.title+'.” '+(e.date&&e.date.display||'')+'. '+(e.status==='published'?'Published record.':'Record under editorial review.')+' '+new URL(eventURL(e),document.baseURI).href;if(navigator.clipboard)navigator.clipboard.writeText(str).then(function(){cite.textContent='Copied';setTimeout(function(){cite.textContent='Copy citation';},1800);}).catch(function(){prompt('Copy citation',str);});else prompt('Copy citation',str);}return;}var b=ev.target.closest('button[data-save]');if(!b)return;var id=b.dataset.save;if(saved.has(id))saved.delete(id);else saved.add(id);try{localStorage.setItem('oa-saved-records',JSON.stringify(Array.from(saved)));}catch(e){}if($('filter-saved').value){render(false);}else{b.setAttribute('aria-pressed',String(saved.has(id)));b.textContent=saved.has(id)?'Saved ✓':'Save record';b.setAttribute('aria-label',saved.has(id)?'Remove saved record':'Save to research workspace');}});

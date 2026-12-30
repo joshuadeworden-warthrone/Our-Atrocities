@@ -15,8 +15,6 @@ if(R.lang()==='es'){
  document.querySelectorAll('[data-es]').forEach(function(el){el.textContent=el.dataset.es;});
  $('now-q').placeholder=$('now-q').dataset.esPlaceholder;
 }
-$('now-language').value=R.lang();
-$('now-language').addEventListener('change',function(){if(R.write(R.keys.lang,this.value))location.reload();});
 
 var today=new Date(),iso=[today.getFullYear(),('0'+(today.getMonth()+1)).slice(-2),('0'+today.getDate()).slice(-2)].join('-');
 document.querySelectorAll('.now-next li').forEach(function(li){li.hidden=li.dataset.until<iso;});

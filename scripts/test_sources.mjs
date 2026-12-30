@@ -1,5 +1,6 @@
 // Research Sources: its opening documents, the kinds of proof, the chart of dots and the list of every place we cite.
 // Run: python3 -m http.server 8765 (repo root), then node scripts/test_sources.mjs
+import {menuLanguage} from './menu_language.mjs';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {chromium} from 'playwright';
@@ -38,7 +39,7 @@ try{
  await page.route('**/source-index.json',r=>r.abort(),{times:1});
  const row=page.locator('.now-card:visible');await row.locator('summary').click();await row.locator('[role=alert]').waitFor();
  await row.locator('summary').click();await row.locator('summary').click();await row.locator('.src-cited li').first().waitFor();
- await page.goto(base+'research.html');await page.selectOption('#now-language','es');await page.waitForFunction(()=>document.querySelector('h1').textContent==='Fuentes de investigación');
+ await page.goto(base+'research.html');await menuLanguage(page);await page.waitForFunction(()=>document.querySelector('h1').textContent==='Fuentes de investigación');
  assert.match(await page.locator('#now-count').textContent(),/sitios$/);
  const plain=await browser.newPage({javaScriptEnabled:false});await plain.goto(base+'research.html');assert.equal(await shown(plain),total,'every place shows without scripts');
  console.log('Research Sources: all checks passed');

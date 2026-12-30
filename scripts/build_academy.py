@@ -15,7 +15,6 @@ FOOT = ('<footer class="footer"><span>Our Atrocities · Independent, evidence-le
 OUT = ' target="_blank" rel="noopener"'
 two = lambda t: es(e_(t["en"]), t["es"])
 def tag(name, t, more=""): return f'<{name}{more} data-es="{e_(t["es"])}">{e_(t["en"])}</{name}>'
-def language(): return '<label class="aca-language">Language / Idioma <select id="aca-language"><option value="en">English</option><option value="es">Español</option></select></label>'
 
 
 def course():
@@ -153,7 +152,7 @@ def lesson_page(ctx, c, n, meta, x):
 <section aria-labelledby="next-h"><h2 id="next-h" data-es="Úsalo">Use it</h2><ul class="aca-next">{nxt}</ul></section>
 <section aria-labelledby="src-h"><h2 id="src-h" data-es="Fuentes">Sources</h2><ul class="aca-sources">{srcs}</ul>
 <p class="aca-small">{es("Each was opened and read. Quotations are word for word, and a test stops this page from being published if a quotation stops matching the record.", "Cada una se abrió y se leyó. Las citas son literales, y una prueba impide publicar esta página si una cita deja de coincidir con el registro.")}</p></section>
-<p class="aca-foot"><button type="button" class="btn secondary" id="aca-again" data-es="Empezar de nuevo" hidden>Start again</button><a class="btn secondary" href="{root}academy.html" data-es="Todas las lecciones">All lessons</a>{language()}</p></div>
+<p class="aca-foot"><button type="button" class="btn secondary" id="aca-again" data-es="Empezar de nuevo" hidden>Start again</button><a class="btn secondary" href="{root}academy.html" data-es="Todas las lecciones">All lessons</a></p></div>
 <noscript><p class="aca-small">Without JavaScript the whole lesson is shown at once, with every answer and its explanation.</p></noscript></main>
 ''' + tail(ctx, root)
 
@@ -194,7 +193,7 @@ def home(ctx, c, loaded):
 <li><a href="index.html?category=claims"><b data-es="Observatorio de afirmaciones">Claims Observatory</b>{es("Theories checked against the evidence, and how each one is rated.", "Teorías contrastadas con las pruebas, y cómo se califica cada una.")}</a></li>
 <li><a href="teachers.html"><b data-es="Enseñar esta historia">Teach This History</b>{es("For teachers: ready lessons, handouts and assignments.", "Para docentes: lecciones listas, hojas de trabajo y tareas.")}</a></li>
 <li><a href="methodology.html"><b data-es="Metodología">Methodology</b>{es("The standard every record in this archive must meet.", "La norma que debe cumplir cada registro de este archivo.")}</a></li></ul>
-<p class="aca-foot">{language()}</p></section></main>
+</section></main>
 ''' + tail(ctx, "")
 
 

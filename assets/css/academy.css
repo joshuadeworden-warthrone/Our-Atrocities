@@ -8,8 +8,6 @@
 .aca .aca-lead{font:500 clamp(21px,2vw,29px)/1.35 var(--serif);color:var(--text);max-width:30em}
 .aca .aca-small,.aca .aca-content{font-size:14px;color:var(--muted)}
 .aca .btn{min-height:48px;padding:12px 22px;font-size:15px}
-.aca-language{display:inline-flex;align-items:center;gap:10px;font-size:14px;color:var(--muted)}
-.aca-language select{min-height:44px;padding:0 10px;border:1px solid #4d473e;border-radius:7px;background:#11100f;color:var(--text)}
 .aca .aca-foot{display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px;margin-top:44px}
 
 /* The front page */
@@ -151,4 +149,4 @@ html:not(.aca-js) .aca-said{display:none}
   .aca-js .aca-step.is-on{animation:aca-in .28s ease-out}
   @keyframes aca-in{from{opacity:0;transform:translateY(6px)}}
 }
-@media print{.aca-rail,.aca-row,.aca-language,#aca-begin{display:none!important}}
+@media print{.aca-rail,.aca-row,#aca-begin{display:none!important}}

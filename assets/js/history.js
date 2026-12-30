@@ -13,8 +13,6 @@ var D=JSON.parse($('ch-data').textContent),C=D.countries,url=new URLSearchParams
 var plain=function(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();};
 var lane=function(i){return tr(D.lanes[i][1],D.lanes[i][2]);},the=function(n){return (R.lang()!=='es'&&/^(United|Netherlands|Philippines|Democratic|Dominican|Marshall)/.test(n)?'the ':'')+n;};
 var record=function(id){return '<a href="../events/'+esc(id)+'.html">'+esc(D.titles[id])+'</a>';};
-$('now-language').value=R.lang();
-$('now-language').addEventListener('change',function(){if(R.write(R.keys.lang,this.value))location.reload();});
 
 /* The map: choose a country and a line runs to every country its history crosses. */
 var map=$('ch-map'),svg=map.querySelector('svg'),lines=svg.querySelector('.ch-lines'),read=$('ch-read');
