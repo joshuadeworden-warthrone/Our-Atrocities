@@ -95,9 +95,13 @@ async function globe() {
   const page = await open('#from=1992', { width: 1440, height: 900 });
   await page.locator('#oa-atlas-loading').waitFor({ state: 'hidden' });
   const clear = () => page.evaluateHandle(() => [...document.querySelectorAll('.oa-cluster-anchor:not(.behind) .oa-cluster-button')].find(b => { const r = b.getBoundingClientRect(); return r.width && r.left > 380 && r.right < 900 && b.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)); }));
-  await page.waitForFunction(() => document.querySelectorAll('.oa-cluster-anchor:not(.behind)').length > 2); await page.waitForTimeout(1200);
+  await page.waitForFunction(() => document.querySelectorAll('.oa-cluster-anchor:not(.behind)').length > 2);
+  // Groups that would cover each other step aside after the map is drawn, twice, and a slow machine is seconds late
+  // with that. Aim only when they have all stood still for two seconds.
+  const still = () => page.waitForFunction(() => { const at = [...document.querySelectorAll('.oa-cluster-anchor')].map(e => { const r = e.querySelector('.oa-cluster-button').getBoundingClientRect(); return Math.round(r.x) + ',' + Math.round(r.y); }).join(' '), was = window.__still; if (!was || was.at !== at) { window.__still = { at, since: performance.now() }; return false; } return performance.now() - was.since > 2000; }, null, { polling: 200 });
+  await still();
   let marker = (await clear()).asElement();
-  if (!marker) { await page.locator('[data-map-action=plus]').click(); await page.waitForTimeout(1500); marker = (await clear()).asElement(); }
+  if (!marker) { await page.locator('[data-map-action=plus]').click(); await page.waitForTimeout(500); await still(); marker = (await clear()).asElement(); }
   assert.ok(marker, 'a group in the left half of the globe');
   const box = await marker.boundingBox(), x = box.x + box.width / 2, y = box.y + box.height / 2;
   await page.mouse.move(x - 60, y); await page.mouse.move(x, y, { steps: 3 });
