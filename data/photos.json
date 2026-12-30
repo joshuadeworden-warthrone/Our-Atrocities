@@ -69,6 +69,13 @@
   "saved": "2026-12-23",
   "sha256": "cbdd361dec152530425ed09b9781f7a36e39ddc6b724dc10431ca00de95b7080"
  },
+ "assets/photos/14182v-b63ade.webp": {
+  "from": "https://tile.loc.gov/storage-services/service/pnp/ds/14100/14182v.jpg",
+  "w": 1024,
+  "h": 817,
+  "saved": "2026-12-30",
+  "sha256": "3bf2a1e992ea769a02da12847004ac13b76a96e2e2701f789d7b7f3af5c8c21a"
+ },
  "assets/photos/14738v-289dc2.webp": {
   "from": "https://tile.loc.gov/storage-services/service/pnp/anrc/14700/14738v.jpg",
   "w": 1024,
@@ -328,12 +335,26 @@
   "saved": "2026-12-23",
   "sha256": "811ac6832b1fb0197b02fd7159c4a5d916486a699febe2af8ff475cb0f746bd4"
  },
+ "assets/photos/87877v-98092f.webp": {
+  "from": "https://tile.loc.gov/storage-services/service/pnp/ppmsca/87800/87877v.jpg",
+  "w": 1013,
+  "h": 1024,
+  "saved": "2026-12-30",
+  "sha256": "48f147368f229d62282f9040e202f0360b7ed2406ef747993c76f91fda78a421"
+ },
  "assets/photos/8b14036v-e9394a.webp": {
   "from": "https://tile.loc.gov/storage-services/service/pnp/fsa/8b14000/8b14000/8b14036v.jpg",
   "w": 1024,
   "h": 778,
   "saved": "2026-12-23",
   "sha256": "6596594ff976f8c533db71a750d01b766fe8d31f3605333a258e8730a372cf8b"
+ },
+ "assets/photos/99698v-ad4fcb.webp": {
+  "from": "https://tile.loc.gov/storage-services/service/pnp/ppmsca/99600/99698v.jpg",
+  "w": 666,
+  "h": 1024,
+  "saved": "2026-12-30",
+  "sha256": "9c4e1113a133122db02ed8b0fc65dd05cad5476b0143a59349a4208245bb1442"
  },
  "assets/photos/99981v-cac79e.webp": {
   "from": "https://tile.loc.gov/storage-services/service/pnp/ppmsca/99900/99981v.jpg",

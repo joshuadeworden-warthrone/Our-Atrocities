@@ -69637,7 +69637,8 @@
     ],
     "related": [
       "atlantis-lost-civilizations",
-      "flat-earth"
+      "flat-earth",
+      "seventy-year-reset-claims"
     ],
     "last_checked": "2026-12-18",
     "verified_on": "2026-12-18",
@@ -78397,6 +78398,657 @@
     "additions": [
       "Update when Ghana’s bill becomes law.",
       "Add official figures for India after 2003, and records from Tanzania, Nigeria, Malawi and Nepal."
+    ]
+  },
+  {
+    "id": "seventy-year-reset-claims",
+    "title": "The \"70 Year Reset\": was an older civilization erased between 1850 and 1920?",
+    "status": "published",
+    "location": {
+      "name": "United States (marker at the U.S. Capitol, one of the buildings the theory names)",
+      "country": "United States",
+      "lat": 38.8899,
+      "lng": -77.0091,
+      "precision": "representative"
+    },
+    "date": {
+      "start": "2026",
+      "end": "",
+      "display": "Online theory about the years 1850 to 1920"
+    },
+    "responsible": [
+      {
+        "party": "No state party",
+        "unit": "Accused by the theory: governments, historians and archives, said to have hidden an earlier civilization; not supported"
+      }
+    ],
+    "type": {
+      "primary": "claim",
+      "secondary": []
+    },
+    "classification": {
+      "subject": "claim"
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "unproven",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "The YouTube and podcast channel My Lunch Break argues that 1850 to 1920 was a key window in which much of an earlier world was lost through wars, demolitions and missing records [s1]. Its episodes point to grand buildings, state capitols, lighthouses, world's fairs, orphan trains and asylums as traces of that older world [s1][s2][s3][s28][s30]. The theory is close kin to the older Tartaria theory, which also claims that landmarks such as the U.S. Capitol came from a lost empire [s25]. No record checked here shows such a civilization. Several of the specific claims can be tested, and photographs, drawings and census counts contradict them [s5][s7][s10][s12].",
+      "who_was_affected": "The theory names no real victims, but it borrows real ones. As many as 250,000 poor children were sent from eastern cities by train between 1854 and 1929 [s18]. People who died in Massachusetts institutions were often buried under numbers instead of names [s24]. An estimated 17 people died in the Philippine Village of the 1904 St. Louis fair [s29].",
+      "what_the_records_show": "The U.S. population rose from 23,191,876 in 1850 to 106,021,537 in 1920 [s4][s5]. The National Archives holds about 4,000 lighthouse plans and drawings from 1793 to 1946 in one part of its collection [s7]. The Library of Congress holds an 1856 drawing of the Capitol dome and an 1861 photograph of it half built, with a crane on top [s10][s11].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "record": {
+      "description": "An online theory says that an advanced older civilization was erased between 1850 and 1920; the losses it points to are often real, but the buildings it names left plans, photographs and contracts.",
+      "background": "The years 1850 to 1920 really were a time of upheaval. The country's population more than quadrupled [s4][s5], poor children were moved west by train [s18], and huge fair buildings went up and came down within a few years [s12][s17]. Some records of the period were truly lost, including most of the 1890 census [s20].",
+      "origins": "The channel's episode \"The Great 70 Year RESET\" was listed in December 2026, and it ties together themes from many earlier episodes [s1]. Interest in the related Tartaria theory had already grown over the previous decade, mainly on social media [s25]. The channel says that its content is opinion and that \"the conclusions are yours to make\" [s30].",
+      "documented_facts": [
+        {
+          "text": "The U.S. census counted 23,191,876 people in 1850 and 106,021,537 in 1920 [s4][s5].",
+          "sources_for": [
+            "s4",
+            "s5"
+          ]
+        },
+        {
+          "text": "Children were sent from eastern cities to farm towns by train from 1854 to 1929, often with little or no investigation or oversight of the homes that took them. Many still had parents [s18].",
+          "sources_for": [
+            "s18"
+          ]
+        },
+        {
+          "text": "The 1890 census was damaged by fire on January 10, 1921, and the cause was never determined. Congress authorized destroying what was left in 1933 [s20].",
+          "sources_for": [
+            "s20"
+          ]
+        },
+        {
+          "text": "Many volumes of lighthouse records were destroyed or badly damaged in 1921 while stored in the Commerce Department building [s21].",
+          "sources_for": [
+            "s21"
+          ]
+        },
+        {
+          "text": "Four men were convicted in 1908 of conspiring to defraud Pennsylvania over the furnishing of its new Capitol [s23].",
+          "sources_for": [
+            "s23"
+          ]
+        }
+      ],
+      "proponent_evidence": [
+        {
+          "evidence": "Grand buildings stood only a few decades. The first Museum of Fine Arts in Boston is said to date from 1870 and to have come down in 1910, before power tools could explain it.",
+          "reliability": "The dates are partly right. The museum was founded in 1870, but the building was designed in 1870, opened on July 4, 1876 and closed in May 1909 [s14][s15]. The architect's letters and papers survive, and they name the English maker of its terra cotta [s15]. Steam power, not electric tools, did the heavy work: trade journals describe stone-drilling machines in 1868 and quarry hoists in 1870 [s16].",
+          "sources_for": [
+            "s14",
+            "s15",
+            "s16"
+          ]
+        },
+        {
+          "evidence": "The National Archives has no original construction drawings for the state capitols [s3].",
+          "reliability": "Probably true, and expected. The National Archives says: \"We do not hold records of state, county, city, or town governments\" [s6]. State capitols are state buildings. The Pennsylvania State Archives, for example, holds the architect's drawings and photographs from about 1903 to 1907 [s22].",
+          "sources_for": [
+            "s6",
+            "s22"
+          ]
+        },
+        {
+          "evidence": "A search for \"lighthouse\" in the National Archives finds no blueprints or build dates [s2].",
+          "reliability": "Contradicted by the archive's own published list, which covers about 4,000 plans, elevations and sections in one collection [s7]. For Cape Hatteras, which the episode names, the original construction drawings survive there, and work began on November 4, 1868 [s8].",
+          "sources_for": [
+            "s7",
+            "s8"
+          ]
+        },
+        {
+          "evidence": "The palaces of the world's fairs were too grand to be temporary [s28].",
+          "reliability": "Photographs show them being built. One from 1892 shows the Mines Building in Chicago as a bare wooden frame [s12], and an official photographer recorded the work from 1891 [s13]. In St. Louis a 1901 city ordinance required the fair to clear its buildings within six months of closing [s17].",
+          "sources_for": [
+            "s12",
+            "s13",
+            "s17"
+          ]
+        },
+        {
+          "evidence": "A marble veil like the one on the Veiled Virgin could not be carved with 19th-century tools.",
+          "reliability": "The skill is older than the reset. The bishop of St. John's recorded the statue's arrival from Rome in his diary on December 4, 1856 [s26]. A century earlier, in 1752, a Naples bank recorded a payment to Giuseppe Sanmartino for a Christ \"covered with a veil of marble\" [s27].",
+          "sources_for": [
+            "s26",
+            "s27"
+          ]
+        },
+        {
+          "evidence": "Records are missing.",
+          "reliability": "Some really are, and the losses are documented [s20][s21]. A gap shows that something was lost. It does not show what the lost papers said.",
+          "sources_for": [
+            "s20",
+            "s21"
+          ]
+        }
+      ],
+      "contradictory_evidence": [
+        {
+          "text": "A population reset would leave a drop in the count. The census shows growth of more than four times over the same 70 years [s4][s5].",
+          "sources_for": [
+            "s4",
+            "s5"
+          ]
+        },
+        {
+          "text": "The Capitol dome, which believers call too advanced for its time, appears in an 1856 drawing and in a photograph dated May 9, 1861, half built [s10][s11].",
+          "sources_for": [
+            "s10",
+            "s11"
+          ]
+        },
+        {
+          "text": "The Capitol's construction is recorded step by step, from the 1793 cornerstone through a fire in 1814 to a cast-iron dome approved in 1855 [s9].",
+          "sources_for": [
+            "s9"
+          ]
+        },
+        {
+          "text": "Records of the orphan trains were not hidden. Those of two New York charities that ran them are open to researchers at the New-York Historical Society [s19].",
+          "sources_for": [
+            "s19"
+          ]
+        }
+      ],
+      "alternative_explanations": [
+        {
+          "text": "Buildings are often replaced for ordinary reasons. Boston's museum opened a new building on Huntington Avenue in November 1909, six months after it closed the old one [s14].",
+          "sources_for": [
+            "s14"
+          ]
+        },
+        {
+          "text": "Records follow whoever paid for the building. State papers stay with the state, so a federal search comes back empty [s6].",
+          "sources_for": [
+            "s6"
+          ]
+        },
+        {
+          "text": "The orphan trains grew out of poverty and a belief that the children of poor newcomers could be \"rescued and Americanized\" by farm families [s18].",
+          "sources_for": [
+            "s18"
+          ]
+        }
+      ],
+      "unanswered_questions": [
+        "What started the 1921 fire that damaged the 1890 census? No cause was ever established [s20].",
+        "Who lies in the numbered graves of closed institutions? Massachusetts found that some burial records are missing and that families still struggle to see files [s24].",
+        "How many orphan train riders were taken from living parents who had not understood that it could be permanent?"
+      ],
+      "assessment": "Unproven as a whole, and disproven in several of its parts. No source checked here shows an earlier civilization or a plan to erase one. Where the theory makes a claim that can be tested, about population, lighthouses, the world's fairs or the Capitol dome, the records contradict it [s5][s7][s10][s12]. The hardships it draws on, such as the orphan trains and unmarked institution graves, are real and deserve to be known for what they were [s18][s24].",
+      "last_reviewed": "2026-12-30",
+      "inquiry": {
+        "claim": "That an advanced earlier civilization built many of the world's landmarks and was deliberately erased between 1850 and 1920.",
+        "independent": "yes",
+        "verified": "Census counts, a published list of lighthouse plans, dated construction photographs and drawings, and archive catalogs were compared with the claims [s4][s5][s7][s10][s12][s22].",
+        "missing": "Transcripts of the episodes, which were checked here only through their published descriptions. State archives other than Pennsylvania's were not searched for capitol records.",
+        "would_strengthen": "Dated objects, writing or graves of the earlier civilization, or a photograph of a named landmark taken before its recorded construction began.",
+        "would_weaken": "Building contracts, payrolls and construction photographs for each landmark that the channel names."
+      }
+    },
+    "claims": [
+      {
+        "claim": "An earlier civilization built the great landmarks and was erased between 1850 and 1920.",
+        "believers_say": "The buildings are too fine for their time, and their records are missing.",
+        "evidence": "No source checked here shows such a civilization. The landmarks tested have recorded builders and dates [s8][s9][s15].",
+        "label": "unproven",
+        "sources_for": [
+          "s8",
+          "s9",
+          "s15"
+        ]
+      },
+      {
+        "claim": "The population was reset in those years.",
+        "believers_say": "Orphan trains, asylums and wars were used to replace the people who were there before.",
+        "evidence": "The U.S. census counted 23.2 million people in 1850 and 106.0 million in 1920 [s4][s5].",
+        "label": "disproven",
+        "sources_for": [
+          "s4",
+          "s5"
+        ]
+      },
+      {
+        "claim": "No construction drawings exist for 19th-century lighthouses.",
+        "believers_say": "A search of the National Archives found none.",
+        "evidence": "The National Archives lists about 4,000 lighthouse plans and drawings, dated from 1793, in one collection [s7]. The original Cape Hatteras drawings survive there [s8].",
+        "label": "disproven",
+        "sources_for": [
+          "s7",
+          "s8"
+        ]
+      },
+      {
+        "claim": "Missing files at the National Archives show that the state capitols' origins were hidden.",
+        "believers_say": "Not one of the capitols has its original drawings there.",
+        "evidence": "The National Archives does not hold state government records [s6]. Pennsylvania's own archive holds drawings and photographs of its Capitol [s22].",
+        "label": "unproven",
+        "sources_for": [
+          "s6",
+          "s22"
+        ]
+      },
+      {
+        "claim": "The world's fair palaces were ancient stone buildings, not temporary ones.",
+        "believers_say": "Nobody would build so much only to tear it down.",
+        "evidence": "An 1892 photograph shows the wooden frame of one Chicago palace [s12], and other pictures record the work from 1891 [s13]. St. Louis required its fair to be cleared away by law [s17].",
+        "label": "disproven",
+        "sources_for": [
+          "s12",
+          "s13",
+          "s17"
+        ]
+      },
+      {
+        "claim": "Large numbers of poor children were moved across the country by train.",
+        "believers_say": "It was a mass relocation of children.",
+        "evidence": "As many as 250,000 were moved between 1854 and 1929, with little oversight [s18].",
+        "label": "established",
+        "sources_for": [
+          "s18"
+        ]
+      },
+      {
+        "claim": "The orphan trains were part of a plan to repopulate the country after a reset.",
+        "believers_say": "So many children with no known parents must have come from somewhere.",
+        "evidence": "Many of the children had living parents, and most were not permanently separated from them [s18]. The charities' records are open to researchers [s19].",
+        "label": "unproven",
+        "sources_for": [
+          "s18",
+          "s19"
+        ]
+      },
+      {
+        "claim": "Important records from this period were destroyed.",
+        "believers_say": "Fires removed the proof.",
+        "evidence": "The 1890 census and many lighthouse volumes were lost or damaged [s20][s21]. Nothing found here shows that they were destroyed to hide a civilization.",
+        "label": "established",
+        "sources_for": [
+          "s20",
+          "s21"
+        ]
+      }
+    ],
+    "timeline": [
+      {
+        "date": "1752-12-16",
+        "event": "A Naples bank document records a payment to Sanmartino for a marble Christ under a carved veil.",
+        "source_id": "s27"
+      },
+      {
+        "date": "1854",
+        "event": "The first years of the orphan trains, which run until 1929.",
+        "source_id": "s18"
+      },
+      {
+        "date": "1861-05-09",
+        "event": "A photograph shows the Capitol dome half built.",
+        "source_id": "s10"
+      },
+      {
+        "date": "1868-11-04",
+        "event": "Work begins on the present Cape Hatteras lighthouse.",
+        "source_id": "s8"
+      },
+      {
+        "date": "1876-07-04",
+        "event": "The Museum of Fine Arts opens in Boston's Copley Square.",
+        "source_id": "s14"
+      },
+      {
+        "date": "1892",
+        "event": "The Mines Building of the Chicago world's fair is photographed as a bare frame.",
+        "source_id": "s12"
+      },
+      {
+        "date": "1921-01-10",
+        "event": "Fire damages the 1890 census in Washington.",
+        "source_id": "s20"
+      },
+      {
+        "date": "2026-10-30",
+        "event": "My Lunch Break publishes its episode on lighthouse records.",
+        "source_id": "s2"
+      },
+      {
+        "date": "2026-12-25",
+        "event": "\"The Great 70 Year RESET\" is listed among the channel's episodes.",
+        "source_id": "s1"
+      }
+    ],
+    "questions_to_consider": [
+      "If a record is missing from one archive, how would you find out whether that archive should ever have held it?"
+    ],
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 3,
+        "title": "My Lunch Break: episode list and descriptions, including \"The Great 70 Year RESET\" (December 2026)",
+        "publisher": "iHeart",
+        "url": "https://www.iheart.com/podcast/269-my-lunch-break-182288566/",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "opened and read; used only for what the channel claims. The episodes were not watched 2026-12-30"
+      },
+      {
+        "id": "s2",
+        "tier": 3,
+        "title": "Old World Lighthouses, My Lunch Break episode 172 (October 30, 2026), episode summary",
+        "publisher": "Podcast Rex",
+        "url": "https://podcastrex.com/shows/my-lunch-break/old-world-lighthouses",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "opened and read; used only for what the channel claims 2026-12-30"
+      },
+      {
+        "id": "s3",
+        "tier": 3,
+        "title": "MISSING RECORDS of the U.S. Capitols, Pt 3, My Lunch Break (November 30, 2026), episode summary",
+        "publisher": "Podcast Rex",
+        "url": "https://podcastrex.com/shows/my-lunch-break/missing-records-of-the-us-capitols-pt-3-155242176",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "opened and read; used only for what the channel claims 2026-12-30"
+      },
+      {
+        "id": "s4",
+        "tier": 1,
+        "title": "Decennial Census Historical Facts: 1850",
+        "publisher": "U.S. Census Bureau",
+        "url": "https://www.census.gov/programs-surveys/decennial-census/decade/decennial-facts.1850.html",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "opened and read; claims checked 2026-12-30"
+      },
+      {
+        "id": "s5",
+        "tier": 1,
+        "title": "Decennial Census Historical Facts: 1920",
+        "publisher": "U.S. Census Bureau",
+        "url": "https://www.census.gov/programs-surveys/decennial-census/decade/decennial-facts.1920.html",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "opened and read; claims checked 2026-12-30"
+      },
+      {
+        "id": "s6",
+        "tier": 1,
+        "title": "What's in the National Archives Catalog",
+        "publisher": "U.S. National Archives",
+        "url": "https://www.archives.gov/research/whats-here",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "opened and read; claims checked 2026-12-30"
+      },
+      {
+        "id": "s7",
+        "tier": 1,
+        "title": "Lighthouse Plans in the National Archives (Special List 57)",
+        "publisher": "U.S. National Archives",
+        "url": "https://www.archives.gov/files/research/cartographic/special-list-57-lighthouses.pdf",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "opened in part (introduction and the Florida to Hawaii entries); claims checked 2026-12-30"
+      },
+      {
+        "id": "s8",
+        "tier": 1,
+        "title": "Cape Hatteras Light Station, National Register nomination",
+        "publisher": "U.S. National Park Service",
+        "url": "https://npgallery.nps.gov/GetAsset/a3141bf7-c60f-4989-9c8d-15bffe8c9613",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "opened and read; claims checked 2026-12-30"
+      },
+      {
+        "id": "s9",
+        "tier": 1,
+        "title": "History of the U.S. Capitol Building",
+        "publisher": "Architect of the Capitol",
+        "url": "https://www.aoc.gov/history-us-capitol-building",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "opened and read; claims checked 2026-12-30"
+      },
+      {
+        "id": "s10",
+        "tier": 1,
+        "title": "[Capitol dome construction], photograph dated May 9, 1861",
+        "publisher": "Library of Congress",
+        "url": "https://www.loc.gov/item/2009631449/",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "photograph viewed; date is written on the print and in the catalog 2026-12-30"
+      },
+      {
+        "id": "s11",
+        "tier": 1,
+        "title": "Section through dome of U.S. Capitol, 1856 drawing",
+        "publisher": "Library of Congress",
+        "url": "https://www.loc.gov/item/2025163242/",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "drawing viewed; date from the catalog 2026-12-30"
+      },
+      {
+        "id": "s12",
+        "tier": 1,
+        "title": "World's Fair, Chicago, 1892: Frame for Mines Building, photograph",
+        "publisher": "Library of Congress",
+        "url": "https://www.loc.gov/item/2002707105/",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "photograph viewed; title and date from the catalog 2026-12-30"
+      },
+      {
+        "id": "s13",
+        "tier": 1,
+        "title": "C. D. Arnold Photographic Collection, World's Columbian Exposition, finding aid",
+        "publisher": "Chicago Public Library",
+        "url": "https://chipublib.org/fa-c-d-arnold-photographic-collection",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "opened in part (history and Volume I list); claims checked 2026-12-30"
+      },
+      {
+        "id": "s14",
+        "tier": 2,
+        "title": "Architectural History",
+        "publisher": "Museum of Fine Arts, Boston",
+        "url": "https://www.mfa.org/about/architectural-history",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "opened and read; claims checked 2026-12-30"
+      },
+      {
+        "id": "s15",
+        "tier": 2,
+        "title": "A terra cotta cornerstone for Copley Square: an assessment of the Museum of Fine Arts, Boston (dissertation)",
+        "publisher": "Boston University",
+        "url": "https://open.bu.edu/items/d46a186f-bd4b-4a87-a465-cf255af07fa4",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "abstract only read; only the abstract's claims are used 2026-12-30"
+      },
+      {
+        "id": "s16",
+        "tier": 2,
+        "title": "Quarry and workshop equipment: period trade-journal articles, 1868 to 1893",
+        "publisher": "Quarries and Beyond",
+        "url": "https://quarriesandbeyond.org/quarry_and_workshop_equip.html",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "opened and read; claims checked 2026-12-30"
+      },
+      {
+        "id": "s17",
+        "tier": 1,
+        "title": "Final Report of the Louisiana Purchase Exposition Commission (1906)",
+        "publisher": "Project Gutenberg (U.S. government report)",
+        "url": "https://www.gutenberg.org/cache/epub/13266/pg13266.html",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "opened in part (the 1901 St. Louis ordinance); claims checked 2026-12-30"
+      },
+      {
+        "id": "s18",
+        "tier": 2,
+        "title": "Orphan Trains, The Adoption History Project",
+        "publisher": "University of Oregon",
+        "url": "https://pages.uoregon.edu/adoption/topics/orphan.html",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "opened and read; claims checked 2026-12-30"
+      },
+      {
+        "id": "s19",
+        "tier": 2,
+        "title": "Orphan Trains: A Brief History and Research How-to",
+        "publisher": "New York Genealogical and Biographical Society",
+        "url": "https://www.newyorkfamilyhistory.org/blog/orphan-trains-brief-history-and-research-how",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "opened and read; claims checked 2026-12-30"
+      },
+      {
+        "id": "s20",
+        "tier": 2,
+        "title": "\"First in the Path of the Firemen\": The Fate of the 1890 Population Census (Prologue, Spring 1996)",
+        "publisher": "U.S. National Archives",
+        "url": "https://www.archives.gov/publications/prologue/1996/spring/1890-census-1",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "opened and read; claims checked 2026-12-30"
+      },
+      {
+        "id": "s21",
+        "tier": 1,
+        "title": "Lighthouse records",
+        "publisher": "U.S. National Archives",
+        "url": "https://www.archives.gov/research/lighthouses",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "opened and read; claims checked 2026-12-30"
+      },
+      {
+        "id": "s22",
+        "tier": 1,
+        "title": "Manuscript Group 152: S. Emerson Bolton Collection, ca. 1903-1907",
+        "publisher": "Pennsylvania State Archives",
+        "url": "https://www.phmc.state.pa.us/BAH/DAM/mg/mg152.htm",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "opened and read; claims checked 2026-12-30"
+      },
+      {
+        "id": "s23",
+        "tier": 1,
+        "title": "Newspaper report of the Pennsylvania Capitol verdict (March 19, 1908, page 2)",
+        "publisher": "Pennsylvania Newspaper Archive, Penn State",
+        "url": "https://panewsarchive.psu.edu/lccn/sn83032058/1908-03-19/ed-1/seq-2.pdf",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "opened and read; claims checked 2026-12-30"
+      },
+      {
+        "id": "s24",
+        "tier": 1,
+        "title": "Special Commission on State Institutions, report (plain text summary)",
+        "publisher": "Commonwealth of Massachusetts",
+        "url": "https://www.mass.gov/doc/special-commission-on-state-institutions-report-plain-text-summary-0/download",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "opened and read; claims checked 2026-12-30"
+      },
+      {
+        "id": "s25",
+        "tier": 2,
+        "title": "Lucchesi, E. L. B., \"What Is the Lost Empire of Tartaria?\" (updated May 30, 2025)",
+        "publisher": "Discover Magazine",
+        "url": "https://www.discovermagazine.com/what-is-the-lost-empire-of-tartaria-45702",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "opened and read 2026-12-18 for the Tartaria record; claims checked then"
+      },
+      {
+        "id": "s26",
+        "tier": 2,
+        "title": "The Veiled Virgin",
+        "publisher": "Heritage Newfoundland and Labrador",
+        "url": "https://www.heritage.nf.ca/articles/society/veiled-virgin.php",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "opened and read; claims checked 2026-12-30"
+      },
+      {
+        "id": "s27",
+        "tier": 2,
+        "title": "The legend of the veil",
+        "publisher": "Museo Cappella Sansevero, Naples",
+        "url": "https://www.museosansevero.it/the-legend-of-the-veil/?lang=en",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "opened and read; claims checked 2026-12-30"
+      },
+      {
+        "id": "s28",
+        "tier": 3,
+        "title": "The Old World's Fair, My Lunch Break series, episode summaries (November 2026)",
+        "publisher": "Podcast Rex",
+        "url": "https://podcastrex.com/shows/my-lunch-break/series/the-old-worlds-fair",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "opened and read; used only for what the channel claims 2026-12-30"
+      },
+      {
+        "id": "s29",
+        "tier": 2,
+        "title": "This World's Fair exhibit aims to tell a more complete picture of what happened there",
+        "publisher": "PBS NewsHour",
+        "url": "https://www.pbs.org/newshour/nation/this-worlds-fair-exhibit-aims-to-tell-a-more-complete-picture-of-what-happened-there",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "opened and read; claims checked 2026-12-30"
+      },
+      {
+        "id": "s30",
+        "tier": 3,
+        "title": "The Orphan Trains, My Lunch Break (November 28, 2026), episode description",
+        "publisher": "Podimo",
+        "url": "https://podimo.com/mx/shows/my-lunch-break/episode/d90b8b3a-e020-5def-953d-aacbcaf78ab5",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "opened and read; used only for what the channel claims 2026-12-30"
+      }
+    ],
+    "related": [
+      "tartaria-mud-flood",
+      "ancient-astronauts",
+      "atlantis-lost-civilizations",
+      "orphanage-trafficking"
+    ],
+    "last_checked": "2026-12-30",
+    "verified_on": "2026-12-30",
+    "review_notes": [],
+    "additions": [
+      "Watch the episodes in full and check that each claim is worded as the channel words it.",
+      "Look for construction records in more state archives."
+    ],
+    "changelog": [
+      {
+        "date": "2026-12-30",
+        "change": "Created from Joshua's list of My Lunch Break topics. Sources opened and claims checked; episodes read through their published descriptions, not watched."
+      }
     ]
   }
 ]
