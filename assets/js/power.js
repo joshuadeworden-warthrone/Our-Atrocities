@@ -9,8 +9,6 @@ if(R.lang()==='es'){
  $('pow-q').placeholder=$('pow-q').dataset.esPlaceholder;
  $('pow-read').dataset.hint=$('pow-read').dataset.esHint;$('pow-read').dataset.touch=$('pow-read').dataset.esTouch;
 }
-$('now-language').value=R.lang();
-$('now-language').addEventListener('change',function(){if(R.write(R.keys.lang,this.value))location.reload();});
 
 // The chart: the line under it says what the mark or portrait is.
 var read=$('pow-read'),chart=document.querySelector('.pow-scroll');

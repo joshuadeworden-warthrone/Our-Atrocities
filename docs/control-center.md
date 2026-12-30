@@ -17,6 +17,12 @@ Without JavaScript the menu still opens and reaches every place.
 - The button reads Close while the menu is open. Its emblem turns and its four panels step apart, so the gaps between them form a cross; closing plays it backwards. Without motion it changes at once. On a phone a swipe down from the top closes it too.
 - Pressing and holding a place for half a second pins it, or unpins a pinned one, with Undo. Customize does the same for the keyboard and screen readers.
 
+## Language
+The menu is the one place to change the language, by the owner's wish: pages, the film settings and the Atlas settings carry no selector of their own. The Sanctuary still shows one. Tests change it with `scripts/menu_language.mjs`.
+
+## Links and buttons
+A link that stands alone is an outlined button, by the owner's wish; a link inside a sentence and a source citation keep their underline. The rules stand once, at the end of `assets/css/brand.css`. For a new row of links write `class="link-row"`. Long lists of names and the foot of the page have no line until pointed at. `node scripts/test_link_buttons.mjs` checks both this and the language.
+
 ## Keys
 Ctrl+K or Command+K opens it at Theia's line from any page. "/" goes to the page's own Theia bar when it has one. Escape clears what is typed, then goes back a view, then closes.
 

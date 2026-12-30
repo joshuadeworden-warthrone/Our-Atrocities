@@ -15,7 +15,6 @@ import * as sound from '../sanctuary/sound.js';
 const R = window.OAResearch, ES = R.lang() === 'es', L = ES ? 'es' : 'en', tr = (en, es) => ES ? es : en, $ = id => document.getElementById(id), all = (q, from = document) => [...from.querySelectorAll(q)];
 const make = (tag, text, cls) => { const e = document.createElement(tag); if (text !== undefined && text !== null) e.textContent = text; if (cls) e.className = cls; return e; };
 if (ES) { document.documentElement.lang = 'es'; for (const e of all('[data-es]')) e.textContent = e.dataset.es; for (const e of all('[data-es-label]')) { e.setAttribute('aria-label', e.dataset.esLabel); if (e.title) e.title = e.dataset.esLabel; } }
-$('cs-lang').value = L; $('cs-lang').addEventListener('change', e => { if (R.write(R.keys.lang, e.target.value)) location.reload(); });
 
 const KEY = 'oa-observatory', stage = $('cs-stage'), view = $('cs-view'), calm = matchMedia('(prefers-reduced-motion: reduce)'), phone = matchMedia('(max-width:760px)');
 const saver = matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) < 700 || navigator.connection?.saveData, num = (v, a, b) => typeof v === 'number' && v >= a && v <= b;

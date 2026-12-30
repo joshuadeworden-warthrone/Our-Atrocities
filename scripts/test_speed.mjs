@@ -100,10 +100,11 @@ async function same(name, path, read) {
   else console.log(`Passed: ${name} reads the same from the short list`);
 }
 
-// A record opened on the Atlas before the whole archive has arrived says that it is loading, then shows its full text.
+// A record opened on the Atlas says that it is loading until its own file arrives, then shows its full text. The whole archive is never asked for.
 async function lateRecord() {
   const context = await browser.newContext({viewport: {width: 1280, height: 800}}), p = await context.newPage(); let go; const gate = new Promise(r => { go = r; });
-  await p.route('**/data/events.json*', async r => { await gate; await r.continue().catch(() => {}); });
+  let archive = 0; p.on('request', r => { if (/data\/events\.json/.test(r.url())) archive++; });
+  await p.route('**/data/records/*.json*', async r => { await gate; await r.continue().catch(() => {}); });
   await p.goto(base + 'atlas.html');
   await p.waitForFunction(() => window.OAAtlas && document.querySelector('#oa-atlas-loading').hidden, null, {timeout: 60000});
   await p.evaluate(() => { location.hash = 'event=tulsa-race-massacre'; });
@@ -112,6 +113,7 @@ async function lateRecord() {
   go();
   await p.locator('#story #ack').click({timeout: 30000}); // this record has a content note first
   await p.waitForFunction(() => document.querySelector('#story').textContent.length > 3000 && !/Loading this record/.test(document.querySelector('#story').textContent), null, {timeout: 20000});
+  if (archive) failures.push('atlas.html: asks for the whole archive to show one record');
   await context.close(); console.log('Passed: a record opened early on the Atlas fills in');
 }
 

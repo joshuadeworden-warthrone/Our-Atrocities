@@ -55,14 +55,11 @@
 
   // 1. Compact header.
   detail.hidden=false;
-  detail.innerHTML='<div class="exhibition-top"><a class="back-link" href="index.html#themes">← '+tr('All themes','Todos los temas')+'</a>'+
-   '<label class="collection-language">'+tr('Language','Idioma')+' <select aria-label="Research interface language"><option value="en">English</option><option value="es">Español</option></select></label></div>'+
+  detail.innerHTML='<div class="exhibition-top"><a class="back-link" href="index.html#themes">← '+tr('All themes','Todos los temas')+'</a></div>'+
    '<div class="exhibition-head"><span class="collection-symbol" aria-hidden="true">'+icon(d.id)+'</span><div><span class="eyebrow">'+tr('Research exhibition','Exposición de investigación')+'</span><h1>'+esc(name)+'</h1><p>'+esc(about)+'</p></div></div>'+
    '<div class="exhibition-bar"><dl class="exhibition-stats">'+stats.map(function(x){return '<div><dt>'+esc(x[1])+'</dt><dd>'+x[0]+'</dd></div>';}).join('')+'</dl>'+
    '<div class="exhibition-actions">'+R.saveButton('collection',d.id,tr('Save','Guardar'))+'<a class="btn" href="'+libURL+'">'+tr('Open in the Evidence Vault','Abrir en la Bóveda de evidencias')+'</a><a class="btn" href="workspace.html">'+tr('Workspace','Espacio')+'</a></div></div>'+
    '<nav class="exhibition-jump" aria-label="'+tr('Exhibition sections','Secciones')+'"><a href="#exhibition-records">'+tr('Records','Registros')+'</a><a href="#exhibition-context">'+tr('Scope and questions','Alcance y preguntas')+'</a><a href="#exhibition-sources">'+tr('Primary sources','Fuentes primarias')+'</a>'+(people.length?'<a href="#exhibition-people">'+tr('People','Personas')+'</a>':'')+'</nav>';
-  var langSel=detail.querySelector('.collection-language select');langSel.value=R.lang();
-  langSel.addEventListener('change',function(e){if(R.write(R.keys.lang,e.target.value))location.reload();});
 
   // 2. Records: Theia search, period bar, filters, results.
   var tools=document.createElement('section');tools.className='panel exhibition-record-controls';tools.id='exhibition-records';

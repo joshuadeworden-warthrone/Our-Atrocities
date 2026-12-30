@@ -1,9 +1,8 @@
 // Belief & Power and its profiles: the language choice, and the list of nine parts that follows the reader down a profile.
 (function(){
 'use strict';
-var R=window.OAResearch,pick=document.getElementById('now-language');
+var R=window.OAResearch;
 if(R.lang()==='es')document.querySelectorAll('[data-es]').forEach(function(el){el.textContent=el.dataset.es;});
-if(pick){pick.value=R.lang();pick.addEventListener('change',function(){if(R.write(R.keys.lang,this.value))location.reload();});}
 // The families are tabs. Every family and every group inside one has its own address, so a link opens the right tab.
 var tabs=[].slice.call(document.querySelectorAll('.bp-families .bp-tabs a')),panels=[].slice.call(document.querySelectorAll('.bp-family'));
 if(tabs.length){

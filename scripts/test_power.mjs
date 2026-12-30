@@ -1,5 +1,6 @@
 // Power and Accountability: the wall of portraits, the outcomes, the chart of presidencies, the filter bar and the comparison.
 // Run: python3 -m http.server 8765 (repo root), then node scripts/test_power.mjs
+import {menuLanguage} from './menu_language.mjs';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {chromium} from 'playwright';
@@ -56,7 +57,7 @@ try{
  for(const [old,n] of [['?role=president,world&sort=bad',held.filter(l=>['president','world'].includes(l.kind)).length],['?filter=justices',3],['?role=cabinet',held.filter(l=>['cabinet','figure'].includes(l.kind)).length],['?tag=nobel,resigned',held.filter(l=>tagged(l,'nobel')&&tagged(l,'resigned')).length],['#world',held.filter(l=>l.kind==='world').length],['#figures',held.filter(l=>['cabinet','figure'].includes(l.kind)).length]]){
   await page.goto('about:blank');await page.goto(base+'power.html'+old);await page.waitForFunction(()=>/^\d+ p/.test(document.getElementById('pow-count').textContent));
   assert.equal(parseInt(await page.locator('#pow-count').textContent()),n,old);}
- await page.goto(base+'power.html');await page.selectOption('#now-language','es');await page.waitForFunction(()=>document.querySelector('h1').textContent==='Poder y rendición de cuentas');
+ await page.goto(base+'power.html');await menuLanguage(page);await page.waitForFunction(()=>document.querySelector('h1').textContent==='Poder y rendición de cuentas');
  const plain=await browser.newPage({javaScriptEnabled:false});await plain.goto(base+'power.html');assert.equal(await shown(plain),held.length,'everyone shows without scripts');
  console.log('Passed Power and Accountability.');
 }finally{await browser.close();}

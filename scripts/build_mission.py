@@ -21,7 +21,6 @@ def p(en, spanish, cls=""): return f'<p{f" class={chr(34)}{cls}{chr(34)}" if cls
 def h(level, en, spanish, more=""): return f'<h{level}{more} data-es="{e_(spanish)}">{en}</h{level}>'
 def a(href, en, spanish, cls="", more=""): return f'<a{f" class={chr(34)}{cls}{chr(34)}" if cls else ""} href="{e_(href)}"{OUT_LINK if href.startswith("http") else ""}{more} data-es="{e_(spanish)}">{en}</a>'
 def credit(m): return f'<a href="{e_(m["link"])}"{OUT_LINK}>{e_(m["credit"])}</a>'
-def language(): return '<label class="now-language">Language / Idioma <select id="now-language"><option value="en">English</option><option value="es">Español</option></select></label>'
 
 def ways(*keys):
     """Two places to go, each with its emblem, its name and the few words the menu says about it."""
@@ -35,7 +34,7 @@ def family(here):
              ("give-to-humanity.html", "Give to Humanity", "Dar a la humanidad", "For other charities that help people today.", "Para otras organizaciones que ayudan hoy."),
              ("funding.html", "Funding and Independence", "Financiación e independencia", "The rules that all of it follows.", "Las normas que todo ello sigue.")]
     return ('<nav class="mis-family" aria-label="Our Mission"><ul>' + "".join(
-        f'<li><a href="{u}"><b data-es="{e_(s)}">{t}</b>{es(d, ds)}</a></li>' for u, t, s, d, ds in items if u != here) + f'</ul>{language()}</nav>')
+        f'<li><a href="{u}"><b data-es="{e_(s)}">{t}</b>{es(d, ds)}</a></li>' for u, t, s, d, ds in items if u != here) + f'</ul></nav>')
 
 def support(cfg, stats, waiting, people):
     photo = read("media.json")["events"]["jeju-uprising"][0]

@@ -21,7 +21,6 @@ html:has(.workspace){overflow-x:clip}
 [data-desk-room=research] .workspace .desk-hero>div{max-width:620px;position:relative;z-index:1}
 [data-desk-room=research] .workspace .desk-hero h1{font-size:clamp(50px,6.7vw,104px);font-weight:540;line-height:.95;letter-spacing:-.045em;margin:0 0 20px -4px}
 [data-desk-room=research] .workspace #desk-lead{margin:0;font:400 clamp(20px,1.75vw,25px)/1.36 var(--serif);color:#f3e8d2;max-width:none}
-[data-desk-room=research] .workspace .desk-language{position:absolute;top:20px;right:max(18px,calc(50vw - 612px));z-index:2;padding:8px 11px;border-radius:9px;background:#0b0b0ad9}
 [data-desk-room=research] .workspace .desk-ask{display:block;position:relative;margin-top:30px}
 [data-desk-room=research] .workspace .w-free{display:block;margin:14px 0 0;font-size:14px;color:var(--soft)}
 .desk-ask>label{display:block;margin-bottom:8px;font-weight:600;font-size:15px;color:#f3f0e9}
@@ -231,8 +230,6 @@ html:has(.workspace){overflow-x:clip}
  .w-photo img{height:76vw;object-position:62% 30%;-webkit-mask:linear-gradient(#000 62%,#0000);mask:linear-gradient(#000 62%,#0000)}
  .w-photo figcaption{position:static;max-width:none;margin:0;padding:0 4vw;background:none;font-size:11.5px}
  [data-desk-room=research] .workspace .desk-hero h1{margin-top:18px;font-size:clamp(46px,14vw,62px)}
- /* Below the words on a phone, so it never covers the face in the photo. */
- [data-desk-room=research] .workspace .desk-language{position:static;flex-direction:row;align-items:center;justify-content:space-between;margin-top:20px}
  .ask-hits{padding:4px 13px}.ask-hits article{grid-template-columns:52px minmax(0,1fr)}.ask-hits .w-do{grid-column:2;flex-direction:row;align-items:center;gap:16px}
  .ask-line .btn{padding:0 17px}
  .workspace .rooms{overflow-x:auto;scrollbar-width:none;margin-right:calc(0px - var(--in))}.workspace .rooms a{flex:none;padding:15px 13px 13px}

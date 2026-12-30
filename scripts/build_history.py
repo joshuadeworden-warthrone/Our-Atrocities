@@ -317,7 +317,7 @@ def front_page(h, state_lanes, counts, tools):
         words = " ".join([n, h.summary(n)] + sorted(c["earlier"]) + [t["title"] for t in tps] + [h.by_id[i]["title"] for i in every]).lower()
         rows.append(f'<li class="ch-row" data-region="{e_(h.region[n])}" data-name="{e_(n)}" data-size="{len(every)}" data-first="{first}" data-told="{"yes" if tps else ""}" data-words="{e_(words)}"><h3><a href="{slug(n)}.html">{e_(n)}</a></h3><p>{e_(h.summary(n))}</p><div class="ch-bar" role="img" aria-label="{e_(", ".join(f"{LANES[k][0]}: {len(c[k])}" for k in LANES if c[k]))}">{bar}</div><p class="ch-size">{many(len(every), "record")}{f", {len(tps)} turning points" if tps else ""}</p></li>')
     tabs = f'<button type="button" data-region="" aria-pressed="true">{es("All", "Todos")} <b>{len(names)}</b></button>' + "".join(f'<button type="button" data-region="{r}" aria-pressed="false">{es(r, REGIONS[r][0])} <b>{len(region[r])}</b></button>' for r in REGIONS)
-    others = ", ".join(f'<a href="../index.html?country={e_(n.replace(" ", "%20"))}">{e_(n)}</a>' if any(n in records.places(ev) for ev in h.events + h.acts) else e_(n) for n in h.others)
+    others = " ".join(f'<a href="../index.html?country={e_(n.replace(" ", "%20"))}">{e_(n)}</a>' if any(n in records.places(ev) for ev in h.events + h.acts) else f"<span>{e_(n)}</span>" for n in h.others)
     # What the map and the comparison read
     titles, data = {}, {}
     for n in list(names) + h.others:
@@ -352,13 +352,12 @@ def front_page(h, state_lanes, counts, tools):
 <div class="now-picks"><label><span data-es="Orden">Sort</span><select id="ch-sort"><option value="" data-es="Nombre A–Z">Name A–Z</option><option value="size" data-es="Más registros">Most records</option><option value="first" data-es="Historia más antigua">Oldest history</option></select></label><label><span data-es="Mostrar">Show</span><select id="ch-told"><option value="" data-es="Todos">Every country</option><option value="yes" data-es="Con momentos decisivos">With turning points written</option></select></label></div></form>
 <div class="now-found"><p id="ch-count" role="status">{many(len(names), "country", "countries")}</p><ul class="ch-key">{"".join(f'<li class="is-{k}">{es(l[0], l[1])}</li>' for k, l in LANES.items())}</ul></div>
 <ul class="ch-rows">{"".join(rows)}</ul><button type="button" class="btn now-all" id="ch-more" hidden></button><p class="now-none" id="ch-none" hidden data-es="Ningún país coincide.">No country matches that.</p>
-<p class="ch-others">{es("Named in one or two records so far:", "Nombrados en uno o dos registros por ahora:")} {others}.</p></section>
+<p class="ch-others">{es("Named in one or two records so far:", "Nombrados en uno o dos registros por ahora:")} {others}</p></section>
 <section class="ch-states" id="states" aria-labelledby="states-h"><header><h2 id="states-h" data-es="Los 50 estados de EE. UU.">The 50 U.S. states</h2><p data-es="Cada estado tiene su propia historia. El número indica cuántos registros ocurrieron allí.">Each state has its own history. The number is how many records are placed there.</p></header>{tiles(h, counts)}</section>
 <section class="now-how" aria-labelledby="how-h"><h2 id="how-h" data-es="Cómo se cuentan los registros">How records are counted</h2>
 <div><dl class="ch-defs">{"".join(f'<div class="is-{k}"><dt>{es(l[0], l[1])}</dt><dd>{l[2]}</dd></div>' for k, l in LANES.items())}</dl></div>
 <div><p>Earlier states are counted with the country that exists today, so the Ottoman Empire is under Turkey and the Soviet Union under Russia. Each page names the ones it counts. This is for finding records. It does not blame people alive today.</p><p>{us} of the {total} records counted involve the United States, because the archive began there. Claims and unproven theories are left out.</p><p>{len(h.told)} countries and all 50 states have their turning points written. The other {len(names) - len(set(h.told) & set(names))} countries show their records in order until theirs are ready.</p>
-<p><a href="../report.html">Report a mistake</a> <a href="../methodology.html">How we check records</a></p>
-<label class="now-language">Language / Idioma <select id="now-language"><option value="en">English</option><option value="es">Español</option></select></label></div></section>
+<p class="link-row"><a href="../report.html">Report a mistake</a> <a href="../methodology.html">How we check records</a></p></div></section>
 <script type="application/json" id="ch-data">{blob}</script>"""
     return document(tools, "Country Histories", "What each country did, what was done to it, and whether anyone answered for it.", body, "history/index.html", kind="front")
 

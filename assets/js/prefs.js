@@ -438,15 +438,14 @@
   var L = {
     en: { title: 'Settings', lang: 'Language', text: 'Text size', motion: 'Motion', contrast: 'High contrast', quality: 'Globe quality',
       normal: 'Normal', large: 'Large', xl: 'Extra large', auto: 'Automatic', full: 'Full', reduced: 'Reduced', on: 'On', off: 'Off', high: 'High', lite: 'Lite (faster)',
-      note: 'Saved on this device. The Spanish version translates the menus and labels; event write-ups are still in English.', reset: 'Reset to defaults', done: 'Done',
+      note: 'Saved on this device. The language is in the Control Center. Spanish translates the menus and labels; event write-ups are still in English.', reset: 'Reset to defaults', done: 'Done',
       reload: 'This change reloads the page.' },
     es: { title: 'Ajustes', lang: 'Idioma', text: 'Tamaño del texto', motion: 'Movimiento', contrast: 'Alto contraste', quality: 'Calidad del globo',
       normal: 'Normal', large: 'Grande', xl: 'Muy grande', auto: 'Automático', full: 'Completo', reduced: 'Reducido', on: 'Sí', off: 'No', high: 'Alta', lite: 'Ligera (más rápida)',
-      note: 'Se guarda en este dispositivo. La versión en español traduce los menús y etiquetas; los textos de los eventos siguen en inglés.', reset: 'Restablecer', done: 'Listo',
+      note: 'Se guarda en este dispositivo. El idioma está en el Centro de control. La versión en español traduce los menús y etiquetas; los textos de los eventos siguen en inglés.', reset: 'Restablecer', done: 'Listo',
       reload: 'Este cambio recarga la página.' }
   };
   var GROUPS = [
-    ['lang', [['en', 'English'], ['es', 'Español']], true],
     ['text', ['normal', 'large', 'xl']],
     ['motion', ['auto', 'full', 'reduced']],
     ['contrast', ['off', 'on']],
@@ -472,7 +471,7 @@
     var opener = null;
     var close = function () { d.hidden = true; if (opener) opener.focus(); };
     d.addEventListener('change', function (ev) {
-      var k = ev.target.name.replace('set-', ''), v = ev.target.value, reload = k === 'lang' || k === 'quality';
+      var k = ev.target.name.replace('set-', ''), v = ev.target.value, reload = k === 'quality';
       prefs[k] = v; save(); apply();
       document.dispatchEvent(new CustomEvent('oa-prefs', { detail: { key: k, value: v } }));
       if (reload) location.reload();
@@ -482,10 +481,10 @@
     document.getElementById('settings-close').addEventListener('click', close);
     document.getElementById('settings-done').addEventListener('click', close);
     document.getElementById('settings-reset').addEventListener('click', function () {
-      var needReload = prefs.lang !== DEFAULTS.lang || prefs.quality !== DEFAULTS.quality;
-      try { localStorage.setItem(KEY, JSON.stringify(DEFAULTS)); } catch (e) {}
+      var needReload = prefs.quality !== DEFAULTS.quality, fresh = Object.assign({}, DEFAULTS, { lang: prefs.lang }); // the menu holds the language
+      try { localStorage.setItem(KEY, JSON.stringify(fresh)); } catch (e) {}
       if (needReload) { location.reload(); return; }
-      prefs = JSON.parse(JSON.stringify(DEFAULTS)); apply();
+      prefs = fresh; apply();
       document.dispatchEvent(new CustomEvent('oa-prefs', { detail: { key: 'reset' } }));
       d.querySelectorAll('input').forEach(function (i) { i.checked = prefs[i.name.replace('set-', '')] === i.value; });
     });

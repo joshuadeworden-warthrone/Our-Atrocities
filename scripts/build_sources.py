@@ -166,8 +166,7 @@ def build(header, seo, version):
 <section class="now-how" aria-labelledby="how-h"><h2 id="how-h" data-es="Cómo se mantiene esta página">How this page is kept</h2>
 <div><p>The counts come from our records and update whenever a record changes. {records:,} records cite {len(cited):,} sources: {tiers[1]:,} primary records, {tiers[2]:,} pieces of independent research or reporting, and {tiers[3]:,} background pages.</p><p>We have saved copies of {saved:,} of them so far, in case the original disappears, and we are adding more.</p></div>
 <div><p>Know an archive or collection that belongs here? <a href="https://github.com/joshuadeworden-warthrone/Our-Atrocities/issues/new?template=suggest-event.yml">Suggest it</a></p>
-<p><a href="report.html">Report a mistake</a> <a href="methodology.html">How we check records</a> <a href="history/index.html">Country histories</a></p>
-<label class="now-language">Language / Idioma <select id="now-language"><option value="en">English</option><option value="es">Español</option></select></label></div></section>
+<p class="link-row"><a href="report.html">Report a mistake</a> <a href="methodology.html">How we check records</a> <a href="history/index.html">Country histories</a></p></div></section>
 </main><footer class="footer"><span>Our Atrocities · Independent, evidence-led public archive</span><nav aria-label="Footer"><a href="methodology.html">Methodology</a><a href="transparency.html">Transparency</a><a href="research.html">Research sources</a><a href="support.html">Support</a><a href="report.html">Report a mistake</a><a href="corrections.html">Corrections</a></nav></footer><script defer src="assets/js/research-tools.js{v}"></script><script defer src="assets/js/theia.js{v}"></script><script defer src="assets/js/now.js{v}1"></script><script defer src="assets/js/sources.js{v}"></script><script defer src="assets/js/shared-navigation.js{v}"></script></body></html>
 """
 

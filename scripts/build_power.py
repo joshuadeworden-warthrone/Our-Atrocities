@@ -177,9 +177,8 @@ def build(header, seo, version):
 <section class="now-how" aria-labelledby="how-h"><h2 id="how-h" data-es="Cómo leer esta página">How to read this page</h2>
 <div><p>Good and bad sort documented actions by their effect on people’s lives and rights. They are not a party verdict, and the same rule applies to everyone. <a href="methodology.html#bad-or-faults">The bad</a> is kept for serious harm or abuse of power. Anything milder goes under criticism and faults.</p><p>Grover Cleveland and Donald Trump each served two separate terms, so {len(presidents)} people held {sum(len(l["number"]) for l in presidents)} presidencies.</p></div>
 <div><p>Someone who was acquitted is shown as acquitted. An arrest warrant or a sanction is not a conviction. We write “never charged” only when a source says so.</p>
-<p><a href="report.html">Report a mistake</a> <a href="corrections.html">See our corrections</a> <a href="methodology.html">How we check records</a></p>
-<details class="pow-credits"><summary>{es("Portrait credits", "Créditos de los retratos")}</summary><p>The portraits are cropped here. Each person’s page shows the full one.</p><ul>{credits}</ul></details>
-<label class="now-language">Language / Idioma <select id="now-language"><option value="en">English</option><option value="es">Español</option></select></label></div></section>
+<p class="link-row"><a href="report.html">Report a mistake</a> <a href="corrections.html">See our corrections</a> <a href="methodology.html">How we check records</a></p>
+<details class="pow-credits"><summary>{es("Portrait credits", "Créditos de los retratos")}</summary><p>The portraits are cropped here. Each person’s page shows the full one.</p><ul>{credits}</ul></details></div></section>
 </main><footer class="footer"><span>Our Atrocities · Independent, evidence-led public archive</span><nav aria-label="Footer"><a href="methodology.html">Methodology</a><a href="transparency.html">Transparency</a><a href="research.html">Research sources</a><a href="support.html">Support</a><a href="report.html">Report a mistake</a><a href="corrections.html">Corrections</a></nav></footer><script defer src="assets/js/research-tools.js{v}"></script><script defer src="assets/js/theia.js{v}"></script><script defer src="assets/js/power.js{v}"></script><script defer src="assets/js/shared-navigation.js{v}"></script></body></html>
 """
 

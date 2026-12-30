@@ -1,7 +1,7 @@
 """Writes data/events-list.json: every record of data/events.json, without the long texts.
 
 The Atlas and the Evidence Vault draw their maps and lists from this small file, so a phone does not wait for the whole
-archive first. The Atlas then fetches data/events.json quietly and puts the full texts on the same records (app.js).
+archive first. When a record is opened, the Atlas fetches that record alone from data/records/ (app.js), which this writes too.
 Nothing is written by hand here. What is left out is only what no map, list or filter reads (scripts/test_speed.mjs compares them).
 
 Run: python3 scripts/build_events_list.py          (scripts/build_pages.py runs it too)
@@ -11,6 +11,7 @@ import json, pathlib, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "data" / "events-list.json"
+EACH = ROOT / "data" / "records"   # one file for each record, whole: what the Atlas fetches when a record is opened
 KEEP = ("id", "title", "kind", "parent", "date", "location", "type", "status", "evidence_strength",
         "corporate", "theory", "current", "court", "came_out", "content_warning", "timeline", "declassified", "last_checked")
 LEAD = 700  # enough of the opening for the one or two sentences in a list row (summaryLine in atlas-ux.js)
@@ -38,7 +39,21 @@ def text():
     events = json.loads((ROOT / "data" / "events.json").read_text(encoding="utf-8"))
     return json.dumps([light(e) for e in events], ensure_ascii=False, separators=(",", ":")) + "\n"
 
+def whole():
+    events = json.loads((ROOT / "data" / "events.json").read_text(encoding="utf-8"))
+    return {e["id"] + ".json": json.dumps(e, ensure_ascii=False, separators=(",", ":")) + "\n" for e in events}
+
+def stale():
+    want = whole()
+    have = {p.name: p.read_text(encoding="utf-8") for p in EACH.glob("*.json")}
+    return want, sorted(n for n in want.keys() | have.keys() if want.get(n) != have.get(n))
+
 def write():
+    EACH.mkdir(exist_ok=True)
+    want, old = stale()
+    for name in old:
+        if name in want: (EACH / name).write_text(want[name], encoding="utf-8")
+        else: (EACH / name).unlink()
     OUT.write_text(text(), encoding="utf-8")
     return OUT.stat().st_size
 
@@ -46,6 +61,8 @@ if __name__ == "__main__":
     if "--check" in sys.argv:
         if not OUT.exists() or OUT.read_text(encoding="utf-8") != text():
             sys.exit("data/events-list.json is out of date. Run: python3 scripts/build_events_list.py")
-        print("data/events-list.json matches data/events.json")
+        if stale()[1]:
+            sys.exit("data/records is out of date. Run: python3 scripts/build_events_list.py")
+        print("data/events-list.json and data/records match data/events.json")
     else:
         print(f"Wrote data/events-list.json: {write() // 1024} KB")
