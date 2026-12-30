@@ -1,6 +1,6 @@
 // The practice builder: where someone makes a practice of their own, or changes a copy of one of ours. It writes a draft (state.js) and practice.js performs it, so there is one engine for every kind.
 // Three levels show the same draft. Simple: words and order. Standard: what happens on the altar, time, light and sound. Advanced: ways to choose, moments, groups of steps, the place.
-// A lower level never removes what a higher one set. The file is fetched only when it is needed, so its words are here in both languages and not in words.js.
+// A lower level never removes what a higher one set. The file is fetched only when it is needed, so its words are here in both languages and not in spanish.js.
 import { PARTS, SORTS, MAKERS, TIMES, WHENS, VIEWS, HOURS, SOUNDS, WEATHER, PLACES, OPEN, DEEDS, ALONE, MOST, MOST_STEPS, MOST_RITUALS, MOST_PATHS, MOST_BLOCKS, block, bare, label, lasts, ritual } from './state.js';
 import { t, lang } from './words.js';
 import { PART, DO, VERB, task, offered, minutes } from './practice.js';

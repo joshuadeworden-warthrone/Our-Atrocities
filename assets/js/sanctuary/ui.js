@@ -1,7 +1,7 @@
 // The Sanctuary's doors and controls. The page is plain HTML until the visitor enters; the 3D part is fetched only when it is needed.
 import { store, clean, newId, TYPES, PLACES, OPEN, SOUNDS, WEATHER, HOURS, TINTS, FROMS, moodOf, MOST_SAVED, BIGGEST, MOST, freeSpot, late } from './state.js';
 import * as sound from './sound.js';
-import { t, speak, lang, EN, learn as spanish, local } from './words.js';
+import { t, speak, controls, lang, EN, learn as spanish, local } from './words.js';
 import { practices } from './practice.js';
 import { research } from './research.js';
 import { oracles } from './oracles.js';
@@ -18,7 +18,8 @@ const $ = (s, r = document) => r.querySelector(s), PAGE = JSON.parse($('#s-data'
 const prefs = (() => { try { return JSON.parse(localStorage.getItem('oa-prefs')) || {}; } catch (e) { return {}; } })();
 const say = (en, es) => lang === 'es' ? es : en;
 speak(window.OAResearch.lang());
-if (lang === 'es') await fetch(PAGE.spanish, { signal: AbortSignal.timeout?.(9000) }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(spanish).catch(() => {});  // Without it the long texts are in English, and say so
+if (lang === 'es') await Promise.all([fetch(PAGE.spanish, { signal: AbortSignal.timeout?.(9000) }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(spanish).catch(() => {}),  // Without it the long texts are in English, and say so
+  Promise.race([late('spanish').catch(() => late('spanish')), new Promise((_, no) => setTimeout(no, 9000))]).then(m => controls(m.ES)).catch(() => {})]);  // The controls. Tried twice, because without them they are in English
 const DATA = local(PAGE);
 let S = store.load(), room = null, inside = false, chosen = null, panel = null, asked = null, trouble = '';
 const slowMotion = matchMedia('(prefers-reduced-motion: reduce)');
