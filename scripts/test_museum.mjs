@@ -3,6 +3,7 @@
 // It serves the site itself, with byte ranges as GitHub Pages does, because a browser cannot jump inside a sound without them.
 // The parts play the first film; scripts/test_observatory.mjs looks at the one with a sky.
 // Run: node scripts/test_museum.mjs   (or name parts: time opening play move evidence objects keep keys lens more frame describe files lobby touch solid fail devices class memory theia)
+import {menuLanguage} from './menu_language.mjs';
 import assert from 'node:assert/strict';
 import {createServer} from 'node:http';
 import {readFileSync,readdirSync,existsSync,statSync} from 'node:fs';
@@ -122,7 +123,7 @@ const parts={
  async keep(){
   const v=await visit(),{page}=v;await page.evaluate(()=>oaMuseum.go({scene:'caves',at:3.2}));await page.click('#mu-bookmark');assert.ok((await page.textContent('#mu-say')).includes('Bookmarked'));await page.click('#mu-cc');
   await page.reload();await page.waitForSelector('body[data-ready]');let n=await v.now();assert.equal(n.scene,'caves','the place is kept');near(n.at,3.2,.1,'to the line');assert.ok(await page.isVisible('#mu-resume'));assert.equal(await page.getAttribute('#mu-cc','aria-pressed'),'false');assert.ok((await page.textContent('#mu-marks')).includes(film.scenes.find(s=>s.id==='caves').title.en));
-  await page.click('#mu-resume');await v.until(()=>oaMuseum.clock.playing);await page.click('#mu-play');await page.click('#mu-settings summary');await page.selectOption('#set-lang','es');await page.waitForSelector('html[lang=es] body[data-ready]');n=await v.now();assert.equal(n.scene,'caves','changing the language keeps the place');
+  await page.click('#mu-resume');await v.until(()=>oaMuseum.clock.playing);await page.click('#mu-play');await menuLanguage(page);await page.waitForSelector('html[lang=es] body[data-ready]');n=await v.now();assert.equal(n.scene,'caves','changing the language keeps the place');
   const keys=await page.evaluate(()=>Object.keys(localStorage));assert.ok(keys.includes('oa-museum'));assert.ok(!read('data/theia-index.json').includes('oa-museum'));
   await page.click('#mu-resume');await v.until(()=>oaMuseum.clock.playing);await page.keyboard.press('k');await page.click('#mu-settings summary');await page.click('#mu-forget');assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('oa-museum')).films['origins-of-belief']),undefined,'and erased');await v.close();
  },

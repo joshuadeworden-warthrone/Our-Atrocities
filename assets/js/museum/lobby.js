@@ -1,8 +1,7 @@
 // The front page of the museum: its language, where a visitor left off, and finding a scene by time, region or theme. The page is complete without this script.
 import { store } from './store.js';
-const R = window.OAResearch, tr = R.tr, all = q => [...document.querySelectorAll(q)], choice = document.getElementById('mu-lang');
+const R = window.OAResearch, tr = R.tr, all = q => [...document.querySelectorAll(q)];
 if (R.lang() === 'es') { document.documentElement.lang = 'es'; all('[data-es]').forEach(e => { e.textContent = e.dataset.es; }); }
-choice.value = R.lang(); choice.addEventListener('change', () => { if (R.write(R.keys.lang, choice.value)) location.reload(); });
 
 for (const film of all('[data-film]')) {  // kept in this browser only
   const was = store.get(film.dataset.film), scene = was.mark && document.querySelector(`#mu-cards a[href$="${CSS.escape(film.dataset.film)}.html#scene=${CSS.escape(was.mark.scene)}"] b`); if (!scene) continue;

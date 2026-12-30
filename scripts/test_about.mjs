@@ -1,5 +1,6 @@
 // About Our Mission: its counts match the data, every old address still lands, and it fits every width in both languages.
 // Run: python3 -m http.server 8765 (repo root), then node scripts/test_about.mjs
+import {menuLanguage} from './menu_language.mjs';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {chromium} from 'playwright';
@@ -11,7 +12,7 @@ try{
  for(const width of [1920,1440,1100,820,390,320])for(const lang of ['en','es']){
   const page=await browser.newPage({viewport:{width,height:844}}),errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto(base+'about.html');
-  if(lang==='es'){await page.selectOption('#now-language','es');await page.waitForFunction(()=>document.querySelector('#why-h').textContent==='Por qué existimos');}
+  if(lang==='es'){await menuLanguage(page);await page.waitForFunction(()=>document.querySelector('#why-h').textContent==='Por qué existimos');}
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),`no sideways scrolling at ${width} in ${lang}`);
   const cut=await page.evaluate(()=>[...document.querySelectorAll('main h1,main h2,main h3,main b,main p')].filter(e=>e.scrollWidth>e.clientWidth+1&&getComputedStyle(e).display!=='inline').map(e=>e.textContent));
   assert.deepEqual(cut,[],`no words run out of their column at ${width} in ${lang}`);

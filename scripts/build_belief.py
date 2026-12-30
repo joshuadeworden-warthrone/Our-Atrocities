@@ -161,6 +161,7 @@ def shell(title, desc, header, seo, version, body, scripts, root=""):
 <body><!-- Written by scripts/build_belief.py from data/belief.json. Do not edit by hand. -->{body}<footer class="footer"><span>Our Atrocities · Independent, evidence-led public archive</span><nav aria-label="Footer"><a href="methodology.html">Methodology</a><a href="transparency.html">Transparency</a><a href="research.html">Research sources</a><a href="support.html">Support</a><a href="report.html">Report a mistake</a><a href="corrections.html">Corrections</a></nav></footer>{"".join(f'<script defer src="assets/js/{s}.js{v}"></script>' for s in scripts)}</body></html>
 """
 
+# The menu holds the language choice. Only the Sanctuary still shows its own.
 LANGUAGE = '<label class="now-language">Language / Idioma <select id="now-language"><option value="en">English</option><option value="es">Español</option></select></label>'
 
 PRACTICED = {t["id"]: t for t in read("sanctuary-practices.json")["traditions"]}
@@ -253,7 +254,7 @@ def main_page(data, records, profiles, header, seo, version):
 <section class="bp-look" aria-labelledby="look-h"><h2 id="look-h" data-es="Dónde investigamos">Where we look</h2><ul>{look}</ul></section>
 <section class="now-how" aria-labelledby="how-h"><h2 id="how-h" data-es="Cómo se mantiene esta página">How this page is kept</h2>
 <div><p>We do not decide whether a god exists, and we give no religion a score. We judge what named people and institutions did, in a place and a time, and we say whether belief was the motive, the excuse or only part of the setting.</p><p>That people believed in something is not evidence that it was true. A supernatural claim that can be tested belongs with our <a href="index.html?category=claims">Claims</a>.</p></div>
-<div><p>A profile stays under review until every sentence has been checked against its source.</p><p><a href="report.html">Report a mistake</a> <a href="corrections.html">See our corrections</a> <a href="methodology.html">How we check records</a></p>{LANGUAGE}</div></section>
+<div><p>A profile stays under review until every sentence has been checked against its source.</p><p class="link-row"><a href="report.html">Report a mistake</a> <a href="corrections.html">See our corrections</a> <a href="methodology.html">How we check records</a></p></div></section>
 </main>"""
     return shell(TITLE, DESC, header, seo, version, body, ["research-tools", "theia", "belief", "shared-navigation"])
 
@@ -305,7 +306,7 @@ def impact(p):
 def said_no(people, here, chapter):
     """Links from a dark chapter to the people in the gallery who stood against it."""
     found = [f'<a href="{GALLERY}#{x["id"]}">{e_(x["name"])}</a>' for x in people if x["link"] == f'{here}#{slug(chapter["title"])}']
-    return f'<p class="bp-met">{es("What it cost them:", "Lo que les costó:")} {", ".join(found)}</p>' if found else ""
+    return f'<p class="bp-met">{es("What it cost them:", "Lo que les costó:")} {" ".join(found)}</p>' if found else ""
 
 def chapter(p, c, here, records, refusers):
     """One dark chapter: what happened, what part belief played, who stood against it, and the records about it."""
@@ -316,8 +317,8 @@ def chapter(p, c, here, records, refusers):
             + (f'<figure class="bp-figure">{image(m)}<figcaption>{e_(m["caption"])} {by(m)}</figcaption></figure>' if m else "")
             + f'<div class="bp-sides"><div class="bp-role is-{c["role"]}"><h4>{es(label, label_es)}</h4><p>{e_(c["why"])}</p></div>'
             + (f'<div class="bp-against"><h4>{es("Who stood against it", "Quién se opuso")}</h4><p>{cited(p, c["against"])}</p>{said_no(refusers, here, c)}</div>' if c.get("against") else "") + "</div>"
-            + (f'<p class="bp-records">{es("In the archive:", "En el archivo:")} ' + ", ".join(f'<a href="events/{i}.html">{e_(records[i]["title"])}</a>{review(records[i])}' for i in c["records"]) + "</p>" if c.get("records") else "")
-            + (f'<p class="bp-records">{es("Their stories:", "Sus historias:")} ' + ", ".join(f'<a href="people/{i}.html">{e_(PEOPLE[i])}</a>' for i in c["people"]) + "</p>" if c.get("people") else "") + "</article>")
+            + (f'<p class="bp-records">{es("In the archive:", "En el archivo:")} ' + " ".join(f'<a href="events/{i}.html">{e_(records[i]["title"])}</a>{review(records[i])}' for i in c["records"]) + "</p>" if c.get("records") else "")
+            + (f'<p class="bp-records">{es("Their stories:", "Sus historias:")} ' + " ".join(f'<a href="people/{i}.html">{e_(PEOPLE[i])}</a>' for i in c["people"]) + "</p>" if c.get("people") else "") + "</article>")
 
 def source_list(p):
     """Every source of one page, by kind: primary sources first."""
@@ -357,7 +358,7 @@ def profile_page(p, data, records, refusers, header, seo, version):
 <dl class="bp-facts">{facts}</dl>
 {timeline(p)}
 <div class="bp-body"><nav class="bp-index" aria-label="The nine parts"><details open><summary>{es("The nine parts", "Las nueve partes")}</summary><ol>{index}</ol></details></nav>
-<div class="bp-text">{"".join(out)}<section class="bp-sources" id="sources" aria-labelledby="sources-h"><h2 id="sources-h" data-es="Compruébelo usted">Check for yourself</h2>{sources}<p><a href="report.html">Report a mistake</a></p>{LANGUAGE}</section></div></div></main>"""
+<div class="bp-text">{"".join(out)}<section class="bp-sources" id="sources" aria-labelledby="sources-h"><h2 id="sources-h" data-es="Compruébelo usted">Check for yourself</h2>{sources}<p class="link-row"><a href="report.html">Report a mistake</a></p></section></div></div></main>"""
     return shell(p["name"] + ", in nine parts", p["lede"], header, seo, version, body, ["research-tools", "belief", "shared-navigation"], "../")
 
 GALLERY = "belief/those-who-said-no.html"
@@ -388,7 +389,7 @@ def collection_page(c, data, records, header, seo, version):
 <main class="now-page bp-profile bp-collection" id="main">{family_bar(data, here, c["family"])}<header><div class="bp-opening"><a class="bp-back" href="belief.html#area-{c["area"]}">{es("Belief &amp; Power", "Creencia y poder")}</a><h1>{es(c["title"], c["es"])}</h1><p class="now-lede">{e_(c["lede"])}</p><p class="bp-state">{"" if c["status"] == "published" else f'<b>{es("Under review.", "En revisión.")}</b> '}{es("Sources opened", "Fuentes abiertas")} {day(c["checked"])}.</p>{practiced(c["id"])}{filmed(c["id"])}</div><div class="bp-panels">{panels}</div></header>
 <dl class="bp-facts">{facts}</dl>
 <div class="bp-body"><nav class="bp-index" aria-label="On this page"><details open><summary>{es("On this page", "En esta página")}</summary><ol>{index}</ol></details></nav>
-<div class="bp-text">{"".join(out)}<section class="bp-sources" id="sources" aria-labelledby="sources-h"><h2 id="sources-h" data-es="Compruébelo usted">Check for yourself</h2>{source_list(c)}<p><a href="report.html">Report a mistake</a></p>{LANGUAGE}</section></div></div></main>"""
+<div class="bp-text">{"".join(out)}<section class="bp-sources" id="sources" aria-labelledby="sources-h"><h2 id="sources-h" data-es="Compruébelo usted">Check for yourself</h2>{source_list(c)}<p class="link-row"><a href="report.html">Report a mistake</a></p></section></div></div></main>"""
     return shell(c["title"], c["lede"], header, seo, version, body, ["research-tools", "belief", "shared-navigation"], "../")
 
 def gallery(g, data, profiles, header, seo, version):
@@ -409,7 +410,7 @@ def gallery(g, data, profiles, header, seo, version):
     body = f"""<a class="skip" href="{GALLERY}#main">Skip to content</a>{header}
 <main class="now-page bp-gallery" id="main">{family_bar(data, GALLERY, "compare")}<header><div><a class="bp-back" href="belief.html#area-reform">{es("Belief &amp; Power", "Creencia y poder")}: {es("Religious reform", "Reforma religiosa")}</a><h1>{es(g["title"], g["es"])}</h1><p class="now-lede">{e_(g["lede"])}</p><p class="bp-state"><b>{es("Under review.", "En revisión.")}</b> {es("We are still checking every sentence.", "Aún comprobamos cada frase.")} {es("Sources opened", "Fuentes abiertas")} {day(g["checked"])}.</p></div><ol class="bp-wall">{"".join(wall)}</ol></header>
 {"".join(people)}
-<section class="now-how" aria-labelledby="how-h"><h2 id="how-h" data-es="Cómo elegimos">How we chose</h2><div><p>They stand in order of time, not of religion, and this is a selection. It does not show that one tradition has more or fewer such people than another. More will be added as we write more profiles.</p></div><div><p>Courage in one thing is not innocence in everything. Where a source shows that someone also did harm, we say so.</p><p><a href="report.html">Report a mistake</a> <a href="belief.html">All of Belief &amp; Power</a></p>{LANGUAGE}</div></section></main>"""
+<section class="now-how" aria-labelledby="how-h"><h2 id="how-h" data-es="Cómo elegimos">How we chose</h2><div><p>They stand in order of time, not of religion, and this is a selection. It does not show that one tradition has more or fewer such people than another. More will be added as we write more profiles.</p></div><div><p>Courage in one thing is not innocence in everything. Where a source shows that someone also did harm, we say so.</p><p class="link-row"><a href="report.html">Report a mistake</a> <a href="belief.html">All of Belief &amp; Power</a></p></div></section></main>"""
     return shell(g["title"], g["lede"], header, seo, version, body, ["research-tools", "belief", "shared-navigation"], "../")
 
 def search_index():

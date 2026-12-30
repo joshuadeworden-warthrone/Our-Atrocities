@@ -8,8 +8,6 @@
 .rd .rd-small{font-size:14px;color:var(--muted)}
 .rd .rd-go{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin-top:20px}
 .rd :focus-visible{outline:2px solid var(--lamp);outline-offset:2px}
-.rd-language{display:inline-flex;align-items:center;gap:10px;font-size:14px;color:var(--muted)}
-.rd-language select{min-height:44px;padding:0 10px;border:1px solid #4d473e;border-radius:7px;background:#11100f;color:var(--text)}
 
 /* The shelf */
 .rd-hero{padding-block:clamp(48px,7vw,104px) clamp(32px,4vw,56px)}

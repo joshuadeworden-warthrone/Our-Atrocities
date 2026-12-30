@@ -12,8 +12,6 @@
     all('main [data-es-title]').forEach(function (el) { el.title = el.dataset.esTitle; });
     all('.aca-orig,.aca-ours').forEach(function (el) { el.hidden = false; });
   }
-  var menu = $('aca-language');
-  if (menu) { menu.value = spanish ? 'es' : 'en'; menu.addEventListener('change', function () { if (R.write(R.keys.lang, this.value)) location.reload(); }); }
 
   var main = document.querySelector('.aca-lesson');
   if (!main) return;

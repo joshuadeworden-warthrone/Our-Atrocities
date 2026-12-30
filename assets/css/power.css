@@ -107,7 +107,6 @@
 .pow-bar button:last-child{border:0;background:none;color:var(--accent);font-weight:600;padding:8px 0}
 
 .pow-credits li{font-size:13px;line-height:1.5;color:var(--muted);padding:3px 0}.pow-credits a{color:inherit}
-.pow-credits+.now-language{margin-top:14px}
 
 @media(max-width:1200px){.pow-page .now-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.pow-ladders>ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:1000px){

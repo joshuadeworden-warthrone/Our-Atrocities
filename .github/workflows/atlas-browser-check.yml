@@ -127,6 +127,7 @@ jobs:
           python -m http.server 8765 --bind 127.0.0.1 >/tmp/oa-server-11.log 2>&1 &
           sleep 1
           node scripts/test_about.mjs
+          node scripts/test_link_buttons.mjs
           node scripts/test_mission.mjs
           node scripts/test_academy.mjs
           node scripts/test_documents.mjs

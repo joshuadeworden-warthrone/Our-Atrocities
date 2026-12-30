@@ -1,5 +1,6 @@
 // The Historical Knowledge Network: subject pages in web/, their links in both directions, saving and languages.
 // Run: python3 -m http.server 8765 (repo root), then node scripts/test_network.mjs
+import {menuLanguage} from './menu_language.mjs';
 import assert from 'node:assert/strict';
 import {readFileSync,readdirSync,existsSync} from 'node:fs';
 import {chromium} from 'playwright';
@@ -41,7 +42,7 @@ try{
  await p.goto(base+film);await p.waitForFunction(()=>location.hash.includes('claim='));assert(text('assets/js/museum/player.js').includes('`museum/${id}.html#scene=${scene}&at=${film.scenes.find(s => s.id === scene).claims[n].line}&claim=${n}`'),'the player still writes that address');await p.context().close();
  // Spanish: nothing of ours stays in English.
  const s=await open({},'es');assert.equal(await s.getAttribute('html','lang'),'es');assert.equal(await s.textContent('#kn-h-life'),'Su vida');assert.match(await s.textContent('#doc-sentence blockquote'),/vehementemente/);assert.equal(await s.locator('#doc-sentence .kn-save').textContent(),'Guardar');
- await s.locator('#kn-lang').selectOption('en');await s.waitForFunction(()=>document.querySelector('#kn-h-life')?.textContent==='His life');await s.context().close();
+ await menuLanguage(s);await s.waitForFunction(()=>document.querySelector('#kn-h-life')?.textContent==='His life');await s.context().close();
  // The people around him: each page fits a phone, shows its portrait, leaves out the parts it does not have, and leads to the others.
  for(const [id,people,has] of [['copernicus',3,true],['kepler',2,true],['bellarmine',2,false]]){
   const q=await open({viewport:{width:390,height:844}});await q.goto(base+`web/${id}.html`);await q.waitForFunction(()=>document.documentElement.dataset.network==='ready');
