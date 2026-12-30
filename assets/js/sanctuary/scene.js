@@ -89,7 +89,7 @@ export class Room {
     if (old) { this.scene.remove(old); old.traverse(o => { o.geometry?.dispose(); for (const m of [o.material].flat()) if (m) { for (const k of ['map', 'normalMap']) if (m[k] && ![...this.textures.values()].includes(m[k])) m[k].dispose(); m.dispose(); } o.isInstancedMesh && o.dispose(); }); }
     for (const [k, t] of this.textures) if (!used.has(k) && had.has(k)) { t.dispose(); this.textures.delete(k); }
     this.aimSun(); this.sun.penumbra = .75;
-    this.painted = []; g.traverse(o => { if (o.userData.dome || o.userData.ridge) this.painted.push(o); }); this.tones = null; this.bounce.color.setHex(p.bounce[0]); this.limit = this.bounds();
+    this.painted = []; this.halves = []; g.traverse(o => { if (o.userData.dome || o.userData.ridge) this.painted.push(o); if (o.userData.half) this.halves.push(o); }); this.tones = null; this.bounce.color.setHex(p.bounce[0]); this.limit = this.bounds();
     if (p.stars) p.stars.material.uniforms.uPx.value = this.gl.getPixelRatio();
     if (this.post !== 'altar') this.kept = null; else if (p.start && came !== name) { this.look = { ...p.start }; this.now = { ...p.start }; } else if (came === 'hall' && name !== 'hall') { this.view('front'); this.now = { ...this.look }; }
     this.aim({}); this.setWeather(weather); this.setLight(this.dim); this.thin(); this.changed(true);
@@ -258,7 +258,15 @@ export class Room {
     this.push.multiplyScalar(Math.exp(-dt * 2.2)); this.wind.lerp(this.push, 1 - Math.exp(-dt * 5)); const d = air.draft.value, gust = this.still ? 0 : Math.sin(t * .31) * Math.sin(t * .83 + 1); air.wind.value.set(this.wind.x + gust * .1 * d, this.wind.y + Math.cos(t * .47) * .06 * d);
     if (this.at && !this.at.hall) { if (this.hour === 'clock' && t - (this.told ?? -99) > 60) { this.told = t; this.goal = this.aimed(); } if (this.paint(this.still ? 1 : 1 - Math.exp(-dt * .9))) this.dirty = 3; }
     if (this.friend?.visible && !this.still) { const on = this.items.get(this.held || this.chosen); this.friend.userData.step(dt, t, { eye: this.cam.position, thing: on && (this.seen ??= new T.Vector3()).copy(on.position).setY(TOP + on.position.y + .1), dark: 1 - this.dim * .7 }); }
-    this.burn(dt, t); this.gl.render(this.scene, this.cam); this.soft(); this.after?.();
+    this.burn(dt, t); const out = this.unseen(turn); for (const o of out) o.visible = false; this.gl.render(this.scene, this.cam); for (const o of out) o.visible = true; this.soft(); this.after?.();
+  }
+  // What stands behind the visitor is not drawn: the half of the hills at their back, a station out of the picture, and one they are standing in (on a narrow screen the altar is seen from where the Ritual Studio is). When the shade is drawn anew, everything is there.
+  unseen(turn) {
+    if (this.gl.shadowMap.needsUpdate || !this.at || this.at.hall) return []; const c = this.cam, v = c.position, wide = Math.atan(Math.tan(c.fov * Math.PI / 360) * c.aspect) + .4, off = Math.abs(Math.atan2(Math.sin(turn), Math.cos(turn)));
+    c.updateMatrixWorld(); const see = (this.sight ??= new T.Frustum()).setFromProjectionMatrix((this.sightOf ??= new T.Matrix4()).multiplyMatrices(c.projectionMatrix, c.matrixWorldInverse));
+    const out = this.halves.filter(o => o.visible && (o.userData.half > 0 ? off : Math.PI - off) > Math.PI / 2 + wide);
+    for (const [name, p] of Object.entries(this.posts)) if (p.group.visible && name !== this.post) { const b = p.box, inside = !this.swing && v.x > b.min.x - .1 && v.x < b.max.x + .1 && v.z > b.min.z - .1 && v.z < b.max.z + .1; if (inside || !see.intersectsBox(b)) out.push(p.group); }
+    return out;
   }
   // Where the eyes are, and which way they look from there. turn: around the room, seen from above, counted from the altar. up: from straight down (0) over level (half of pi).
   eyes(t, ease) {
@@ -286,7 +294,8 @@ export class Room {
     // The candles of each station share its light among themselves. The four lamps go to the station someone is at first.
     const groups = [], share_ = (all, first, along) => { const own = [], part = .92 / (1 + all.length * .1); for (const c of all.sort((a, b) => along(a) - along(b))) { const near = own.length && (own.length === LIGHTS || along(c) - along(own.at(-1)) < .3) ? own.at(-1) : null; if (near) { const s = near.p + c.p; for (const a of ['x', 'y', 'z']) near[a] = (near[a] * near.p + c[a] * c.p) / s; near.p = s; } else own.push({ ...c, first }); } for (const o of own) { o.p *= part; groups.push(o); } };
     share_(lit, this.post === 'altar' || this.post === 'middle', c => c.x);
-    for (const [name, p] of Object.entries(this.posts)) if (p.group.visible) { const own = []; for (const g of p.items) { const u = g.userData, f = this.still ? 1 : flicker(t, u.seed, .4); u.step?.(this.still ? 1 : dt); if (u.power) { u.beat?.(f); own.push({ x: u.at.x, y: u.at.y + u.glow * u.size, z: u.at.z, p: u.power * f * (this.glow || 1) }); } } share_(own, this.post === name, name === 'studio' ? c => c.x : c => c.z); }
+    const goal = this.post === 'altar' && !this.swing ? 0 : 1; this.round ??= goal; this.round = this.still ? goal : this.round + Math.sign(goal - this.round) * Math.min(Math.abs(goal - this.round), dt * 1.6);  // From the altar the other stations are out of sight, so their candles light nothing there
+    for (const [name, p] of Object.entries(this.posts)) if (p.group.visible) { const own = []; for (const g of p.items) { const u = g.userData, f = this.still ? 1 : flicker(t, u.seed, .4); u.step?.(this.still ? 1 : dt); if (u.power) { u.beat?.(f); if (this.round) own.push({ x: u.at.x, y: u.at.y + u.glow * u.size, z: u.at.z, p: u.power * f * (this.glow || 1) * this.round }); } } share_(own, this.post === name, name === 'studio' ? c => c.x : c => c.z); }
     groups.sort((a, b) => !!b.first - !!a.first || b.p - a.p);
     this.lamps.forEach((l, i) => { l.distance = 9; const s = groups[i]; l.intensity = s ? s.p : 0; if (s) { if (l.castShadow && Math.hypot(l.position.x - s.x, l.position.z - s.z) > .02) this.gl.shadowMap.needsUpdate = true; l.position.set(s.x, s.y + .02, s.z); } });
   }

@@ -84,7 +84,7 @@ export function hills(g, near, air, y0, tall, trees = 0) {
     const m = new T.MeshBasicMaterial({ color: new T.Color(near).lerp(new T.Color(air), far), fog: false, side: T.DoubleSide }), haze = { value: new T.Color(air) }, o = new T.Mesh(geo, m);
     m.onBeforeCompile = s => { s.uniforms.haze = haze; s.uniforms.far = { value: far }; s.vertexShader = 'attribute vec2 land;varying vec2 vL;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvL=land;');
       s.fragmentShader = `varying vec2 vL;uniform vec3 haze;uniform float far;${NOISE}\n` + s.fragmentShader.replace('#include <color_fragment>', `vec2 q=vec2(vL.x*.62+vL.y*.22,vL.y*.55-vL.x*.1)+far*7.;q+=.35*fb(q*1.7+3.);float e=fb(q),l=(fb(q+vec2(.16,-.12))-e)*(1.-far*.5);diffuseColor.rgb*=1.+clamp(l*3.2,-.4,.55)+(e-.5)*.3*(1.-far);diffuseColor.rgb=mix(diffuseColor.rgb,haze,smoothstep(.05,2.2,vL.y)*(.12+.2*far));`); };
-    o.frustumCulled = false; o.userData.ridge = [near, far]; o.userData.haze = haze.value; g.add(o); const back = new T.Mesh(geo, m); back.scale.z = -1; back.frustumCulled = false; g.add(back);  // The other half, behind the visitor: the same hills seen in a mirror, so that both ends meet
+    o.frustumCulled = false; o.userData.ridge = [near, far]; o.userData.haze = haze.value; g.add(o); const back = new T.Mesh(geo, m); back.scale.z = -1; back.frustumCulled = false; g.add(back); o.userData.half = 1; back.userData.half = -1;  // The other half, behind the visitor: the same hills seen in a mirror, so that both ends meet
   }
 }
 
