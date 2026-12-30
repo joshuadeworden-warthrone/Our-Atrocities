@@ -64,7 +64,7 @@ if(only!=='pages'){
   await page.click('#toggle-filters');await page.waitForTimeout(350);
   for(const width of [1440,1100]){await page.setViewportSize({width,height:900});await page.waitForTimeout(150);const [t,f]=await boxes(page,['.timeline','#filters']);check(t&&!touch(t,f),`${width}px Filters do not cover the timeline`);}
   await page.setViewportSize({width:1440,height:900});
-  await page.click('#oa-layer-panel summary');await page.waitForTimeout(350);
+  await page.click('#oa-layer-panel>summary');await page.waitForTimeout(350);
   check(!await page.$eval('#filters',f=>f.classList.contains('open')),'opening Layers closes Filters');
   await page.click('#toggle-filters');check(!await page.$eval('#oa-layer-panel',d=>d.open),'opening Filters closes Layers');
   await page.keyboard.press('Escape');
@@ -87,7 +87,7 @@ if(only!=='pages'){
   // On shorter phones the map buttons and Layers stay above the timeline, and off Browse topics.
   for(const [width,height] of [[390,844],[390,750],[390,664],[375,600],[375,553],[320,500]]){
     await page.setViewportSize({width,height});await open();await page.waitForTimeout(250);
-    const [t,f,l,b]=await boxes(page,['.timeline','.oa-map-control','#oa-layer-panel summary','.topics-pill']);
+    const [t,f,l,b]=await boxes(page,['.timeline','.oa-map-control','#oa-layer-panel>summary','.topics-pill']);
     check(t&&f&&l&&!touch(t,f)&&!touch(t,l)&&!touch(b,f),`${width}x${height} map buttons leave the timeline clear`);
   }
   // The 2D map on a phone is large enough to use.

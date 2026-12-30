@@ -4,6 +4,8 @@ The way down from the whole Earth to one street, and the pictures seen there. Co
 
 ## The six levels
 
+The World button opens a panel: a slider for how close the camera is, the six levels with a small picture of the place under the camera, and nine parts of the world to fly to (`PARTS` in `atlas-motion.js`).
+
 World, Continent, Country, City, Site, On the ground. The first three work everywhere. The last three work only at a place in `places.json`, because the picture of the whole Earth has nothing sharper to show. Away from such a place the old limit on closeness holds (`floor`).
 
 Nothing here is asked for until the camera comes near a place, except the small list of places.

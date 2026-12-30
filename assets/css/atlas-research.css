@@ -40,3 +40,20 @@
 /* The panel itself is there the moment it opens. A transition of visibility only starts once the device has drawn a frame, and until then nothing in the panel could take the keyboard. */
 .oa-institution .filters.open{transition:transform .2s ease}
 .research{color-scheme:dark}
+
+/* Filters or Records: one bar with two sides. The open side is raised. */
+.oa-institution .research-tabs{gap:4px;margin:4px 20px 12px;padding:4px;border:0;border-radius:11px;background:#0f0e0c}
+.oa-institution .research-tabs button{flex:1;min-height:42px;border:0;border-radius:8px;color:#cfc5b5}.oa-institution .research-tabs button:hover{color:#fff}
+.oa-institution .research-tabs button[aria-selected=true]{background:#3a2f1e;color:#fbe6bd}.research-tabs button:focus-visible{outline:2px solid #f3dcae;outline-offset:-2px}
+.research-tabs b{font-variant-numeric:tabular-nums}
+/* Choices: a dark box or ring that fills with gold, and a quiet ground under the row that is chosen */
+.research-option{grid-template-columns:20px minmax(0,1fr) auto;gap:12px;min-height:40px;margin-inline:-8px;padding:6px 8px;border-radius:8px}
+.oa-institution .research .research-option input{appearance:none;display:grid;place-items:center;width:20px;height:20px;min-height:0;margin:0;padding:0;border:1.5px solid #8b7f6c;border-radius:6px;background:#12110f;cursor:pointer}.oa-institution .research .research-option input[type=radio]{border-radius:50%}
+.oa-institution .research .research-option:hover input{border-color:#e0a458}.oa-institution .research .research-option input:checked{border-color:#e0a458;background:#e0a458}
+.oa-institution .research-option input[type=checkbox]:checked::before{content:"";width:5px;height:10px;margin-top:-3px;border:solid #17120a;border-width:0 2.4px 2.4px 0;transform:rotate(45deg)}
+.oa-institution .research .research-option input[type=radio]:checked{background:#12110f}.oa-institution .research-option input[type=radio]:checked::before{content:"";width:10px;height:10px;border-radius:50%;background:#e0a458}
+.research-option.is-on{background:#2f2719}.research-option.is-on span{color:#fbe6bd}.research-option.is-on b{color:#e0c69b}
+.research-join{gap:4px;padding:3px;border-radius:9px;background:#0f0e0c}.oa-institution .research-join button{border:0;border-radius:7px}.oa-institution .research-join button[aria-pressed=true]{background:#3a2f1e;color:#fbe6bd}
+.research-span[aria-pressed=true]{background:#2f2719;color:#fbe6bd;box-shadow:inset 3px 0 #e0a458}
+@media(max-width:900px){.research-option{min-height:44px}.oa-institution .research-tabs button{min-height:44px}}
+@media(forced-colors:active){.oa-institution .research-option input{appearance:auto}.oa-institution :is(.research-tabs [aria-selected=true],.research-join [aria-pressed=true]){outline:2px solid Highlight;outline-offset:-2px}}

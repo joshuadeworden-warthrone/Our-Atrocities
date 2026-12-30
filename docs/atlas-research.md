@@ -8,8 +8,8 @@ A plain address (`atlas.html`) opens a clean Earth: no markers, no timeline, no 
 |---|---|
 | Subject | The five collections as cards, and the themes. |
 | Place | A search for a country or U.S. state, the countries with most records, and the regions. |
-| Journeys | Expeditions and Lessons as covers, and On this day. |
-| Period | The timeline, with a count for every era, and borders by year. |
+| Journeys | Lessons, expeditions and documentaries under four tabs. A cover opens a page with the stops, a small map and one button to start or go on. Also On this day. |
+| Period | The timeline, with a count for every era, and borders by year. Scroll down for the records of the chosen years, well-known periods, every decade, and maps of earlier years. |
 
 These buttons and **Research** stand in one menu along the bottom (`.oa-mapbar`, styled in `assets/css/atlas-dock.css`, which only `atlas.html` loads, last). Each opens a shelf that rises from the menu. `freeArea()` in `app.js` is what the panels leave free, on every width, and `wholeEarth()` is the distance from which the whole Earth fits in it. `shelfMoved()` goes there when a shelf opens or changes height, and brings the old view back when it closes. An address that names a position or a year keeps it, and years of borders do not move the Earth.
 
@@ -57,3 +57,11 @@ Neighbors come from the map's own shapes: two countries that share a border poin
 - An answer that arrives after the visitor has moved on is dropped.
 
 `node scripts/test_atlas_performance.mjs` measures time to first use, filter time, frame rate and memory. `node scripts/test_atlas_facets.mjs` compares every count with a slow, plain count.
+
+## Journeys and the listing under the timeline
+
+Both are in `assets/js/atlas-journeys.js` and `assets/css/atlas-journeys.css`, loaded the first time a visitor opens one of them. The lessons come from `lessonCards()` in `app.js`, the expeditions and documentaries from `data/atlas/`. A lesson, an expedition and a documentary each start from the same page, and progress is read from the same places as before (`oa-tour-…-pos`, `oa-expedition-…`). `atlas.html#lessons` opens the shelf at Lessons.
+
+The well-known periods (`NAMED`) and the maps of earlier years (`MAPS`) are short lists at the top of the second half of that file. A period only chooses years. It shows every record from those years, anywhere in the world, and the page says so: do not write that the records belong to the event named.
+
+The tip on opening leads to Subject. In Subject, Now stands first and History second.

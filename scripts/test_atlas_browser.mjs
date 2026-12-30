@@ -84,7 +84,7 @@ try{
  // Every marker and every row of the map key uses our own drawn icons, and the 3D icons can be switched on and off.
  assert.ok(await page.locator('.node-anchor .node').evaluateAll(n=>n.length>0&&n.every(b=>b.querySelector('.oa-node-symbol svg.oa-type-icon path'))),'every marker has a drawn icon');
  assert.ok(await page.locator('.legend .lg-row[data-type]').evaluateAll(n=>n.length>0&&n.every(b=>b.querySelector('.glyph svg'))),'every type in the map key has a drawn icon');
- const icons3d=page.locator('[data-map-action=markers]');await page.locator('#oa-layer-panel summary').click();
+ const icons3d=page.locator('[data-map-action=markers]');await page.locator('#oa-layer-panel>summary').click();
  await icons3d.click();assert.equal(await icons3d.getAttribute('aria-pressed'),'true');
  await page.waitForFunction(()=>!document.querySelector('#globe .node'));
  await icons3d.click();assert.equal(await icons3d.getAttribute('aria-pressed'),'false');
@@ -108,10 +108,10 @@ try{
  assert.ok(await wheelOn(page.locator('[data-map-action=plus]'),-100,true),'2D pinch over side control is captured');
  await page.locator('[data-map-action=home]').click();
  assert.equal(await view(),initialView,'2D reset fits world');
- await page.locator('#oa-layer-panel summary').click();await page.locator('[data-map-action=borders]').click();
+ await page.locator('#oa-layer-panel>summary').click();await page.locator('[data-map-action=borders]').click();
  assert.equal(await page.locator('#oa-flat-world').evaluate(e=>e.classList.contains('oa-hide-borders')),true);
  // Synthetic test geometry, not a claim about any historical boundary.
- await page.locator('#oa-layer-date').fill('Test fixture');
+ await page.locator('.oa-layer-fold:has(#oa-layer-file)>summary').click();await page.locator('#oa-layer-date').fill('Test fixture');
  await page.locator('#oa-layer-credit').fill('Synthetic regression fixture');
  await page.locator('#oa-layer-file').setInputFiles({name:'fixture.geojson',mimeType:'application/geo+json',buffer:Buffer.from(JSON.stringify({type:'FeatureCollection',features:[{type:'Feature',geometry:{type:'Polygon',coordinates:[[[0,0],[10,0],[10,10],[0,0]]]},properties:{}}]}))});
  await page.locator('#oa-layer-import').click();
