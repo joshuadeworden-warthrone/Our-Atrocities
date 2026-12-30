@@ -1,7 +1,7 @@
 // What the visitor has set up in the Sanctuary. Everything stays in this browser (localStorage) and nothing is sent anywhere.
 // clean() is the only way in: saved data and imported files both pass through it, so a damaged or hostile file cannot reach the page.
 import { CARDS, whole } from './deck.js';
-const KEY = 'oa-sanctuary', V = 14;  // Version 2 knows the things in LATER, version 3 the parts of a practice in EXTRA, version 4 the marks of the journal, version 5 the things in NEWER and what can be changed about a thing, version 6 the lights of the Celestial Sanctuary, version 7 the things in NEWEST, version 8 a saved altar with its light, and the people someone remembers, version 9 what the builder can do with a practice, version 10 a practice that shows a drawing, and a file with drawings in it, version 11 My Grimoire, and the keys by which its pages name a practice, an altar or a reading, version 12 a page about a lesson, version 13 one about a page of an old book. See needs().
+const KEY = 'oa-sanctuary', V = 16;  // Version 2 knows the things in LATER, version 3 the parts of a practice in EXTRA, version 4 the marks of the journal, version 5 the things in NEWER and what can be changed about a thing, version 6 the lights of the Celestial Sanctuary, version 7 the things in NEWEST, version 8 a saved altar with its light, and the people someone remembers, version 9 what the builder can do with a practice, version 10 a practice that shows a drawing, and a file with drawings in it, version 11 My Grimoire, and the keys by which its pages name a practice, an altar or a reading, version 12 a page about a lesson, version 13 one about a page of an old book, version 15 a day of the visitor's own with a time, or that comes back in more ways. See needs().
 export const TABLE = { w: 1.9, d: .78 }, MOST = 24, MOST_SAVED = 40;
 const WAX = ['ivory', 'white', 'gold', 'red', 'blue', 'green', 'black'], METAL = ['brass', 'silver', 'bronze', 'copper'];
 // r: how much room it takes on the altar, in meters. does: what it can do. text: it carries the visitor's own words. of: which one it is, by its id under "which" in data/sanctuary.json.
@@ -37,6 +37,8 @@ const mood = m => ({ light: num(m?.light, 0, 1, .5), hour: one(m?.hour, HOURS, '
 export const COATS = { cat: ['black', 'tabby', 'ginger', 'tuxedo'], owl: ['brown', 'gray', 'white'], raven: ['black', 'brown', 'white'] }, FAMILIARS = ['none', 'cat', 'owl', 'raven'];
 export const familiar = f => { const kind = one(f?.kind, FAMILIARS, 'none'), c = COATS[kind] || ['']; return { kind, coat: one(f?.coat, c, c[0]), name: words(f?.name, 40), side: one(f?.side, ['left', 'right'], 'right'), rest: f?.rest === true, voice: f?.voice === true }; };
 export const moodOf = s => mood(s);
+const LOUD = ['place', 'things', 'familiar'], shares = v => Object.fromEntries(LOUD.map(k => [k, num(v?.[k], 0, 1, 1)]));  // How loud each kind of sound is, next to the volume of all of them
+const AIR = ['draft', 'dust', 'weather'], airs = v => Object.fromEntries(AIR.map(k => [k, num(v?.[k], 0, 1, .5)]));  // How much the air moves, how much dust is in it, and how strong rain or mist is. .5 is as the place has it.
 const mix = v => Object.fromEntries(SOUNDS.slice(1).map(k => [k, num(v?.[k], 0, 1, 0)]).filter(([, n]) => n));
 
 // A guided practice is a list of steps. The parts and the things a step can do are fixed, so a saved or imported practice can only ask for these.
@@ -180,13 +182,34 @@ const slug = v => typeof v === 'string' && /^[a-z0-9-]{1,60}$/.test(v) ? v : '';
 export const isRef = v => typeof v === 'string' && REF.test(v);
 export const leaf = l => ({ id: newId(), key: isKey(l.key) ? l.key : newKey(), kind: one(l.kind, SECTIONS, 'study'), of: isRef(l.of) && !l.of.startsWith('leaf:') ? l.of : '', title: words(l.title, 120), text: words(l.text, LONGEST), source: words(l.source, 300), when: day(l.when), chapter: isKey(l.chapter) ? l.chapter : '', links: refs(l.links, MOST_LINKS), rows: (Array.isArray(l.rows) ? l.rows : []).slice(0, MOST_ROWS).filter(Array.isArray).map(r => [words(r[0], 80), words(r[1], 200), words(r[2], 200)]), ...marks(l) });
 function chapters(v) { const used = new Set(); return list(v, MOST_CHAPTERS).map(c => ({ id: newId(), key: isKey(c.key) ? c.key : newKey(), name: label(c.name, 60) })).filter(c => c.name && !used.has(c.key) && used.add(c.key)); }
-// The visitor's own days in the calendar. every: once, or again each month, each year, or at each new or full moon.
-export const EVERY = ['once', 'month', 'year', 'new', 'full'], MOST_REMINDERS = 100;
-export function reminder(r) { const d = day(r?.day), title = words(r?.title, 80).trim(); return d && title ? { id: newId(), title, day: d, every: one(r.every, EVERY, 'once'), text: words(r.text, 600) } : null; }
+// How My Grimoire is bound (binder.js draws it). Each has the usual one first. art: the key of one of the visitor's drawings, for the emblem "own". title: null is the name we give it, "" is no title at all.
+export const BOUND = {
+  hide: ['calf', 'goat', 'vellum', 'linen', 'velvet', 'wood'], color: ['oxblood', 'black', 'brown', 'tan', 'green', 'blue', 'plum', 'gray', 'ivory', 'rust'], wear: ['new', 'handled', 'old'], frame: ['corners', 'none', 'rule', 'panel', 'knot', 'vine', 'stars', 'rays'],
+  emblem: ['compass', 'none', 'sun', 'moon', 'star', 'eye', 'tree', 'key', 'flame', 'moth', 'own'], print: ['pressed', 'inlaid'], metal: ['gold', 'silver', 'copper', 'blind'], fittings: ['gold', 'silver', 'copper', 'iron'], corners: ['none', 'plain', 'pierced', 'scroll'], clasp: ['none', 'one', 'two'], spine: ['four', 'none', 'three', 'five'], edge: ['plain', 'gold', 'red', 'sprinkled'],
+  letters: ['capitals', 'italic', 'plain'], paper: ['cream', 'white', 'parchment', 'gray'], border: ['double', 'none', 'thin', 'corners', 'vine'], ink: ['brown', 'black', 'blue', 'green', 'red', 'violet'], accent: ['red', 'blue', 'green', 'gold', 'plum'], divider: ['line', 'diamond', 'leaf', 'star'], ribbon: ['red', 'gold', 'blue', 'green', 'black', 'ivory']
+};
+export const dressed = c => ['paper', 'border', 'ink', 'accent', 'divider', 'ribbon'].map(k => `is-${k}-${c[k]}`).join(' ');  // The pages of the book, for sanctuary-grimoire.css
+export const bound = c => ({ ...Object.fromEntries(Object.entries(BOUND).map(([k, l]) => [k, one(c?.[k], l, l[0])])), art: isKey(c?.art) ? c.art : '', title: typeof c?.title === 'string' ? label(c.title, 40) : null, by: label(c?.by, 40) });
+// The visitor's own days in the calendar. every: once, or again and again; weeks is every second week. Only what was chosen is there of the rest:
+// on: the days of the week, 0 for Sunday. until: the last day it may fall on. skip: days on which it does not. time and long: when it begins, and for how many minutes. zone: the place whose clock the time follows; without it, the clock of the device.
+export const EVERY = ['once', 'day', 'week', 'weeks', 'month', 'year', 'new', 'full'], MOST_REMINDERS = 300, MOST_SKIPS = 200, CALENDARS = ['month', 'week', 'day', 'soon'];
+// with: what the day is for, one of their own practices or altars, a guided practice or a lesson.
+const WITH = /^(?:(?:ritual|altar):[a-z0-9]{12}|(?:guide|lesson):[a-z0-9-]{1,60})$/;
+export const zoned = z => { if (typeof z !== 'string' || !/^[A-Za-z0-9_+\-/]{2,40}$/.test(z)) return false; try { new Intl.DateTimeFormat('en', { timeZone: z }); return true; } catch (e) { return false; } };
+export function reminder(r) {
+  const d = day(r?.day), title = words(r?.title, 80).trim(); if (!d || !title) return null; const out = { id: newId(), title, day: d, every: one(r.every, EVERY, 'once'), text: words(r.text, 600) };
+  const days = [...new Set((Array.isArray(r.on) ? r.on : []).filter(n => Number.isInteger(n) && n >= 0 && n < 7))].sort(), last = day(r.until), skip = [...new Set((Array.isArray(r.skip) ? r.skip : []).slice(0, 1000).map(day).filter(k => k >= d))].sort().slice(-MOST_SKIPS);
+  if (days.length && /^weeks?$/.test(out.every)) out.on = days; if (out.every !== 'once') { if (last && last >= d) out.until = last; if (skip.length) out.skip = skip; }
+  if (typeof r.time === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(r.time)) { out.time = r.time; if (Number.isFinite(r.long) && r.long >= 1) out.long = Math.round(num(r.long, 1, 1440, 60)); if (zoned(r.zone)) out.zone = r.zone; } if (typeof r.with === 'string' && WITH.test(r.with)) out.with = r.with; return out;
+}
+const richer = r => !!r && (['day', 'week', 'weeks'].includes(r.every) || ['on', 'until', 'skip', 'time'].some(k => r[k] !== undefined));
 
 // The lights of the Celestial Sanctuary (celestial-sanctuary.html): a star whose light set out when someone was here, or when something happened.
 // star: its number in the Hipparcos catalogue. of: a record of the archive, or nothing when only the visitor knows. A year below 1 is written as astronomers do. month and day are 0 when they are not known.
 export const MOST_LIGHTS = 200;
+// A place to stand that the visitor chose: how far around the altar, how high and how near. Each place in the Sanctuary still keeps its own limits (scene.js).
+export const MOST_SPOTS = 6;
+const spot = v => [v?.turn, v?.up, v?.far].every(Number.isFinite) ? { id: newId(), name: label(v.name, 40), turn: num(v.turn, -3.2, 3.2, 0), up: num(v.up, .3, 1.7, 1.43), far: num(v.far, .5, 9, 2.95) } : null;
 export function light(l) {
   const whole = (v, a, b) => Number.isInteger(v) && v >= a && v <= b ? v : 0, star = whole(l?.star, 1, 130000), year = Number.isInteger(l?.year) && l.year >= -3000 && l.year <= 3000 ? l.year : null; if (!star || year === null) return null;
   const month = whole(l.month, 1, 12), of = typeof l.of === 'string' && /^[a-z0-9-]{1,80}$/.test(l.of) ? l.of : ''; return { id: newId(), star, of, name: words(l.name, 120), text: words(l.text, 600), year, month, day: month ? whole(l.day, 1, 31) : 0, when: day(l.when) };
@@ -210,13 +233,13 @@ const KEYED = ['rituals', 'saved', 'readings', 'casts', 'blocks', 'spreads'], ma
 const newer = a => !!a && ((a.surface || 'own') !== 'own' || (a.things || []).some(o => NEWER.includes(o.type) || CHANGED.some(k => o[k] != null)));
 const newest = a => !!a && (a.things || []).some(o => NEWEST.includes(o.type));
 const built = r => !!r && (r.sort || r.room || (r.steps || []).some(x => ['aim', 'read', 'think'].includes(x.part) || ['time', 'paths', 'only', 'when', 'block', 'room'].some(k => x[k] !== undefined) || x.do && !DOES.includes(x.do)));
-const shown = r => (r?.steps || []).some(x => shows(x.do)), about = (s, k) => (s.leaves || []).some(l => [l.of, ...(l.links || [])].some(r => r?.startsWith?.(k))), needs = s => about(s, 'entry:') || (s.desk?.kept || []).some(r => r.startsWith('entry:')) ? 14 : about(s, 'page:') ? 13 : about(s, 'lesson:') ? 12 : KEYED.some(k => (s[k] || []).some(o => o.key)) ? 11 : [...(s.rituals || []), s.draft, s.session?.ritual, ...(s.blocks || [])].some(shown) ? 10 : [...(s.rituals || []), s.draft, s.session?.ritual].some(built) ? 9 : (s.saved || []).some(a => a.mood) ? 8 : [s, s.session?.before, ...(s.saved || []), ...(s.rituals || []).map(r => r.altar), s.draft?.altar].some(newest) ? 7 : [s, s.session?.before, ...(s.saved || []), ...(s.rituals || []).map(r => r.altar), s.draft?.altar].some(newer) ? 5 : [...['saved', 'rituals', 'notes', 'readings', 'casts'].flatMap(k => s[k] || []), s.draft, s.table, s.cast].some(marked) ? 4 : [...(s.rituals || []), s.draft, s.session?.ritual].some(r => r && EXTRA.some(k => r[k])) ? 3 : [s.things, s.session?.before?.things, ...(s.saved || []).map(a => a.things)].flat().some(o => LATER.includes(o?.type)) ? 2 : 1;
+const shown = r => (r?.steps || []).some(x => shows(x.do)), about = (s, k) => (s.leaves || []).some(l => [l.of, ...(l.links || [])].some(r => r?.startsWith?.(k))), needs = s => (s.reminders || []).some(r => r?.with) ? 16 : (s.reminders || []).some(richer) ? 15 : about(s, 'entry:') || (s.desk?.kept || []).some(r => r.startsWith('entry:')) ? 14 : about(s, 'page:') ? 13 : about(s, 'lesson:') ? 12 : KEYED.some(k => (s[k] || []).some(o => o.key)) ? 11 : [...(s.rituals || []), s.draft, s.session?.ritual, ...(s.blocks || [])].some(shown) ? 10 : [...(s.rituals || []), s.draft, s.session?.ritual].some(built) ? 9 : (s.saved || []).some(a => a.mood) ? 8 : [s, s.session?.before, ...(s.saved || []), ...(s.rituals || []).map(r => r.altar), s.draft?.altar].some(newest) ? 7 : [s, s.session?.before, ...(s.saved || []), ...(s.rituals || []).map(r => r.altar), s.draft?.altar].some(newer) ? 5 : [...['saved', 'rituals', 'notes', 'readings', 'casts'].flatMap(k => s[k] || []), s.draft, s.table, s.cast].some(marked) ? 4 : [...(s.rituals || []), s.draft, s.session?.ritual].some(r => r && EXTRA.some(k => r[k])) ? 3 : [s.things, s.session?.before?.things, ...(s.saved || []).map(a => a.things)].flat().some(o => LATER.includes(o?.type)) ? 2 : 1;
 
 export function clean(s) { const out = cleaned(s); out.v = needs(out); return out; }
 function cleaned(s) {
   s = s && typeof s === 'object' ? s : {};
   return { v: 1, place: one(s.place, PLACES, 'chamber'), surface: 'own', ...altar(s.things ? s : FIRST),
-    ...mood(s), sound: one(s.sound, [...SOUNDS, 'mix'], 'none'), mix: mix(s.mix), volume: num(s.volume, 0, 1, .5), mute: s.mute === true,
+    ...mood(s), sound: one(s.sound, [...SOUNDS, 'mix'], 'none'), mix: mix(s.mix), volume: num(s.volume, 0, 1, .5), loud: shares(s.loud), air: airs(s.air), mute: s.mute === true,
     weather: one(s.weather, WEATHER, 'clear'), quality: one(s.quality, QUALITY, 'auto'), motion: one(s.motion, ['auto', 'moving', 'still'], 'auto'), flat: s.flat === true, direct: s.direct === true,
     saved: lone((Array.isArray(s.saved) ? s.saved : []).slice(0, MOST_SAVED).filter(a => a && typeof a === 'object').map(a => ({ id: newId(), name: words(a.name, 60) || 'Altar', when: day(a.when), place: one(a.place, PLACES, 'chamber'), ...altar(a), ...(a.mood && typeof a.mood === 'object' && { mood: mood(a.mood) }), ...marks(a), ...keyed(a) }))),
     desk: deskOf(s.desk), maker: one(s.maker, MAKERS, 'simple'), blocks: lone(list(s.blocks, MOST_BLOCKS).map(block).filter(Boolean)),
@@ -225,16 +248,16 @@ function cleaned(s) {
     tarot: { deck: one(s.tarot?.deck, DECKS, 'smith'), reversed: s.tarot?.reversed !== false, spread: typeof s.tarot?.spread === 'string' && /^[a-z]{1,20}$/.test(s.tarot.spread) ? s.tarot.spread : 'one', question: words(s.tarot?.question, 300), view: one(s.tarot?.view, ['angle', 'above'], 'angle') },
     spreads: lone(list(s.spreads, MOST_SPREADS).map(spread).filter(x => x.places.length)), readings: lone(list(s.readings, MOST_READINGS).map(reading).filter(r => r && r.cards.length === r.spread.places.length)), table: table(s.table),
     candles: candles(s.candles), cast: cast(s.cast), casts: lone(list(s.casts, MOST_CASTS).map(cast).filter(c => c && done(c))),
-    entries: entries(s.entries), folders: folders(s.folders), reminders: list(s.reminders, MOST_REMINDERS).map(reminder).filter(Boolean), lights: list(s.lights, MOST_LIGHTS).map(light).filter(Boolean), people: list(s.people, MOST_PEOPLE).map(person).filter(Boolean),
+    entries: entries(s.entries), folders: folders(s.folders), reminders: list(s.reminders, MOST_REMINDERS).map(reminder).filter(Boolean), lights: list(s.lights, MOST_LIGHTS).map(light).filter(Boolean), people: list(s.people, MOST_PEOPLE).map(person).filter(Boolean), spots: list(s.spots, MOST_SPOTS).map(spot).filter(Boolean),
     leaves: apiece(list(s.leaves, MOST_LEAVES).map(leaf)), chapters: chapters(s.chapters), book: { last: refs(s.book?.last, 6) }, learn: { last: slug(s.learn?.last), read: [...new Set((Array.isArray(s.learn?.read) ? s.learn.read : []).slice(0, 300).map(slug).filter(Boolean))] }, books: { last: slug(s.books?.last), marks: refs(s.books?.marks, 300).filter(r => r.startsWith('page:')), far: s.books?.far === true },
-    calendar: { hide: [...new Set((Array.isArray(s.calendar?.hide) ? s.calendar.hide : []).slice(0, 60).filter(ofOurs))] }, copied: day(s.copied), sit: sit(s.sit), familiar: familiar(s.familiar) };
+    calendar: { hide: [...new Set((Array.isArray(s.calendar?.hide) ? s.calendar.hide : []).slice(0, 60).filter(ofOurs))], view: one(s.calendar?.view, CALENDARS, 'month') }, copied: day(s.copied), sit: sit(s.sit), familiar: familiar(s.familiar), cover: bound(s.cover) };
 }
 
 // The same visitor may have the Sanctuary open in several tabs, and one of them may run an older copy of this file. So a tab never writes its whole
 // memory over what is saved: it writes the parts that it changed and leaves the rest as it finds it, parts that it does not know included.
 // Give a new kind of data its own key at the top level. Raise V only when an older copy of this file must stop saving, and let needs() say when that is.
-const LISTS = ['saved', 'rituals', 'notes', 'spreads', 'readings', 'candles', 'casts', 'entries', 'folders', 'reminders', 'lights', 'people', 'blocks', 'leaves', 'chapters'], SINGLE = ['draft', 'tarot', 'table', 'cast', 'calendar', 'copied', 'desk', 'book', 'learn', 'books', 'familiar'], ALTAR = ['things', 'cloth', 'surface', 'session'];  // What tabs share as it happens. The other keys are settings, and each tab keeps its own until it is opened again.
-const LIMIT = { saved: MOST_SAVED, rituals: MOST_RITUALS, notes: MOST_NOTES, spreads: MOST_SPREADS, readings: MOST_READINGS, candles: MOST_CANDLES, casts: MOST_CASTS, entries: MOST_ENTRIES, folders: MOST_FOLDERS, reminders: MOST_REMINDERS, lights: MOST_LIGHTS, people: MOST_PEOPLE, blocks: MOST_BLOCKS, leaves: MOST_LEAVES, chapters: MOST_CHAPTERS };
+const LISTS = ['saved', 'rituals', 'notes', 'spreads', 'readings', 'candles', 'casts', 'entries', 'folders', 'reminders', 'lights', 'people', 'blocks', 'leaves', 'chapters', 'spots'], SINGLE = ['draft', 'tarot', 'table', 'cast', 'calendar', 'copied', 'desk', 'book', 'learn', 'books', 'familiar', 'cover'], ALTAR = ['things', 'cloth', 'surface', 'session'];  // What tabs share as it happens. The other keys are settings, and each tab keeps its own until it is opened again.
+const LIMIT = { saved: MOST_SAVED, rituals: MOST_RITUALS, notes: MOST_NOTES, spreads: MOST_SPREADS, readings: MOST_READINGS, candles: MOST_CANDLES, casts: MOST_CASTS, entries: MOST_ENTRIES, folders: MOST_FOLDERS, reminders: MOST_REMINDERS, lights: MOST_LIGHTS, people: MOST_PEOPLE, blocks: MOST_BLOCKS, leaves: MOST_LEAVES, chapters: MOST_CHAPTERS, spots: MOST_SPOTS };
 export const BIGGEST = 7e7;  // The largest file we open. The browser keeps about five million characters of this and forty million of drawings, so our own files are always smaller.
 export const plain = v => JSON.stringify(v, (k, x) => k === 'id' ? undefined : x);  // Ids are made anew in every tab, so they never count as a change.
 const parts = s => Object.fromEntries(Object.entries(clean(s)).map(([k, v]) => [k, plain(v)]));
@@ -290,7 +313,7 @@ export const store = {
     // The same practice may be here under another key, or without one. The pages in the file then point to ours.
     const KIND = { rituals: 'ritual', saved: 'altar', readings: 'reading', casts: 'cast', blocks: 'block', spreads: 'spread' }, keyless = o => plain({ ...o, key: undefined });
     for (const k of KEYED) for (const o of from[k]) { const x = D[k].find(y => keyless(y) === keyless(o)); if (!x) continue; if (!o.key); else if (!x.key) x.key = o.key; else if (x.key !== o.key) moved[`${KIND[k]}:${o.key}`] = `${KIND[k]}:${x.key}`; if (x.key) o.key = x.key; }
-    for (const l of from.leaves) { l.of = moved[l.of] || l.of; l.links = l.links.map(r => moved[r] || r); }
+    for (const l of from.leaves) { l.of = moved[l.of] || l.of; l.links = l.links.map(r => moved[r] || r); } for (const r of from.reminders) if (moved[r.with]) r.with = moved[r.with];
     for (const k of LISTS) { const here = new Set(D[k].map(same)), more = from[k].filter(o => !here.has(same(o))); if (D[k].length + more.length > LIMIT[k]) throw new Error('full'); if (more.length) { next[k] = clean({ [k]: [...D[k], ...more] })[k]; if (k !== 'folders' && k !== 'chapters') added += next[k].length - D[k].length; } }
     for (const k in next) { was[k] = D[k]; D[k] = next[k]; }  // What is new goes to the end, so the numbers of the practices stay.
     if (Object.keys(next).length && !this.save()) { Object.assign(D, was); throw new Error('full'); }

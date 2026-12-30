@@ -2,7 +2,7 @@
 // The first three are imagined. Newgrange is a reconstruction: every measure marked "measured" comes from the sources of its entry in data/sanctuary.json.
 import * as T from 'three';
 import { shared, NOISE, END, flame, motes, beam } from './effects.js';
-import { TOP, V, add, map, block, chip, altarBlock, sky, hills } from './places.js';
+import { TOP, V, add, map, block, chip, altarBlock, sky, hills, moonrise } from './places.js';
 
 const box = (a, b) => new T.Box3(V(...a), V(...b)), rand = (a, b) => a + Math.random() * (b - a), UP = V(0, 1, 0);
 const tinted = (m, color) => { const c = m.clone(); c.color.set(color); return c; };
@@ -25,8 +25,8 @@ function table(g, wood, leg = .06) {  // A plain wooden table
 const water = (geo, top, low, moon) => new T.Mesh(geo, new T.ShaderMaterial({ uniforms: { ...shared, a: { value: new T.Color(top) }, b: { value: new T.Color(low) }, m: { value: moon.clone().normalize() } },
   vertexShader: 'varying vec3 w;void main(){vec4 p=modelMatrix*vec4(position,1.);w=p.xyz;gl_Position=projectionMatrix*viewMatrix*p;}',
   fragmentShader: `uniform float uTime;uniform vec3 a,b,m;varying vec3 w;${NOISE}
-void main(){vec2 q=w.xz*5.;float t=uTime*.35;vec3 n=normalize(vec3((noise(q+t)-.5)*.05,1.,(noise(q*1.3-t+7.)-.5)*.09));vec3 d=reflect(normalize(w-cameraPosition),n);
- float k=max(dot(d,m),0.);vec3 c=mix(b,a,smoothstep(0.,.5,d.y))*.75+vec3(.8,.86,.95)*(pow(k,900.)*1.6+pow(k,40.)*.16);gl_FragColor=vec4(c,1.);${END}}` }));
+void main(){vec2 q=w.xz*vec2(2.2,5.);float t=uTime*.22;float n1=noise(q+t)+.5*noise(q*2.3-t*1.4+3.)+.25*noise(q*5.1+t*2.),n2=noise(q*1.3-t+7.)+.5*noise(q*2.9+t+1.)+.25*noise(q*6.3-t*2.);vec3 n=normalize(vec3((n1-.87)*.022,1.,(n2-.87)*.04));vec3 d=reflect(normalize(w-cameraPosition),n);
+ float k=max(dot(d,m),0.);vec3 c=mix(b,a,smoothstep(0.,.5,d.y))*.75+vec3(.8,.86,.95)*(pow(k,1400.)*1.5+pow(k,160.)*.2+pow(k,24.)*.08);gl_FragColor=vec4(c,1.);${END}}` }));
 
 function branch(limbs, tips, from, dir, long, r, left) {  // A tree, one limb growing out of another
   const to = from.clone().addScaledVector(dir, long); limbs.push([from, dir, long, r]); if (!left) return tips.push(to); if (left < 2) tips.push(from.clone().lerp(to, .6));
@@ -54,9 +54,9 @@ function spirals() {
 
 export const ROOMS = {
   async garden(g, tex, q) {
-    const [stone, ground, floor, bark, rock] = await Promise.all([tex('stone', { roughness: .95, color: 0xe6e9f0 }), tex('ground', { roughness: 1 }), tex('floor', { roughness: .8, color: 0xc6ccd6 }), tex('bark', { roughness: 1 }), tex('rock', { roughness: .92, color: 0xd2d6dc })]);
-    const moon = V(-1.45, 2.05, -13), top = 0x0a1326, low = 0x2b3c55; g.add(sky(top, low, 0x64799a, moon));
-    const disc = new T.Mesh(new T.CircleGeometry(.95, 40), new T.MeshBasicMaterial({ color: 0xf4f1e6, fog: false })); disc.position.copy(moon).multiplyScalar(3.6); disc.lookAt(0, 1, 0); g.add(disc);
+    const [stone, ground, floor, bark, rock] = await Promise.all([tex('stone', { roughness: .95, color: 0xdfe8f6 }), tex('ground', { roughness: 1 }), tex('floor', { roughness: .8, color: 0xc6ccd6 }), tex('bark', { roughness: 1 }), tex('rock', { roughness: .92, color: 0xd2d6dc })]);
+    const moon = V(-1.45, 2.05, -13), top = 0x0a1326, low = 0x2b3c55; g.add(sky(top, low, 0x64799a, moon, .55));
+    await moonrise(g, moon, 1.0);
     add(g, flat(40, 40, 2.4), ground, 0, -.02, -8, false);
     // The paved terrace, the long pool with its stone edge, and a path on each side of it
     add(g, map(new T.BoxGeometry(5.6, .1, 5), 2.1), floor, 0, -.05, .9); altarBlock(g, rock, 1.4);
@@ -65,7 +65,11 @@ export const ROOMS = {
     // The garden wall, with an open arch at the end of the pool
     const wall = new T.Shape([[-9, 0], [9, 0], [9, 2.5], [-9, 2.5]].map(p => new T.Vector2(...p))), gate = new T.Path(); gate.moveTo(-.75, .01); gate.lineTo(.75, .01); gate.lineTo(.75, 1.45); gate.absarc(0, 1.45, .75, 0, Math.PI, false); gate.lineTo(-.75, .01); wall.holes.push(gate);
     add(g, map(new T.ExtrudeGeometry(wall, { depth: .4, bevelEnabled: false, curveSegments: 32 }), 1.7), stone, 0, 0, -10.4); for (const x of [-1, 1]) { add(g, block(8.4, .14, .6, 1.4, .02), rock, x * 4.9, 2.56, -10.2); add(g, map(new T.BoxGeometry(.4, 2.5, 13), 1.7), stone, x * 5.6, 1.25, -4.4); add(g, block(.6, .14, 13, 1.4, .02), rock, x * 5.6, 2.56, -4.4); }
-    hills(g, 0x111b2b, low, .1, .8);
+    // Over the arch the coping rises one step, and cut stones frame the opening
+    add(g, block(1.9, .3, .56, 1.4, .02), rock, 0, 2.62, -10.2); add(g, block(2.14, .12, .66, 1.4, .02), rock, 0, 2.83, -10.2); for (let i = 0; i < 11; i++) { const a = (i + .5) / 11 * Math.PI, o = add(g, block(.235, i === 5 ? .4 : .3, .5, 1.1, .012), rock, Math.cos(a) * .9, 1.45 + Math.sin(a) * (i === 5 ? .94 : .9), -10.16); o.rotation.z = a - Math.PI / 2; } for (const x of [-1, 1]) for (let i = 0; i < 3; i++) add(g, block(i % 2 ? .3 : .38, .47, .5, 1.1, .012), rock, x * (i % 2 ? .9 : .94), .24 + i * .48, -10.16);
+    // Ivy that has climbed the wall, thickest at the foot and along the top
+    const vine = new T.CircleGeometry(.05, 5).scale(.85, 1, 1), climbs = [[-3.4, .9], [-1.9, .5], [2.5, .8], [4.3, 1.1], [-4.8, .7]]; many(g, vine, new T.MeshStandardMaterial({ color: 0x2d432c, roughness: .8, side: T.DoubleSide }), q ? 5200 : 1700, i => { const [x, w] = climbs[i % 5], y = Math.random() ** 1.25 * 2.5, s = w * (1 - y / 3.4) * (.7 + .5 * Math.sin(y * 3 + x)), px = x + (rand(-1, 1) + rand(-1, 1)) / 1.6 * s; return [V(Math.abs(px) < 1.15 && y < 2.4 ? Math.sign(px || 1) * 1.2 : px, y, -9.97 + rand(-.02, .05)), [rand(-.5, .5), rand(-.6, .6), rand(0, 6)], rand(.6, 1.35), [rand(.27, .36), .3, rand(.3, .75)]]; });
+    hills(g, 0x111b2b, low, .1, .8, .1);
     // Clipped hedges, thick with leaves, and beds of pale flowers in front of them
     const green = new T.MeshStandardMaterial({ color: 0x31452f, roughness: .9, side: T.DoubleSide }), leaf = new T.CircleGeometry(.04, 5).scale(.6, 1, 1), n = q ? 15000 : 4500;
     for (const x of [-1, 1]) add(g, new T.BoxGeometry(.6, .72, 6.4), new T.MeshStandardMaterial({ color: 0x0d150e, roughness: 1 }), x * 2.72, .36, -5.1);
@@ -87,7 +91,7 @@ export const ROOMS = {
   async temple(g, tex, q) {
     const [plaster, wood, floor, rock] = await Promise.all([tex('plaster', { roughness: .96, color: 0xf2f2f4 }), tex('wood', { roughness: .42 }), tex('floor', { roughness: .7 }), tex('rock', { roughness: .9, color: 0xdcd6cc })]);
     const beamWood = tinted(wood, 0xb8a698), sun = V(1.1, 1.9, -14), Z = -3.1, R = 1.28, Y = 1.98;
-    g.add(sky(0x4f6f94, 0xc98a5c, 0x8a4a20, sun)); hills(g, 0x2c3743, 0xb98a68, -.3, .95);
+    g.add(sky(0x4f6f94, 0xc98a5c, 0x8a4a20, sun, .7)); hills(g, 0x2c3743, 0xb98a68, -.3, .95, .09);
     // The end wall and its round window, open to the morning
     const wall = new T.Shape([[-3.6, 0], [3.6, 0], [3.6, 4], [-3.6, 4]].map(p => new T.Vector2(...p))), hole = new T.Path(); hole.absarc(0, Y, R, 0, Math.PI * 2, false); wall.holes.push(hole);
     add(g, map(new T.ExtrudeGeometry(wall, { depth: .22, bevelEnabled: false, curveSegments: 72 }), 2.4), plaster, 0, 0, Z - .22);
@@ -119,8 +123,11 @@ export const ROOMS = {
       at.forEach((y, k) => { add(g, block(W, .032, .32, .9, .004), dark, x0, y, Z + .17); if (k === 6) return;
         for (const half of [-1, 1]) { let x = x0 + half * W / 4 - W / 4 + .04; const end = x + W / 2 - .09, gap = (k * 7 + half + s * 3) % 5 === 0 ? rand(.2, .4) : 0; while (x < end - gap) { const w = rand(.022, .058), h = rand(.21, .345), d = rand(.17, .235); if (x + w > end) break; books.push([V(x + w / 2, y + .016 + h / 2, Z + .31 - d / 2), V(w, h, d), Math.random()]); x += w + .0015; } } }); }
     const skins = [[.0, .5, .17], [.02, .42, .12], [.07, .4, .2], [.09, .35, .3], [.36, .25, .13], [.6, .25, .14], [.08, .15, .09]], leather = new T.MeshStandardMaterial({ roughness: .62 }), gilt = new T.MeshStandardMaterial({ color: 0xb58a45, roughness: .35, metalness: .85 });
-    many(g, new T.BoxGeometry(1, 1, 1), leather, books.length, i => { const [p, s, r] = books[i], c = skins[r * skins.length | 0]; return [p, [0, 0, 0], s, [c[0], c[1], c[2] * rand(.3, .62)]]; }, true);
+    const spine = new T.BoxGeometry(1, 1, 1, 6, 1, 1), sp = spine.attributes.position; for (let i = 0; i < sp.count; i++) if (sp.getZ(i) > 0) sp.setZ(i, .5 - .055 * (sp.getX(i) * 2) ** 2); spine.computeVertexNormals();  // Bound books have a rounded back
+    many(g, spine, leather, books.length, i => { const [p, s, r] = books[i], c = skins[r * skins.length | 0]; return [p, [0, 0, 0], s, [c[0], c[1], c[2] * rand(.3, .62)]]; }, true);
     const bound = books.filter(b => b[2] * 97 % 1 < .55); many(g, new T.BoxGeometry(1, 1, 1), gilt, bound.length * 2, i => { const [p, s] = bound[i >> 1]; return [V(p.x, p.y + s.y * (i % 2 ? .34 : -.36), p.z + s.z / 2), [0, 0, 0], V(s.x * .98, .004, .003), null]; });
+    // A ladder for the upper shelves, leaning against the bookcase on the right
+    { const lean = new T.Group(), rail = block(.045, 2.75, .03, .9, .006); for (const x of [-.19, .19]) add(lean, rail, dark, x, 1.36, 0); for (let i = 0; i < 8; i++) add(lean, block(.36, .026, .075, .9, .005), dark, 0, .3 + i * .315, 0); lean.position.set(1.72, 0, Z + .98); lean.rotation.x = -.235; g.add(lean); }
     // The candles of the room itself. They always burn, so the visitor's own can all be put out without losing the place.
     const wax = new T.MeshStandardMaterial({ color: 0xe9dcc0, roughness: .6, emissive: 0x6a3510, emissiveIntensity: .35 });
     for (const [x, y, z, h] of [[-.4, 1.045, Z + .17, .2], [-.28, 1.045, Z + .2, .13], [.38, 1.045, Z + .18, .17], [-2.78, 1.6, -.6, .16], [2.78, 1.6, -.6, .16]]) {

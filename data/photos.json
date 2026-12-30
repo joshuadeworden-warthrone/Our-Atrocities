@@ -20,6 +20,13 @@
   "saved": "2026-12-23",
   "sha256": "0064503229c134bfde0c55e659c4d5e0c715b9b88be41cd483280423e3cfff25"
  },
+ "assets/photos/07219v-7cb9a3.webp": {
+  "from": "https://tile.loc.gov/storage-services/service/pnp/ppmsca/07200/07219v.jpg",
+  "w": 1024,
+  "h": 661,
+  "saved": "2026-12-30",
+  "sha256": "6c8120a7889fc70fd781f000f5d6f11db2bbeaded7db792a60d2116c48e58672"
+ },
  "assets/photos/08102v-c5f803.webp": {
   "from": "https://tile.loc.gov/storage-services/service/pnp/ppmsca/08100/08102v.jpg",
   "w": 1024,
@@ -68,6 +75,13 @@
   "h": 1200,
   "saved": "2026-12-23",
   "sha256": "cbdd361dec152530425ed09b9781f7a36e39ddc6b724dc10431ca00de95b7080"
+ },
+ "assets/photos/14182v-b63ade.webp": {
+  "from": "https://tile.loc.gov/storage-services/service/pnp/ds/14100/14182v.jpg",
+  "w": 1024,
+  "h": 817,
+  "saved": "2026-12-30",
+  "sha256": "3bf2a1e992ea769a02da12847004ac13b76a96e2e2701f789d7b7f3af5c8c21a"
  },
  "assets/photos/14738v-289dc2.webp": {
   "from": "https://tile.loc.gov/storage-services/service/pnp/anrc/14700/14738v.jpg",
@@ -328,12 +342,26 @@
   "saved": "2026-12-23",
   "sha256": "811ac6832b1fb0197b02fd7159c4a5d916486a699febe2af8ff475cb0f746bd4"
  },
+ "assets/photos/87877v-98092f.webp": {
+  "from": "https://tile.loc.gov/storage-services/service/pnp/ppmsca/87800/87877v.jpg",
+  "w": 1013,
+  "h": 1024,
+  "saved": "2026-12-30",
+  "sha256": "48f147368f229d62282f9040e202f0360b7ed2406ef747993c76f91fda78a421"
+ },
  "assets/photos/8b14036v-e9394a.webp": {
   "from": "https://tile.loc.gov/storage-services/service/pnp/fsa/8b14000/8b14000/8b14036v.jpg",
   "w": 1024,
   "h": 778,
   "saved": "2026-12-23",
   "sha256": "6596594ff976f8c533db71a750d01b766fe8d31f3605333a258e8730a372cf8b"
+ },
+ "assets/photos/99698v-ad4fcb.webp": {
+  "from": "https://tile.loc.gov/storage-services/service/pnp/ppmsca/99600/99698v.jpg",
+  "w": 666,
+  "h": 1024,
+  "saved": "2026-12-30",
+  "sha256": "9c4e1113a133122db02ed8b0fc65dd05cad5476b0143a59349a4208245bb1442"
  },
  "assets/photos/99981v-cac79e.webp": {
   "from": "https://tile.loc.gov/storage-services/service/pnp/ppmsca/99900/99981v.jpg",
@@ -755,6 +783,13 @@
   "saved": "2026-12-23",
   "sha256": "bc432cf2bd3702176e0bca62e2f123c0819b446f09424b90121ee08e7fefc416"
  },
+ "assets/photos/bagnell-dam-under-construction-is-shown-in-this-a8d3c5.webp": {
+  "from": "https://commons.wikimedia.org/wiki/Special:FilePath/BAGNELL_DAM_UNDER_CONSTRUCTION_IS_SHOWN_IN_THIS_OLD_PHOTOGRAPH,_DATED_OCTOBER_10,_1930_-_NARA_-_551339.jpg",
+  "w": 1200,
+  "h": 945,
+  "saved": "2026-12-30",
+  "sha256": "b2da91831fbe9911565dabc65426542fe6faf8669f843bc6974880a451f4e92b"
+ },
  "assets/photos/baiyun-guan-01-6f70ea.webp": {
   "from": "https://commons.wikimedia.org/wiki/Special:FilePath/Baiyun-guan_01.jpg?width=1200",
   "w": 1200,
@@ -1140,6 +1175,13 @@
   "saved": "2026-12-23",
   "sha256": "5182a59bb49f34a1a43fb76718fe6e6e56814e706dfc048a48c2871ed11356ca"
  },
+ "assets/photos/central-state-hospital-cemeteries-3d64dc.webp": {
+  "from": "https://commons.wikimedia.org/wiki/Special:FilePath/Central_State_Hospital_Cemeteries.jpg",
+  "w": 1200,
+  "h": 900,
+  "saved": "2026-12-30",
+  "sha256": "d35eacd5d01f97e9adc71d74360835a60fb2be637ba9120067db67fbaef9fcd2"
+ },
  "assets/photos/cern-lhc-tunnel1-6e5fd9.webp": {
   "from": "https://commons.wikimedia.org/wiki/Special:FilePath/CERN_LHC_Tunnel1.jpg?width=1200",
   "w": 1200,
@@ -1398,6 +1440,20 @@
   "h": 1200,
   "saved": "2026-12-23",
   "sha256": "d5facc1d836ca4810d0fe849c5ff70b527a11e70491f42e6909e703f1cbc9d06"
+ },
+ "assets/photos/default-377154.webp": {
+  "from": "https://tile.loc.gov/image-services/iiif/service:pnp:stereo:1s40000:1s47000:1s47700:1s47787v/pct:50.4,16,38.6,73/full/0/default.jpg",
+  "w": 396,
+  "h": 388,
+  "saved": "2026-12-30",
+  "sha256": "64b3977772c58df4cdc61672928640aced887a876458400e4f0fa8847dcd2ac4"
+ },
+ "assets/photos/default-f6fdea.webp": {
+  "from": "https://tile.loc.gov/image-services/iiif/service:pnp:matpc:17200:17273v/pct:8.2,5.8,84.6,88.4/full/0/default.jpg",
+  "w": 867,
+  "h": 654,
+  "saved": "2026-12-30",
+  "sha256": "5cea57ba2877e3a346e244424f1332b3d92e7b5a7b366ba2e8956960431e2854"
  },
  "assets/photos/defendants-in-the-dock-at-nuremberg-trials-ed23e3.webp": {
   "from": "https://commons.wikimedia.org/wiki/Special:FilePath/Defendants_in_the_dock_at_nuremberg_trials.jpg",
@@ -2911,6 +2967,13 @@
   "saved": "2026-12-23",
   "sha256": "4415737dc3d5dca21c78255a065e260b98e7900d313a81f390c92fc15076bbc7"
  },
+ "assets/photos/moai-at-hanga-kioe-90a639.webp": {
+  "from": "https://commons.wikimedia.org/wiki/Special:FilePath/Moai_at_Hanga_Kioe.JPG",
+  "w": 1200,
+  "h": 900,
+  "saved": "2026-12-30",
+  "sha256": "5567f7bccb9bdf3ca530e3d4c7d736e8fe4b976ee1c27954adacf9c592e7f0a6"
+ },
  "assets/photos/mongol-invasion-of-china-8d276a.webp": {
   "from": "https://commons.wikimedia.org/wiki/Special:FilePath/Mongol_Invasion_of_China.png?width=1200",
   "w": 1200,
@@ -2994,6 +3057,13 @@
   "h": 1176,
   "saved": "2026-12-23",
   "sha256": "805ee125d115c124e9d158081951cdcb94536dbf089376ad36e9bc62ec8a796b"
+ },
+ "assets/photos/national-orphan-train-musem-complex-d20d7c.webp": {
+  "from": "https://commons.wikimedia.org/wiki/Special:FilePath/National_Orphan_Train_Musem_Complex.JPG",
+  "w": 1200,
+  "h": 900,
+  "saved": "2026-12-30",
+  "sha256": "cff8c2ab4e9d4c8e25c650a4d0abef36097d3d4b16f242aad0915b2004451f55"
  },
  "assets/photos/national-security-agency-headquarters-fort-meade-fbe933.webp": {
   "from": "https://commons.wikimedia.org/wiki/Special:FilePath/National_Security_Agency_headquarters%2C_Fort_Meade%2C_Maryland.jpg?width=1200",
@@ -3814,6 +3884,13 @@
   "saved": "2026-12-23",
   "sha256": "e9781a46a25a9c440581319487331ade6878514cfb382ae298ec1541f2fe83b2"
  },
+ "assets/photos/sumerian-king-list-1800-bc-larsa-iraq-52847b.webp": {
+  "from": "https://commons.wikimedia.org/wiki/Special:FilePath/Sumerian_King_List,_1800_BC,_Larsa,_Iraq.jpg",
+  "w": 900,
+  "h": 1200,
+  "saved": "2026-12-30",
+  "sha256": "b0bfea79a0485917308255feb8b1b8d3261d2b5651ba00a4101d5a77a91cab8c"
+ },
  "assets/photos/tanques-ocupam-a-avenida-presidente-vargas-1968-61ddef.webp": {
   "from": "https://commons.wikimedia.org/wiki/Special:FilePath/Tanques_ocupam_a_Avenida_Presidente_Vargas%2C_1968-04-04.jpg?width=1200",
   "w": 1200,
@@ -3904,6 +3981,13 @@
   "h": 1200,
   "saved": "2026-12-25",
   "sha256": "90926aa3d0926056fcb511aaccf6912b62210aaa76f3079d89ca5fdc16a6f481"
+ },
+ "assets/photos/three-gorges-reservoir-flood-mark-709570.webp": {
+  "from": "https://commons.wikimedia.org/wiki/Special:FilePath/Three_Gorges_Reservoir_flood_mark.jpg",
+  "w": 1200,
+  "h": 800,
+  "saved": "2026-12-30",
+  "sha256": "228d5941ce42cc8ce4721d65ec7b7bfb7de107265c72d31e5ad379cd6a76310a"
  },
  "assets/photos/tigray-war-territory-july-2021-d73f66.webp": {
   "from": "https://commons.wikimedia.org/wiki/Special:FilePath/Tigray_War_territory_July_2021.png?width=1200",

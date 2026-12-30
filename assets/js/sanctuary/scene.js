@@ -87,7 +87,7 @@ export class Room {
     if (old) { this.scene.remove(old); old.traverse(o => { o.geometry?.dispose(); for (const m of [o.material].flat()) if (m) { for (const k of ['map', 'normalMap']) if (m[k] && ![...this.textures.values()].includes(m[k])) m[k].dispose(); m.dispose(); } o.isInstancedMesh && o.dispose(); }); }
     for (const [k, t] of this.textures) if (!used.has(k) && had.has(k)) { t.dispose(); this.textures.delete(k); }
     this.aimSun(); this.sun.penumbra = .75;
-    this.painted = []; g.traverse(o => { if (o.userData.dome || o.userData.ridge) this.painted.push(o); }); this.tones = null; this.bounce.color.setHex(p.bounce[0]); this.limit = this.atDesk ? this.bench.LIMIT : p.views; air.draft.value = p.draft;
+    this.painted = []; g.traverse(o => { if (o.userData.dome || o.userData.ridge) this.painted.push(o); }); this.tones = null; this.bounce.color.setHex(p.bounce[0]); this.limit = this.atDesk ? this.bench.LIMIT : p.views; 
     if (p.stars) p.stars.material.uniforms.uPx.value = this.gl.getPixelRatio();
     if (this.atDesk) this.kept = null; else if (p.start && came !== name) { this.look = { ...p.start }; this.now = { ...p.start }; } else if (came === 'hall' && name !== 'hall') { this.view('front'); this.now = { ...this.look }; }
     this.aim({}); this.setWeather(weather); this.setLight(this.dim); this.thin(); this.changed(true);
@@ -98,18 +98,25 @@ export class Room {
     if (this.gone || !this.gl.getContext().getExtension('KHR_parallel_shader_compile')) return; let late; const all = [this.gl.compileAsync(g, this.cam, this.scene), !this.place && this.gl.compileAsync(this.altar, this.cam, this.scene)];
     await Promise.race([Promise.all(all).catch(() => {}), new Promise(r => { late = setTimeout(r, 6000); })]); clearTimeout(late);
   }
+  // How much of each the visitor wants: 0 is none, .5 as the place has it, 1 twice that.
+  breathe(v = this.airs || {}) {
+    this.airs = { ...v }; const by = k => (v[k] ?? .5) * 2, at = this.at, much = by('weather'), w = this.weather; if (!at) return; air.draft.value = Math.min(1.2, at.draft * by('draft'));
+    if (at.air) { const u = at.air.material.uniforms.uBright; u.value = (at.air.userData.usual ??= u.value) * by('dust'); }
+    if (w?.isLineSegments) w.geometry.setDrawRange(0, Math.round(w.geometry.attributes.position.count / 4 * much) * 2); else if (w) w.material.uniforms.uBright.value = (w.userData.usual ??= w.material.uniforms.uBright.value) * much;
+    if (this.scene.fog) this.scene.fog.density = this.thick[0] + (this.thick[1] - this.thick[0]) * much; this.thin(); this.changed();
+  }
   setWeather(kind) {
     if (this.weather) { drop(this.weather); this.weather = null; }
     if (!this.at?.open) kind = 'clear';
     const [c, thick] = this.at.fog, f = kind === 'mist' ? 1.45 : kind === 'rain' ? 1.5 : 1;
-    this.scene.fog = new T.FogExp2(c, Math.max(thick * f, kind === 'mist' ? .075 : 0)); this.scene.background = new T.Color(c); this.tones = null;
-    if (kind === 'rain') this.weather = rainfall(this.rich() ? 900 : 350);
+    this.thick = [thick, Math.max(thick * f, kind === 'mist' ? .075 : 0)]; this.scene.fog = new T.FogExp2(c, thick); this.scene.background = new T.Color(c); this.tones = null;
+    if (kind === 'rain') this.weather = rainfall(this.rich() ? 1800 : 700);
     if (kind === 'mist') this.weather = motes(this.rich() ? 34 : 14, new T.Box3(new T.Vector3(-5, -.1, -7), new T.Vector3(5, 1.3, 1)), 0x9aa8b8, 2300, .035);
-    if (this.weather) this.scene.add(this.weather);
+    if (this.weather) this.scene.add(this.weather); this.breathe();
     this.setLight(this.dim); this.changed();
   }
   // The visitor's own light: its color, where it falls from, and how bright the candles are. A place with a real sky, a real sunrise or only a fire keeps its light, and there only the candles change.
-  setMood({ tint = 'own', from = 'place', glow = .5 }) { this.tint = tint; this.from = from; this.glow = .3 + glow * 1.4; if (this.at) { this.aimSun(); this.goal = this.aimed(); if (this.still || !this.running) this.tones = null; this.setLight(this.dim); } }
+  setMood({ tint = 'own', from = 'place', glow = .5, air }) { if (air) this.breathe(air); this.tint = tint; this.from = from; this.glow = .3 + glow * 1.4; if (this.at) { this.aimSun(); this.goal = this.aimed(); if (this.still || !this.running) this.tones = null; this.setLight(this.dim); } }
   aimSun() {
     const p = this.at, [, , at, to, wide] = p.sun, way = !FIXED.includes(p.name) && FROM[this.from]; this.sunward = 1; this.sun.position.copy(at); this.sun.target.position.copy(to); this.sun.angle = wide;
     if (way) { const far = 2.7; this.sun.target.position.set(0, TOP, 0); this.sun.position.set(...way).setLength(far).add(this.sun.target.position); this.sun.angle = .52; this.sunward = 46 / p.sun[1]; }  // Nearer than the place's own light, so that no wall stands in between, and strong enough to be seen beside the candles
@@ -126,8 +133,8 @@ export class Room {
   paint(k) {  // Move the light some way toward where it is going. Returns true while it still changes.
     const to = this.goal ??= this.aimed(); let now = this.tones, far = 0; if (!now) { now = this.tones = {}; k = 1; for (const [n, v] of Object.entries(to)) now[n] = v.isColor ? v.clone() : v; }
     else for (const [n, v] of Object.entries(to)) if (v.isColor) { now[n].lerp(v, k); far = Math.max(far, Math.abs(now[n].r - v.r), Math.abs(now[n].g - v.g), Math.abs(now[n].b - v.b)); } else { now[n] += (v - now[n]) * k; far = Math.max(far, Math.abs(now[n] - v) / Math.max(1, Math.abs(v))); }
-    const b = .16 + this.dim * 1.68; this.sun.color.copy(now.sun); this.sun.intensity = now.power * b * (this.sunward || 1); this.fill.color.copy(now.fill); this.fill.groundColor.copy(now.ground); this.fill.intensity = now.fk * b * ((this.sunward || 1) === 1 ? 1 : .65); this.scene.fog.color.copy(now.fog); this.scene.background.copy(now.fog);
-    for (const o of this.painted) { const u = o.userData; if (u.dome) { o.material.uniforms.a.value.copy(now.top); o.material.uniforms.b.value.copy(now.low); o.material.uniforms.c.value.copy(now.glow); } else { u.own ??= o.material.color.clone(); o.material.color.copy(u.own).lerp(new T.Color(u.ridge[0]).multiply(now.fill).lerp(now.low || now.fog, .18 + .8 * u.ridge[1]), now.near); } }
+    const b = .16 + this.dim * 1.68; this.sun.color.copy(now.sun); this.sun.intensity = now.power * b * (this.sunward || 1); this.fill.color.copy(now.fill); this.fill.groundColor.copy(now.ground); this.fill.intensity = now.fk * b * ((this.sunward || 1) === 1 ? 1 : .65); this.scene.fog.color.copy(now.fog); this.scene.background.copy(now.fog); this.bounce.color.setHex(this.at.bounce[0]); if (this.at.open) this.bounce.color.lerp(now.fill, now.near * .85);  // What the ground throws back changes with the hour too
+    for (const o of this.painted) { const u = o.userData; if (u.dome) { o.material.uniforms.a.value.copy(now.top); o.material.uniforms.b.value.copy(now.low); o.material.uniforms.c.value.copy(now.glow); } else { u.haze?.copy(now.low || now.fog); u.own ??= o.material.color.clone(); o.material.color.copy(u.own).lerp(new T.Color(u.ridge[0]).multiply(now.fill).lerp(now.low || now.fog, .18 + .8 * u.ridge[1]), now.near); } }
     return far > .004;
   }
   setLight(v) { this.dim = v; const k = .16 + v * 1.68, p = this.at; if (!p) return; this.goal = this.aimed(); this.paint(0); this.bounce.intensity = p.bounce[1] * k; this.scene.environmentIntensity = p.env * (.45 + v * 1.1); this.changed(); }
@@ -196,12 +203,14 @@ export class Room {
       seat: { turn: 0, up: 1.27, far: 1, seat: 1 }, film: { turn: Math.min(.2, l.turn), up: 1.33, far: Math.min(2.5, l.far) } }[name] }, true);
     this.film = name === 'film'; this.filmed = air.time.value; this.named = name;
   }
+  spot() { const { turn, up, far } = this.look; return { turn, up, far }; }  // Where the visitor stands now, to keep
+  stand(v) { this.near(null); this.aim({ seat: 0, turn: v.turn, up: v.up, far: v.far }); this.named = 'own'; }
   // A slow walk past the altar: the view drifts from side to side and a little nearer and further, never faster than about two degrees a second, and never when movement is turned off.
   stroll(t) { if (!this.film || this.still || this.at?.hall) return; const l = this.limit, s = t - this.filmed, w = Math.min(.24, l.turn * .8), k = this.look; k.seat = 0;
     k.turn = Math.cos(s * .085) * w * (.2 / .24) + Math.sin(s * .031) * w * .2; k.up = T.MathUtils.clamp(1.33 + Math.sin(s * .052) * .06, l.high * .62, l.low); k.far = T.MathUtils.clamp(2.35 + Math.sin(s * .041 + 1) * .35 + .15, l.near, l.far); this.dirty = 3; }
   // The Workbench (desk.js) stands beside the altar and is drawn only while someone is there. The view goes over in about a second, and back to where it was; any drag or key takes it up on the way.
   async desk(on, say) {
-    this.atDesk = on; if (on && !this.bench) { this.making ??= late('desk').then(async m => ({ ...await m.desk(this, say), AT: m.AT, HIGH: m.HIGH, LIMIT: m.LIMIT, SEATED: m.SEATED })).catch(e => { this.making = null; throw e; }); this.bench = await this.making; } if (this.atDesk !== on || !this.bench || !!this.seated === on) return;
+    this.atDesk = on; if (on && !this.bench) { this.making ??= late('desk').then(async m => ({ ...await m.desk(this, say), AT: m.AT, HIGH: m.HIGH, LIMIT: m.LIMIT, SEATED: m.SEATED })).catch(e => { this.making = null; throw e; }); this.bench = await this.making; } if (on) this.bench.bind(...say.mine); if (this.atDesk !== on || !this.bench || !!this.seated === on) return;
     if (on) { this.look.on = null; this.film = false; this.kept = { ...this.look, seat: 0 }; this.seated = true; this.bench.group.visible = true; this.limit = this.bench.LIMIT; this.aim({ seat: 0, ...this.bench.SEATED }); } else { this.seated = false; this.limit = this.at.views; this.aim(this.kept || { turn: 0, up: 1.43, far: 2.95 }); }
     this.changed(true);
   }
@@ -235,7 +244,11 @@ export class Room {
     this.push.multiplyScalar(Math.exp(-dt * 2.2)); this.wind.lerp(this.push, 1 - Math.exp(-dt * 5)); const d = air.draft.value, gust = this.still ? 0 : Math.sin(t * .31) * Math.sin(t * .83 + 1); air.wind.value.set(this.wind.x + gust * .1 * d, this.wind.y + Math.cos(t * .47) * .06 * d);
     if (this.at && !this.at.hall) { if (this.hour === 'clock' && t - (this.told ?? -99) > 60) { this.told = t; this.goal = this.aimed(); } if (this.paint(this.still ? 1 : 1 - Math.exp(-dt * .9))) this.dirty = 3; }
     if (this.friend?.visible && !this.still) { const on = this.items.get(this.held || this.chosen); this.friend.userData.step(dt, t, { eye: this.cam.position, thing: on && (this.seen ??= new T.Vector3()).copy(on.position).setY(TOP + on.position.y + .1), dark: 1 - this.dim * .7 }); }
-    this.burn(dt, t); this.gl.render(this.scene, this.cam); this.after?.();
+    this.burn(dt, t); this.gl.render(this.scene, this.cam); this.soft(); this.after?.();
+  }
+  soft() {  // The soft shade where things meet (depth.js), for a device that shows the finest step without effort. It goes first when the picture has to get simpler.
+    if (this.level !== 'high' && (this.level !== 'auto' || this.modest || this.ratio < this.best)) return;
+    if (this.depth) this.depth.draw(this.gl, this.scene, this.cam, .9); else if (this.depth === undefined) { this.depth = null; late('depth').then(m => { this.depth = new m.Depth(); this.changed(); }, () => {}); }
   }
   burn(dt, t) {  // Share the lamps out among the burning candles, nearest ones together.
     const lit = []; let busy = false;
@@ -279,7 +292,7 @@ export class Room {
     this.ratio = ratio; this.size(); const shade = ratio > 1; this.plainer = ratio <= .75; if (this.thin() || this.lamps[0].castShadow !== shade) this.gl.shadowMap.needsUpdate = true; this.lamps[0].castShadow = shade;
   }
   thin() {  // Dust, and half of the grass and leaves
-    let other = false; const less = this.ratio <= 1 && !this.fixed; if (this.at?.air) this.at.air.visible = !less;
+    let other = false; const less = this.ratio <= 1 && !this.fixed; if (this.at?.air) this.at.air.visible = !less && this.airs?.dust !== 0;
     this.place?.traverse(o => { if (!o.isInstancedMesh || (o.userData.full ??= o.count) <= 2000) return; const n = less && this.plainer ? Math.max(2000, o.userData.full >> 1) : o.userData.full; other ||= o.count !== n; o.count = n; }); return other;
   }
   pause() { cancelAnimationFrame(this.raf); }

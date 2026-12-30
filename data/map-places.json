@@ -42,6 +42,11 @@
   "tigray-war": {"kind": "area", "areas": ["ET-TI"]},
   "american-revolutionary-war": {"kind": "area", "areas": ["US-NH", "US-MA", "US-RI", "US-CT", "US-NY", "US-NJ", "US-PA", "US-DE", "US-MD", "US-VA", "US-NC", "US-SC", "US-GA"]},
   "war-of-1812": {"kind": "several"},
+  "nubians-aswan-high-dam": {"kind": "policy", "areas": ["EGY", "SDN"]},
+  "worlds-fair-1904-human-displays": {"kind": "site"},
+  "rapa-nui-slave-raids": {"kind": "site"},
+  "numbered-institution-graves": {"kind": "policy", "areas": ["USA"]},
+  "three-gorges-displacement": {"kind": "policy", "areas": ["CHN"]},
   "american-civil-war": {"kind": "area", "areas": ["USA"]},
   "spanish-american-war": {"kind": "several", "areas": ["CUB", "PRI", "PHL"]},
   "panama-invasion-1989": {"kind": "area"},
@@ -499,9 +504,15 @@
   "srebrenica-memorial": {"kind": "site"},
   "orphanage-trafficking": {"kind": "several", "areas": ["NPL", "KHM", "HTI"]},
   "missing-children-secret-network-claims": {"kind": "none"},
+  "seventy-year-reset-claims": {"kind": "none"},
+  "orphan-trains": {"kind": "policy", "areas": ["USA"]},
   "astrology-personality-claims": {"kind": "none"},
   "spirit-rapping-claims": {"kind": "area"},
   "european-witch-trials": {"kind": "several", "areas": ["DEU", "GBR", "CHE"]},
-  "witchcraft-accusation-attacks": {"kind": "several", "areas": ["PNG", "GHA", "IND"]}
+  "witchcraft-accusation-attacks": {"kind": "several", "areas": ["PNG", "GHA", "IND"]},
+  "dams-old-world-claims": {"kind": "none"},
+  "missing-blueprints-claims": {"kind": "none"},
+  "hidden-old-world-bases-claims": {"kind": "none"},
+  "ancient-tombs-giants-claims": {"kind": "none"}
  }
 }

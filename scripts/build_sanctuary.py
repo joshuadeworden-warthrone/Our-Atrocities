@@ -12,7 +12,7 @@ from build_museum import sky_version
 from build_belief import EVIDENCE, LANGUAGE, curly, shell, slug
 
 TITLE, DESC = "The Sanctuary", "A quiet place to remember, reflect and learn. Arrange your own altar in 3D and read where each thing on it comes from."
-SCRIPTS = ["deck", "state", "words", "sound", "effects", "symbols", "hours", "things", "pieces", "places", "rooms", "hall", "scene", "moon", "research", "sit", "practice", "art", "studio", "tarot", "signs", "oracles", "flame", "journal", "calendar", "almanac", "altar", "welcome", "sketch", "today", "library", "sheet", "builder", "desk", "workbench", "drawing", "easel", "grimoire", "lessons", "books", "encyclopedia", "familiar", "company"]
+SCRIPTS = ["deck", "state", "words", "sound", "effects", "symbols", "hours", "things", "pieces", "places", "rooms", "hall", "scene", "moon", "research", "sit", "practice", "art", "studio", "tarot", "signs", "oracles", "flame", "journal", "calendar", "almanac", "altar", "welcome", "sketch", "today", "library", "sheet", "builder", "desk", "workbench", "drawing", "easel", "grimoire", "lessons", "books", "encyclopedia", "familiar", "company", "depth", "spanish", "ics", "cover", "bound", "binder"]
 
 ROOM = ["effects", "hours", "things", "places", "hall", "scene"]  # What only the 3D room needs. rooms.js holds the later places and is fetched when one of them is chosen. pieces.js holds the later things and is fetched when an altar has one. welcome.js is the guided first altar, fetched for someone who has nothing saved here or asks for it. sketch.js draws the altar for whoever goes in without 3D. today.js is the session for today and the people someone remembers, fetched when either is opened.
 
@@ -182,6 +182,7 @@ def search_index():
     put("Historical library", "Biblioteca histórica", "#inside=books", "Old books of magic, page by page: who wrote them, how we know, and what is only legend", "Libros antiguos de magia, página a página: quién los escribió, cómo lo sabemos y qué es solo leyenda", "historical library manuscripts old books scans grimoires occult Agrippa Solomon Barrett")
     for e in entries(): put(e["title"][0], e["title"][1], f"#entry={e['id']}", "Encyclopedia: " + e["line"][0], "Enciclopedia: " + e["line"][1], e["sort"] + " encyclopedia history evidence sources " + " ".join([e["group"], e["where"][0], *(a["name"] for a in e["also"])]))
     put("Encyclopedia of rituals and objects", "Enciclopedia de rituales y objetos", "#inside=encyclopedia", "What people have done and with what, why they say they did it, and how we know", "Qué ha hecho la gente y con qué, por qué dice que lo hizo y cómo lo sabemos", "objects artifacts rituals ceremonies rites encyclopedia prayer pilgrimage purification funeral initiation offering festival history evidence")
+    put("Bookbinder", "Encuadernador", "#inside=binder", "Design the cover and the pages of your own grimoire. Free, and kept only in your browser", "Diseña la cubierta y las páginas de tu propio grimorio. Gratis, y solo en tu navegador", "bookbinder bind book cover leather emblem my grimoire design customize clasp")
     put("The Our Atrocities Grimoire", "El grimorio de Our Atrocities", "#inside=learn", "Free lessons on humanity’s spiritual history, each around one piece of evidence", "Lecciones gratuitas sobre la historia espiritual de la humanidad, cada una en torno a una prueba", "learning grimoire lessons course curriculum religion magic ritual")
     put("Research library", "Biblioteca de investigación", "#library", "The Sanctuary’s objects, practices, traditions, signs, days and places, with their sources", "Los objetos, prácticas, tradiciones, signos, días y lugares del Santuario, con sus fuentes", "research library encyclopedia sources objects practices traditions divination sacred days environments")
     put("Sources of the research library", "Fuentes de la biblioteca de investigación", "#sources", "Every source the Sanctuary’s library cites, with the entries that cite it", "Todas las fuentes que cita su biblioteca, con las entradas que las citan", "sources references bibliography citations")
@@ -225,6 +226,8 @@ def check_calendar(c, traditions):
     if list(faiths) != [t["id"] for t in traditions]: raise SystemExit(f"{who}: faiths must be the traditions of sanctuary-practices.json, in the same order")
     if len({d["id"] for d in c["days"]}) != len(c["days"]): raise SystemExit(f"{who}: two days have the same id")
     cited(f"{who}: sky", " ".join(c["sky"]["text"]), c["sky"]["sources"])
+    if [e[0] for e in c["eclipses"]] != sorted({e[0] for e in c["eclipses"]}) or not all(re.fullmatch(r"20\d\d-\d\d-\d\dT\d\d:\d\d", e[0]) and int(e[0][:4]) in years and e[1] in ("sun", "moon") and e[2] in ("total", "partial", "annular", "hybrid") and len(e) == 5 for e in c["eclipses"]): raise SystemExit(f"{who}: an eclipse is out of order or cannot be read")
+    if not all(len(s) == 7 and 0 <= s[3] < 360 and s[5] in ("", "north", "south") for s in c["showers"]): raise SystemExit(f"{who}: a meteor shower cannot be read")
     for key, f in faiths.items():
         own = [d for d in c["days"] if d["for"] == key]
         if ("none" in f) == bool(own): raise SystemExit(f"{who}: {key} needs days, or else none: the reason why there are none")
@@ -239,7 +242,11 @@ def check_calendar(c, traditions):
 
 def calendar(c):
     """assets/sanctuary/calendar.json: the days of the traditions, and the days of remembrance that the Eternal Flame also shows."""
-    out = {k: c[k] for k in ("from", "until", "sky", "faiths", "days")} | {"remember": read("sanctuary-flame.json")["days"]}
+    known = {"guide:" + r["id"]: [r["title"], r["es"]] for r in read("sanctuary-practices.json")["rituals"]} | {"lesson:" + l["id"]: l["title"] for v in read("grimoire.json")["volumes"] for l in volume(v)} | {"entry:" + e["id"]: e["title"] for e in entries()}
+    def named(refs):  # What someone can do or read on that day, with its name in both languages
+        if set(refs) - set(known): raise SystemExit(f"sanctuary-calendar.json: a day names what does not exist: {sorted(set(refs) - set(known))}")
+        return [[r, *known[r]] for r in refs]
+    out = {k: c[k] for k in ("from", "until", "sky", "eclipses", "showers", "faiths")} | {"days": [d | {"with": named(d["with"])} if "with" in d else d for d in c["days"]], "full": named(c["full"]), "remember": read("sanctuary-flame.json")["days"]}
     text = json.dumps(out, ensure_ascii=False, separators=(",", ":")); (ROOT / "assets/sanctuary/calendar.json").write_text(text, encoding="utf-8")
     return hashlib.sha256(text.encode()).hexdigest()[:10]
 
@@ -590,7 +597,7 @@ def write(header, seo, version):
     days, site = read("sanctuary-calendar.json"), read("site.json"); check_calendar(days, practices["traditions"]); check_spanish()
     versioned = lambda f: f"data/{f}?v=" + hashlib.sha256((ROOT / "data" / f).read_bytes()).hexdigest()[:10]
     # The room's own files carry a version made from what is in them, so a change here never touches the other pages.
-    mine = [ROOT / "assets/css/sanctuary.css", ROOT / "assets/css/sanctuary-easel.css", ROOT / "assets/css/sanctuary-grimoire.css", ROOT / "assets/css/sanctuary-lessons.css", ROOT / "assets/css/sanctuary-books.css", ROOT / "assets/css/sanctuary-encyclopedia.css", *(ROOT / f"assets/js/sanctuary/{s}.js" for s in [*SCRIPTS, "ui"]), *sorted((ROOT / "assets/sanctuary/familiars").iterdir())]
+    mine = [ROOT / "assets/css/sanctuary.css", ROOT / "assets/css/sanctuary-easel.css", ROOT / "assets/css/sanctuary-grimoire.css", ROOT / "assets/css/sanctuary-lessons.css", ROOT / "assets/css/sanctuary-books.css", ROOT / "assets/css/sanctuary-encyclopedia.css", ROOT / "assets/css/sanctuary-binder.css", *(ROOT / f"assets/js/sanctuary/{s}.js" for s in [*SCRIPTS, "ui"]), *sorted((ROOT / "assets/sanctuary/familiars").iterdir())]
     v = "?v=" + hashlib.sha256(b"".join(f.read_bytes() for f in mine)).hexdigest()[:10]
     three = "assets/vendor/three/"
     room = [three + "three.core.min.js", three + "three.module.min.js", *(f"assets/js/sanctuary/{s}.js{v}" for s in ROOM)]
@@ -599,7 +606,7 @@ def write(header, seo, version):
     maps = json.dumps({"imports": {"three": "./assets/vendor/three/three.module.min.js", **{f"./assets/js/sanctuary/{s}.js": f"./assets/js/sanctuary/{s}.js{v}" for s in SCRIPTS}, **{f"./assets/js/observatory/{s}.js": f"./assets/js/observatory/{s}.js?v={sky_version()}" for s in ["catalog", "frames", "orbits", "places", "time"]}}})  # the real stars, for the place under the stars
     # The large picture is asked for first of all: left to itself, a phone fetches some twenty scripts before it. A phone sees only the middle of the wide picture, so it gets the middle.
     # The import map has to come before anything that is loaded with it. The files that the page's own script names one after another are asked for at once.
-    early = "".join(f'<link rel="modulepreload" href="assets/js/sanctuary/{s}.js{v}">' for s in ["ui", *(s for s in SCRIPTS if s not in [*ROOM, "rooms", "pieces", "welcome", "sketch", "today", "builder", "desk", "workbench", "drawing", "easel", "grimoire", "lessons", "books", "encyclopedia", "familiar", "company"])])
+    early = "".join(f'<link rel="modulepreload" href="assets/js/sanctuary/{s}.js{v}">' for s in ["ui", *(s for s in SCRIPTS if s not in [*ROOM, "rooms", "pieces", "welcome", "sketch", "today", "builder", "desk", "workbench", "drawing", "easel", "grimoire", "lessons", "books", "encyclopedia", "familiar", "company", "depth", "spanish", "ics", "cover", "bound", "binder"])])
     later = "".join(f"<li><h3>{es(a, b)}</h3><p data-tx>{e_(c)}</p></li>" for a, b, c in data["later"])
     moving = f'<section class="s-moving"><p><b>{es(f"This site is moving to {e_(site['moving_to'])}.", f"Este sitio se muda a {site['moving_to']}.")}</b> {es("If you wrote or arranged anything in the Sanctuary, enter it, open your journal, choose Copies, and save a copy as a file. You can open that file at the new address. A browser does not take saved things along by itself.", "Si has escrito o dispuesto algo en el Santuario, entra, abre tu diario, elige Copias y guarda una copia en un archivo. Podrás abrir ese archivo en la nueva dirección. Un navegador no se lleva por sí solo lo guardado.")}</p></section>' if site.get("moving_to") else ""
     # The library. Each part is written under its own tab, so that an entry knows where it stands. Related entries are filled in last, when every name is known.

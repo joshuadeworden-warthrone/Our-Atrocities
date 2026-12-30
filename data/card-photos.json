@@ -2075,6 +2075,24 @@
    ],
    "src": "assets/photos/national-security-agency-headquarters-fort-meade-fbe933.webp"
   },
+  "nubians-aswan-high-dam": {
+   "w": 860,
+   "h": 649,
+   "focus": [
+    0.35,
+    0.5
+   ],
+   "src": "assets/photos/default-f6fdea.webp"
+  },
+  "numbered-institution-graves": {
+   "w": 860,
+   "h": 645,
+   "focus": [
+    0.5,
+    0.55
+   ],
+   "src": "assets/photos/central-state-hospital-cemeteries-3d64dc.webp"
+  },
   "nuremberg-code-1947": {
    "w": 860,
    "h": 645,
@@ -2200,6 +2218,15 @@
     0.38
    ],
    "src": "assets/photos/chinese-scroll-of-the-nemesis-fe244e.webp"
+  },
+  "orphan-trains": {
+   "w": 860,
+   "h": 645,
+   "focus": [
+    0.7,
+    0.5
+   ],
+   "src": "assets/photos/national-orphan-train-musem-complex-d20d7c.webp"
   },
   "overthrow-of-hawaii": {
    "w": 655,
@@ -2373,6 +2400,15 @@
     0.38
    ],
    "src": "assets/photos/images-of-war-23-25-from-gaza-by-jaber-badwen-im-492f52.webp"
+  },
+  "rapa-nui-slave-raids": {
+   "w": 860,
+   "h": 645,
+   "focus": [
+    0.42,
+    0.45
+   ],
+   "src": "assets/photos/moai-at-hanga-kioe-90a639.webp"
   },
   "red-summer-1919": {
    "w": 860,
@@ -2608,6 +2644,16 @@
    ],
    "src": "assets/photos/wtc-smoking-on-9-11-1045e2.webp"
   },
+  "seventy-year-reset-claims": {
+   "w": 851,
+   "h": 860,
+   "focus": [
+    0.5,
+    0.35
+   ],
+   "src": "assets/photos/87877v-98092f.webp",
+   "zoom": 1.15
+  },
   "sichuan-massacres": {
    "w": 642,
    "h": 860,
@@ -2817,6 +2863,15 @@
     0.38
    ],
    "src": "assets/photos/spartacus-denis-foyatier-statue-in-louvre-f74094.webp"
+  },
+  "three-gorges-displacement": {
+   "w": 860,
+   "h": 573,
+   "focus": [
+    0.45,
+    0.4
+   ],
+   "src": "assets/photos/three-gorges-reservoir-flood-mark-709570.webp"
   },
   "three-kingdoms-wars": {
    "w": 860,
@@ -3134,6 +3189,15 @@
    ],
    "src": "assets/photos/ruins-of-warsaw-1945-3-23fd09.webp"
   },
+  "worlds-fair-1904-human-displays": {
+   "w": 396,
+   "h": 388,
+   "focus": [
+    0.75,
+    0.4
+   ],
+   "src": "assets/photos/default-377154.webp"
+  },
   "wu-hu-ran-min-jie-massacre": {
    "w": 860,
    "h": 645,
@@ -3196,6 +3260,33 @@
     0.38
    ],
    "src": "assets/photos/portrait-of-general-l-w-colby-of-nebraska-state-f3fbe6.webp"
+  },
+  "dams-old-world-claims": {
+   "w": 860,
+   "h": 579,
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "src": "assets/photos/bagnell-dam-under-construction-is-shown-in-this-a8d3c5.webp"
+  },
+  "missing-blueprints-claims": {
+   "w": 860,
+   "h": 324,
+   "focus": [
+    0.5,
+    0.55
+   ],
+   "src": "assets/photos/07219v-7cb9a3.webp"
+  },
+  "ancient-tombs-giants-claims": {
+   "w": 720,
+   "h": 780,
+   "focus": [
+    0.5,
+    0.4
+   ],
+   "src": "assets/photos/sumerian-king-list-1800-bc-larsa-iraq-52847b.webp"
   }
  },
  "skip": {

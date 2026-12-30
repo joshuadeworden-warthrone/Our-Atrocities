@@ -1,6 +1,6 @@
 // The guided first altar: one question, a few ready-made altars, and three short steps. It opens by itself only for someone who has nothing saved here, and later from the Altar panel.
 // Every part can be passed over, and one press ends it. An altar that someone has already made is put aside as a saved altar first, and comes back when they stop.
-// The file is fetched only when it is needed, so its words are here in both languages and not in words.js.
+// The file is fetched only when it is needed, so its words are here in both languages and not in spanish.js.
 import { TYPES, FIRST, MOST, MOST_SAVED, clean, freeSpot, plain } from './state.js';
 import { t, lang } from './words.js';
 
