@@ -101,24 +101,23 @@
     return out.length ? out : [regionOf(e)];
   }
 
-  /* ---------- Light records first, the full texts after ----------
-     The map, the lists and the filters need only data/events-list.json (scripts/build_events_list.py), a fifth of the whole
-     archive. The full texts follow once the map is up and are put on the same objects. Whatever shows a whole record
-     goes through withRecords(). A link that opens a record or a lesson fetches the whole archive at once instead. */
-  var wholeHere = !!window.OA_WHOLE, filling = null, allRecords = [], patches = null, awaited = '';
-  function fillRecords() {
-    if (wholeHere) return Promise.resolve();
-    return filling || (filling = getMain('data/events.json', { priority: 'low' }).then(function (main) {
-      var byId = {}; allRecords.forEach(function (e) { byId[e.id] = e; });
-      main.forEach(function (e) { if (byId[e.id]) Object.assign(byId[e.id], e); });
-      Story.patch(allRecords, patches); wholeHere = true;
-    }).catch(function (err) { filling = null; throw err; }));
+  /* ---------- Light records first, each full text when it is asked for ----------
+     The map, the lists, the filters and the first page of a lesson need only data/events-list.json (scripts/build_events_list.py),
+     a fifth of the whole archive. The full text of a record comes from its own small file, data/records/<id>.json, and is
+     put on the same object. Whatever shows whole records goes through withRecords(). */
+  var brief = {}, fetched = {}, allRecords = [], patches = null, awaited = '';   // brief: the records whose full text is not here yet
+  function fillRecord(id) {
+    return fetched[id] || (fetched[id] = getMain('data/records/' + encodeURIComponent(id) + '.json').then(function (full) {
+      var e = allRecords.find(function (x) { return x.id === id; });
+      Object.assign(e, full); Story.patch([e], patches); delete brief[id];
+    }).catch(function (err) { delete fetched[id]; throw err; }));
   }
   // key says what is being waited for, so a reader who has moved on is not pulled back.
-  function withRecords(key, go, fail) {
-    if (wholeHere) { go(); return true; }
+  function withRecords(key, ids, go, fail) {
+    ids = ids.filter(function (id) { return brief[id]; });
+    if (!ids.length) { go(); return true; }
     awaited = key;
-    fillRecords().then(function () { if (awaited === key) { awaited = ''; go(); } }, function () { if (awaited === key) { awaited = ''; fail(); } });
+    Promise.all(ids.map(fillRecord)).then(function () { if (awaited === key) { awaited = ''; go(); } }, function () { if (awaited === key) { awaited = ''; fail(); } });
     return false;
   }
   var hasChildren = {};
@@ -642,14 +641,13 @@
             window.OAAtlas.features(countries, modernLabels, states);
             updateAtlasLabels();
           }
-          modernPolygons = countries.concat(states);
-          globe.polygonsData(borderData || closeUp ? [] : modernPolygons)
-            .polygonAltitude(function (d) { return d.properties.kind === 'state' ? 0.005 : 0.004; })
+          modernPolygons = states.concat(countries);   // the globe opens over the United States
+          globe.polygonAltitude(function (d) { return d.properties.kind === 'state' ? 0.005 : 0.004; })
             .polygonCapColor(function (d) {
               if (d !== hovered) return 'rgba(0,0,0,0)';
               return d.properties.kind === 'state' ? 'rgba(224,164,88,0.22)' : 'rgba(255,255,255,0.08)';
             })
-            .polygonSideColor(function () { return 'rgba(0,0,0,0)'; })
+            .polygonSideColor(function () { return null; })   // no side walls: they cannot be seen
             .polygonStrokeColor(function (d) { return !bordersVisible?'rgba(0,0,0,0)':d.properties.kind === 'state' ? 'rgba(201,164,106,0.33)' : 'rgba(210,221,231,0.33)'; })
             .polygonLabel(function (d) {
               return '<span style="font:12px system-ui;background:rgba(10,14,24,.85);padding:3px 7px;border-radius:5px">' +
@@ -672,6 +670,7 @@
               openPlace(d);
             })
             .polygonsTransitionDuration(0);
+          drawModern();
         }).catch(function () { /* borders are optional */ });
     }
 
@@ -699,7 +698,7 @@
       sharpState = 1;
       var max = r.capabilities ? r.capabilities.maxTextureSize : 4096;
       var url = max >= 16384 && window.innerWidth > 700 && (navigator.deviceMemory || 8) >= 4 ? 'assets/img/earth-blue-marble-16k.jpg'
-        : max >= 8192 ? 'assets/img/earth-blue-marble-8k.jpg' : null;
+        : max >= 8192 ? 'assets/img/earth-blue-marble-8k.webp' : null;
       if (!url) return;
       window.OATexture.load(url, r, function (tex) {
         if (T3.SRGBColorSpace) tex.colorSpace = T3.SRGBColorSpace;
@@ -716,15 +715,15 @@
       finishEarth = function () {};
       if (lite) return;
       var T3 = window.THREE, gm = globe.globeMaterial();
-      if (!T3 || !window.OATexture || !gm) { globe.globeImageUrl('assets/img/earth-blue-marble.webp').bumpImageUrl('assets/img/earth-topology.jpg'); return; }
+      if (!T3 || !window.OATexture || !gm) { globe.globeImageUrl('assets/img/earth-blue-marble.webp').bumpImageUrl('assets/img/earth-topology.webp'); return; }
       window.OATexture.load('assets/img/earth-blue-marble.webp', globe.renderer(), function (tex) { if (T3.SRGBColorSpace) tex.colorSpace = T3.SRGBColorSpace; }).then(function (tex) {
         // The reader may already have zoomed in to a sharper image or chosen the terrain base.
         if (sharpState === 2 || (window.OAAtlas && window.OAAtlas.layerOptions().base !== 'photo')) { tex.dispose(); return; }
         var old = gm.map; gm.map = tex; gm.needsUpdate = true;
         if (old && old !== tex) old.dispose();
       }, function () { /* the small Earth stays */ });
-      globe.bumpImageUrl('assets/img/earth-topology.jpg');
-      new T3.TextureLoader().load('assets/img/earth-water.png', function (tex) {
+      globe.bumpImageUrl('assets/img/earth-topology.webp');
+      new T3.TextureLoader().load('assets/img/earth-water.webp', function (tex) {
         gm.specularMap = tex; gm.specular = new T3.Color('#5f7a9c'); gm.shininess = 18; gm.needsUpdate = true;
       });
     };
@@ -751,7 +750,7 @@
   function startMotion() {
     var M = window.OAMotion; if (!M || TEXT_VIEW) return;
     M.start(globe, {
-      close: function (on) { closeUp = on; settledMarkers = null; if (!globe) return; globe.htmlAltitude(on ? 0 : .01); renderClustered(true); globe.polygonsData(on || borderData ? [] : modernPolygons); },
+      close: function (on) { closeUp = on; settledMarkers = null; if (!globe) return; globe.htmlAltitude(on ? 0 : .01); renderClustered(true); drawModern(); },
       fade: function (k) { if (borderLayer) borderLayer.fade(k); },
       year: function (y) { if (window.OABorders && window.OABorders.wanted() !== y) window.OABorders.set(y); },
       // Shows the records of that year when the place's own record would otherwise be out of sight. True if it changed anything.
@@ -1237,7 +1236,7 @@
     if (!e) return;
     opts = opts || {}; var recordPage = function () { location.href = 'events/' + encodeURIComponent(id) + '.html'; };
     if (TEXT_VIEW) { recordPage(); return; }   // from a personal story to the record page
-    if (!wholeHere) {
+    if (brief[id]) {
       rememberOpener();
       var wait = $('story');
       wait.classList.remove('is-static', 'gated'); wait.innerHTML = storyHead(e) + '<p class="notes" role="status">Loading this record…</p>';
@@ -1245,7 +1244,7 @@
       wait.querySelectorAll('.oa-provenance,.oa-provenance-note,.oa-story-actions').forEach(function (x) { x.remove(); });
       wait.setAttribute('data-story', e.id); wait.hidden = false; wait.scrollTop = 0; wait.focus();
       wait.querySelector('.close').addEventListener('click', closeStory);
-      withRecords('story:' + id, function () { if (!wait.hidden) openStory(id, opts); }, recordPage);
+      withRecords('story:' + id, [id], function () { if (!wait.hidden) openStory(id, opts); }, recordPage);
       return;
     }
     awaited = '';
@@ -1917,6 +1916,7 @@
   window.OurAtrocities = {
     // A share card as a JPEG data URL, for scripts/build_og.js.
     card: function (id, format, picture) {
+      if (brief[id]) return fillRecord(id).then(function () { return window.OurAtrocities.card(id, format, picture); });
       var e = events.find(function (x) { return x.id === id; }), p = people.find(function (x) { return x.id === id; });
       var d = e ? eventCardData(e) : p ? personCardData(p, events.find(function (x) { return x.id === personEvents(p)[0]; })) : null;
       return d ? window.OACards.draw(d, format || 'link', picture).then(function (c) { return c.toDataURL('image/jpeg', 0.84); }) : Promise.resolve(null);
@@ -2022,12 +2022,23 @@
     p.innerHTML = '<i class="oa-kind-mark" aria-hidden="true"></i><span><b>' + esc(where.label(e)) + '.</b> ' + esc(where.text(e)) + (where.areas(e).length ? ' ' + esc((window.OAPrefs && window.OAPrefs.t || String)(where.areas(e).some(function (a) { return /:/.test(a); }) ? 'The outline shows land held at the time.' : 'The outline uses present-day borders.')) : '') + '</span>';
     line.before(p);
   }
+  /* Today's countries and states, a few at a time. Cutting all 230 shapes at once kept a phone from answering for about two seconds. */
+  var modernTimer = null, modernDrawn = 0;
+  function drawModern() {
+    clearTimeout(modernTimer); modernTimer = null;
+    if (!globe) return;
+    if (borderData || closeUp) { modernDrawn = 0; globe.polygonsData([]); return; }
+    if (modernDrawn >= modernPolygons.length) return;
+    modernDrawn = Math.min(modernPolygons.length, modernDrawn + 8);
+    globe.polygonsData(modernPolygons.slice(0, modernDrawn));   // globe.gl cuts only the new ones, a moment after this call
+    modernTimer = setTimeout(drawModern, 12);
+  }
   function drawBorders(data) {
     borderData = data;
     if (globe) {
       if (data) layer();
       if (borderLayer) { borderLayer.draw(data); if (data) borderLayer.lines(bordersVisible); }
-      globe.polygonsData(data || closeUp ? [] : modernPolygons);
+      drawModern();
     }
     if (window.OAAtlas) {
       if (!modernLabels.length) modernLabels = atlasLabels;
@@ -2177,7 +2188,6 @@
     w.document.open(); w.document.write(html); w.document.close();
   }
   function openLessons() {
-    if (!wholeHere) { withRecords('lessons', openLessons, function () { location.href = 'teachers.html'; }); return; }
     closeAboutPanel();
     if (tour.active) endTour();
     renderLessons();
@@ -2276,7 +2286,9 @@
   function startTour(name, resume) {
     var def = tours[name];
     if (!def) return;
-    if (!wholeHere) { withRecords('lesson:' + name, function () { startTour(name, resume); }, function () { location.href = 'teachers.html'; }); return; }
+    var stops = (def.steps || []).map(function (s) { return s.event; });
+    if (stops.some(function (id) { return brief[id]; })) { withRecords('lesson:' + name, stops, function () { startTour(name, resume); }, function () { location.href = 'teachers.html'; }); return; }
+    awaited = '';
     if (tour.active) endTour(true);
     if (window.OAExpeditions) window.OAExpeditions.end(true);
     closeAboutPanel();
@@ -2706,7 +2718,7 @@
       mode:function(mode,tools){if(globe){if(mode==='globe'){if(tools){labelsVisible=tools.querySelector('[data-map-action=labels]').getAttribute('aria-pressed')==='true';bordersVisible=tools.querySelector('[data-map-action=borders]').getAttribute('aria-pressed')==='true';updateAtlasLabels();globe.polygonStrokeColor(globe.polygonStrokeColor());}globe.resumeAnimation && globe.resumeAnimation(); globe.width(innerWidth).height(innerHeight);}else {globe.pauseAnimation && globe.pauseAnimation();}resting=false;rest();}},
       layers:function(options,historical){
         if(!globe)return;var P=window.OAPrefs||{};
-        if(globe.__oaBase!==options.base){globe.__oaBase=options.base;globe.globeImageUrl(options.base==='terrain'?'assets/img/earth-topology.jpg':(P.lite&&P.lite()?'assets/img/earth-blue-marble-lite.webp':'assets/img/earth-blue-marble.webp'));}
+        if(globe.__oaBase!==options.base){globe.__oaBase=options.base;globe.globeImageUrl(options.base==='terrain'?'assets/img/earth-topology.webp':(P.lite&&P.lite()?'assets/img/earth-blue-marble-lite.webp':'assets/img/earth-blue-marble.webp'));}
         if(typeof globe.pathsData==='function')globe.pathsData(historical?historical.paths:[]).pathPoints(function(r){return r;}).pathPointLat(function(p){return p[1];}).pathPointLng(function(p){return p[0];}).pathPointAlt(.009).pathColor(function(){return '#ddb479';}).pathStroke(null);
         renderClustered(true);updateAtlasLabels();
       },
@@ -2817,7 +2829,7 @@
     tours: getOpt('data/tours.json', {}), places: getOpt('data/places.json', null),
     learning: getOpt('data/learning.json', {}), where: getOpt('data/map-places.json', null), admin: getOpt('data/map-admin.json', null), media: getOpt('data/media.json', {}, { priority: 'low' }),
     expansion: getOpt('data/expansion.json', []), good: getOpt('data/good.json', null), patches: getOpt('data/current-patches.json', null), people: getOpt('data/people.json', null), portraits:getOpt('data/portraits.json', {}),
-    events: getMain(wholeHere ? 'data/events.json' : 'data/events-list.json')
+    events: getMain(window.OA_WHOLE ? 'data/events.json' : 'data/events-list.json')
   };
   // Photographs are only for lists and records, so the map does not wait for them.
   var photosIn = pending.media.then(function (m) { media = m.events || {}; });
@@ -2835,12 +2847,15 @@
         people = (extra[2] && (extra[2].people || (Array.isArray(extra[2]) ? extra[2] : []))) || [];
         people.forEach(function(p){if(extra[4]&&extra[4][p.id])p.portrait=extra[4][p.id];});
         patches = extra[1];
-        return allRecords = Story.merge(main, extra[3], extra[0], patches);
+        if (!window.OA_WHOLE) main.forEach(function (e) { brief[e.id] = 1; });
+        allRecords = Story.merge(main, extra[3], extra[0], patches);
+        // A link to one record: its file is already on its way (atlas.html), so the record is there when the Atlas opens.
+        var one = /[#&]event=([\w-]+)/.exec(location.hash);
+        return one && brief[one[1]] ? fillRecord(one[1]).then(function () { return allRecords; }, function () { return allRecords; }) : allRecords;
       });
     })
     .then(init)
     .then(function () { var early = window.OAEarly; if (!early) return; document.removeEventListener('click', early.keep, true); if (early.of) early.of.click(); })   // a button pressed while this was loading
-    .then(function () { fillRecords().catch(function () {}); })   // a failure is met when a record is opened
     .catch(function (err) {
       if(window.OAAtlas) window.OAAtlas.fail('The historical data could not be loaded. Open the Evidence Vault or try refreshing.');
       document.body.insertAdjacentHTML('beforeend', '<p class="noscript">Could not load the event data (' + esc(err.message) +
