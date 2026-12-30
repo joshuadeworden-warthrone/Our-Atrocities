@@ -52,3 +52,9 @@ Each step is one pull request that works by itself.
 - **Turning can make people unwell.** Turns are slow at both ends, never tilt, and become a cut when movement is turned off.
 - **Newgrange is a real place.** Its passage is about a meter wide, so no circle ever stood there. What we add behind the visitor is ours, and its description says so.
 - **Old addresses and saved data.** `#inside=desk` and every saved key keep working.
+
+## Measured in step 1 (Dec 30 2026)
+
+- The other three stations are about 32 KB, fetched after the altar shows. The page and the room stay inside their limits (369 and 356 KB of 380 on a phone, 702 of 750 on a large screen).
+- What stands behind the visitor is not drawn (`unseen()` in `scene.js`), and the candles of the other stations light nothing while someone is at the altar. On a machine without a graphics card a picture takes about as long as before; Under the Stars on a phone takes about 17% longer.
+- Not tried: a real phone, Safari, Firefox, a screen reader.
