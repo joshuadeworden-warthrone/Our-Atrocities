@@ -29,7 +29,7 @@ Joshua's brief of December 29, 2026, in 24 parts. This file says what already ex
 
 ## What limits the design
 
-1. **Size.** The Sanctuary page is 368 KB of the 380 KB it is allowed, and the 3D room 346 of 380 KB on a phone. Everything new must load only when someone opens it.
+1. **Size.** The Sanctuary page is 355 KB of the 380 KB it is allowed, and the 3D room 346 of 380 KB on a phone. Everything new must load only when someone opens it.
 2. **Room to save.** A browser keeps about 5 MB for a site in `localStorage`. Texts and practices stay there. Drawings and grimoire pages go into IndexedDB, and the saved copy file must hold both.
 3. **Older tabs.** New data gets its own top-level key, and `needs()` in `state.js` marks only data that an older tab would damage.
 4. **One record, one place.** Encyclopedias, lessons, calendar and altar point to the same entry by its id. No text is copied. Addresses such as `#about-candle` never change.
@@ -51,7 +51,7 @@ No streaks, scores or pressure. No promise that a practice works on events or on
 | 6 | Ritual, object and symbol encyclopedias; the first three historical books and their viewer | 3 | Rights for each edition | In parts. 6a, the Historical Library with three books, fourteen explained pages and the viewer: built December 29, 2026. 6b, the ritual encyclopedia with twelve entries and a mark on every statement: built December 29, 2026. 6c, thirteen objects with the choices Use, Learn and Save: built December 29, 2026. 6d, twelve symbols with 27 drawings to compare, take apart and trace: built December 29, 2026 |
 | 7 | The shared timeline of belief and the Sacred Calendar | 6 | Dates, time zones | |
 | 8 | The Bookbinder, free designs first; the first three familiars (cat, owl, raven), built December 29, 2026, ahead of the rest (`familiars.md`); Guardian designs once there is an unlock system | 4 | Payments are off | |
-| 9 | Light, camera, objects, sound and speed for all places. First part: soft shade where things meet (`depth.js`), at Full and on strong devices at Automatic. Still open: camera, objects, sound, and speed measured on real devices | 3 | Slow devices | In progress |
+| 9 | Light, camera, objects, sound and speed for all places. First part: soft shade where things meet (`depth.js`), at Full and on strong devices at Automatic. Second part: the Spanish of the controls is a file of its own (25 KB less for everyone else), and each kind of sound has its own level. Still open: camera, objects, and speed measured on real devices | 3 | Slow devices | In progress |
 | 10 | The nine places one by one | 9 | Same | |
 | 11 | Full check against part 24 of the brief | all | | |
 

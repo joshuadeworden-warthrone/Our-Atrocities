@@ -107,6 +107,14 @@ function mixed() { const all = [...new Set(S.things.map(faith).filter(Boolean))]
 function choice(label, name, list, value, pick, cls = '') {
   return el('fieldset', { class: 's-choice ' + cls }, el('legend', {}, label), el('div', {}, list.map(([v, text, extra]) => el('label', {}, el('input', { type: 'radio', name, value: v, checked: v === value, onchange: () => pick(v) }), el('span', {}, extra, text)))));
 }
+// How loud each kind of sound is. It stays folded until someone wants it, or has changed it.
+let split = null;
+function apart() {
+  const open = split ?? Object.values(S.loud).some(v => v < 1), one = (k, name) => range(name, S.loud[k], v => { S.loud[k] = v; sound.shares(S.loud); save(); }, 'loud-' + k), things = open && one('things', say('Bells and other things', 'Campanas y otros objetos'));
+  if (things) things.addEventListener('change', () => { sound.level(S.volume, S.mute); sound.bell(); });  // A level that nobody hears cannot be set
+  return el('div', { class: 's-apart' }, btn(say('Set each kind by itself', 'Ajustar cada tipo por separado'), () => { split = !open; draw(); }, { class: 's-link s-more', 'aria-expanded': String(open), 'data-more': 'loud' }),
+    open && el('div', { class: 's-mix', role: 'group', 'aria-label': say('Each kind by itself', 'Cada tipo por separado') }, one('place', say('The place around you', 'El lugar que te rodea')), things, S.familiar.voice && S.familiar.kind !== 'none' && one('familiar', say('Your familiar', 'Tu animal'))));
+}
 const range = (label, value, input, name) => el('label', { class: 's-range' }, label, el('input', { type: 'range', name, min: 0, max: 100, step: 5, value: Math.round(value * 100), oninput: e => input(e.target.value / 100) }));
 
 /* ---------- Panels ---------- */
@@ -148,7 +156,8 @@ const PANELS = {
     !S.flat && !hall.on() && el('div', {}, range(t('Candlelight'), S.glow, v => { S.glow = v; save(); room?.setMood(S); }, 'glow'), ownLight() && btn(t('Back to the light of the place'), () => { const was = moodOf(S); Object.assign(S, moodOf({})); lit(); save(); draw(); toast(t('The light is as the place has it'), () => { Object.assign(S, was); lit(); save(); draw(); }); }, { class: 's-link s-relight' })),
     jump(t('Sound'), choice(t('Sound'), 'sound', [['none', t('Silence')], ['fire', t('Crackling fire')], ['wind', t('Wind')], ['rain', t('Rain')], ['night', t('Night')], ['stream', t('A stream')], ['birds', t('Birds')], ['mix', t('Several at once')]], S.sound, v => { if (v === 'mix' && !Object.keys(S.mix).length) S.mix = { [S.sound === 'none' || S.sound === 'mix' ? 'fire' : S.sound]: .8 }; S.sound = v; sound.level(S.volume, S.mute); sound.play(v, S.mix); save(); draw(); })),
     S.sound === 'mix' && el('div', { class: 's-mix', role: 'group', 'aria-label': t('Several at once') }, SOUNDS.slice(1).map(k => range(t(HEARD[k]), S.mix[k] || 0, v => { v ? S.mix[k] = v : delete S.mix[k]; sound.play('mix', S.mix); save(); }))),
-    range(t('Volume'), S.volume, v => { S.volume = v; sound.level(v, S.mute); save(); }), el('p', { class: 's-hint' }, t('The sounds are made by the page. They are not recordings.')),
+    range(t('Volume'), S.volume, v => { S.volume = v; sound.level(v, S.mute); save(); }), apart(),
+    el('p', { class: 's-hint' }, t('The sounds are made by the page. They are not recordings.')),
     !S.flat && !hall.on() && el('section', {}, el('h3', {}, t('Where you stand')), el('div', { class: 's-add' }, [['front', 'In front'], ['near', 'Close up'], ['above', 'From above'], ['left', 'From the left'], ['right', 'From the right'], ['seat', 'Seated at the altar'], ['film', 'A slow walk']].map(([k, n]) => btn(t(n), () => { room?.view(k); if (k === 'film' && still()) toast(t('Movement is turned off, so the view stays in one place.')); }))), el('p', { class: 's-hint' }, t('A slow walk moves the view gently by itself until you touch the picture.'))),
     !S.flat && jump(t('Movement'), choice(t('Movement'), 'motion', [['moving', t('Moving')], ['still', t('Still')]], still() ? 'still' : 'moving', v => { S.motion = v; save(); root.classList.toggle('s-still', still()); room?.setStill(still()); })),
     !S.flat && choice(t('Picture'), 'quality', [['auto', t('Automatic')], ['low', t('Simple')], ['balanced', t('Balanced')], ['high', t('Full')]], S.quality, async v => { S.quality = v; save(); if (room) { room.setQuality(v); go(where()); } }),
@@ -320,7 +329,7 @@ function scene(want, view) {
   if (S.hour !== was.hour || S.light !== was.light) lit(); if (S.place !== was.place) go(S.place); else if (S.weather !== was.weather) room?.setWeather(S.weather); if (view) room?.view(view); save();
 }
 function lit() { room?.setHour(S.hour); room?.setMood(S); room?.setLight(S.light); }
-function settings() { sound.level(S.volume, S.mute); sound.play(S.sound, S.mix); root.classList.toggle('s-still', still()); app.classList.toggle('is-flat', S.flat); room?.setLight(S.light); room?.setHour(S.hour); room?.setMood(S); room?.setQuality(S.quality); room?.setStill(still()); if (!S.flat && !room) openRoom(); }
+function settings() { sound.shares(S.loud); sound.level(S.volume, S.mute); sound.play(S.sound, S.mix); root.classList.toggle('s-still', still()); app.classList.toggle('is-flat', S.flat); room?.setLight(S.light); room?.setHour(S.hour); room?.setMood(S); room?.setQuality(S.quality); room?.setStill(still()); if (!S.flat && !room) openRoom(); }
 
 /* ---------- Coming in and leaving ---------- */
 // Between the visitor's room and the hall. Each keeps its own things; nothing on the altar changes.

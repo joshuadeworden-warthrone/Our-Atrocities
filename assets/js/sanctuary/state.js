@@ -37,6 +37,7 @@ const mood = m => ({ light: num(m?.light, 0, 1, .5), hour: one(m?.hour, HOURS, '
 export const COATS = { cat: ['black', 'tabby', 'ginger', 'tuxedo'], owl: ['brown', 'gray', 'white'], raven: ['black', 'brown', 'white'] }, FAMILIARS = ['none', 'cat', 'owl', 'raven'];
 export const familiar = f => { const kind = one(f?.kind, FAMILIARS, 'none'), c = COATS[kind] || ['']; return { kind, coat: one(f?.coat, c, c[0]), name: words(f?.name, 40), side: one(f?.side, ['left', 'right'], 'right'), rest: f?.rest === true, voice: f?.voice === true }; };
 export const moodOf = s => mood(s);
+const LOUD = ['place', 'things', 'familiar'], shares = v => Object.fromEntries(LOUD.map(k => [k, num(v?.[k], 0, 1, 1)]));  // How loud each kind of sound is, next to the volume of all of them
 const mix = v => Object.fromEntries(SOUNDS.slice(1).map(k => [k, num(v?.[k], 0, 1, 0)]).filter(([, n]) => n));
 
 // A guided practice is a list of steps. The parts and the things a step can do are fixed, so a saved or imported practice can only ask for these.
@@ -216,7 +217,7 @@ export function clean(s) { const out = cleaned(s); out.v = needs(out); return ou
 function cleaned(s) {
   s = s && typeof s === 'object' ? s : {};
   return { v: 1, place: one(s.place, PLACES, 'chamber'), surface: 'own', ...altar(s.things ? s : FIRST),
-    ...mood(s), sound: one(s.sound, [...SOUNDS, 'mix'], 'none'), mix: mix(s.mix), volume: num(s.volume, 0, 1, .5), mute: s.mute === true,
+    ...mood(s), sound: one(s.sound, [...SOUNDS, 'mix'], 'none'), mix: mix(s.mix), volume: num(s.volume, 0, 1, .5), loud: shares(s.loud), mute: s.mute === true,
     weather: one(s.weather, WEATHER, 'clear'), quality: one(s.quality, QUALITY, 'auto'), motion: one(s.motion, ['auto', 'moving', 'still'], 'auto'), flat: s.flat === true, direct: s.direct === true,
     saved: lone((Array.isArray(s.saved) ? s.saved : []).slice(0, MOST_SAVED).filter(a => a && typeof a === 'object').map(a => ({ id: newId(), name: words(a.name, 60) || 'Altar', when: day(a.when), place: one(a.place, PLACES, 'chamber'), ...altar(a), ...(a.mood && typeof a.mood === 'object' && { mood: mood(a.mood) }), ...marks(a), ...keyed(a) }))),
     desk: deskOf(s.desk), maker: one(s.maker, MAKERS, 'simple'), blocks: lone(list(s.blocks, MOST_BLOCKS).map(block).filter(Boolean)),

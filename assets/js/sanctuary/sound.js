@@ -1,8 +1,11 @@
 // Quiet sounds, made here from filtered noise and sine waves. No recordings are used and nothing plays until the visitor asks.
-let ctx, out, now = null, volume = .5, mute = false;
-const wake = () => { if (!ctx) { ctx = new (window.AudioContext || window.webkitAudioContext)(); out = ctx.createGain(); out.gain.value = 0; out.connect(ctx.destination); } if (ctx.state !== 'running') ctx.resume().catch(() => {}); level(volume, mute); };
-export const lend = () => { wake(); return { ctx, out }; };  // For the voice of a familiar (company.js)
+// Three ways lead to the one volume, so that each kind can be made quieter or left out: the place around, the bells and other things, and the familiar.
+let ctx, out, now = null, volume = .5, mute = false, loud = {}, way = {};
+const wake = () => { if (!ctx) { ctx = new (window.AudioContext || window.webkitAudioContext)(); out = ctx.createGain(); out.gain.value = 0; out.connect(ctx.destination); for (const k of ['place', 'things', 'familiar']) { way[k] = ctx.createGain(); way[k].gain.value = (loud[k] ?? 1) ** 2; way[k].connect(out); } } if (ctx.state !== 'running') ctx.resume().catch(() => {}); level(volume, mute); };
+export const lend = () => { wake(); return { ctx, out: way.familiar }; };  // For the voice of a familiar (company.js)
 export function level(v, m) { volume = v; mute = m; if (ctx) out.gain.setTargetAtTime(m ? 0 : v * v, ctx.currentTime, .12); }
+
+export function shares(v) { loud = { ...v }; if (ctx) for (const k in way) way[k].gain.setTargetAtTime((loud[k] ?? 1) ** 2, ctx.currentTime, .12); }
 
 function hiss(kind) {  // Eight seconds of noise, joined at the ends so that the loop cannot be heard
   const n = ctx.sampleRate * 8, over = ctx.sampleRate / 2 | 0, b = ctx.createBuffer(2, n, ctx.sampleRate);
@@ -29,7 +32,7 @@ const MAKE = {
 };
 let bit; function hissBit() { if (!bit) { bit = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate); const d = bit.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; } const s = ctx.createBufferSource(); s.buffer = bit; return s; }
 
-const start = (kind, v, slow = .9) => { const n = { kind, gain: gain(0), parts: [], timers: {} }; n.gain.connect(out); MAKE[kind](n.gain, n.parts, n.timers); n.gain.gain.setTargetAtTime(v, ctx.currentTime, slow); return n; };
+const start = (kind, v, slow = .9) => { const n = { kind, gain: gain(0), parts: [], timers: {} }; n.gain.connect(way.place); MAKE[kind](n.gain, n.parts, n.timers); n.gain.gain.setTargetAtTime(v, ctx.currentTime, slow); return n; };
 const stop = n => { n.gain.gain.setTargetAtTime(0, ctx.currentTime, .5); setTimeout(() => { clearTimeout(n.timers.next); n.parts.forEach(p => { try { p.stop(); } catch (e) {} }); n.gain.disconnect(); }, 2500); };
 export function play(kind, mix) {  // 'none' stops. 'mix' plays several at once, each as loud as mix says, and is called again whenever one of them changes.
   if (kind === 'none' && !ctx || now?.kind === kind && kind !== 'mix') return;
@@ -38,20 +41,20 @@ export function play(kind, mix) {  // 'none' stops. 'mix' plays several at once,
   for (const [k, v] of want) { const n = kind === 'mix' && now?.kind === 'mix' && old.get(k); if (n) { old.delete(k); n.gain.gain.setTargetAtTime(v * v, ctx.currentTime, .15); } all.set(k, n || start(k, kind === 'mix' ? v * v : 1)); }
   old.forEach(stop); now = all.size ? { kind, all } : null;
 }
-export function bell() { wake(); const t = ctx.currentTime + .02; for (const [r, v, d] of [[.5, .16, 5], [1, .3, 4.2], [1.19, .13, 3], [1.5, .1, 2.4], [2, .16, 2], [2.52, .06, 1.2], [3.01, .05, .8], [4.17, .03, .5]]) { const o = ctx.createOscillator(), g = gain(0); o.frequency.value = 784 * r * (1 + (Math.random() - .5) * .002); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v * .55, t + .004); g.gain.exponentialRampToValueAtTime(.0002, t + d); chain(o, g, out); o.start(t); o.stop(t + d); } }
+export function bell() { wake(); const t = ctx.currentTime + .02; for (const [r, v, d] of [[.5, .16, 5], [1, .3, 4.2], [1.19, .13, 3], [1.5, .1, 2.4], [2, .16, 2], [2.52, .06, 1.2], [3.01, .05, .8], [4.17, .03, .5]]) { const o = ctx.createOscillator(), g = gain(0); o.frequency.value = 784 * r * (1 + (Math.random() - .5) * .002); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v * .55, t + .004); g.gain.exponentialRampToValueAtTime(.0002, t + d); chain(o, g, way.things); o.start(t); o.stop(t + d); } }
 // A metal bowl that is struck: low, and long in dying away, with two notes so close together that they beat.
-export function gong() { wake(); const t = ctx.currentTime + .02; for (const [r, v, d] of [[1, .3, 9], [1.006, .22, 8.6], [2.76, .13, 5.5], [2.775, .08, 5], [5.18, .05, 2.6], [8.2, .02, 1.2]]) { const o = ctx.createOscillator(), g = gain(0); o.frequency.value = 196 * r; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v * .6, t + .012); g.gain.exponentialRampToValueAtTime(.0002, t + d); chain(o, g, out); o.start(t); o.stop(t + d); } }
+export function gong() { wake(); const t = ctx.currentTime + .02; for (const [r, v, d] of [[1, .3, 9], [1.006, .22, 8.6], [2.76, .13, 5.5], [2.775, .08, 5], [5.18, .05, 2.6], [8.2, .02, 1.2]]) { const o = ctx.createOscillator(), g = gain(0); o.frequency.value = 196 * r; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v * .6, t + .012); g.gain.exponentialRampToValueAtTime(.0002, t + d); chain(o, g, way.things); o.start(t); o.stop(t + d); } }
 // Twigs over a floor, three times, and stone turning on stone. Both are filtered noise, like the weather.
-export function sweep() { wake(); const t = ctx.currentTime + .05; for (let i = 0; i < 3; i++) { const s = hissBit(), f = filter('bandpass', 2000, .8), g = gain(0), at = t + .55 + i * .62; chain(s, f, g, out); g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(.1, at + .16); g.gain.linearRampToValueAtTime(0, at + .46); f.frequency.setValueAtTime(1700, at); f.frequency.linearRampToValueAtTime(3600, at + .42); s.start(at, Math.random() * .4, .5); } }
-export function grind() { wake(); const t = ctx.currentTime + .05, s = hissBit(), g = gain(0); s.loop = true; chain(s, filter('bandpass', 430, 1.2), g, out); g.gain.setValueAtTime(0, t); for (let i = 0; i < 4; i++) { g.gain.linearRampToValueAtTime(.17, t + .65 + i * .6); g.gain.linearRampToValueAtTime(.05, t + 1 + i * .6); } g.gain.linearRampToValueAtTime(0, t + 3.1); s.start(t); s.stop(t + 3.2); }
+export function sweep() { wake(); const t = ctx.currentTime + .05; for (let i = 0; i < 3; i++) { const s = hissBit(), f = filter('bandpass', 2000, .8), g = gain(0), at = t + .55 + i * .62; chain(s, f, g, way.things); g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(.1, at + .16); g.gain.linearRampToValueAtTime(0, at + .46); f.frequency.setValueAtTime(1700, at); f.frequency.linearRampToValueAtTime(3600, at + .42); s.start(at, Math.random() * .4, .5); } }
+export function grind() { wake(); const t = ctx.currentTime + .05, s = hissBit(), g = gain(0); s.loop = true; chain(s, filter('bandpass', 430, 1.2), g, way.things); g.gain.setValueAtTime(0, t); for (let i = 0; i < 4; i++) { g.gain.linearRampToValueAtTime(.17, t + .65 + i * .6); g.gain.linearRampToValueAtTime(.05, t + 1 + i * .6); } g.gain.linearRampToValueAtTime(0, t + 3.1); s.start(t); s.stop(t + 3.2); }
 // A chime for meditation: the same way of making a bell, higher, softer and slower to speak.
-export function chime() { wake(); const t = ctx.currentTime + .02; for (const [r, v, d] of [[1, .2, 6.5], [1.003, .1, 6], [2.01, .07, 4], [2.98, .03, 2.2], [4.1, .012, 1]]) { const o = ctx.createOscillator(), g = gain(0); o.frequency.value = 523 * r; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v * .5, t + .035); g.gain.exponentialRampToValueAtTime(.0002, t + d); chain(o, g, out); o.start(t); o.stop(t + d); } }
+export function chime() { wake(); const t = ctx.currentTime + .02; for (const [r, v, d] of [[1, .2, 6.5], [1.003, .1, 6], [2.01, .07, 4], [2.98, .03, 2.2], [4.1, .012, 1]]) { const o = ctx.createOscillator(), g = gain(0); o.frequency.value = 523 * r; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v * .5, t + .035); g.gain.exponentialRampToValueAtTime(.0002, t + d); chain(o, g, way.things); o.start(t); o.stop(t + d); } }
 // A quiet tone for the breath: up while breathing in, down while breathing out. Nothing (null) lets it fade at once.
 let air = null; export function breathe(way, long) {
   if (air) { const a = air; air = null; try { a.g.gain.cancelScheduledValues(ctx.currentTime); a.g.gain.setTargetAtTime(0, ctx.currentTime, .08); a.o.stop(ctx.currentTime + .5); } catch (e) {} } if (!way) return;
   wake(); const t = ctx.currentTime + .02, o = ctx.createOscillator(), g = gain(0), [from, to] = way === 'in' ? [165, 220] : [220, 165]; o.type = 'triangle'; o.frequency.setValueAtTime(from, t); o.frequency.linearRampToValueAtTime(to, t + long);
-  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.09, t + long * .45); g.gain.linearRampToValueAtTime(0, t + long * .97); chain(o, filter('lowpass', 420), g, out); o.start(t); o.stop(t + long); air = { o, g };
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.09, t + long * .45); g.gain.linearRampToValueAtTime(0, t + long * .97); chain(o, filter('lowpass', 420), g, way.things); o.start(t); o.stop(t + long); air = { o, g };
 }
 export const back = () => { if (now && ctx.state !== 'running') ctx.resume().catch(() => {}); };  // A phone stops the sound for a call or a locked screen, and does not start it again by itself
 export const hush = () => { play('none'); };
-export const state = () => ({ kind: now?.kind || 'none', all: [...now?.all.keys() || []], running: ctx?.state || 'off' });
+export const state = () => ({ kind: now?.kind || 'none', all: [...now?.all.keys() || []], running: ctx?.state || 'off', ways: Object.fromEntries(Object.entries(way).map(([k, g]) => [k, g.gain.value])) });
