@@ -263,7 +263,7 @@ const cards = oracles({ el, range, btn, icon, iconBtn, choice, DATA, app, save, 
 
 const book = journal({ el, btn, icon, iconBtn, DATA, app, save, toast, draw, say, live, state: () => S, free: () => inside && !S.session && !cards.on() && !hall.on(), kept: () => store.kept, close: () => { panel = null; asked = null; }, home: () => $('.s-bar:not([hidden]) [data-panel=journal]', app)?.focus({ preventScroll: true }),
   reading: r => cards.tellReading(r), cast: c => cards.tell(c), called, keep: () => { book.reset(); panel = null; open('keep'); }, practice: i => { ritual.show(i); panel = null; open('practice'); }, relay: (k, o) => k === 'readings' ? cards.reading(o) : cards.relay(o), altar: a => { panel = null; openSaved(a); $('.s-bar:not([hidden]) [data-panel=journal]', app)?.focus({ preventScroll: true }); } });
-const days = calendar({ el, btn, icon, iconBtn, DATA, app, save, toast, draw, learn, say, live, state: () => S, inside: () => inside, pages: () => book.pages(), write: more => book.write(more), people: id => people(id) });
+const days = calendar({ el, btn, icon, iconBtn, choice, give, DATA, app, save, toast, draw, learn, say, live, state: () => S, inside: () => inside, pages: () => book.pages(), write: more => book.write(more), people: id => people(id) });
 Object.assign(PANELS, days.PANELS);
 // The session for today and the people the visitor remembers (today.js), fetched the first time either is opened.
 async function daily() {
