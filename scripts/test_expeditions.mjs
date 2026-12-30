@@ -1,5 +1,5 @@
 // Historical Expeditions: the journey on the globe, its links, the phone, Spanish, reduced motion, no 3D, and the page to read.
-//   node scripts/test_expeditions.mjs [desktop|link|phone|spanish|flat|page|film|back|people]   one part; with no word it runs all
+//   node scripts/test_expeditions.mjs [desktop|link|phone|spanish|flat|page|film|back|people|growth]   one part; with no word it runs all
 // The page must be served on port 8765, or at the address in OA_BASE.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -28,7 +28,7 @@ async function desktop() {
   assert(!page.asked.some(u => /expedition/.test(u)), 'nothing of an expedition is loaded before a reader asks for one');
   const year = await page.evaluate(() => OABorders.wanted());
   await page.click('#discover-journeys'); await page.click('#open-expeditions'); await page.waitForSelector('#oax h2');
-  assert.equal(await page.locator('#oax [data-pick]').count(), 2 + films.length, 'the expeditions and the documentaries to choose from'); await page.click(`#oax [data-pick="${trip.id}"]`);
+  assert.equal(await page.locator('#oax [data-pick]').count(), 3 + films.length, 'the expeditions and the documentaries to choose from'); await page.click(`#oax [data-pick="${trip.id}"]`);
   assert.equal(await name(page), trip.title.en); assert.equal(await page.locator('.oax-list li').count(), many);
   assert(!await page.locator('#timeline').isVisible(), 'the timeline steps aside');
   await page.click('#oax [data-do=start]'); await arrived(page, 1); assert.equal(await name(page), trip.stops[0].name.en);
@@ -115,6 +115,30 @@ async function people() {
   assert.equal(await name(still), t.question.en); assert.equal(await still.evaluate(() => document.documentElement.scrollWidth), 390);
 }
 
+// How empires and cities grew: one power stands out while its land changes, and a disc grows with the people counted. The numbers stand in the panel, and are buttons.
+async function growth() {
+  const t = JSON.parse(readFileSync('data/atlas/expeditions.json', 'utf8')).expeditions.find(x => x.id === 'how-empires-and-cities-grew'), city = t.stops.findIndex(s => s.counts), c = t.stops[city];
+  const watch = () => { window.seen = []; document.addEventListener('oa-borders', () => window.seen.push(OABorders.wanted())); }, fill = names => OABorders.current().features.filter(f => names.includes(f.properties.name)).map(f => OABorders.fill(f));
+  const page = await open(gl, `atlas.html#expedition=${t.id}.1`, { width: 1280, height: 800 }, {}, watch); await loaded(page); await arrived(page, 1); const s = t.stops[0], pressed = '.oax-bars [aria-pressed=true]';
+  await page.waitForFunction(y => document.querySelector('.oax-bars [aria-pressed=true]').dataset.year === String(y) && OABorders.current()?.year === y, s.years.at(-1), { timeout: 90000 });
+  assert.deepEqual(await page.evaluate(() => window.seen.filter((y, i, all) => y && y !== all[i - 1])), s.years, 'every year was on the map, in order'); await page.click('.oax-bars [data-year="-264"]');
+  await page.waitForFunction(() => OABorders.current()?.year === -264); assert.equal(await page.locator('#oax-year').textContent(), 'Borders in 264 BCE'); assert.match(await page.locator(pressed).innerText(), /264 BCE\s+about 120,000 km²/);
+  assert((await page.evaluate(fill, s.follow.names)).every(f => /224,164,88/.test(f)), 'the power stands out'); await shot(page, 'growth');
+  await page.click(`.oax-strip [data-stop="${city}"]`); await arrived(page, city + 1); await page.waitForFunction(k => document.querySelector('.oax-bars [aria-pressed=true]').dataset.count === String(k), c.counts.length - 1, { timeout: 90000 });
+  const size = () => page.locator('.oax-city').getAttribute('r').then(Number), most = await size(); assert.equal(await page.locator('#oax-year').textContent(), '1901 · 4,536,541 people'); await shot(page, 'city');
+  await page.click('.oax-bars [data-count="0"]'); assert(near((await size() / most) ** 2, c.counts[0][1] / c.counts.at(-1)[1], .01), 'the disc’s area stands for the people');
+  await page.click('#oax [data-do=end]'); assert.equal(await page.locator('.oax-city').count(), 0); await page.evaluate(() => OABorders.set(117)); await page.waitForFunction(() => OABorders.current()?.year === 117);
+  assert(!(await page.evaluate(fill, s.follow.names)).some(f => /224,164,88/.test(f)), 'the colors of the map are its own again'); await browser.close();
+  const still = await open(noGl, `atlas.html#expedition=${t.id}.1`, { width: 390, height: 844 }, calm, () => localStorage.setItem('oa-prefs', '{"lang":"es"}')); await still.waitForFunction(() => window.OAExpeditions?.at() === 0);
+  for (const [i, s] of t.stops.entries()) {
+    await still.waitForFunction(k => OAExpeditions.at() === k, i); assert.equal(await still.locator('#oax [data-do=again]').count(), 0); assert.equal(await still.locator('.oax-bars button').count(), (s.land || s.counts).length);
+    if (s.counts) assert.equal(await still.locator(pressed).getAttribute('data-count'), String(s.counts.length - 1), 'without motion the last count is there at once');
+    assert.deepEqual(await still.evaluate(() => [...document.querySelectorAll('.oax-bars button span')].filter(e => e.scrollWidth > e.clientWidth + 1).map(e => e.textContent)), []); assert(!/\b(BCE|about|people|Land of)\b/.test(await still.locator('#oax').innerText()));
+    await still.click(i + 1 < t.stops.length ? '#oax [data-do=next]' : '#oax [data-do=finish]');
+  }
+  assert.equal(await name(still), t.question.es); assert.equal(await still.evaluate(() => document.documentElement.scrollWidth), 390);
+}
+
 // Each place of each documentary, without 3D: its words, its way back, and no scene promised that has none.
 async function back() {
   for (const f of films) {
@@ -140,7 +164,7 @@ async function page() {
   }
 }
 
-for (const [key, run] of Object.entries({ page, back, flat, link, phone, spanish, film, people, desktop })) if (part === 'all' || part === key) {
+for (const [key, run] of Object.entries({ page, back, flat, link, phone, spanish, film, people, growth, desktop })) if (part === 'all' || part === key) {
   try { await run(); } finally { await browser?.close(); }
   assert.deepEqual(errors, [], key); console.log('ok', key);
 }

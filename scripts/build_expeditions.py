@@ -19,7 +19,7 @@ def webp_size(path):
 def load():
     places = {p["id"]: p for p in read("atlas/places.json")["places"]}
     records = {e["id"] for e in read("events.json") if e.get("status") == "published"}; papers = {d["id"] for d in read("documents.json")["documents"]}
-    out = read("atlas/expeditions.json")["expeditions"]
+    out = read("atlas/expeditions.json")["expeditions"]; powers = json.loads((ROOT / "assets/borders/powers.json").read_text(encoding="utf-8"))["powers"]
     for x in out:
         def stop(why): raise SystemExit(f'data/atlas/expeditions.json, {x["id"]}: {why}')
         def said(t):
@@ -36,12 +36,21 @@ def load():
             if s.get("record", x["record"]) not in records: stop(f'{s["record"]} is not a published record')
             if s.get("document") and s["document"]["id"] not in papers: stop(f'{s["document"]["id"]} is not in the document reader')
             if s.get("film") and not (ROOT / s["film"]["link"].split("#")[0]).exists(): stop(f'{s["film"]["link"]} is not there')
-            if not s.get("pictures") and not s.get("close") and not s.get("gap") and not s.get("ways"): stop(f'{s["id"]} has no picture and does not say so')
+            if not s.get("pictures") and not s.get("close") and not s.get("gap") and not s.get("ways") and not s.get("land") and not s.get("counts"): stop(f'{s["id"]} has no picture and does not say so')
             if s.get("years") and (s["years"] != sorted(set(s["years"])) or len(s["years"]) < 2 or s["year"] != s["years"][0]): stop(f'{s["id"]}: years go forward, and the first is the year of the stop')
             for w in s.get("ways", []):
                 said(w["to"])
                 if not all(-90 <= p[0] <= 90 and -180 <= p[1] <= 180 for p in (w["a"], w["b"])): stop(f'{s["id"]}: an end of a line is not on the Earth')
-            if "look" in s and not s.get("ways") or s.get("ways") and not s.get("wide"): stop(f'{s["id"]}: look and wide belong to a stop with lines')
+            if s.get("follow"):  # the land of one power, as measured on the border maps
+                said(s["follow"]["title"]); power = next((p for p in powers if p["names"] == s["follow"]["names"]), None)
+                if not power or not s.get("years"): stop(f'{s["id"]}: follow needs years, and names a power of data/borders/powers.json')
+                held = lambda y: next((n for a, n in reversed(power["land"]) if a <= y), 0)
+                if s.get("land") != [[y, held(y)] for y in s["years"]]: stop(f'{s["id"]}: land is not what assets/borders/powers.json says')
+            if s.get("counts") and (len(s["counts"]) < 2 or [c[0] for c in s["counts"]] != sorted({c[0] for c in s["counts"]}) or not s.get("counted")): stop(f'{s["id"]}: counts go forward in time, and `counted` names their source')
+            if s.get("counted"):
+                said(s["counted"]); used |= set(s["counted"]["src"])
+                if not s["counted"]["src"] or set(s["counted"]["src"]) - set(x["sources"]): stop(f'{s["id"]}: the counts name no listed source')
+            if "look" in s and not (s.get("ways") or s.get("follow")) or (s.get("ways") or s.get("follow")) and not s.get("wide"): stop(f'{s["id"]}: look and wide belong to a stop with lines or a power to follow')
             for t in [s["name"], s["place"], s["when"], s["title"], *[s[k] for k in ("note", "gap") if k in s]]: said(t)
             for t in s["text"] + ([s["lead"]] if i else []):
                 said(t)
@@ -94,6 +103,14 @@ def chart(x):
     return f'<svg class="ex-map" viewBox="0 8 360 132" role="img" aria-labelledby="ex-map-t"><title id="ex-map-t" data-es="Mapa del mundo con las paradas numeradas en orden">Map of the world with the stops numbered in order</title><path class="ex-land" d="{land()}"/><path class="ex-line" d="{line if x.get("line", True) else ""}"/>{dots}</svg>'
 
 
+def table(s, note):
+    """The numbers the globe shows growing: the land of a power, or the people of a city."""
+    when = lambda y: es(f"{-y} BCE", f"{-y} a. e. c.") if y < 0 else str(y)
+    if s.get("land"): rows, head, how = [(y, es(f"about {n:,} km²", f"unos {n:,} km²".replace(",", ".")) if n else es("not on the map", "no está en el mapa")) for y, n in s["land"]], es("Land held", "Tierra controlada"), es("Measured on the Atlas’s border maps, so approximate.", "Medida en los mapas de fronteras del Atlas, así que es aproximada.")
+    else: rows, head, how = [(y, es(f"{n:,}", f"{n:,}".replace(",", "."))) for y, n in s["counts"]], es("People", "Personas"), two(s["counted"]) + note(s["counted"])
+    return f'<table class="ex-count"><thead><tr><th scope="col">{es("Year", "Año")}</th><th scope="col">{head}</th></tr></thead><tbody>' + "".join(f'<tr><th scope="row">{when(y)}</th><td>{v}</td></tr>' for y, v in rows) + f'</tbody></table><p class="ex-small">{how}</p>'
+
+
 def ends(s):
     return {k: ", ".join(dict.fromkeys(w["to"][k] for w in s["ways"])) for k in ("en", "es")}
 
@@ -112,7 +129,7 @@ def page(ctx, x):
                          f'<li><a href="{root}atlas.html#expedition={x["id"]}.{i}">{es("See this stop on the globe", "Mira esta parada en el globo")}</a></li>'])
         point = f'<p class="ex-small">{two(s["point"]["text"])} <a href="{e_(s["point"]["source"])}"{OUT}>{e_(s["point"]["by"])}</a></p>' if s.get("point") else ""
         return (f'<li class="ex-stop" id="{s["id"]}">' + (f'<p class="ex-from">{two(s["lead"])}{note(s["lead"])}</p>' if s.get("lead") else "") + f'<div class="ex-body"><div><p class="ex-when">{two(s["when"])}</p><h2><span class="ex-no">{i}</span> {two(s["name"])}</h2><p class="ex-place">{two(s["place"])}</p>{tag("h3", s["title"])}'
-                + "".join(f'<p>{two(t)}{note(t)}</p>' for t in s["text"]) + (f'<p class="ex-small">{two(s["gap"])}</p>' if s.get("gap") else "") + (f'<p class="ex-small">{es("The lines on the globe go to:", "Las líneas del globo van a:")} {two(ends(s))}. {es("They are not routes, and their ends are approximate.", "No son rutas, y sus extremos son aproximados.")}</p>' if s.get("ways") else "") + f'<ul class="ex-links">{links}</ul>{point}</div>' + (f'<div class="ex-pics">{"".join(map(figure, s["pictures"]))}</div>' if s.get("pictures") else "") + "</div></li>")
+                + "".join(f'<p>{two(t)}{note(t)}</p>' for t in s["text"]) + (f'<p class="ex-small">{two(s["gap"])}</p>' if s.get("gap") else "") + (f'<p class="ex-small">{es("The lines on the globe go to:", "Las líneas del globo van a:")} {two(ends(s))}. {es("They are not routes, and their ends are approximate.", "No son rutas, y sus extremos son aproximados.")}</p>' if s.get("ways") else "") + (table(s, note) if s.get("land") or s.get("counts") else "") + f'<ul class="ex-links">{links}</ul>{point}</div>' + (f'<div class="ex-pics">{"".join(map(figure, s["pictures"]))}</div>' if s.get("pictures") else "") + "</div></li>")
     more = "".join(f'<li><a href="{root}{e_(u)}">{tag("b", a)}{two(c)}</a></li>' for u, a, c in x["more"]); asks = "".join(f'<li><a href="{root}index.html?q={ctx["quote"](a["en"])}">{two(a)}</a></li>' for a in x["ask"])
     srcs = "".join(f'<li id="source-{i}"><a href="{e_(go(s["url"]))}"{OUT if s["url"].startswith("https") else ""} lang="en">{e_(s["title"])}</a>, {e_(s["publisher"])}. {es("Read", "Leída el")} <time>{s["read"]}</time>.</li>' for i, s in enumerate(x["sources"].values(), 1))
     return (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{e_(title)} | Our Atrocities</title><meta name="description" content="{e_(x["lead"]["en"])}">\n'

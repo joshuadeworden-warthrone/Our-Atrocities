@@ -42,7 +42,7 @@ def check_came_out(events):
     bad += [f"vault-tags: {rid}: unknown record or topic" for rid, tags in vault.get("topic", {}).items() if rid not in known or not set(tags) <= TOPICS]
     if bad: raise SystemExit("\n".join(bad))
 
-ASSET_V = "20270308a"
+ASSET_V = "20270310a"
 e_ = lambda s: html.escape(str(s if s is not None else ""))
 US_ROLES = {"perpetrated": "Perpetrated by the U.S.", "backed": "U.S.-backed or complicit",
             "response": "U.S. witness, relief or response", "none": "Little or no U.S. role"}
@@ -801,7 +801,7 @@ def raise_versions():
     for name in BY_HAND:
         path = ROOT / f"{name}.html"
         old = path.read_text(encoding="utf-8")
-        new = re.sub(r"(assets/(?:css|js)/[\w/.-]+\.(?:css|js)\?v=)\d{8}[a-z]", rf"\g<1>{ASSET_V}", old)
+        new = re.sub(r"(assets/(?:css|js|vendor)/[\w/.-]+\.(?:css|m?js)\?v=)\d{8}[a-z]", rf"\g<1>{ASSET_V}", old)
         if new != old: path.write_text(new, encoding="utf-8")
 
 if __name__ == "__main__":
