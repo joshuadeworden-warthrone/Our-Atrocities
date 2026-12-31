@@ -27,6 +27,7 @@ jobs:
           python3 scripts/build_academy.py --check
           python3 scripts/build_documents.py --check
           python3 scripts/build_compare.py --check
+          python3 scripts/build_biographies.py --check
           python3 scripts/build_expeditions.py --check
           for file in assets/js/*.js assets/js/*.mjs; do node --check "$file"; done
           python -m py_compile scripts/build_pages.py scripts/build_web.py
@@ -89,6 +90,7 @@ jobs:
           python -m http.server 8765 --bind 127.0.0.1 >/tmp/oa-server-people.log 2>&1 &
           sleep 1
           node scripts/test_people.mjs
+          node scripts/test_biographies.mjs
       - name: Exercise Power and Accountability
         run: |
           python -m http.server 8765 --bind 127.0.0.1 >/tmp/oa-server-power.log 2>&1 &

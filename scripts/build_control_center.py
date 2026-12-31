@@ -69,6 +69,7 @@ LESS = [  # The quiet row at the foot
 ]
 QUIET = [  # Views inside a page of the menu. Not listed in it, but Theia's line opens them, and a visitor who pinned one keeps the pin
     ("wall", "people/names.html", "Wall of names", "Muro de nombres", "wall", "remembrance wall memorial names human cost muro del recuerdo nombres"),
+    ("biographies", "biographies/index.html", "Biographies", "Biografías", "people", "biography scientists inventors famous people nikola tesla albert einstein thomas edison biografia cientificos inventores"),
     ("academy", "academy.html", "Historical Literacy Academy", "Academia de Alfabetización Histórica", "education", "learn lessons course source evaluation sourcing bias propaganda misinformation critical thinking who is speaking aprender lecciones curso fuentes sesgo propaganda desinformacion pensamiento critico"),
     ("compare", "compare/amritsar.html", "Evidence Comparison Laboratory", "Laboratorio de comparación de pruebas", "compare", "compare conflicting sources accounts testimony side by side amritsar jallianwala bagh dyer contradict disagree comparar fuentes relatos testimonios lado a lado contradiccion"),
     ("place-hiroshima", "places/hiroshima.html", "Hiroshima: Site Profile", "Hiroshima: perfil del lugar", "atlas", "hiroshima place city before and after aerial photographs atomic bomb dome hypocenter lugar ciudad antes y despues fotografias aereas bomba atomica cupula hipocentro"),
