@@ -186,7 +186,7 @@
     "quick"
    ]
   ],
-  "t": "Congress requires ICE to publish this count twice a month [usc1378a]. The last report came out on July 20, 2026, with figures to July 11 [dark]. ICE kept arresting people: it reported 50,925 arrests in August, its highest month [rec26].",
+  "t": "Congress requires ICE to publish this count twice a month [usc1378a]. The last report came out on July 20, 2026 [dark], with figures to July 11 [quick]. ICE kept arresting people: it reported 50,925 arrests in August, its highest month [rec26].",
   "note": "Counts by TRAC, Syracuse University [news] [quick], with three dates from Austin Kocher [koch] and the Migration Policy Institute [mpi25]. The line joins the dates shown and skips the counts between them. The Vera Institute, which works from ICE's records of each person, finds a peak of 73,400 in mid-January 2026 [vera]."
  },
  "share": {
@@ -507,7 +507,7 @@
  ],
  "gaps": [
   "How many people are held today. ICE has published no count since July 2026 [dark].",
-  "Who is being deported. ICE has stopped updating the page that showed deportations by nationality and criminal record [dark].",
+  "Who is being deported. ICE's page on deportations by nationality and criminal record has not been updated since December 2024 [dark].",
   "Every shooting. The department publishes no full list. The Wall Street Journal counted at least 51 people fired on by immigration agents since January 2025 and 13 killed, and says its count is probably too low [shots].",
   "What happened to Renée Good. Minnesota's inquiry was still open in December 2026 [surgec].",
   "What happens to complaints. The civil rights office had 778 open when its staff were dismissed. By February 2026 it had made no recommendation since [void]."
@@ -596,9 +596,9 @@
   {
    "id": "dark",
    "tier": 2,
-   "title": "Congress Urged to 'Hold the Administration Accountable' as ICE Flouts Law to Hide Mass Deportation Data (December 17, 2026)",
-   "publisher": "Common Dreams, on a Brookings Institution report",
-   "url": "https://www.commondreams.org/news/missing-ice-data",
+   "title": "The deportation tracking problem (December 16, 2026)",
+   "publisher": "Brookings Institution",
+   "url": "https://www.brookings.edu/articles/the-deportation-tracking-problem/",
    "checked": "2026-12-31"
   },
   {
@@ -660,9 +660,9 @@
   {
    "id": "pull",
    "tier": 2,
-   "title": "ICE Director Nomination Gets Pulled by White House (September 17, 2026)",
-   "publisher": "RedState",
-   "url": "https://redstate.com/beccalower/2026/09/17/ice-director-nomination-n2207065",
+   "title": "Trump withdraws Lance Schroyer, a former Oklahoma state trooper, as his nominee to lead ICE (September 17, 2026)",
+   "publisher": "Associated Press, on NPR and WLRN",
+   "url": "https://www.wlrn.org/national-politics/2026-09-17/trump-withdraws-lance-schroyer-a-former-oklahoma-state-trooper-as-his-nominee-to-lead-ice",
    "checked": "2026-12-31"
   },
   {
