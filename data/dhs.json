@@ -1,0 +1,1041 @@
+{
+ "_about": "The page dhs.html, Homeland Security and ICE. scripts/build_dhs.py writes it. Cite every statement with [source id]. A source with \"record\" and \"source\" is taken from that record in data/events.json or data/good.json, so it is never typed twice. A row with \"record\" takes its evidence rating and its link from that record. When the people in charge change, edit map and checks and move as_of. To add a new count to a chart, add a point with its date and source.",
+ "as_of": "2026-12-31",
+ "photos": {
+  "hero": {
+   "src": "assets/photos/interior-of-alligator-alcatraz-july-2025-a4a680.webp",
+   "link": "https://commons.wikimedia.org/wiki/File:Interior_of_Alligator_Alcatraz_(July_2025).jpg",
+   "alt": "A long tent at night with rows of bunk beds behind chain-link fences on both sides; President Trump and others stand in a lit doorway at the far end",
+   "caption": "President Trump tours the detention camp in the Florida Everglades known as Alligator Alcatraz, July 1, 2025. It closed in June 2026.",
+   "credit": "The White House, public domain"
+  },
+  "gate": {
+   "src": "assets/photos/ursula-detention-center-4-0170f6.webp",
+   "link": "https://commons.wikimedia.org/wiki/File:Ursula_(detention_center)_4.jpg",
+   "alt": "A Border Patrol agent, seen from behind, holds a chain-link gate; people stand in line on the other side with their backs to the camera",
+   "caption": "A Border Patrol agent at the processing center in McAllen, Texas, during the family separations of 2018.",
+   "credit": "U.S. Customs and Border Protection, public domain"
+  },
+  "line": {
+   "src": "assets/photos/line-of-federal-agents-in-minneapolis-january-24-d58353.webp",
+   "link": "https://commons.wikimedia.org/wiki/File:Line_of_federal_agents_in_Minneapolis-January_24,_2026.jpg",
+   "alt": "A line of masked federal agents in helmets and body armor across a city street",
+   "caption": "ICE and Border Patrol agents on Nicollet Avenue in Minneapolis on January 24, 2026, after federal officers killed Alex Pretti there.",
+   "credit": "Chad Davis, CC BY 4.0"
+  }
+ },
+ "facts": [
+  {
+   "k": "Created",
+   "es": "Creación",
+   "big": "2002",
+   "t": "Congress joined 22 agencies into one department after the attacks of September 11, 2001 [hist]. Its first duty by law is to prevent terrorist attacks [usc111]."
+  },
+  {
+   "k": "Held by ICE",
+   "es": "Personas detenidas por ICE",
+   "big": "65,765",
+   "t": "On July 11, 2026, the last date for which ICE has published a count. Seven in ten had no criminal conviction [quick]."
+  },
+  {
+   "k": "New money for ICE",
+   "es": "Dinero nuevo para ICE",
+   "big": "$113.5 billion",
+   "t": "Two laws, in 2025 and 2026, added $75 billion [npr75] and $38.5 billion [saa]. A usual year was about $10 billion [npr75]."
+  },
+  {
+   "k": "Last confirmed ICE director",
+   "es": "Último director confirmado de ICE",
+   "big": "2017",
+   "t": "Since then only acting directors have led ICE. The latest nominee was withdrawn in September 2026 [pull]."
+  }
+ ],
+ "map": {
+  "top": {
+   "role": "The President",
+   "es": "El presidente",
+   "name": "Donald Trump",
+   "leader": "donald-trump",
+   "t": "Chooses the secretary and the heads of ICE and Customs and Border Protection. The Senate must confirm them [pull] [mull]."
+  },
+  "side": {
+   "role": "White House border czar",
+   "es": "«Zar» de la frontera de la Casa Blanca",
+   "name": "Tom Homan",
+   "t": "Speaks for the White House on deportations and announces operations. In December 2026 Homan said of the next two years, \"we double down\" [hom]."
+  },
+  "secretary": {
+   "role": "Secretary of Homeland Security",
+   "es": "Secretario de Seguridad Nacional",
+   "name": "Markwayne Mullin",
+   "t": "Confirmed 54 to 45 on March 23, 2026, and sworn in the next day. Kristi Noem had been forced out earlier that month, after criticism over two deadly shootings by federal agents in Minneapolis and over advertising costs [mull]."
+  },
+  "arms": [
+   {
+    "role": "Immigration and Customs Enforcement (ICE)",
+    "es": "Inmigración y Control de Aduanas (ICE)",
+    "name": "David Venturella",
+    "note": "acting",
+    "t": "Finds, arrests, holds and deports people inside the country, and investigates smuggling and trafficking [comp]. More than 20,000 staff [icehist]. Venturella came from GEO Group, a company that runs detention centers for ICE [vent]."
+   },
+   {
+    "role": "Customs and Border Protection (CBP)",
+    "es": "Aduanas y Protección Fronteriza (CBP)",
+    "name": "Rodney Scott",
+    "t": "Guards the borders, ports and airports. More than 67,000 staff [scott].",
+    "under": {
+     "role": "U.S. Border Patrol",
+     "es": "Patrulla Fronteriza",
+     "name": "Rosario \"Pete\" Vasquez",
+     "t": "Part of CBP. Vasquez was named chief in June 2026 [vasq]. Its agents have also been sent into cities, among them Minneapolis [surgec]."
+    }
+   },
+   {
+    "role": "Citizenship and Immigration Services (USCIS)",
+    "es": "Servicios de Ciudadanía e Inmigración (USCIS)",
+    "t": "Decides requests for visas, green cards, asylum and citizenship. It oversees lawful immigration [comp]."
+   }
+  ],
+  "others": {
+   "k": "Also in the department",
+   "es": "También en el departamento",
+   "t": "The Coast Guard, the disaster agency FEMA, airport security (TSA), the Secret Service and the cybersecurity agency CISA [comp]."
+  }
+ },
+ "detention": {
+  "end": "2026-12-31",
+  "points": [
+   [
+    "2023-08-27",
+    32743,
+    "news"
+   ],
+   [
+    "2023-11-05",
+    39748,
+    "news"
+   ],
+   [
+    "2023-12-17",
+    36263,
+    "news"
+   ],
+   [
+    "2024-05-19",
+    36571,
+    "news"
+   ],
+   [
+    "2024-06-02",
+    37360,
+    "news"
+   ],
+   [
+    "2024-11-02",
+    38863,
+    "news"
+   ],
+   [
+    "2025-01-12",
+    39703,
+    "news"
+   ],
+   [
+    "2025-03-09",
+    46269,
+    "news"
+   ],
+   [
+    "2025-04-06",
+    47928,
+    "news"
+   ],
+   [
+    "2025-06-01",
+    51302,
+    "news"
+   ],
+   [
+    "2025-08-24",
+    61200,
+    "mpi25"
+   ],
+   [
+    "2025-12-13",
+    68442,
+    "koch"
+   ],
+   [
+    "2026-01-07",
+    68990,
+    "koch"
+   ],
+   [
+    "2026-02-07",
+    68289,
+    "news"
+   ],
+   [
+    "2026-04-04",
+    60311,
+    "news"
+   ],
+   [
+    "2026-07-11",
+    65765,
+    "quick"
+   ]
+  ],
+  "t": "Congress requires ICE to publish this count twice a month [usc1378a]. The last report came out on July 20, 2026, with figures to July 11 [dark]. ICE kept arresting people: it reported 50,925 arrests in August, its highest month [rec26].",
+  "note": "Counts by TRAC, Syracuse University [news] [quick], with three dates from Austin Kocher [koch] and the Migration Policy Institute [mpi25]. The line joins the dates shown and skips the counts between them. The Vera Institute, which works from ICE's records of each person, finds a peak of 73,400 in mid-January 2026 [vera]."
+ },
+ "share": {
+  "total": 65765,
+  "none": 46436,
+  "t": "Of the 65,765 people held on July 11, 2026, 46,436 had no criminal conviction [quick]. Some of them had charges that had not been decided. Being in the country without permission is, as a general rule, not a crime [ariz]."
+ },
+ "deaths": {
+  "points": [
+   [
+    "2019",
+    8
+   ],
+   [
+    "2020",
+    21
+   ],
+   [
+    "2021",
+    5
+   ],
+   [
+    "2022",
+    3
+   ],
+   [
+    "2023",
+    4
+   ],
+   [
+    "2024",
+    12
+   ],
+   [
+    "2025",
+    24
+   ],
+   [
+    "2026",
+    38
+   ]
+  ],
+  "t": "In fiscal year 2024 about 37,000 people were held on an average day [gao] and 12 died. In 2026 the number held peaked at about 73,400 [vera] and 38 died [deaths]. Deaths tripled, while the number of people held at most doubled.",
+  "note": "Deaths in ICE custody that ICE lists, by fiscal year (October to September) [deaths]. In 2020, the first year of COVID-19, 21 people died. People killed by agents in the street are not in this count."
+ },
+ "removals": {
+  "points": [
+   [
+    "2019",
+    267258
+   ],
+   [
+    "2020",
+    185884
+   ],
+   [
+    "2021",
+    59011
+   ],
+   [
+    "2022",
+    72177
+   ],
+   [
+    "2023",
+    142580
+   ],
+   [
+    "2024",
+    271484
+   ],
+   [
+    "2025",
+    442640
+   ],
+   [
+    "2026",
+    483200
+   ]
+  ],
+  "t": "The department calls 2026 a record [rec26]. The total now counts many more people who agreed to leave: about 134,000 took voluntary departure in 2026, against about 5,400 in 2024 [trac783].",
+  "note": "Fiscal years. 2019 to 2024 from ICE's annual report [fy24], 2025 and 2026 as announced by the department [rec26]."
+ },
+ "money": {
+  "points": [
+   {
+    "k": "A usual year",
+    "es": "Un año normal",
+    "v": 10,
+    "source": "npr75"
+   },
+   {
+    "k": "Law of July 2025",
+    "es": "Ley de julio de 2025",
+    "v": 75,
+    "source": "npr75"
+   },
+   {
+    "k": "Law of June 2026",
+    "es": "Ley de junio de 2026",
+    "v": 38.5,
+    "source": "saa"
+   }
+  ],
+  "t": "The 2025 law set aside $45 billion to expand detention [obb]. The 2026 law funds ICE until September 30, 2029 [saa]. So ICE can keep working even if Congress passes no yearly budget for it: the department's budget law of April 2026 left ICE and Border Patrol out [shut]."
+ },
+ "powers": [
+  {
+   "q": "Stop you and ask questions?",
+   "es": "¿Pararte y hacerte preguntas?",
+   "law": "The law lets officers question a person they believe to be a foreigner about their right to be here [usc1357].",
+   "now": "In September 2025 the Supreme Court lifted a ban on stops in Los Angeles based on race, language, workplace or type of job, while the case went on [vasc] [vasd]. In October 2026 the same trial court again barred stops based on racial stereotypes. An appeals court paused that order in November [vasd]."
+  },
+  {
+   "q": "Arrest you without a warrant?",
+   "es": "¿Arrestarte sin orden judicial?",
+   "law": "Only if you would probably get away before a warrant could be obtained [usc1357].",
+   "now": "In September 2026 a judge in Los Angeles barred immigration arrests without a warrant unless officers first judge, person by person, that someone is likely to escape. The government has appealed [vasd]."
+  },
+  {
+   "q": "Come into your home?",
+   "es": "¿Entrar en tu casa?",
+   "law": "The Fourth Amendment protects homes. An ICE warrant is signed inside the agency, not by a judge [memo] [bryan].",
+   "now": "An ICE memo of May 2025 told officers that they may force their way in with such a warrant if there is a final deportation order [memo]. In January 2026 a federal judge in Minnesota ruled that an arrest made this way broke the Fourth Amendment [bryan]."
+  },
+  {
+   "q": "Hold you without a bond hearing?",
+   "es": "¿Detenerte sin audiencia de fianza?",
+   "law": "For decades, most people arrested away from the border who had no criminal record could ask a judge for release on bond [bond].",
+   "now": "Since July 2025 ICE has refused this to people who once crossed the border illegally, however long ago [mpi26]. Most appeals courts say that is against the law; two say it is allowed. The Supreme Court agreed on October 1, 2026, to decide [bond]."
+  },
+  {
+   "q": "Use the local police?",
+   "es": "¿Usar a la policía local?",
+   "law": "Yes, if the state or town signs an agreement. The law calls this 287(g) after its section number [usc1357].",
+   "now": "On December 1, 2026, there were 2,836 agreements in 38 states [g287]."
+  }
+ ],
+ "checks": [
+  {
+   "name": "Congress",
+   "es": "El Congreso",
+   "who": "Until January 3, 2027, Rand Paul chairs the Senate committee [pull]. In the new Congress, Maggie Hassan is due to chair it [hass], and Bennie Thompson the House committee [thom].",
+   "can": "It decides the money, calls officials to answer questions, and may visit detention centers without warning. That right to visit is written into a spending law [visit].",
+   "stops": "The department tried to demand seven days' notice for visits. A judge blocked that rule, and an appeal is waiting for a decision [visit] [visit2]. ICE's money is already approved until 2029 [saa]."
+  },
+  {
+   "name": "The courts",
+   "es": "Los tribunales",
+   "who": "Federal judges, up to the Supreme Court.",
+   "can": "They can free a person, stop a policy and order someone brought back. In 2025 judges ordered the return of Kilmar Ábrego García, whom the government had sent to a prison in El Salvador despite an earlier order that protected him [abr].",
+   "stops": "Orders are often paused on appeal [vasd]. In 2022 the Supreme Court made it very hard to sue a Border Patrol agent for money over a violation of rights [egb]."
+  },
+  {
+   "name": "The inspector general",
+   "es": "El inspector general",
+   "who": "Joseph Cuffari, the department's own independent investigator [ig].",
+   "can": "Can inspect detention centers unannounced and publish what is wrong. A 2026 report described 18-square-foot cages at Alligator Alcatraz [alc].",
+   "stops": "In March 2026 Cuffari told Congress that the department \"has systematically obstructed\" the office's work [ig]."
+  },
+  {
+   "name": "The complaint offices",
+   "es": "Las oficinas de quejas",
+   "who": "The Office for Civil Rights and Civil Liberties and the detention ombudsman, both required by law [usc345] [usc205].",
+   "can": "They must look into complaints about abuse. The ombudsman may enter any detention center unannounced [usc205].",
+   "stops": "Most of the staff were dismissed in March 2025. By December the civil rights office had gone from 147 people to 2, helped by contractors, and the ombudsman from 118 to 5 [void]. The government has asked Congress to end the ombudsman's funding [void2]."
+  },
+  {
+   "name": "States",
+   "es": "Los estados",
+   "who": "State and county prosecutors.",
+   "can": "They can charge a federal officer with a crime. In December 2026 prosecutors in Minneapolis charged a Border Patrol agent with murder in the death of Alex Pretti. The agent has not been tried [surgec].",
+   "stops": "It took almost eleven months. Prosecutors did not charge a second officer who fired, and said they wanted to see that officer's statement first [surgec]."
+  }
+ ],
+ "eras": [
+  {
+   "name": "2003 to 2016: a new department",
+   "es": "2003 a 2016: un departamento nuevo",
+   "t": "ICE and Customs and Border Protection opened on March 1, 2003, from parts of the old immigration and customs services [icehist] [cbp].",
+   "rows": [
+    {
+     "year": "2010",
+     "name": "The death of Anastasio Hernández Rojas",
+     "rating": "well-documented",
+     "t": "Border officers in San Diego beat and shocked Hernández Rojas with a stun gun while bystanders filmed. He was declared brain dead and died the next day [rojas].",
+     "after": "An investigation closed in 2015. In April 2025 the Inter-American Commission on Human Rights found that it was torture, held the United States responsible and asked for the criminal case to be reopened. The government said its own investigation had been thorough [rojas]."
+    }
+   ]
+  },
+  {
+   "name": "2017 to 2024",
+   "es": "2017 a 2024",
+   "t": "",
+   "photo": "gate",
+   "rows": [
+    {
+     "year": "2017 to 2018",
+     "record": "family-separation-2018",
+     "t": "Under a \"zero tolerance\" policy, parents who crossed the border were prosecuted and their children were taken from them. A federal court ordered in June 2018 that the families be reunited [sep].",
+     "after": "A later task force counted 4,656 separated children. In March 2024 it still had no confirmed reunion for about 1,400 of them [sepf]."
+    },
+    {
+     "year": "2017 to 2020",
+     "name": "Medical care at the Irwin County center, Georgia",
+     "rating": "well-documented",
+     "t": "A Senate investigation found that women held there for ICE \"appear to have undergone excessive, invasive, and often unnecessary gynecological procedures\" by one doctor [irwin].",
+     "after": "ICE stopped using the center in 2021. The doctor declined to testify; a lawyer said every procedure had been necessary in the doctor's judgment [irwin]."
+    },
+    {
+     "year": "2020",
+     "name": "Federal officers in Portland, Oregon",
+     "rating": "established",
+     "t": "The department sent 755 officers to protect federal buildings during protests. Its inspector general found that it had the legal authority to do so. Of 63 officers whose records were checked, 7 had been trained in riot and crowd control [port]."
+    },
+    {
+     "year": "2021",
+     "name": "Agents on horseback at Del Rio, Texas",
+     "rating": "established",
+     "t": "Mounted agents drove Haitian migrants back into the Rio Grande. Customs and Border Protection's own report found \"unnecessary use of force\" against people who were no threat [reins].",
+     "after": "Four agents faced discipline. Nobody was charged [reins]."
+    }
+   ]
+  },
+  {
+   "name": "Since 2025",
+   "es": "Desde 2025",
+   "t": "More people held, more agents in cities, and far fewer staff in the offices that take complaints [void].",
+   "photo": "line",
+   "rows": [
+    {
+     "year": "2025",
+     "record": "cecot-deportations-2025",
+     "t": "The government sent 252 Venezuelans to a prison in El Salvador [cecot]. Two planes flew on after a judge said that anyone aboard under that order must be brought back [cecotj].",
+     "after": "The judge ruled that the men had been denied due process, and in February 2026 ordered the government to help those who want to contest their removal [cecoto]."
+    },
+    {
+     "year": "2025 to 2026",
+     "record": "student-protester-deportations-2025",
+     "t": "Agents arrested foreign students and scholars over their support for Palestinians. After a trial, a judge ruled that two cabinet secretaries had acted to chill free speech [stud].",
+     "after": "The government has appealed [studa]."
+    },
+    {
+     "year": "2025 to 2026",
+     "name": "U.S. citizens held by immigration agents",
+     "rating": "well-documented",
+     "t": "ProPublica found 519 cases from January 2025 to October 2026, at least 70 of them children or teenagers. In more than 100 cases agents doubted that the person was a citizen [pp].",
+     "after": "More than 300 were accused of assaulting or obstructing agents. Of 137 charged in federal court, nearly half had the charges dropped or dismissed [pp]. The department says its operations are \"highly targeted\" [pp]."
+    },
+    {
+     "year": "2025 to 2026",
+     "name": "The Alligator Alcatraz detention camp, Florida",
+     "rating": "well-documented",
+     "t": "Inspectors who arrived unannounced in January 2026 found less than half the living space that federal standards require. Staff locked people in cages of about 18 square feet for up to two hours [alc].",
+     "after": "The camp closed in June 2026. ICE said that Florida had run it [alc]."
+    },
+    {
+     "year": "2025 to now",
+     "record": "ice-detention-deaths-2025",
+     "t": "ICE lists 24 deaths for fiscal year 2025 and 38 for 2026 [deaths], the most in its history [mpi26].",
+     "after": "Three more people died in custody between December 18 and 21, 2026 [spike]."
+    },
+    {
+     "year": "2025 to 2026",
+     "record": "operation-metro-surge-2026",
+     "t": "More than 3,000 officers were sent to Minnesota [surged]. They made about 4,000 arrests. Officers killed two U.S. citizens, Renée Good and Alex Pretti [surge].",
+     "after": "One agent is charged with murder in Pretti's death and has not been tried. Nobody has been charged over Good's death [surgec]."
+    }
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "claim": "Most people ICE holds are violent criminals.",
+   "label": "disproven",
+   "t": "Seven in ten had no conviction of any kind in July 2026 [quick]. About 6 percent of people booked into detention had been convicted of a violent crime [cbs26]. The department says that some have records in other countries, but has not shown how many [cbs26]."
+  },
+  {
+   "claim": "No U.S. citizens have been arrested or detained.",
+   "label": "disproven",
+   "t": "Kristi Noem said this as secretary on October 30, 2025 [pants]. ProPublica has since documented 519 cases [pp]."
+  },
+  {
+   "claim": "Millions of people have been deported since January 2025.",
+   "label": "unproven",
+   "t": "The department counted nearly 1.2 million deportations by October 2026. It says more than 3 million people have left in all, but has not published how it reached that figure [mill]."
+  },
+  {
+   "claim": "There has been no spike in deaths in detention.",
+   "label": "contested",
+   "record": "ice-detention-deaths-2025",
+   "t": "The department says so, and gives a death rate of 0.007 percent without saying which population it divides by [spike]. ICE's own list shows 12 deaths in fiscal year 2024 and 38 in 2026 [deaths]."
+  },
+  {
+   "claim": "Border agents whipped Haitian migrants in 2021.",
+   "label": "disproven",
+   "t": "Pictures seemed to show it. Investigators found that no one was struck with the reins [reins] [reins2]. They did find unnecessary force, and an agent who put a child in danger with a horse [reins2]."
+  },
+  {
+   "claim": "ICE carried out mass hysterectomies.",
+   "label": "unproven",
+   "t": "A Senate investigation of the Georgia center did not confirm this. It found two, in 2017 and 2019, which ICE deemed medically necessary. It did find that many other procedures were unnecessary [irwin]."
+  }
+ ],
+ "credit": [
+  {
+   "record": "coast-guard-katrina-rescues",
+   "t": "The Coast Guard, part of the department since 2003, rescued more than 33,000 people after the hurricane of August 2005 [kat]."
+  },
+  {
+   "name": "Finding the separated families",
+   "t": "A federal task force worked from 2021 to undo the separations of 2017 to 2021. By March 2024 it had reunited 795 children with their parents, besides 2,430 reunited earlier [sepf]."
+  },
+  {
+   "name": "An inspector who still inspects",
+   "t": "The department's own inspector general sends staff to detention centers unannounced and publishes what they find, even when it embarrasses the department [alc]."
+  }
+ ],
+ "gaps": [
+  "How many people are held today. ICE has published no count since July 2026 [dark].",
+  "Who is being deported. ICE has stopped updating the page that showed deportations by nationality and criminal record [dark].",
+  "Every shooting. The department publishes no full list. The Wall Street Journal counted at least 51 people fired on by immigration agents since January 2025 and 13 killed, and says its count is probably too low [shots].",
+  "What happened to Renée Good. Minnesota's inquiry was still open in December 2026 [surgec].",
+  "What happens to complaints. The civil rights office had 778 open when its staff were dismissed. By February 2026 it had made no recommendation since [void]."
+ ],
+ "sources": [
+  {
+   "id": "hist",
+   "tier": 1,
+   "title": "History",
+   "publisher": "U.S. Department of Homeland Security",
+   "url": "https://www.dhs.gov/history",
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "comp",
+   "tier": 1,
+   "title": "Operational and Support Components",
+   "publisher": "U.S. Department of Homeland Security",
+   "url": "https://www.dhs.gov/operational-and-support-components",
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "usc111",
+   "tier": 1,
+   "title": "6 U.S.C. 111, Executive department; mission",
+   "publisher": "U.S. Code, Legal Information Institute",
+   "url": "https://www.law.cornell.edu/uscode/text/6/111",
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "usc1378a",
+   "tier": 1,
+   "title": "8 U.S.C. 1378a, Annual report on detention; public report updated twice a month",
+   "publisher": "U.S. Code, Legal Information Institute",
+   "url": "https://www.law.cornell.edu/uscode/text/8/1378a",
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "quick",
+   "tier": 2,
+   "title": "Immigration Detention Quick Facts (data to July 11, 2026)",
+   "publisher": "TRAC, Syracuse University",
+   "url": "https://tracreports.org/immigration/quickfacts/detention.html",
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "news",
+   "tier": 2,
+   "title": "News from TRAC (detention counts, 2023 to 2026)",
+   "publisher": "TRAC, Syracuse University",
+   "url": "https://tracreports.org/whatsnew/",
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "koch",
+   "tier": 2,
+   "title": "92% of ICE Detention Growth in FY 2026 Driven by Immigrants with No Criminal Convictions (January 8, 2026)",
+   "publisher": "Austin Kocher",
+   "url": "https://austinkocher.substack.com/p/92-of-ice-detention-growth-in-fy?open=false",
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "mpi25",
+   "tier": 2,
+   "title": "U.S. Immigrant Detention Grows to Record Heights under Trump Administration",
+   "publisher": "Migration Policy Institute",
+   "url": "https://www.migrationpolicy.org/journal/policy-beat/us-immigrant-detention-grows-record-heights-under-trump-administration",
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "mpi26",
+   "tier": 2,
+   "title": "ICE's Fast-Growing Detention Network Faces Scrutiny amid Record Deaths and Alleged Waste (October 29, 2026)",
+   "publisher": "Migration Policy Institute",
+   "url": "https://www.migrationpolicy.org/journal/policy-beat/ice-mandatory-detention-deaths",
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "vera",
+   "tier": 2,
+   "title": "Ten Things Vera's ICE Detention Trends Dashboard Reveals About ICE Detention Through March 2026",
+   "publisher": "Vera Institute of Justice",
+   "url": "https://www.vera.org/news/ten-things-veras-ice-detention-trends-dashboard-reveals-about-ice-detention-through-march-2026",
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "dark",
+   "tier": 2,
+   "title": "Congress Urged to 'Hold the Administration Accountable' as ICE Flouts Law to Hide Mass Deportation Data (December 17, 2026)",
+   "publisher": "Common Dreams, on a Brookings Institution report",
+   "url": "https://www.commondreams.org/news/missing-ice-data",
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "saa",
+   "tier": 2,
+   "title": "What's in the Secure America Act?",
+   "publisher": "American Immigration Council",
+   "url": "https://www.americanimmigrationcouncil.org/fact-sheet/whats-in-the-secure-america-act/",
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "obb",
+   "tier": 2,
+   "title": "What's in the Big Beautiful Bill? Immigration and Border Security Unpacked",
+   "publisher": "American Immigration Council",
+   "url": "https://www.americanimmigrationcouncil.org/fact-sheet/big-beautiful-bill-immigration-border-security/",
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "npr75",
+   "tier": 2,
+   "title": "How a $75 billion windfall from Congress has insulated ICE (April 13, 2026)",
+   "publisher": "NPR",
+   "url": "https://www.npr.org/2026/04/13/nx-s1-5771608/immigration-congress-75-billion",
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "shut",
+   "tier": 2,
+   "title": "FY26 Spending Laws Finally Complete",
+   "publisher": "Federal Budget IQ",
+   "url": "https://federalbudgetiq.com/insights/fy26-spending-laws-finally-complete/",
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "mull",
+   "tier": 2,
+   "title": "Markwayne Mullin sworn in as DHS secretary after Senate confirmation",
+   "publisher": "CBS News",
+   "url": "https://www.cbsnews.com/news/markwayne-mullin-confirmed-dhs-secretary-senate",
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "hom",
+   "tier": 2,
+   "title": "Border czar Tom Homan vows to ramp up immigration enforcement (December 21, 2026)",
+   "publisher": "The National Desk",
+   "url": "https://thenationaldesk.com/news/americas-news-now/you-aint-seen-sht-border-czar-tom-homan-vows-to-ramp-up-immigration-enforcement-state-department-federal-agents",
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "vent",
+   "tier": 2,
+   "title": "Trump taps David Venturella, former private prison executive, to lead ICE (May 13, 2026)",
+   "publisher": "Al Jazeera",
+   "url": "https://www.aljazeera.com/news/2026/5/13/trump-taps-david-venturella-former-private-prison-executive-to-lead-ice",
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "pull",
+   "tier": 2,
+   "title": "ICE Director Nomination Gets Pulled by White House (September 17, 2026)",
+   "publisher": "RedState",
+   "url": "https://redstate.com/beccalower/2026/09/17/ice-director-nomination-n2207065",
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "scott",
+   "tier": 1,
+   "title": "Rodney S. Scott, Commissioner of U.S. Customs and Border Protection (biography, April 2026)",
+   "publisher": "U.S. House Committee on Appropriations",
+   "url": "https://docs.house.gov/meetings/AP/AP15/20260416/119149/HHRG-119-AP15-Bio-ScottR-20260416.pdf",
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "vasq",
+   "tier": 2,
+   "title": "New Chief of U.S. Border Patrol Named After Mike Banks Retires (June 2, 2026)",
+   "publisher": "The Texan",
+   "url": "https://thetexan.news/issues/immigration-border-issues/new-chief-of-u-s-border-patrol-named-after-mike-banks-retires/article_54ae5295-8504-4a7b-b866-7ba58da2a135.html",
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "icehist",
+   "tier": 1,
+   "title": "History of ICE",
+   "publisher": "U.S. Immigration and Customs Enforcement",
+   "url": "https://www.ice.gov/history",
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "cbp",
+   "tier": 1,
+   "title": "March 1, 2003: CBP is Born",
+   "publisher": "U.S. Customs and Border Protection",
+   "url": "https://www.cbp.gov/about/history/march-1-2003-cbp-born",
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "fy24",
+   "tier": 1,
+   "title": "ICE Annual Report, Fiscal Year 2024",
+   "publisher": "U.S. Immigration and Customs Enforcement",
+   "url": "https://ice.gov/doclib/eoy/iceAnnualReportFY2024.pdf",
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "rec26",
+   "tier": 2,
+   "title": "US reports record number of deportations and arrests in 2026 (November 13, 2026)",
+   "publisher": "Al Jazeera",
+   "url": "https://www.aljazeera.com/news/2026/11/13/us-reports-record-number-of-deportations-and-arrests-in-2026",
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "trac783",
+   "tier": 2,
+   "title": "Immigration Removals Fall During the Second Trump Administration (November 11, 2026)",
+   "publisher": "TRAC, Syracuse University",
+   "url": "https://tracreports.org/reports/783/",
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "cbs26",
+   "tier": 2,
+   "title": "ICE deportations and arrests hit record high as Trump faces reckoning over immigration crackdown (November 12, 2026)",
+   "publisher": "CBS News",
+   "url": "https://www.cbsnews.com/news/ice-deportations-arrests-hit-record-high/",
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "usc1357",
+   "tier": 1,
+   "title": "8 U.S.C. 1357, Powers of immigration officers and employees",
+   "publisher": "U.S. Code, Legal Information Institute",
+   "url": "https://www.law.cornell.edu/uscode/text/8/1357",
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "ariz",
+   "tier": 1,
+   "title": "Arizona v. United States, 567 U.S. 387 (2012)",
+   "publisher": "Supreme Court of the United States, Legal Information Institute",
+   "url": "https://www.law.cornell.edu/supremecourt/text/11-182",
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "vasc",
+   "tier": 2,
+   "title": "Noem v. Perdomo (25A169), order of September 8, 2025",
+   "publisher": "SCOTUSblog",
+   "url": "https://www.scotusblog.com/cases/noem-v-perdomo/",
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "vasd",
+   "tier": 2,
+   "title": "Vasquez Perdomo v. Noem, 2:25-cv-05605 (C.D. Cal.), case record",
+   "publisher": "Civil Rights Litigation Clearinghouse",
+   "url": "https://clearinghouse.net/case/46758/",
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "memo",
+   "tier": 2,
+   "title": "ICE says its officers can forcibly enter homes during immigration operations without judicial warrants",
+   "publisher": "NBC News",
+   "url": "https://www.nbcnews.com/news/us-news/ice-policy-officers-enter-homes-immigration-without-judicial-warrant-rcna255305",
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "bryan",
+   "tier": 2,
+   "title": "Judge Rules ICE's Warrantless Home Entries Unconstitutional",
+   "publisher": "Davis Vanguard",
+   "url": "https://davisvanguard.org/2026/01/ice-directive-allows-forceful-entry/",
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "bond",
+   "tier": 2,
+   "title": "Supreme Court grants review of Trump administration's mandatory detention policy for immigrants (October 1, 2026)",
+   "publisher": "Associated Press, PBS News",
+   "url": "https://www.pbs.org/newshour/politics/supreme-court-grants-review-of-trump-administrations-mandatory-detention-policy-for-immigrants",
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "g287",
+   "tier": 2,
+   "title": "ICE Expands Local Enforcement to 2,836 Agreements in 38 States (December 1, 2026)",
+   "publisher": "The Latin Times",
+   "url": "https://www.latintimes.com/ice-expands-local-enforcement-2836-agreements-38-states-texas-mandate-takes-effect-602009",
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "thom",
+   "tier": 1,
+   "title": "Statement on Being Elected Homeland Security Committee Chairman (December 9, 2026)",
+   "publisher": "Rep. Bennie Thompson, U.S. House of Representatives",
+   "url": "https://democrats-homeland.house.gov/news/press-releases/ranking-member-thompson-statement-on-being-elected-homeland-security-committee-chairman",
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "hass",
+   "tier": 1,
+   "title": "Committee Chairmanships for the 120th Congress (December 16, 2026)",
+   "publisher": "Senate Democratic leader",
+   "url": "https://www.democrats.senate.gov/newsroom/press-releases/leader-schumer-announces-committee-chairmanships-for-the-120th-congress",
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "visit",
+   "tier": 2,
+   "title": "Judge again blocks DHS policy on lawmaker detention center visits (March 2, 2026)",
+   "publisher": "Roll Call",
+   "url": "https://rollcall.com/2026/03/02/judge-again-blocks-dhs-policy-on-lawmaker-detention-center-visits/",
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "visit2",
+   "tier": 2,
+   "title": "ICE Facility Notice Lawsuit, Neguse v. ICE (updated November 28, 2026)",
+   "publisher": "Lawfold",
+   "url": "https://lawfold.com/ice-facility-notice-requirement-lawsuit/",
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "egb",
+   "tier": 1,
+   "title": "Egbert v. Boule, 596 U.S. 482 (2022)",
+   "publisher": "Supreme Court of the United States, Legal Information Institute",
+   "url": "https://www.law.cornell.edu/supremecourt/text/21-147",
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "ig",
+   "tier": 2,
+   "title": "DHS Accused of Blocking Oversight as Noem Returns to Hill (March 4, 2026)",
+   "publisher": "Bloomberg Government",
+   "url": "https://news.bgov.com/bloomberg-government-news/dhs-watchdog-tells-congress-agency-is-blocking-investigations",
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "usc345",
+   "tier": 1,
+   "title": "6 U.S.C. 345, Officer for Civil Rights and Civil Liberties",
+   "publisher": "U.S. Code, Legal Information Institute",
+   "url": "https://www.law.cornell.edu/uscode/text/6/345",
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "usc205",
+   "tier": 1,
+   "title": "6 U.S.C. 205, Ombudsman for Immigration Detention",
+   "publisher": "U.S. Code, Legal Information Institute",
+   "url": "https://www.law.cornell.edu/uscode/text/6/205",
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "void",
+   "tier": 2,
+   "title": "Denouncing Into the Void: the dismantling of oversight at Homeland Security (March 2026)",
+   "publisher": "WOLA and Kino Border Initiative",
+   "url": "https://www.kinoborderinitiative.org/wp-content/uploads/2026/03/Denouncing_into_the_void-2-KBI.pdf",
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "void2",
+   "tier": 2,
+   "title": "'Black Box': Trump Administration Moves To Wipe Out ICE Watchdog (June 3, 2026)",
+   "publisher": "NJ Spotlight News, NJ Urban News",
+   "url": "https://njurbannews.com/2026/06/03/black-box-trump-administration-moves-to-wipe-out-ice-watchdog/",
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "rojas",
+   "tier": 2,
+   "title": "Human rights commission blames US for fatal beating, cover-up by border agents",
+   "publisher": "Courthouse News Service",
+   "url": "https://www.courthousenews.com/human-rights-commission-blames-us-for-fatal-beating-cover-up-by-border-agents/",
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "irwin",
+   "tier": 2,
+   "title": "Women detained by ICE underwent unnecessary gynecological procedures at Georgia facility, investigation finds (November 2022)",
+   "publisher": "CBS News, on the report of the Senate Permanent Subcommittee on Investigations",
+   "url": "https://www.cbsnews.com/news/women-detained-ice-unnecessary-gynecological-procedures-georgia-facility-investigation",
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "port",
+   "tier": 1,
+   "title": "DHS Had Authority to Deploy Federal Law Enforcement Officers to Protect Federal Facilities in Portland, Oregon (OIG-21-31, 2021)",
+   "publisher": "DHS Office of Inspector General",
+   "url": "https://www.oversight.gov/sites/default/files/oig-reports/DHS/OIG-21-31-Mar21.pdf",
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "reins",
+   "tier": 2,
+   "title": "The agents on horseback who chased migrants used unnecessary force, a report finds (July 9, 2022)",
+   "publisher": "NPR",
+   "url": "https://www.npr.org/2022/07/09/1110658557/unnecessary-force-border-patrol-agents-rio-grande",
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "reins2",
+   "tier": 2,
+   "title": "Report on Border Patrol agents and Haitian migrants in Del Rio (July 8, 2022)",
+   "publisher": "The Texas Tribune",
+   "url": "https://www.texastribune.org/2022/07/08/del-rio-texas-border-patrol-haitian-migrants",
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "abr",
+   "tier": 2,
+   "title": "Federal judge throws out criminal case against Kilmar Ábrego García as vindictive prosecution (May 2026)",
+   "publisher": "Courthouse News Service",
+   "url": "https://www.courthousenews.com/federal-judge-throws-out-criminal-case-against-kilmar-abrego-garcia-as-vindictive-prosecution/",
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "pp",
+   "tier": 2,
+   "title": "U.S. citizens detained by immigration agents, a database (updated October 29, 2026)",
+   "publisher": "ProPublica",
+   "url": "https://projects.propublica.org/american-citizens-detained-dhs-civil-rights/",
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "alc",
+   "tier": 2,
+   "title": "DHS Oversight Agency Issues Scathing Report of Conditions at 'Alligator Alcatraz' (September 17, 2026)",
+   "publisher": "American Immigration Council, on inspector general report OIG-26-22",
+   "url": "https://www.americanimmigrationcouncil.org/enforcement/immigration-detention/alligator-alcatraz-dhs-oversight-report/",
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "pants",
+   "tier": 2,
+   "title": "No American citizens have been arrested or detained, fact check (October 31, 2025)",
+   "publisher": "PolitiFact",
+   "url": "https://politifact.com/factchecks/2025/oct/31/kristi-noem/immigration-ICE-arrest-US-citizen-Chicago/",
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "mill",
+   "tier": 2,
+   "title": "ICE Deportation Numbers: Trump's Millions Claim Checked (November 29, 2026)",
+   "publisher": "Immigration Analytics",
+   "url": "https://immigration-analytics.com/2026/11/29/ice-deportation-numbers-trump-millions-claim/",
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "spike",
+   "tier": 2,
+   "title": "ICE Custody Deaths Reach 33 in 2026, a Record DHS Says Is No Spike (December 27, 2026)",
+   "publisher": "Immigration Analytics, on a count by The Guardian",
+   "url": "https://immigration-analytics.com/2026/12/27/ice-custody-deaths-33-2026/",
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "gao",
+   "tier": 1,
+   "title": "Immigration Detention: oversight of ICE facilities (GAO-25-107580)",
+   "publisher": "U.S. Government Accountability Office",
+   "url": "https://files.gao.gov/reports/GAO-25-107580/index.html",
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "shots",
+   "tier": 2,
+   "title": "DHS Agents Fired on 51 People in Two Years, Database Shows (December 28, 2026)",
+   "publisher": "News Minimalist, on a database by The Wall Street Journal",
+   "url": "https://www.newsminimalist.com/articles/dhs-agents-fired-on-51-people-in-two-years-database-shows-c81c1ebf",
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "deaths",
+   "record": "ice-detention-deaths-2025",
+   "source": "s3"
+  },
+  {
+   "id": "surge",
+   "record": "operation-metro-surge-2026",
+   "source": "s1"
+  },
+  {
+   "id": "surgec",
+   "record": "operation-metro-surge-2026",
+   "source": "s3"
+  },
+  {
+   "id": "surged",
+   "record": "operation-metro-surge-2026",
+   "source": "s4"
+  },
+  {
+   "id": "cecot",
+   "record": "cecot-deportations-2025",
+   "source": "s1"
+  },
+  {
+   "id": "cecotj",
+   "record": "cecot-deportations-2025",
+   "source": "s3"
+  },
+  {
+   "id": "cecoto",
+   "record": "cecot-deportations-2025",
+   "source": "s2"
+  },
+  {
+   "id": "stud",
+   "record": "student-protester-deportations-2025",
+   "source": "s1"
+  },
+  {
+   "id": "studa",
+   "record": "student-protester-deportations-2025",
+   "source": "s15"
+  },
+  {
+   "id": "sep",
+   "record": "family-separation-2018",
+   "source": "s1"
+  },
+  {
+   "id": "sepf",
+   "record": "family-separation-2018",
+   "source": "s2"
+  },
+  {
+   "id": "kat",
+   "record": "coast-guard-katrina-rescues",
+   "source": "s1"
+  }
+ ]
+}
