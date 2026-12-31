@@ -220,6 +220,8 @@ export class Room {
     this.aim({ seat: 0, ...(post === 'altar' ? this.kept || { turn: 0, up: 1.43, far: 2.95 } : post === 'middle' ? { turn: from ? from.turn : 0, up: BETWEEN.start.up } : POSTS[post].start) }); this.now = { ...this.look };
     if (from && !this.still) { const to = this.eyes(0, 0), d = Math.atan2(Math.sin(to.turn - from.turn), Math.cos(to.turn - from.turn)); this.swing = { from, s: 0, long: .6 + .75 * Math.abs(d) / (Math.PI / 2) }; } else this.swing = null; this.changed(true);
   }
+  // While the visitor's book is open, the desk is seen from above behind it. The station stays the one they came from.
+  read(on) { on = on && !!this.bench; if (!!this.over === on) return; const e = this.eye; if (e && !this.still) this.swing = { from: { ...e, v: e.v.clone() }, s: 0, long: .95 }; this.over = on; this.changed(true); }
   // The tables of the other stations (desk.js, circle.js): made once, after the altar is there, and then part of every place.
   async furnish(say) {
     this.making ??= Promise.all([late('desk'), late('circle')]).then(async ([d, c]) => ({ desk: await d.desk(this, say), ...await c.tables(this) })).catch(e => { this.making = null; throw e; }); const all = await this.making;
@@ -266,12 +268,13 @@ export class Room {
     if (this.gl.shadowMap.needsUpdate || !this.at || this.at.hall) return []; const c = this.cam, v = c.position, wide = Math.atan(Math.tan(c.fov * Math.PI / 360) * c.aspect) + .4, off = Math.abs(Math.atan2(Math.sin(turn), Math.cos(turn)));
     c.updateMatrixWorld(); const see = (this.sight ??= new T.Frustum()).setFromProjectionMatrix((this.sightOf ??= new T.Matrix4()).multiplyMatrices(c.projectionMatrix, c.matrixWorldInverse));
     const out = this.halves.filter(o => o.visible && (o.userData.half > 0 ? off : Math.PI - off) > Math.PI / 2 + wide);
-    for (const [name, p] of Object.entries(this.posts)) if (p.group.visible && name !== this.post) { const b = p.box, inside = !this.swing && v.x > b.min.x - .1 && v.x < b.max.x + .1 && v.z > b.min.z - .1 && v.z < b.max.z + .1; if (inside || !see.intersectsBox(b)) out.push(p.group); }
+    for (const [name, p] of Object.entries(this.posts)) if (p.group.visible && name !== (this.over ? 'desk' : this.post)) { const b = p.box, inside = !this.swing && v.x > b.min.x - .1 && v.x < b.max.x + .1 && v.z > b.min.z - .1 && v.z < b.max.z + .1; if (inside || !see.intersectsBox(b)) out.push(p.group); }
     return out;
   }
   // Where the eyes are, and which way they look from there. turn: around the room, seen from above, counted from the altar. up: from straight down (0) over level (half of pi).
   eyes(t, ease) {
     const n = this.now, k = this.look, breathe = this.still ? 0 : Math.sin(t * .23) * .006, tan = Math.tan(this.fov * Math.PI / 360) * this.cam.aspect;
+    if (this.over) { const d = POSTS.desk, up = .3, back = 1.05; return { v: new T.Vector3(d.at[0] - Math.sin(d.side) * Math.sin(up) * back, d.high + Math.cos(up) * back, d.at[1] + Math.cos(d.side) * Math.sin(up) * back), turn: -d.side, up, wide: 0 }; }
     if (this.post === 'middle') return { v: new T.Vector3(0, BETWEEN.eye, MID), turn: n.turn + breathe, up: n.up, wide: 14 };
     const own = POSTS[this.post], aim = this.aimAt ??= new T.Vector3(); let back, side = 0;
     if (this.post !== 'altar') { back = Math.min(own.most, n.far * Math.max(1, .5 / tan)); side = own.side; aim.set(own.at[0], own.high, own.at[1]); }
@@ -295,7 +298,7 @@ export class Room {
     // The candles of each station share its light among themselves. The four lamps go to the station someone is at first.
     const groups = [], share_ = (all, first, along) => { const own = [], part = .92 / (1 + all.length * .1); for (const c of all.sort((a, b) => along(a) - along(b))) { const near = own.length && (own.length === LIGHTS || along(c) - along(own.at(-1)) < .3) ? own.at(-1) : null; if (near) { const s = near.p + c.p; for (const a of ['x', 'y', 'z']) near[a] = (near[a] * near.p + c[a] * c.p) / s; near.p = s; } else own.push({ ...c, first }); } for (const o of own) { o.p *= part; groups.push(o); } };
     share_(lit, this.post === 'altar' || this.post === 'middle', c => c.x);
-    const goal = this.post === 'altar' && !this.swing ? 0 : 1; this.round ??= goal; this.round = this.still ? goal : this.round + Math.sign(goal - this.round) * Math.min(Math.abs(goal - this.round), dt * 1.6);  // From the altar the other stations are out of sight, so their candles light nothing there
+    const goal = this.post === 'altar' && !this.over && !this.swing ? 0 : 1; this.round ??= goal; this.round = this.still ? goal : this.round + Math.sign(goal - this.round) * Math.min(Math.abs(goal - this.round), dt * 1.6);  // From the altar the other stations are out of sight, so their candles light nothing there
     for (const [name, p] of Object.entries(this.posts)) if (p.group.visible) { const own = []; for (const g of p.items) { const u = g.userData, f = this.still ? 1 : flicker(t, u.seed, .4); u.step?.(this.still ? 1 : dt); if (u.power) { u.beat?.(f); if (this.round) own.push({ x: u.at.x, y: u.at.y + u.glow * u.size, z: u.at.z, p: u.power * f * (this.glow || 1) * this.round }); } } share_(own, this.post === name, name === 'studio' ? c => c.x : c => c.z); }
     groups.sort((a, b) => !!b.first - !!a.first || b.p - a.p);
     this.lamps.forEach((l, i) => { l.distance = 9; const s = groups[i]; l.intensity = s ? s.p : 0; if (s) { if (l.castShadow && Math.hypot(l.position.x - s.x, l.position.z - s.z) > .02) this.gl.shadowMap.needsUpdate = true; l.position.set(s.x, s.y + .02, s.z); } });

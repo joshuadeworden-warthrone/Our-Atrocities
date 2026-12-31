@@ -234,7 +234,8 @@ let drawing; function draw() {
 }
 const LONG = ['practice'], SEEN = ['altar', 'place', 'light', 'view', 'candles', 'familiar'];  // Panels with links to their parts, and panels whose controls change the picture
 let shown = null, resting, covered = false, paged = false, tray; function rest(under) {  // What covers the room lets it rest. Behind a tall sheet on a phone there is next to nothing to see, so the picture stops there too, once it has come to its place.
-  covered = under; clearTimeout(resting); if (under) return room.stop(); room.start(); if (!SEEN.includes(shown) && (paged || tray.hides())) resting = setTimeout(() => { if (room && inside && !SEEN.includes(shown) && (paged || tray.hides())) room.stop(); }, paged ? 1800 : 900);
+  const read = under && !!(book.on() || tome?.on()) && !!room.bench; if (read && room.over) return; covered = under; clearTimeout(resting); room.read(read);
+  if (read) { room.start(); resting = setTimeout(() => { if (covered) room.stop(); }, still() ? 400 : 1500); return; } if (under) return room.stop(); room.start(); if (!SEEN.includes(shown) && (paged || tray.hides())) resting = setTimeout(() => { if (room && inside && !SEEN.includes(shown) && (paged || tray.hides())) room.stop(); }, paged ? 1800 : 900);
 }
 PHONE.addEventListener('change', () => { if (inside) draw(); });
 // On a wide screen the card of a thing stands beside it and follows it. While building it is larger and keeps its place in the corner.
@@ -272,7 +273,7 @@ const ritual = practices({ prepare: ref => withStock((c, r) => c.prepare(r))(ref
 
 const cards = oracles({ el, range, btn, icon, iconBtn, choice, DATA, app, save, toast, draw, learn, say, live, still, state: () => S, inside: () => inside, close: () => { panel = null; }, home: () => { panel = 'cards'; draw(); $('.s-panel h2', app)?.focus({ preventScroll: true }); }, out: () => $('.s-bar:not([hidden]) [data-panel=cards]', app)?.focus({ preventScroll: true }), journal: (k, o) => book.about(k, o) });
 
-const book = journal({ el, btn, icon, iconBtn, DATA, app, save, toast, draw, say, live, state: () => S, free: () => inside && !S.session && !cards.on() && !hall.on(), kept: () => store.kept, close: () => { panel = null; asked = null; }, home: () => $('.s-bar:not([hidden]) [data-panel=journal]', app)?.focus({ preventScroll: true }),
+const book = journal({ bound: () => bindUp().catch(() => {}), volume: () => shells.get(book), tome: () => tomed(), el, btn, icon, iconBtn, DATA, app, save, toast, draw, say, live, state: () => S, free: () => inside && !S.session && !cards.on() && !hall.on(), kept: () => store.kept, close: () => { panel = null; asked = null; }, home: () => $('.s-bar:not([hidden]) [data-panel=journal]', app)?.focus({ preventScroll: true }),
   reading: r => cards.tellReading(r), cast: c => cards.tell(c), called, keep: () => { book.reset(); panel = null; viaBook = true; open('keep'); }, practice: i => { ritual.show(i); panel = null; open('practice'); }, relay: (k, o) => k === 'readings' ? cards.reading(o) : cards.relay(o), altar: a => { panel = null; openSaved(a); $('.s-bar:not([hidden]) [data-panel=journal]', app)?.focus({ preventScroll: true }); } });
 const days = calendar({ el, btn, icon, iconBtn, choice, give, DATA, app, save, toast, draw, learn, say, live, state: () => S, inside: () => inside, pages: () => book.pages(), write: more => book.write(more), people: id => people(id), go: ref => leadTo(ref) });
 function leadTo(ref) {  // What a day in the calendar is for
@@ -321,9 +322,16 @@ async function sketching(key, then = null) {
   catch (e) { toast(t('This did not load. Check your connection and try again.')); }
 }
 // My Grimoire (grimoire.js), fetched the first time it is opened. It names the visitor's practices, drawings, altars and readings, and sends them to the part of the Sanctuary where each is used.
-let tome = null; async function grimoire(ref, note) {
-  try { tome ??= (await late('grimoire')).grimoire({ el, btn, icon, iconBtn, DATA, app, save, toast, draw, live, give, state: () => S, free: () => inside && !S.session && !cards.on() && !hall.on() && !book.on() && !easel?.on(), kept: () => store.kept, called, sketched, reading: r => cards.tellReading(r), cast: c => cards.tell(c), close: () => { panel = null; asked = null; }, home: () => { if (HOME[post]) { stands(post); panel = HOME[post]; draw(); } (panel ? $('.s-panel h2', app) : $('#s-canvas'))?.focus({ preventScroll: true }); },
-    easel: (key, then) => sketching(key, then), binder: () => binding(), material: withStock((c, id) => c.material(id)), practice: i => { ritual.show(i); panel = null; open('practice'); }, start: r => { ritual.start(r); panel = null; open('practice'); }, altar: a => { if (post !== 'altar') bureau(false); panel = null; openSaved(a); }, relay: (k, o) => { stands('signs'); k === 'readings' ? cards.reading(o) : cards.relay(o); }, read: key => bureau(true, key ? ['read', key] : ['home']), learn: lessons, shelf: oldBooks, entry: entries, keep: () => { panel = null; open('keep'); }, cards: () => { stands('signs'); panel = null; open('cards'); } }); app.insertBefore(tome.box, $('.k-stage', app)); shut(); await (note ? tome.note(ref) : tome.show(ref)); }
+// The journal and My Grimoire are two parts of one open book (volume.js). shells: what each has around it.
+let binder_ = null; const shells = new Map();
+async function bindUp() { binder_ ??= late('volume').then(async m => { const v = m.volume({ el, btn, icon, state: () => S, save, draw, live, turn: k => { if (k === 'cover') { book.leave(); tome?.leave(); return binding(); } if (k === 'tome') { book.leave(); return grimoire(); } tome?.leave(); book.show(); } }); await v.styles; shells.set(book, { ...v.wrap(book.box, 'journal'), page: v.page }); shells.v = v; if (inside) draw(); return v; }).catch(e => { binder_ = null; throw e; }); return binder_; }
+let tome = null; async function tomed() {
+  await bindUp().catch(() => {}); if (!tome) { const m = await late('grimoire'); if (!tome) {
+    tome = m.grimoire({ volume: () => shells.get(tome), journal: e => book.about('entries', e, false), el, btn, icon, iconBtn, DATA, app, save, toast, draw, live, give, state: () => S, free: () => inside && !S.session && !cards.on() && !hall.on() && !book.on() && !easel?.on(), kept: () => store.kept, called, sketched, reading: r => cards.tellReading(r), cast: c => cards.tell(c), close: () => { panel = null; asked = null; }, home: () => { if (HOME[post]) { stands(post); panel = HOME[post]; draw(); } (panel ? $('.s-panel h2', app) : $('#s-canvas'))?.focus({ preventScroll: true }); },
+    easel: (key, then) => sketching(key, then), binder: () => binding(), material: withStock((c, id) => c.material(id)), practice: i => { ritual.show(i); panel = null; open('practice'); }, start: r => { ritual.start(r); panel = null; open('practice'); }, altar: a => { if (post !== 'altar') bureau(false); panel = null; openSaved(a); }, relay: (k, o) => { stands('signs'); k === 'readings' ? cards.reading(o) : cards.relay(o); }, read: key => bureau(true, key ? ['read', key] : ['home']), learn: lessons, shelf: oldBooks, entry: entries, keep: () => { panel = null; open('keep'); }, cards: () => { stands('signs'); panel = null; open('cards'); } }); if (shells.v) shells.set(tome, shells.v.wrap(tome.box, 'tome')); app.insertBefore(tome.box, $('.k-stage', app)); } } return tome;
+}
+async function grimoire(ref, note) {
+  try { await tomed(); shut(); await (note ? tome.note(ref) : tome.show(ref)); }
   catch (e) { toast(t('This did not load. Check your connection and try again.')); }
 }
 // The Learning Grimoire (lessons.js), the Historical Library (books.js) and the encyclopedia (encyclopedia.js): each is fetched the first time it is opened, and one closes the other.
