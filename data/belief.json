@@ -3470,8 +3470,8 @@
      "blocks": [
       "The Hebrew Bible has three parts: the Torah, the Prophets and the Writings. Its books were written and edited by many hands over centuries.",
       "Two small silver scrolls from a tomb in Jerusalem, from the 500s BCE, carry a version of the blessing in Numbers 6. They are the oldest known copies of any biblical text. [s3]",
-      "The Dead Sea Scrolls include about 230 biblical manuscripts, with at least part of every book except Esther. They are over a thousand years older than the Hebrew copies known before. Many closely match today's text, and others have additions and gaps, so more than one version was in use. [s4]",
-      "Rabbis gathered their legal teaching in the Mishnah around 200 CE. The Talmud, which records generations of argument about it, was compiled in Jerusalem around 400 and in Babylonia around 500. [s5] The Mishnah keeps opinions that lost, so that a later court could still rely on them. [s35]"
+      "The Dead Sea Scrolls include about 230 biblical manuscripts, with at least part of every book except Esther. They are over a thousand years older than the Hebrew copies known before. Many closely match today's text, while others differ in spelling and wording or have additions and deletions, and the text became fixed only by the second century CE. [s4]",
+      "Rabbis gathered their legal teaching in the Mishnah around 200 CE. The Talmud, which records generations of argument about it, was compiled in the Land of Israel around 400, as the Jerusalem Talmud, and in Babylonia around 500. [s5] The Mishnah keeps opinions that lost, so that a later court could still rely on them. [s35]"
      ]
     },
     {
@@ -3506,7 +3506,7 @@
        "year": -125
       },
       {
-       "when": "523",
+       "when": "Soon after 523",
        "title": "Christians killed at Najran",
        "text": [
         "Joseph, the Jewish king of Himyar, attacked the Christians of Najran, in the south of Arabia. The historian G. W. Bowersock calls it “a savage pogrom” against Christians who refused to become Jews. Greek, Syriac and Arabic accounts tell of it, and inscriptions found since support them. We give no death toll, because we have not found a reliable one. [s6]",
@@ -3521,7 +3521,7 @@
        "title": "The ban on Baruch Spinoza",
        "text": [
         "The leaders of the Portuguese Jewish community in Amsterdam expelled Spinoza, then 23. [s36] The writ condemns his “horrible heresies” and says: “We order that nobody should communicate with him orally or in writing, or show him any favor.” Nobody was to read anything he wrote. [s11]",
-        "He went on to become one of the founders of modern philosophy."
+        "His fame as a philosopher came many years later. [s36]"
        ],
        "role": "motive",
        "why": "He was cast out for his ideas. The community could not jail or kill him, and shunning was its harshest penalty.",
@@ -3545,7 +3545,7 @@
        ],
        "role": "justification",
        "why": "He used scripture to defend a system that had been built for profit.",
-       "against": "Rabbi David Einhorn of Baltimore called the claim that God had blessed slavery a “shame and reproach” that Jews had a duty to disown. [s12] In April 1861 rioters put his life in danger. He fled the city and gave up his post rather than be silenced. [s13]",
+       "against": "Rabbi David Einhorn of Baltimore called the claim, in Judaism's name, that God had blessed slavery a “shame and reproach” that the Jewish religious press had a duty to disown. [s12] In April 1861 rioters put his life in danger. He fled the city and gave up his post rather than be silenced. [s13]",
        "year": 1861
       },
       {
@@ -3568,7 +3568,7 @@
        ],
        "role": "both",
        "why": "He gave a religious reason for stopping a political decision.",
-       "against": "The Orthodox Union, a leading body of Orthodox Jews in America, said that the murder violated all principles of Torah and could not be justified, and called for soul-searching. [s17] Rabbi David Forman of Rabbis for Human Rights blamed the silence of most rabbis for letting an extreme minority seem to speak for all. [s18]",
+       "against": "The Orthodox Union, a union of Orthodox congregations in America, said that the murder violated all principles of Torah and could not be justified, and called for soul-searching. [s17] Rabbi David Forman of Rabbis for Human Rights blamed the silence of most rabbis for letting an extreme minority seem to speak for all. [s18]",
        "year": 1995
       },
       {
@@ -3613,7 +3613,7 @@
       ],
       [
        "What about the commands to destroy the people of Canaan?",
-       "They are in the text. Deuteronomy 20 tells Israel to leave nothing alive in certain cities. [s27] Surveys on the ground point to a slow change in who lived there, not a sudden conquest. [s25] One Orthodox commentary on Maimonides says that the command was completed in King David’s time, and that killing was a last resort even then. [s28] The text can still trouble readers, and extremists can still quote it."
+       "They are in the text. Deuteronomy 20 tells Israel to leave nothing alive in certain cities. [s27] Surveys on the ground point to a slow change in who lived there, not a sudden conquest. [s25] Maimonides wrote that King David completed the command, and a note in one Orthodox translation says that by his law killing was a last resort, if the nations would not leave or make peace. [s28] The text can still trouble readers, and extremists can still quote it."
       ],
       [
        "Is Judaism the same as Zionism or Israel?",
@@ -3953,7 +3953,7 @@
     [
      "Founders",
      "Fundadores",
-     "Tradition names Abraham and Moses. Archaeology can confirm neither. [s25] [s26]"
+     "Tradition names Abraham and Moses. Archaeology has found only weak evidence for the stories told of them. [s25] [s26]"
     ],
     [
      "Main branches",
@@ -4026,7 +4026,7 @@
      "year": 425,
      "when": "About 425",
      "title": "A Jewish kingdom in Arabia",
-     "text": "The rulers of Himyar, in today's Yemen, had taken up Judaism. [s6]",
+     "text": "The people of Himyar, in today's Yemen, had taken up Judaism, and a Jewish kingdom had formed. [s6]",
      "kind": "spread",
      "evidence": "scholarship",
      "part": "expansion"
