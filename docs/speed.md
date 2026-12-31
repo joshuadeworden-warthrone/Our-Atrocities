@@ -12,7 +12,7 @@ Targets, on a middling phone: the main content shows within 2.5 seconds, a tap a
 - **The emblem opens as a still picture** and starts to turn once the page is idle. On the Atlas it waits for the globe. It stays still for visitors who ask for less motion.
 - **Pages hold their space while data loads**, so nothing jumps when it arrives.
 - **The Historical Web places its points in a background thread**, so the page keeps answering.
-- **The headline font is one small file for the whole site.** `assets/fonts/source-serif-4-latin-headline.woff2` (56 KB) is Source Serif 4 cut to weights 400 to 700 and sizes 20 to 60, made with fontTools. `assets/css/brand.css` loads it, so every page has it. The Historical Web's limit went from 900 to 920 KB when it got the font.
+- **The headline font is one small file for the whole site.** `assets/fonts/source-serif-4-latin-headline.woff2` (56 KB) is Source Serif 4 cut to weights 400 to 700 and sizes 20 to 60, made with fontTools. `assets/css/brand.css` loads it, so every page has it. The Historical Web's limit went from 900 to 920 KB when it got the font. It went to 940 KB on December 31, 2026, because its data had grown with the archive to 517 records and 2,219 sources.
 - **The stand-in fonts are matched to the real ones in size**, so text does not reflow when the fonts arrive (`assets/css/brand.css`).
 
 ## What checks it
