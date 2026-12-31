@@ -49,7 +49,8 @@
 .gov-grid>li{padding:18px 0 20px;border-top:1px solid var(--line)}
 .gov-page .gov-does{margin-top:3px;font-size:15px;line-height:1.5}
 .gov-grid details{margin-top:9px}
-.gov-grid details li{padding:6px 0;font-size:14.5px}
+.gov-page .gov-grid details .link-row{margin-top:10px}
+.gov-grid details li{padding:0;font-size:14.5px}
 .gov-grid.is-justices .is-chief{border-top-color:var(--c)}
 .gov-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(28px,4vw,64px);margin:20px 0 0}
 .gov-list>div{padding:15px 0;border-top:1px solid var(--line)}

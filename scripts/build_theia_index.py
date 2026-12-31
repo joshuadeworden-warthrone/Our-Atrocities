@@ -106,6 +106,7 @@ def pages():
             put(x["en"], x["href"], "page", x.get("find", ""), x["es"])
     from build_government import DESCRIPTION, search_index as government
     put("Who Runs the U.S. Government", "government.html", "page", government(), "Quién dirige el gobierno de Estados Unidos", DESCRIPTION)
+    put("The CIA", "cia.html", "page", "central intelligence agency covert action oversight inspector general director ratcliffe spies agencia central de inteligencia espias", "La CIA", "What it is, who it answers to and its documented record.")
     (DATA / "theia-pages.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     return len(out)
 
