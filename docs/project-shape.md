@@ -33,7 +33,7 @@ Visitors see today only a project's name, its few words and its list. The other 
 - In the browser's larger storage (IndexedDB), in the database `oa-research`: `projects`, `changes` and `meta`. Nothing is sent anywhere.
 - **Pages read without waiting.** Wait for `OAProjects.ready` once. After that `list()`, `get()` and `change()` answer at once and the storing follows. `saved()` says whether everything was stored, and `listen()` hears of a failure and of other tabs.
 - **Two tabs.** A change is stored as steps, taken on what is stored at that moment, so different parts changed in two tabs are both kept.
-- **Leaving at once.** A browser stops an unfinished write when the page closes. So each change is also written in `oa-projects-late` before it is stored and crossed out after, and the next visit takes in what is left there. `did` on a stored project lists the last changes it took, so none is taken twice.
+- **Leaving at once.** A browser stops an unfinished write when the page closes. So each change, and each deletion, is also written in `oa-projects-late` before it is stored and crossed out after, and the next visit takes in what is left there. `did` on a stored project lists the last changes it took, so none is taken twice.
 - **A browser with no larger storage** keeps projects in the older storage as before, without a history.
 - **Boards, notes and saved records are still in the older storage**, because other pages write to them. The boards move when they become part of a project (phase 4).
 - `oa-project-last` holds the last project's name, so that the menu on other pages can offer it.

@@ -70,6 +70,7 @@
       (function next(i) {
         if (i >= ns.length) return; var n = ns[i], e = plain(x[n]), on = function () { next(i + 1); };
         if (typeof e.id !== 'string') { on(); return; }
+        if (e.gone) { erase(s, e.id, e.at); on(); return; }
         s.ask(s.projects.get(e.id), function (was) {
           var p = e.project && S.clean(e.id, e.project);
           if (p && !was) { s.ask(s.meta.get('gone ' + e.id), function (gone) { if (!gone) { s.ask(s.projects.put(fresh(p))); log(s, e.id, 'new', []); } on(); }); return; }
@@ -78,6 +79,11 @@
         });
       })(0);
     }).then(function (ok) { if (ok) cross(ns); });
+  }
+  // Everything stored about a project goes, except that it was deleted. had collects its history.
+  function erase(s, id, at, had) {
+    s.ask(s.projects.delete(id)); s.ask(s.meta.put({ k: 'gone ' + id, at: at }));
+    s.ask(s.changes.index('project').openCursor(IDBKeyRange.only(id)), function (cur) { if (cur) { if (had) had.push(cur.value); cur.delete(); cur.continue(); } });
   }
   // The name of the last project, for the menu on every other page (control-center.js), which does not open the larger storage.
   function label() {
@@ -157,8 +163,8 @@
   function drop(id) {
     var before = raw[id]; if (!before) return true; delete raw[id];
     var x = read(KEY); if (db && x && x[id]) { delete x[id]; write(KEY, x); } if (!db) { if (older()) { label(); return true; } raw[id] = before; return false; }
-    var had = dropped[id] = [];
-    keep([id], function (s) { s.ask(s.projects.delete(id)); s.ask(s.meta.put({ k: 'gone ' + id, at: Date.now() })); s.ask(s.changes.index('project').openCursor(IDBKeyRange.only(id)), function (cur) { if (cur) { had.push(cur.value); cur.delete(); cur.continue(); } }); }); return true;
+    var had = dropped[id] = [], at = Date.now(), n = jot({ id: id, at: at, gone: true });
+    keep([id], function (s) { erase(s, id, at, had); }).then(function () { cross([n]); }); return true;
   }
   // The history is read when the project is deleted, so putting it back waits for that.
   function restore(p) { var had = dropped[p.id]; if (!db || !had || !waiting.length) return create(p, had && had.length ? had : null); raw[p.id] = fresh(p); var w = Promise.all(waiting).then(function () { waiting.splice(waiting.indexOf(w), 1); create(p, had.length ? had : null); return true; }); waiting.push(w); return true; }
