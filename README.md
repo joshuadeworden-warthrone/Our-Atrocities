@@ -18,6 +18,7 @@ Clicking an event opens the full story: what happened, who was affected, what th
 - `data/government.json`: who holds each office of the U.S. government now, and the checks between the branches, for `government.html`; `python3 scripts/build_pages.py` writes the page (see evidence standard section 24)
 - `docs/master-plan.md`: the development plan, with its audit in `docs/master-plan-audit.md`
 - `data/corrections.json`: the public corrections list; `python3 scripts/build_corrections.py` checks it and writes `corrections.html`
+- `data/biographies.json`: the Biographies section (`biographies/`), people who changed the world; `python3 scripts/build_biographies.py --check` checks it (see `docs/biographies.md`)
 - `report.html`: the "Report a mistake" form. Web3Forms delivers reports by email; its public access key is the `report-key` field in that file
 - `data/media.json`: public-domain pictures per event (image URL, caption, credit, source link)
 - `data/photos.json`, `assets/photos/`: our own copy of every photo and where it came from. Add a photo with its web address in `src`, then run `python3 scripts/build_photos.py`, which downloads it and changes `src` to our copy
