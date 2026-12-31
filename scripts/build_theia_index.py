@@ -104,6 +104,7 @@ def pages():
     for x in load("control-center.json", {}).get("places") or []:
         if x["id"] not in private:
             put(x["en"], x["href"], "page", x.get("find", ""), x["es"])
+    put("The CIA", "cia.html", "page", "central intelligence agency covert action oversight inspector general director ratcliffe spies agencia central de inteligencia espias", "La CIA", "What it is, who it answers to and its documented record.")
     (DATA / "theia-pages.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     return len(out)
 
