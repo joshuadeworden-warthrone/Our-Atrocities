@@ -1,7 +1,7 @@
-"""Models the Sanctuary's familiars (assets/sanctuary/familiars/*.bin) from soft solids: a cat sitting, a cat curled up, an owl and a raven.
+"""Models the Sanctuary's familiars (assets/sanctuary/familiars/*.bin) from soft solids: a cat standing, a cat sitting, a cat curled up, an owl and a raven.
 
 Every shape is ours, built here from rounded cones and ellipsoids that melt into each other. No model or photograph is copied.
-Run after a change, then look at the result in the Sanctuary:  pip install numpy scikit-image fast-simplification  and  python3 scripts/make_familiars.py [cat rest owl raven]
+Run after a change, then look at the result in the Sanctuary:  pip install numpy scikit-image fast-simplification  and  python3 scripts/make_familiars.py [walk cat rest owl raven]
 
 A file is one line of JSON (how many corners, faces and feathers, the size of the box) and then:
   corners   3 x uint16 place, 3 x int8 outward, 1 x uint8 how open to the light, 4 x uint8 (belongs to the head, the tail, nose or bill, how long the fur is), 3 x int8 the way the fur lies, 1 x int8 inside of the ear or bare leg
@@ -76,6 +76,21 @@ def cat(p):  # Sitting, the tail around the feet
     return melt(d, rope(p, CAT_TAIL, (.017, .0165, .016, .0155, .0145, .013, .009)), .009)
 CAT_HEAD = V(0, .301, .05); CAT_TAIL = [(0, .032, -.118), (.062, .02, -.118), (.101, .0165, -.058), (.103, .016, .02), (.071, .0155, .083), (.02, .015, .107), (-.024, .014, .102)]
 
+def walk(p):  # Standing, with four legs apart. familiar.js bends the legs at the joints in WALK, so keep the two the same.
+    m = p.copy(); m[:, 0] = np.abs(m[:, 0])
+    d = ball(m, (0, .186, .03), (.05, .062, .098)); d = melt(d, cone(m, (0, .184, -.02), (0, .19, -.118), .05, .049), .03)  # Ribs and loin
+    d = melt(d, ball(m, (0, .19, -.135), (.05, .054, .056)), .02); d = melt(d, ball(m, (0, .182, .095), (.036, .054, .042)), .025)  # Hips, breast
+    d = melt(d, ball(m, (.032, .178, .072), (.022, .055, .036)), .016)  # Shoulders
+    d = melt(d, ball(m, (.036, .15, -.13), (.024, .06, .044), rx(-14)), .016)  # Thighs
+    f = cone(m, (.036, .165, .07), (.037, .112, .058), .024, .0165); f = melt(f, cone(m, (.037, .112, .058), (.034, .045, .073), .0162, .0112), .008); f = melt(f, cone(m, (.034, .045, .073), (.033, .015, .077), .0112, .0118), .006); f = melt(f, ball(m, (.033, .0122, .087), (.0148, .012, .0195)), .006)
+    for x in (-.0075, 0, .0075): f = carve(f, cone(m, (.033 + x, .004, .1085), (.033 + x, .016, .101), .0006, .0003), .0022)
+    h = cone(m, (.038, .15, -.125), (.043, .1, -.1), .034, .021); h = melt(h, cone(m, (.043, .1, -.1), (.042, .052, -.16), .0195, .0098), .01); h = melt(h, cone(m, (.042, .052, -.16), (.041, .015, -.146), .0098, .0112), .006); h = melt(h, ball(m, (.041, .0122, -.134), (.0145, .012, .0205)), .006)
+    d = melt(d, f, .012); d = melt(d, h, .012)
+    d = melt(d, cone(m, (0, .212, .1), WALK_HEAD * V(1, 1, 1) + V(0, -.022, -.03), .044, .036), .03)
+    d = melt(d, cat_head(p - WALK_HEAD), .016)
+    return melt(d, rope(p, WALK_TAIL, (.0185, .0172, .016, .0152, .0145, .0135, .0095)), .014)
+WALK_HEAD = V(0, .292, .182); WALK_TAIL = [(0, .218, -.172), (0, .212, -.225), (0, .182, -.272), (0, .148, -.312), (0, .13, -.36), (0, .142, -.408), (0, .172, -.438)]
+
 def rest(p):  # Curled up asleep, the chin on the tail
     a = np.linspace(-2.35, 1.75, 26); d = np.full(len(p), 1e3)
     for i in range(25):
@@ -148,13 +163,15 @@ def save(name, v, t, n, o, head, tail, a, b, fur, comb, plumes, **more):
 
 def make_cat(name, f, box, head_at, turn, tail, eyes):
     v, t, n = surface(f, *box, .0021, 15000); o = open_(f, v, n); q = (v - head_at) @ turn; near = cat_head(q)
-    front = q[:, 2]; head = ease(-near, -.02, .004) * (ease(v[:, 1], .235, .275) if name == 'cat' else 1) if name == 'cat' else np.zeros(len(v))
+    front = q[:, 2]; head = ease(-near, -.02, .004) * (ease(v[:, 1], .235, .275) if name == 'cat' else ease(v[:, 2] * .8 + v[:, 1] * .6, .236, .282)) if name != 'rest' else np.zeros(len(v))
     c = curve(tail, 12); far = np.stack([np.linalg.norm(v - x, axis=1) for x in c], 1); at = far.argmin(1) / (len(c) - 1); on = ease(far.min(1), .021, .0165) * (at > .02); tl = on * at
     m = np.abs(q[:, 0]); nose = ball(np.stack([m, q[:, 1], q[:, 2]], 1), (0, -.0042, .0555), (.0056, .0036, .006)); e = (np.stack([m, q[:, 1], q[:, 2]], 1) - V(.0275, .024, -.004)) @ (rz(-17) @ ry(24)); inner = ball(e, (0, .012, .0115), (.0150, .032, .0118)) - .0006; inner = np.where(near < .004, np.maximum(inner, .003 - e[:, 1]), .02)
     down = np.tile(V(0, -1, -.12), (len(v), 1)); fc = q - V(0, -.004, .056); fc = (unit(fc) * V(1, 1, 1) + V(0, 0, -.6)) @ turn.T; comb = down * (1 - head[:, None]) + fc * head[:, None]
+    if name == 'walk': comb = np.where(v[:, 1:2] > .11, V(0, -.35, -1), down) * (1 - head[:, None]) + fc * head[:, None]  # Along the back, and down the legs
     if name == 'rest': w = ease(-near, -.012, .002)[:, None]; way = np.stack([-v[:, 2], np.full(len(v), -.03), v[:, 0]], 1); comb = unit(way) * (1 - w) + fc * w
     dt = np.gradient(c, axis=0)[far.argmin(1)]; comb = np.where(on[:, None] > .5, dt * 60, comb); comb = lie(n, comb)
     fur = np.full(len(v), .62); fur = np.where(near < .006, .3 - .22 * ease(front, .02, .05), fur); fur = np.where((v[:, 1] < .035) & (on < .3), .22, fur); fur = np.where(on > .5, .55, fur)
+    if name == 'walk': fur = np.where((v[:, 1] < .1) & (on < .3), .22 + .3 * ease(v[:, 1], .05, .1), fur)
     if name == 'cat': fur += .3 * ease(-np.abs(v[:, 1] - .2), -.06, 0) * (v[:, 2] > .03)
     fur[(nose < .0004) | (inner < 0)] = .02; fur = np.where((e[:, 1] > .012) & (near < .004) & (m > .012) & (inner > 0), .12, fur)
     save(name, v, t, n, o, head, tl, mask(nose), mask(inner), fur, comb, np.zeros((0, 13)), pivot=[round(float(x), 5) for x in head_at], turn=[round(float(x), 5) for x in turn.ravel()], eyes=eyes)
@@ -212,5 +229,5 @@ def make_raven():
     save('raven', v, t, n, o, head, head * 0, mask(bill), mask(leg), np.zeros(len(v)), comb, np.vstack([a, both(w), tail]), pivot=[0, .25, .04], turn=[1, 0, 0, 0, 1, 0, 0, 0, 1], eyes=[.0262, .2935, .0775, .0068])
 
 
-MAKE = dict(cat=lambda: make_cat('cat', cat, ((-.13, -.01, -.16), (.13, .39, .14)), CAT_HEAD, np.eye(3), CAT_TAIL, [.0192, .0065, .0315, .0118]), rest=lambda: make_cat('rest', rest, ((-.18, -.01, -.17), (.18, .16, .19)), REST_HEAD, REST_TURN, REST_TAIL, [.0192, .0065, .0315, .0118]), owl=make_owl, raven=make_raven)
+MAKE = dict(walk=lambda: make_cat('walk', walk, ((-.09, -.01, -.47), (.09, .39, .27)), WALK_HEAD, np.eye(3), WALK_TAIL, [.0192, .0065, .0315, .0118]), cat=lambda: make_cat('cat', cat, ((-.13, -.01, -.16), (.13, .39, .14)), CAT_HEAD, np.eye(3), CAT_TAIL, [.0192, .0065, .0315, .0118]), rest=lambda: make_cat('rest', rest, ((-.18, -.01, -.17), (.18, .16, .19)), REST_HEAD, REST_TURN, REST_TAIL, [.0192, .0065, .0315, .0118]), owl=make_owl, raven=make_raven)
 for k in sys.argv[1:] or MAKE: MAKE[k]()
