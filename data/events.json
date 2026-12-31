@@ -7365,6 +7365,10 @@
       {
         "date": "2026-12-22",
         "change": "Added accountability sections: warning signs ignored, how it was carried out, statements against the record, what happened to those responsible, and what changed."
+      },
+      {
+        "date": "2026-12-30",
+        "change": "Added what sources say about faith: who the victims were, forced conversion, and the dispute over whether religion was the motive. Added three sources and listed the record under Religious persecution."
       }
     ],
     "id": "armenian-genocide",
@@ -7433,7 +7437,7 @@
     "claim_ratings": true,
     "content_warning": true,
     "sections": {
-      "what_happened": "On April 24, 1915, Ottoman authorities arrested about 240 Armenian community leaders in Constantinople and deported them east [s10]. Over the following months the ruling Committee of Union and Progress (CUP) ordered the deportation of Armenians from across Anatolia to holding camps in the desert regions to the south, in today's Syria and Iraq, enforced by agents of its Special Organization and by local officials [s10]. Most Armenian men of fighting age were murdered, along with thousands of women and children, and many more died of starvation, dehydration, exposure or disease on the way [s10]. US Ambassador Henry Morgenthau relayed consular reports to Washington as it happened, including the Harput consul's finding of 'a systematic plan to crush the Armenian race' (July 10, 1915) [s5]. The US House dates the killing from 1915 to 1923 [s6].",
+      "what_happened": "On April 24, 1915, Ottoman authorities arrested about 240 Armenian community leaders in Constantinople and deported them east [s10]. Over the following months the ruling Committee of Union and Progress (CUP) ordered the deportation of Armenians from across Anatolia to holding camps in the desert regions to the south, in today's Syria and Iraq, enforced by agents of its Special Organization and by local officials [s10]. Most Armenian men of fighting age were murdered, along with thousands of women and children, and many more died of starvation, dehydration, exposure or disease on the way [s10]. US Ambassador Henry Morgenthau relayed consular reports to Washington as it happened, including the Harput consul's finding of 'a systematic plan to crush the Armenian race' (July 10, 1915) [s5]. The US House dates the killing from 1915 to 1923 [s6].\n\nThe victims were Armenian Christians [s10]. The US Holocaust Memorial Museum says the government aimed to strengthen Muslim Turkish elements in Anatolia 'at the expense of the Christian population' [s10]. Tens of thousands of Armenian children were taken from their families and converted to Islam, and in some cases Ottoman authorities accepted conversion in exchange for the right to live [s10]. In October 1916 the US ambassador, Abram Elkus, reported 'forced conversions to Islam perseveringly pushed' among deported families, and clergy separated from their people [s20]. In August 1915 Ambassador Morgenthau expected most of the deported to die, 'possibly excepting those who in desperation embrace Mohammedanism' [s1].",
       "who_was_affected": "Ottoman Armenians. The US Holocaust Memorial Museum estimates that at least 664,000 and possibly as many as 1.2 million died [s10]; the US House of Representatives (2019) and President Biden (2021) use 1.5 million [s6][s2]. Survivors were scattered as refugees across the Middle East and beyond, and a charity later chartered by Congress, Near East Relief, was set up to aid them [s9][s6].",
       "what_the_records_show": "US diplomatic cables are among the earliest records. On July 10, 1915, Morgenthau forwarded the consul at Harput's report of 'a systematic plan to crush the Armenian race' [s5], and on August 11, 1915 he reported again on the deportations [s1]. On July 5, 1919, an Ottoman military tribunal found that massacres in Boghazlayan and other districts were organized and carried out by CUP leaders, and sentenced Talaat, Enver, Djemal and Dr. Nazim to death in absentia [s12]. In 1997 the International Association of Genocide Scholars resolved that the mass murder of over a million Armenians in 1915 'is a case of genocide' [s11].",
       "what_those_responsible_said": [
@@ -7476,6 +7480,23 @@
               "source_id": "s6"
             }
           ]
+        },
+        {
+          "question": "Was faith the reason?",
+          "positions": [
+            {
+              "view": "The US House of Representatives (2019) describes a 'campaign of genocide against Armenians, Greeks, Assyrians, Chaldeans, Syriacs, Arameans, Maronites, and other Christians'.",
+              "source_id": "s6"
+            },
+            {
+              "view": "The historian Ronald Grigor Suny said in a 2016 address that the genocide 'was neither religiously motivated nor a struggle between two contending nationalisms'. The same address says hundreds of thousands of women and children were made to convert to Islam.",
+              "source_id": "s22"
+            },
+            {
+              "view": "The minister Talaat Bey told the US embassy in March 1916 that he had given strict orders against compulsory conversion. The embassy had raised reports that it was happening.",
+              "source_id": "s21"
+            }
+          ]
         }
       ]
     },
@@ -7487,8 +7508,8 @@
         "publisher": "US Department of State, Office of the Historian (FRUS 1915 Supplement)",
         "url": "https://history.state.gov/historicaldocuments/frus1915Supp/d1406",
         "archived_url": "https://web.archive.org/web/20260515162901/https://history.state.gov/historicaldocuments/frus1915Supp/d1406",
-        "checked": "2026-12-18",
-        "link_status": "second read; claims checked 2026-12-18"
+        "checked": "2026-12-30",
+        "link_status": "opened and read; the sentences on those deported and on conversion, 2026-12-30"
       },
       {
         "id": "s2",
@@ -7537,8 +7558,8 @@
         "publisher": "US Government Publishing Office (govinfo)",
         "url": "https://www.govinfo.gov/content/pkg/BILLS-116hres296eh/html/BILLS-116hres296eh.htm",
         "archived_url": "https://web.archive.org/web/20261215174640/https://www.govinfo.gov/content/pkg/BILLS-116hres296eh/html/BILLS-116hres296eh.htm",
-        "checked": "2026-12-28",
-        "link_status": "opened and read; the preamble clauses and the resolution, 2026-12-28"
+        "checked": "2026-12-30",
+        "link_status": "opened and read; the preamble clauses and the resolution, 2026-12-28; the clause on Christians, 2026-12-30"
       },
       {
         "id": "s7",
@@ -7577,8 +7598,8 @@
         "publisher": "United States Holocaust Memorial Museum, Holocaust Encyclopedia",
         "url": "https://encyclopedia.ushmm.org/content/en/article/the-armenian-genocide-1915-16-in-depth",
         "archived_url": "https://web.archive.org/web/20261221072600/https://encyclopedia.ushmm.org/content/en/article/the-armenian-genocide-1915-16-in-depth",
-        "checked": "2026-12-28",
-        "link_status": "opened and read; the opening, the World War I section and the section on massacres and deportations, 2026-12-28"
+        "checked": "2026-12-30",
+        "link_status": "opened and read; the opening, the World War I section, the sections on deportations and motivations, 2026-12-30"
       },
       {
         "id": "s11",
@@ -7669,6 +7690,36 @@
         "archived_url": "",
         "checked": "2026-12-22",
         "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s20",
+        "tier": 1,
+        "title": "Ambassador Elkus to the Secretary of State, telegram of October 17, 1916",
+        "publisher": "US Department of State, Office of the Historian (FRUS 1916 Supplement)",
+        "url": "https://history.state.gov/historicaldocuments/frus1916Supp/d1122",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "opened and read; the passage on deported families, clergy and forced conversions, 2026-12-30"
+      },
+      {
+        "id": "s21",
+        "tier": 1,
+        "title": "Chargé Philip to the Secretary of State, telegram of March 28, 1916",
+        "publisher": "US Department of State, Office of the Historian (FRUS 1916 Supplement)",
+        "url": "https://history.state.gov/historicaldocuments/frus1916Supp/d1112",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "opened and read; the reports of forced conversion and Talaat Bey's answer, 2026-12-30"
+      },
+      {
+        "id": "s22",
+        "tier": 2,
+        "title": "'They Can Live in the Desert but Nowhere Else': Explaining the Armenian Genocide One Hundred Years Later (address of April 11, 2016)",
+        "publisher": "Ronald Grigor Suny, Juniata Voices, volume 16 (Juniata College)",
+        "url": "https://www.juniata.edu/offices/juniata-voices/media/volume-16/vol16-Suny.pdf",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "opened and read; pages 212 and 225, on conversion and on motive, 2026-12-30"
       }
     ],
     "review_notes": [],
