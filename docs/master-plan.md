@@ -101,6 +101,7 @@ Make Our Atrocities an exceptional, independent digital historical institution t
 
 - **Today:** 9 lesson collections, 16 exhibitions, 25 glossary terms, citation exports, worksheets, 9 country and 50 state histories, and the Virtual Museum with its first film exhibition ([museum.md](museum.md)).
 - **Next:** a teacher guide for each lesson, and one comparative study with a downloadable source pack.
+- **Research Workstation and Academy:** planned in eight phases in [workstation-plan.md](workstation-plan.md).
 - **Done when:** every lesson can be taught from its own page without outside preparation, at a stated reading level.
 
 ## 13. Transparency and editorial integrity
