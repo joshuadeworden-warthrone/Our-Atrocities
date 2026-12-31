@@ -221,7 +221,8 @@ export class Room {
     if (from && !this.still) { const to = this.eyes(0, 0), d = Math.atan2(Math.sin(to.turn - from.turn), Math.cos(to.turn - from.turn)); this.swing = { from, s: 0, long: .6 + .75 * Math.abs(d) / (Math.PI / 2) }; } else this.swing = null; this.changed(true);
   }
   // While the visitor's book is open, the desk is seen from above behind it. The station stays the one they came from.
-  read(on) { on = on && !!this.bench; if (!!this.over === on) return; const e = this.eye; if (e && !this.still) this.swing = { from: { ...e, v: e.v.clone() }, s: 0, long: .95 }; this.over = on; this.changed(true); }
+  // over: whose table that is, the desk or the table for divination.
+  read(on) { on = this.bench && on || null; if ((this.over || null) === on) return; const e = this.eye; if (e && !this.still) this.swing = { from: { ...e, v: e.v.clone() }, s: 0, long: .95 }; this.over = on; this.changed(true); }
   // The tables of the other stations (desk.js, circle.js): made once, after the altar is there, and then part of every place.
   async furnish(say) {
     this.making ??= Promise.all([late('desk'), late('circle')]).then(async ([d, c]) => ({ desk: await d.desk(this, say), ...await c.tables(this) })).catch(e => { this.making = null; throw e; }); const all = await this.making;
@@ -229,6 +230,7 @@ export class Room {
     this.bench.bind(...say.mine);
   }
   lay(things) { if (this.posts.studio?.lay(things)) this.changed(true); }  // What lies on the tray in the Ritual Studio
+  asks(kind) { if (this.posts.signs?.lay(kind)) this.changed(true); }  // What the table for divination is laid with
   heading() { return this.eye ? ((-this.eye.turn * 180 / Math.PI) % 360 + 360) % 360 : 0; }  // Which way the visitor looks: 0 is the altar, 90 to the right of it
   // A drag or an arrow key. At a station the visitor moves around what stands there; in the middle it is the head that turns, and the world follows the hand.
   pan(turn, up, dx, dy) { const s = this.post === 'middle' ? -1 : 1; this.aim({ turn: turn - s * dx, up: up - s * dy }); }
@@ -268,13 +270,13 @@ export class Room {
     if (this.gl.shadowMap.needsUpdate || !this.at || this.at.hall) return []; const c = this.cam, v = c.position, wide = Math.atan(Math.tan(c.fov * Math.PI / 360) * c.aspect) + .4, off = Math.abs(Math.atan2(Math.sin(turn), Math.cos(turn)));
     c.updateMatrixWorld(); const see = (this.sight ??= new T.Frustum()).setFromProjectionMatrix((this.sightOf ??= new T.Matrix4()).multiplyMatrices(c.projectionMatrix, c.matrixWorldInverse));
     const out = this.halves.filter(o => o.visible && (o.userData.half > 0 ? off : Math.PI - off) > Math.PI / 2 + wide);
-    for (const [name, p] of Object.entries(this.posts)) if (p.group.visible && name !== (this.over ? 'desk' : this.post)) { const b = p.box, inside = !this.swing && v.x > b.min.x - .1 && v.x < b.max.x + .1 && v.z > b.min.z - .1 && v.z < b.max.z + .1; if (inside || !see.intersectsBox(b)) out.push(p.group); }
+    for (const [name, p] of Object.entries(this.posts)) if (p.group.visible && name !== (this.over || this.post)) { const b = p.box, inside = !this.swing && v.x > b.min.x - .1 && v.x < b.max.x + .1 && v.z > b.min.z - .1 && v.z < b.max.z + .1; if (inside || !see.intersectsBox(b)) out.push(p.group); }
     return out;
   }
   // Where the eyes are, and which way they look from there. turn: around the room, seen from above, counted from the altar. up: from straight down (0) over level (half of pi).
   eyes(t, ease) {
     const n = this.now, k = this.look, breathe = this.still ? 0 : Math.sin(t * .23) * .006, tan = Math.tan(this.fov * Math.PI / 360) * this.cam.aspect;
-    if (this.over) { const d = POSTS.desk, up = .3, back = 1.05; return { v: new T.Vector3(d.at[0] - Math.sin(d.side) * Math.sin(up) * back, d.high + Math.cos(up) * back, d.at[1] + Math.cos(d.side) * Math.sin(up) * back), turn: -d.side, up, wide: 0 }; }
+    if (this.over) { const d = POSTS[this.over], signs = this.over === 'signs', up = signs ? .24 : .3, back = signs ? Math.max(1.12, .42 / tan) : 1.05; return { v: new T.Vector3(d.at[0] - Math.sin(d.side) * Math.sin(up) * back, d.high + Math.cos(up) * back, d.at[1] + Math.cos(d.side) * Math.sin(up) * back), turn: -d.side, up, wide: 0 }; }
     if (this.post === 'middle') return { v: new T.Vector3(0, BETWEEN.eye, MID), turn: n.turn + breathe, up: n.up, wide: 14 };
     const own = POSTS[this.post], aim = this.aimAt ??= new T.Vector3(); let back, side = 0;
     if (this.post !== 'altar') { back = Math.min(own.most, n.far * Math.max(1, .5 / tan)); side = own.side; aim.set(own.at[0], own.high, own.at[1]); }

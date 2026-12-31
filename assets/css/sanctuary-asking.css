@@ -1,0 +1,6 @@
+/* Looking into a dark surface, and the pendulum in the visitor's own hand (asking.js) */
+.a-gaze{display:grid;place-items:center;width:100%;height:100%;min-height:0}
+.a-dark{display:block;max-width:100%;max-height:100%;width:min(100%,560px);height:auto;aspect-ratio:1;object-fit:contain}
+#s-app .a-board{display:block;width:min(84%,340px);height:auto;aspect-ratio:1;margin-inline:auto;border-radius:50%;touch-action:none;cursor:grab}#s-app .a-board:active{cursor:grabbing}#s-app .a-board:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+#s-app .a-board+.s-clock{margin-top:12px;font-size:19px;text-align:center;font-variant-numeric:tabular-nums}.a-push{justify-content:center;gap:8px}
+#s-app .a-push button{min-height:44px;padding:0 16px;border:1px solid var(--edge-line);border-radius:6px;background:#1b1512;color:var(--ink,#f3ead9);font:500 15px/1.2 var(--sans)}#s-app .a-push button:hover{border-color:var(--gold)}#s-app .a-push button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}

@@ -18,7 +18,7 @@ The brief of December 30, 2026 has 21 parts. It asks for one round room with the
 | 11 Tray | A tray as an object on the altar, free places, carrying things together | The tray between stations, kits, required and optional things |
 | 12 Altar | Moving, turning, sizes, collisions, grid, undo, materials, saved altars, a list for everything | Snapping to each other, finer light |
 | 13 Ceremony Director | Steps, choices, pause, back, skip, silence, closing, journal | Done in step 3, see the end of this file |
-| 14 Divination | Tarot, oracle cards, runes, I Ching, geomancy; readings kept | A station of its own; a surface for each method; pendulum and scrying only when they truly work |
+| 14 Divination | Tarot, oracle cards, runes, I Ching, geomancy; readings kept | Done in step 5 |
 | 15 to 17 Familiars | Cat, owl, raven, one at a time, drawn with care | Several kept profiles, more cats, walking, resting and following |
 | 18 Floor circle | Nothing | All of it, each pattern with its history, none that mixes sacred signs |
 | 19, 20 Front page, orientation | Front page, library outside 3D, first altar step by step | What the circle is, a short tour, reading rooms easier to find |
@@ -105,3 +105,15 @@ My Grimoire and the journal are two parts of one bound book. No engine was repla
 - **The Bookbinder** also has "Bindings you keep" (up to 12, in `covers`), lined or dotted paper where you write, and three kinds of letters. The file version is 19.
 - **Private:** everything stays in this browser, and the journal says so on its contents page. It is not locked, so anyone using the same browser can read it.
 - **Still open:** a chapter cannot have its own look. Not tried on a real phone, in Safari or Firefox, or with a screen reader.
+
+## Step 5: the Divination table (Dec 30 2026)
+
+The ways of asking kept their engines (`tarot.js`, `oracles.js`, `signs.js`, `deck.js`). Test part `signs`.
+
+- **Each way has the table to itself** while someone is with it: `laying()` in `circle.js` holds one surface for each (red or blue cloth and cards, white linen and stones, lacquer board with yarrow stalks and coins, sand tray, round board and pendulum, dark cloth with mirror and bowl, brass sphere, scroll and quill). They are made the first time they are needed. With nothing open the table has something of everything on it, as before. To add one, write it in `SURFACE` and say in `AT` which of the table's own things stay.
+- **While something is cast** the table is seen from above (`read('signs')` in `scene.js`), and the cards, stones or lines lie on its surface. Then the picture rests. Without 3D the board has a plain surface of its own (`--lay` in `sanctuary.css`). Tarot keeps the cloth the visitor chose in the Tarot Studio.
+- **Stones roll from their bag and cards come off the pack.** What came was settled by `deck.js` before anything moves. With movement off they are simply there.
+- **The white cloth** follows Tacitus (Germania 10), who has the slips of wood thrown on a white garment. The stones, the bag and the other surfaces are our own arrangement, and no text calls them old.
+- **Dark mirrors and still water** (`scrying`, drawn by `asking.js`, fetched when opened) has no chance in it and shows no pictures: only the light of two candles wavers. Its page says why people see things in the dark. What came to mind can be kept or taken to the journal like any other reading. The file version is 20.
+- **The pendulum in your own hand** (`hang()` in `asking.js`) follows the equations of a weight on a 25 cm thread. The hand moves far less than the pointer, so a wide swing comes from a small rhythm. It gives no answers and says so. It can be pushed with buttons or the arrow keys.
+- **Still open:** the weight swings on the board in the panel, not on the one in the room. No reader from any of these traditions has seen the pages. Not tried on a real phone, in Safari or Firefox, or with a screen reader.
