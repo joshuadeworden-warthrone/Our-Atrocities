@@ -20,6 +20,7 @@ export const named = p => say(...NAME[p]);
 // What someone began and has not finished, and at which station it waits. Nothing is kept for this: it is read from what is saved anyway.
 export function waiting(s) {
   const out = [], q = x => x ? `“${x}”` : '';
+  if (!s.session && s.aside?.length) out.push({ post: 'altar', what: 'aside', key: s.aside[0].key, text: say('Your practice', 'Tu práctica'), name: q(s.aside[0].session.ritual.title) });
   if (s.draft) out.push({ post: 'studio', what: 'draft', text: say('Your draft', 'Tu borrador'), name: q(s.draft.title) });
   if (s.table) out.push({ post: 'signs', what: 'table', text: say('Your reading', 'Tu lectura'), name: q(s.table.question) });
   else if (s.cast) out.push({ post: 'signs', what: 'cast', text: say('What you asked', 'Lo que preguntaste'), name: q(s.cast.question) });
@@ -47,7 +48,7 @@ export function compass({ el, icon, state, visit, resume, flat }) {
     paint(at) {
       const wait = waiting(state()), held = tray(state()), lies = held?.things.length ? trayOf(state()) : '', key = JSON.stringify([at, flat(), wait, lies]); if (box.dataset.key === key) return; box.dataset.key = key; box.dataset.at = at; flat() ? but.middle.remove() : but.studio.after(but.middle); if (flat()) this.turn({ altar: 0, desk: 90, studio: 180, signs: 270 }[at] || 0);
       for (const p of order) { const w = wait.find(x => x.post === p), b = but[p]; p === at ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'); b.classList.toggle('is-waiting', !!w); b.setAttribute('aria-label', `${named(p)}: ${say(...FOR[p])}${w ? `. ${say('Waiting there', 'Te espera allí')}: ${[w.text, w.name].filter(Boolean).join(' ')}` : ''}`); }
-      here.textContent = at === 'middle' ? named(faced || 'altar') : named(at); const w = wait.find(x => x.post !== at); next.replaceChildren(...(w ? [el('button', { type: 'button', 'data-next': w.what, onclick: () => resume(w) }, el('span', {}, say('Go on with', 'Sigue con')), el('b', {}, w.name || w.text))] : []), ...(lies ? [el('button', { type: 'button', class: 's-has-tray', 'data-tray': true, title: lies, onclick: () => resume({ what: 'tray' }) }, el('span', {}, say('Your tray', 'Tu bandeja')), ' ', el('b', {}, lies.replace(/^“.*”: /, '')))] : []));
+      here.textContent = at === 'middle' ? named(faced || 'altar') : named(at); const w = wait.find(x => x.post !== at || x.what === 'aside'); next.replaceChildren(...(w ? [el('button', { type: 'button', 'data-next': w.what, onclick: () => resume(w) }, el('span', {}, say('Go on with', 'Sigue con')), el('b', {}, w.name || w.text))] : []), ...(lies ? [el('button', { type: 'button', class: 's-has-tray', 'data-tray': true, title: lies, onclick: () => resume({ what: 'tray' }) }, el('span', {}, say('Your tray', 'Tu bandeja')), ' ', el('b', {}, lies.replace(/^“.*”: /, '')))] : []));
     }
   };
 }

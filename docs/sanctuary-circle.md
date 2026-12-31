@@ -17,7 +17,7 @@ The brief of December 30, 2026 has 21 parts. It asks for one round room with the
 | 10 Apothecary | 46 objects with histories and sources, the object encyclopedia | Shelves by material, profiles for herbs, woods, oils, salts and incense, collections. Never a stock to run out of |
 | 11 Tray | A tray as an object on the altar, free places, carrying things together | The tray between stations, kits, required and optional things |
 | 12 Altar | Moving, turning, sizes, collisions, grid, undo, materials, saved altars, a list for everything | Snapping to each other, finer light |
-| 13 Ceremony Director | Steps, choices, pause, back, skip, silence, closing, journal | Repeat, what was done, a free mode, clearing up afterwards |
+| 13 Ceremony Director | Steps, choices, pause, back, skip, silence, closing, journal | Done in step 3, see the end of this file |
 | 14 Divination | Tarot, oracle cards, runes, I Ching, geomancy; readings kept | A station of its own; a surface for each method; pendulum and scrying only when they truly work |
 | 15 to 17 Familiars | Cat, owl, raven, one at a time, drawn with care | Several kept profiles, more cats, walking, resting and following |
 | 18 Floor circle | Nothing | All of it, each pattern with its history, none that mixes sacred signs |
@@ -77,3 +77,17 @@ The compass goes to the stations, so the bar at the bottom holds what goes along
 - **Settings** has five parts, each a panel of its own: `place`, `light`, `sound`, `view` and `keep` ("Your things"). It opens at the part that was open last. `sets()` says which parts are there: no light without 3D, and in the Eternal Flame neither place nor things.
 - A new setting goes into one of these parts. A new part goes into `SETS` and `PANELS`; five names just fit a screen 320 px wide.
 - What is saved has not changed.
+
+## Step 3: the Ceremony Director (Dec 30 2026)
+
+There is still one engine. `practice.js` runs a practice; `director.js` (fetched when a practice begins) shows the whole of it and has no steps or state of its own. Test part `director`.
+
+- **Two ways through.** One step at a time, or every step at once, in any order. The visitor chooses before beginning ("Show every step at once") and can change over at any moment. Nothing has to be done: a step can be ticked, unticked, opened or left.
+- **What was done** is two lists in the session: `did` (the step's deed was done, by its button or by hand on the altar, see `touched()`) and `seen` (read, or ticked by the visitor). There is no score, and the journal is not told what was left out.
+- **What is missing** on the altar is worked out from the steps that are left (`lacks()`), never kept as a second list.
+- **The ring** on the altar shows the thing a step is about, until the step is done.
+- **Repeat this step** first puts out, empties or closes what that step lit, filled or opened (`undo()`), so nothing is set out twice.
+- **A quiet step** can be had without a clock, also after it has begun (`calm`).
+- **Put it aside:** up to six practices wait in `aside`, each with its own altar if it had one. The visitor's own altar comes back at once. "Go on with" in the compass and the list under Practice bring a practice back. Nothing there is ever overwritten; the file version is 18.
+- **The closing** names what was left out, each as a way back, and offers to put out the lights and to put a tray's things back on the tray. Every one of these can be passed over.
+- **Still open:** a step's deed that takes something away (`take`) cannot be repeated or undone. Only the practices' own steps are known, so nothing says how a tradition would order them differently.

@@ -1,0 +1,10 @@
+/* The Ceremony Director (director.js): every step at once, what waits, and the closing */
+#s-app .s-now.is-all{max-height:72%}.is-all .s-hint{margin:6px 0 0}
+.r-miss{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin-top:14px;padding:10px 14px;border-left:2px solid var(--gold);background:#d1ae7512}.r-miss p{flex:1 1 260px;margin:0;font-size:15px}
+#s-app .r-steps{list-style:none;margin:14px 0 0;padding:0}.r-steps li{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;padding:4px 0;border-top:1px solid var(--edge-line)}
+#s-app .r-tick{display:grid;place-items:center;flex:none;width:44px;height:44px;padding:0;border:0;background:none}#s-app .r-tick svg{width:26px;height:26px;padding:4px;border:1px solid var(--dim);border-radius:50%;color:#0000}#s-app .r-tick:hover svg{border-color:var(--gold)}#s-app .r-tick[aria-pressed=true] svg{border-color:var(--gold);background:var(--gold);color:#14100c}
+#s-app .r-step{flex:1 1 170px;min-width:0;min-height:44px;padding:8px 4px;border:0;border-radius:5px;background:none;color:inherit;text-align:left}#s-app .r-step:hover{background:#ffffff0d}.r-step b{display:block;font:500 18px/1.3 var(--serif);overflow-wrap:anywhere}.r-step small{font-size:14px;color:var(--dim)}.is-done .r-step b{color:var(--dim)}#s-app .r-step[aria-current] b{color:#f0d6a6}
+#s-app .r-steps .s-do{margin:0}.r-left{margin:12px 0 0;font-size:15px;color:var(--dim)}#s-app .r-left .s-link{display:inline;min-height:0;padding:0;font-size:15px}.r-tidy{margin-top:12px}
+@media(min-width:1001px) and (orientation:landscape){#s-app .s-now.is-all{left:16px;bottom:16px;transform:none;width:440px;max-height:calc(100% - 96px);border-bottom:1px solid var(--edge-line);border-radius:10px}#s-app .is-all .s-steps{flex-wrap:wrap}#s-app .is-all .r-steps .s-do{margin:0 0 8px 54px}}
+@media(max-width:640px){#s-app .r-steps .s-do{margin:0 0 8px 54px}#s-app .s-now.is-all{max-height:80%}}
+@media(forced-colors:active){#s-app .r-tick svg{color:Canvas}#s-app .r-tick[aria-pressed=true] svg{color:CanvasText}}
