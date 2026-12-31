@@ -1,6 +1,6 @@
 // The Altar panel. In Practice the things on the altar can be used and looked at, and nothing can be moved by accident. In Build they can be added, moved, changed and taken away.
 // Everything the picture can do is also here as buttons and lists. What a visitor makes is kept by state.js; this file keeps only which part of the panel is open, and the steps to undo.
-import { TYPES, SIZES, LEANS, CLOTHS, SURFACES, MOST, MOST_PHOTO, clean, freeSpot, settle, carry, shift, riders, reach, touching, altarFile, altarFrom } from './state.js';
+import { TYPES, SIZES, LEANS, BURNS, late, CLOTHS, SURFACES, MOST, MOST_PHOTO, clean, freeSpot, settle, carry, shift, riders, reach, touching, altarFile, altarFrom } from './state.js';
 import { t, lang, EN } from './words.js';
 
 export const CELL = .05, MOST_STEPS_BACK = 60;
@@ -18,16 +18,18 @@ export async function shrink(file) {  // A small square picture, made on the vis
 
 export function altar(ui) {
   const { el, btn, icon, iconBtn, choice, DATA, save, draw, toast, say, live, learn, find, called, nameOf, faith, about, told, spot, use, relay } = ui, S = ui.state, room = ui.room;
-  let mode = 'use', grid = false, several = false, view = null, shown = 'all', extra = false, finer = false; const group = new Set(), past = [], ahead = [];
+  let mode = 'use', grid = false, several = false, view = null, shown = 'all', extra = false, finer = false, small = false, ali = null; const group = new Set(), past = [], ahead = [];
   const building = () => mode === 'build' && !S().session, list = () => S().things;
 
   // What a beginner does not need stands behind one button, which stays open for the visit once someone opens it.
   const more = (id, label, open, flip, body) => [el('button', { type: 'button', class: 's-link s-more', 'aria-expanded': String(open), 'data-more': id, onclick: () => { flip(); draw(); } }, t(label)), open && body];
 
+  const aid = () => { ali ??= late('align').then(m => { ali = m; if (finer) draw(); }, () => { ali = null; }); return ali.pull ? ali : null; };  // How things line up comes when something is first moved.
+
   /* ---------- Undo ---------- */
   // A step back brings back what stood where, in what material and on which top and cloth. Flames and written words stay as they are now.
   const snap = () => ({ things: list().map(o => ({ ...o })), cloth: S().cloth, surface: S().surface });
-  function keep(was) { past.push(was); if (past.length > MOST_STEPS_BACK) past.shift(); ahead.length = 0; }
+  function keep(was) { ali?.show?.(room()); past.push(was); if (past.length > MOST_STEPS_BACK) past.shift(); ahead.length = 0; }
   const forget = () => { past.length = ahead.length = 0; group.clear(); };
   function put(was) { for (const o of was.things) { const now = find(o.id); if (now) { o.on = now.on; if (now.text != null) o.text = now.text; } } const held = ui.chosen(); Object.assign(S(), was); relay(); if (held && find(held)) ui.pick(held); tidy(); draw(); }
   function step(from, to, word) { if (!building() || !from.length) return; to.push(snap()); put(from.pop()); live(t(word));
@@ -41,9 +43,11 @@ export function altar(ui) {
   /* ---------- One thing ---------- */
   const near = v => Math.round(v / CELL) * CELL, load = o => [o, ...riders(list(), o)];
   function move(o, dx, dz) {
-    if (group.size > 1 && group.has(o.id)) return moveAll(dx, dz); const all = load(o), x = o.x, z = o.z; if (grid) { dx = Math.sign(dx) * CELL; dz = Math.sign(dz) * CELL; }
-    if (attempt(() => carry(list(), o, grid ? near(x + dx) : x + dx, grid ? near(z + dz) : z + dz) && Math.hypot(o.x - x, o.z - z) >= .004)) { done(all); live(`${called(o)}, ${spot(o)}`); }
+    if (group.size > 1 && group.has(o.id)) return moveAll(dx, dz); const all = load(o), x = o.x, z = o.z; const by = grid && Math.hypot(dx, dz) > .02; if (by) { dx = Math.sign(dx) * CELL; dz = Math.sign(dz) * CELL; }
+    if (attempt(() => carry(list(), o, by ? near(x + dx) : x + dx, by ? near(z + dz) : z + dz) && Math.hypot(o.x - x, o.z - z) >= .004)) { done(all); stands(o); }
   }
+  function stands(o) { const a = aid(); if (a) a.show(room(), list(), o, 1600); live(`${called(o)}, ${spot(o)}${a ? a.told(list(), o, called, say) : ''}`); }  // Where it stands now, seen and said
+  function put_(o, at) { if (at && attempt(() => carry(list(), o, at.x, at.z))) { done(load(o)); stands(o); } }
   function turn(o, by) { keep(snap()); for (const a of group.size > 1 && group.has(o.id) ? chosen() : [o]) { a.turn = (a.turn + by) % 360; room()?.sync(a); } save(); draw(); }
   function add(type, of, how = 'build') {
     const at = list().length < MOST && freeSpot(list(), type); if (!at) return toast(t('The altar is full. Remove something first.'));
@@ -69,7 +73,8 @@ export function altar(ui) {
     try { const url = await shrink(file); if (!find(o.id)) return; keep(snap()); o.photo = url; done([o]); toast(t('The photograph is in the frame. It stays in this browser.'));
     } catch (e) { toast(t('That picture could not be opened, so nothing was changed.')); }
   }
-  const moves = (go, spin) => el('div', { class: 's-moves', role: 'group', 'aria-label': t('Move') }, iconBtn('left', t('Left'), () => go(-.06, 0)), iconBtn('back', t('Back'), () => go(0, -.06)), iconBtn('forward', t('Forward'), () => go(0, .06)), iconBtn('right', t('Right'), () => go(.06, 0)), iconBtn('tl', t('Turn left'), () => spin(-15)), iconBtn('tr', t('Turn right'), () => spin(15)));
+  const moves = (go, spin, by = small ? .01 : .06, deg = small ? 5 : 15) => el('div', { class: 's-moves', role: 'group', 'aria-label': t('Move') }, iconBtn('left', t('Left'), () => go(-by, 0)), iconBtn('back', t('Back'), () => go(0, -by)), iconBtn('forward', t('Forward'), () => go(0, by)), iconBtn('right', t('Right'), () => go(by, 0)), iconBtn('tl', t('Turn left'), () => spin(-deg)), iconBtn('tr', t('Turn right'), () => spin(deg)),
+    el('button', { type: 'button', class: 's-small', 'aria-pressed': String(small), title: say('One centimeter, or five degrees', 'Un centímetro, o cinco grados'), onclick: () => { small = !small; draw(); } }, say('Small steps', 'Pasos cortos')));
   function controls(o) {  // The same in the list and on the small card over the picture
     const T = TYPES[o.type], out = use(o), kinds = [];
     const closer = !ui.flat() && btn(t(room()?.look.on === o.id ? 'Step back' : 'Look closely'), () => { room()?.near(room().look.on === o.id ? null : o.id); draw(); }, { class: 's-link' });
@@ -83,11 +88,13 @@ export function altar(ui) {
     const own = kinds.splice(0); if (own.length) out.push(el('div', { class: 's-pair' }, own));
     if (T.finish) kinds.push(pick(t('Material'), T.finish.map(f => [f, t(FINISH[f])]), o.finish || T.finish[0], v => set(o, 'finish', v, T.finish[0])));
     if (!T.fixed) kinds.push(pick(t('Size'), SIZES.map(n => [n, n === 1 ? t('Usual') : `${Math.round(n * 100)}%`]), o.size || 1, v => set(o, 'size', +v, 1)));
+    if (T.does === 'light' && o.type !== 'incense') kinds.push(pick(say('Flame', 'Llama'), BURNS.map(n => [n, n < 1 ? say('Low', 'Baja') : n > 1 ? say('High', 'Alta') : t('Usual')]), o.burn || 1, v => set(o, 'burn', +v, 1)));
     if (T.lean) kinds.push(pick(t('Lean'), LEANS.map(n => [n, n ? `${t(n < 0 ? 'Toward you' : 'Away from you')}, ${Math.abs(n)}°` : t('Usual')]), o.lean || 0, v => set(o, 'lean', +v, 0)));
     if (T.photo) out.push(el('div', { class: 's-stack' }, el('label', { class: 's-file' }, t(o.photo ? 'Another photograph' : 'Put in a photograph'), el('input', { type: 'file', accept: 'image/*', onchange: e => { const f = e.target.files[0]; e.target.value = ''; if (f) photo(o, f); } })), o.photo && btn(t('Take the photograph out'), () => set(o, 'photo', null, null))));
     out.push(moves((x, z) => move(find(o.id), x, z), by => turn(find(o.id), by)));
     out.push(el('div', { class: 's-row' }, btn(t('About this'), () => o.stuff ? ui.material(o.stuff) : learn(about(o)), { class: 's-link' }), o.kit && btn(t('Back to the tray'), () => ui.back(o.kit), { class: 's-link' }), btn(t('Remove'), () => remove([o]), { class: 's-link' })));
-    out.push(...more('thing', kinds.length ? 'Size, material and copies' : 'Copies', finer, () => { finer = !finer; }, el('div', { class: 's-finer' }, kinds.length > 0 && el('div', { class: 's-pair' }, kinds), el('div', { class: 's-row' }, btn(t('Copy'), () => copy(o), { class: 's-link' }), btn(t('The same on the other side'), () => twin([o]), { class: 's-link' })))).filter(Boolean));
+    const row_ = finer && aid()?.next(list(), o);
+    out.push(...more('thing', kinds.length ? 'Size, material and copies' : 'Copies', finer, () => { finer = !finer; }, el('div', { class: 's-finer' }, kinds.length > 0 && el('div', { class: 's-pair' }, kinds), el('div', { class: 's-row' }, Math.abs(o.x) > .001 && btn(say('To the middle', 'Al centro'), () => put_(o, { x: 0, z: o.z }), { class: 's-link' }), row_ && btn(say('Into line with the nearest', 'En línea con lo más cercano'), () => put_(o, row_), { class: 's-link' }), btn(t('Copy'), () => copy(o), { class: 's-link' }), btn(t('The same on the other side'), () => twin([o]), { class: 's-link' })))).filter(Boolean));
     return out;
   }
 
@@ -95,7 +102,7 @@ export function altar(ui) {
   const chosen = () => list().filter(o => group.has(o.id)), withLoad = all => [...new Set(all.flatMap(load))];
   function tidy() { for (const id of group) if (!find(id)) group.delete(id); room()?.select(several && building() ? [...group] : []); }
   function toggle(id) { if (!several) { several = true; if (ui.chosen()) group.add(ui.chosen()); } group.has(id) ? group.delete(id) : group.add(id); ui.pick(null); tidy(); draw(); live(`${group.size} ${t('chosen')}`); }
-  function moveAll(dx, dz) { const all = withLoad(chosen()); if (grid) { dx = Math.sign(dx) * CELL; dz = Math.sign(dz) * CELL; } if (attempt(() => shift(list(), all.map(o => [o, o.x + dx, o.z + dz])))) done(all); }
+  function moveAll(dx, dz) { const all = withLoad(chosen()); if (grid && Math.hypot(dx, dz) > .02) { dx = Math.sign(dx) * CELL; dz = Math.sign(dz) * CELL; } if (attempt(() => shift(list(), all.map(o => [o, o.x + dx, o.z + dz])))) done(all); }
   const places = to => { const out = []; for (const [o, x, z] of to) for (const a of load(o)) out.push([a, a.x + x - o.x, a.z + z - o.z]); return out; };  // Each takes along what stands on it.
   function row() {  // Side by side in one line. If they would overlap, they move apart as far as they must.
     const all = chosen().sort((a, b) => a.x - b.x), n = all.length, z = all.reduce((s, o) => s + o.z, 0) / n, mid = all.reduce((s, o) => s + o.x, 0) / n, wide = all.reduce((s, o) => s + 2 * reach(o) + .012, 0); let x = mid - wide / 2;
@@ -151,15 +158,15 @@ export function altar(ui) {
         askTo('clear', 'Take everything off the altar?', 'Yes, clear it', () => swap({ things: [] }, 'Altar cleared')), askTo('first', 'Put our first altar in the place of yours? Keep yours first if you want it back later.', 'Yes, start again', () => { const c = clean(null); swap({ things: c.things, cloth: c.cloth, surface: c.surface }, 'This is the first altar again'); })),
       el('div', { class: 's-stack' }, kept),
       ...more('tools', 'More tools', extra || grid || several, () => { const open = extra || grid || several; extra = !open; if (open) { grid = several = false; group.clear(); lines(); tidy(); } }, el('div', { class: 's-extra' },
-        el('div', { class: 's-tools is-two', role: 'group', 'aria-label': t('More tools') }, tool('grid', 'Grid', grid, () => { grid = !grid; extra = true; lines(); draw(); }), tool('several', 'Several', several, () => { several = !several; extra = true; group.clear(); if (several && ui.chosen()) group.add(ui.chosen()); ui.pick(null); tidy(); draw(); })),
-        el('p', { class: 's-hint' }, t('The grid lines things up as you move them. Several lets you move or change more than one at a time.')),
+        el('div', { class: 's-tools is-two', role: 'group', 'aria-label': t('More tools') }, tool('row', say('Line up', 'Alinear'), !S().loose, () => { S().loose = !S().loose; extra = true; save(); draw(); }), tool('grid', 'Grid', grid, () => { grid = !grid; extra = true; lines(); draw(); }), tool('several', 'Several', several, () => { several = !several; extra = true; group.clear(); if (several && ui.chosen()) group.add(ui.chosen()); ui.pick(null); tidy(); draw(); })),
+        el('p', { class: 's-hint' }, say('With Line up, a thing you drag stops where it stands in line with others, and a line of light shows it. Hold Shift to drag freely. ', 'Con Alinear, lo que arrastras se detiene donde queda en línea con otras cosas, y una línea de luz lo muestra. Mantén pulsada Mayús para arrastrar libremente. '), t('The grid lines things up as you move them. Several lets you move or change more than one at a time.')),
         looks('Altar top', 'surface', SURFACES.map(s => [s, t(TOP[s]), el('i', { class: 's-swatch is-top-' + s })]), S().surface, v => { keep(snap()); S().surface = v; room()?.setSurface(v); save(); draw(); }),
         el('section', {}, el('h3', {}, t('Give it to someone')), el('div', { class: 's-stack' }, btn(t('Save this altar as a file'), () => ui.give(altarFile(S(), ''), `${stem(t('My altar'))}.json`, 'application/json')),
           el('label', { class: 's-file' }, t('Open an altar from a file'), el('input', { type: 'file', accept: '.json,application/json', onchange: e => { const f = e.target.files[0]; e.target.value = ''; if (f) openFile(f); } }))), el('p', { class: 's-hint s-after' }, t('A file of one altar leaves out every written word, name and photograph, so you can give it to someone.')))))].filter(Boolean);
   };
 
   // Dragging on the picture. was is what stood where before the hand went down, so that a whole drag is one step to undo.
-  function drag(o, x, z) { const all = group.size > 1 && group.has(o.id) ? withLoad(chosen()) : load(o); if (grid) { x = near(x); z = near(z); } const ok = all.length > 1 && group.has(o.id) && group.size > 1 ? shift(list(), all.map(a => [a, a.x + x - o.x, a.z + z - o.z])) : carry(list(), o, x, z); if (ok) all.forEach(a => room()?.sync(a)); }
+  function drag(o, x, z, freely) { const all = group.size > 1 && group.has(o.id) ? withLoad(chosen()) : load(o); const many = all.length > 1 && group.has(o.id) && group.size > 1, a = aid(), line = a && !grid && !many && !freely && !S().loose; if (grid) { x = near(x); z = near(z); } else if (line) ({ x, z } = a.pull(list(), o, x, z)); const ok = many ? shift(list(), all.map(a => [a, a.x + x - o.x, a.z + z - o.z])) : carry(list(), o, x, z); if (ok) all.forEach(a => room()?.sync(a)); if (a) a.show(room(), list(), line ? o : null); }
   return { context, what, meaning, back(was) { if (past.at(-1) === was) { past.pop(); put(was); } }, start() { mode = 'build'; view = null; }, fetch() { mode = 'build'; go({ at: 'add' }); }, panel, controls, building, move, turn, remove: o => remove([o]), toggle, several: () => several && building(), drag, snap, keep, undo, redo, forget, tidy, lines, top: () => !view || !!S().session, wide: () => !!view && ['add', 'one'].includes(view.at) && !S().session, study: () => { view = { at: 'study' }; }, picks: () => several ? [...group] : [], add,
     esc() { if (view && !S().session) { go(view.at === 'one' ? { at: 'add' } : view.at === 'research' ? { at: 'study' } : null); return true; } if (several) { several = false; group.clear(); tidy(); draw(); return true; } return false; }, reset() { mode = 'use'; grid = several = false; extra = finer = false; view = null; shown = 'all'; forget(); tidy(); lines(); }, home() { view = null; } };
 }

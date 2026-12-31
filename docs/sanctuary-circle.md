@@ -16,11 +16,11 @@ The brief of December 30, 2026 has 21 parts. It asks for one round room with the
 | 9 Ritual Studio | Builder with three levels over the same draft, blocks, checks, saved altars | A station of its own; substitutions; a list of what a ceremony needs |
 | 10 Apothecary | 46 objects with histories and sources, the object encyclopedia | Shelves by material, profiles for herbs, woods, oils, salts and incense, collections. Never a stock to run out of |
 | 11 Tray | A tray as an object on the altar, free places, carrying things together | The tray between stations, kits, required and optional things |
-| 12 Altar | Moving, turning, sizes, collisions, grid, undo, materials, saved altars, a list for everything | Snapping to each other, finer light |
+| 12 Altar | Moving, turning, sizes, collisions, grid, undo, materials, saved altars, a list for everything | Done in step 7 |
 | 13 Ceremony Director | Steps, choices, pause, back, skip, silence, closing, journal | Done in step 3, see the end of this file |
 | 14 Divination | Tarot, oracle cards, runes, I Ching, geomancy; readings kept | Done in step 5 |
 | 15 to 17 Familiars | Cat, owl, raven, one at a time, drawn with care | Done in step 6: several kept profiles, a cat of one's own, walking, flying, resting, following |
-| 18 Floor circle | Nothing | All of it, each pattern with its history, none that mixes sacred signs |
+| 18 Floor circle | Eight patterns, stone, lines, light, histories (step 7) | Done in step 7 |
 | 19, 20 Front page, orientation | Front page, library outside 3D, first altar step by step | What the circle is, a short tour, reading rooms easier to find |
 | 21 Continuity | Versions, moving old data, file out and in, erasing | "Go on with" for every kind of work |
 
@@ -127,3 +127,23 @@ The single familiar became a collection with animals that walk and fly. How it i
 - **They walk on measured floor.** `floor.js` holds the free floor of all nine places. After the model of a place changes, `scripts/measure_sanctuary_floor.mjs` must run again.
 - **A practice comes first.** The animal goes home when one begins.
 - **The page limit:** the calendar's `almanac.js` is now fetched when it is needed, which made the room for this.
+
+## Step 7: the round floor and the altar (Dec 31 2026)
+
+**The round floor** lies in the middle of the circle, 2.6 m wide, in every place except the hall of the Eternal Flame. It is chosen in Settings, Floor. Test part `floor`.
+
+- **`inlay.js` draws it** (fetched when the 3D room opens). A pattern is painted once as a mask: red is metal, green the second stone, blue the joints. The material turns the mask into stone and metal lit by the place. To add a pattern: a function in `DRAW`, its name in `FLOOR` (`state.js`), and its names and history in `rounded.js`.
+- **Eight patterns:** compass rose, plain stone, six petals, leaves and flower, northern stars (from the Observatory's catalog), phases of the moon, a seven-round labyrinth, and one made by chance that stands for nothing old. Three have a history with sources. No pattern mixes the signs of two traditions, and there is no sacred sign among them.
+- **It may show where you are.** The rim shines softly toward the station, and during a practice it fills with the steps. Both can be turned off, and the lines give no light unless someone asks for it.
+- **From the middle one can look down at it** (`BETWEEN` in `compass.js`), and it is seen from above while someone chooses.
+- **Familiars** stand on it: `rise` in `roam.js`. The woodland's ground is level around it.
+- **Without 3D** there is no floor, so the setting is not shown.
+
+**At the altar:**
+
+- **Things line up while they are dragged** (`align.js`, fetched at the first move): into a row or a file with another thing, in the middle of the altar, or as far from two neighbors as they are from each other. A thin line of light shows why it stopped. Shift, or "Line up" under More tools, turns this off (`loose`).
+- **The same without dragging:** "To the middle" and "Into line with the nearest" are buttons, and a screen reader is told what a thing now stands in line with.
+- **Small steps:** one centimeter and five degrees, on the buttons or with Shift and the arrow, comma and period keys.
+- **How high a flame burns** (`burn`): low, usual or high. It changes the light the flame gives, too.
+- The file version is 22, but only once someone uses one of these.
+- **Still open:** not tried on a real phone, in Safari or Firefox, on a real graphics card, or with a screen reader.

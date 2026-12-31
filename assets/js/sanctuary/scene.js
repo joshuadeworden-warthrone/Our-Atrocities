@@ -153,6 +153,9 @@ export class Room {
   grid(cell) {
     if (this.lines) { drop(this.lines); this.lines = null; } if (cell) { const p = [], X = TABLE.w / 2, Z = TABLE.d / 2; for (let x = 0; x <= X + .001; x += cell) for (const s of x ? [-1, 1] : [1]) p.push(s * x, 0, -Z, s * x, 0, Z); for (let z = 0; z <= Z + .001; z += cell) for (const s of z ? [-1, 1] : [1]) p.push(-X, 0, s * z, X, 0, s * z);
       this.lines = new T.LineSegments(new T.BufferGeometry().setAttribute('position', new T.Float32BufferAttribute(p, 3)), new T.LineBasicMaterial({ color: 0xf0cf94, transparent: true, opacity: .2, depthWrite: false })); this.altar.add(this.lines); this.level_(); } this.changed(); }
+  band(p) {  // Thin strips of light on the altar, as triangles. leave() takes them away.
+    const m = new T.Mesh(new T.BufferGeometry().setAttribute('position', new T.Float32BufferAttribute(p, 3)), new T.MeshBasicMaterial({ color: 0xffd58a, transparent: true, opacity: .85, depthWrite: false, side: T.DoubleSide, blending: T.AdditiveBlending, toneMapped: false }));
+    m.name = 'band'; m.renderOrder = 3; m.position.y = this.lift + .004; this.altar.add(m); this.changed(); m.leave = () => { drop(m); this.changed(); }; return m; }
   setCloth(kind) { if (this.cloth) { this.cloth.userData.maps.forEach(t => t.dispose()); drop(this.cloth); } this.cloth = cloth(kind); if (this.cloth) this.altar.add(this.cloth); this.raise(); }
 
   // The hall of the Eternal Flame: its lamps, the visitor's candles, and which one is being looked at
@@ -174,7 +177,12 @@ export class Room {
     if (this.friend) { this.friend.userData.dress(this.friendly); this.settle(); } this.changed(true);
   }
   away(g) { g.userData.leave(); drop(g); }
-  settle() { const g = this.friend; if (!g || !this.at || !this.friendly) return; g.visible = !this.at.hall; if (g.visible) g.userData.place(this.friendly, { place: this.at.name, boxes: Object.values(this.posts).map(p => p.box), narrow: this.cam.aspect < .8, eye: this.cam.position, still: this.still }); }
+  // The round floor in the middle of the circle (inlay.js). f: what someone chose, or null for the bare floor of the place.
+  async pave(f) {
+    this.paved = f; if (f && !this.slab) { let made; try { made = (await late('inlay')).inlay(this.small ? 1024 : 2048); } catch (e) { this.events.dispatchEvent(new Event('missing')); return; } if (this.slab || this.gone) return made.userData.leave(); this.scene.add(this.slab = made); f = this.paved; }
+    if (this.slab) { if (f) this.slab.userData.dress(f); this.slab.visible = !!f && !this.at?.hall; } this.settle(); this.changed(true);
+  }
+  settle() { if (this.slab) this.slab.visible = !!this.paved && !this.at?.hall; const g = this.friend; if (!g || !this.at || !this.friendly) return; g.visible = !this.at.hall; if (g.visible) g.userData.place(this.friendly, { place: this.at.name, boxes: Object.values(this.posts).map(p => p.box), rise: this.slab?.visible, narrow: this.cam.aspect < .8, eye: this.cam.position, still: this.still }); }
   greet() { this.friend?.userData.greet(this.cam.position); this.changed(); }
   call() { this.friend?.userData.call(); this.calling = this.post === 'middle'; this.changed(); }  // It comes to where the visitor is. In the middle of the circle the visitor then looks down at it.
   met() { const s = this.friend.userData.life.state; if (this.post !== 'middle') this.calling = false; else if (s.out && !s.moving && Math.hypot(s.x, s.z - MID) < 1.7) { this.calling = false; const a = Math.atan2(-s.x, MID - s.z), n = this.now.turn; this.aim({ turn: n + Math.atan2(Math.sin(a - n), Math.cos(a - n)), up: .9 }); } }
@@ -268,6 +276,7 @@ export class Room {
     this.push.multiplyScalar(Math.exp(-dt * 2.2)); this.wind.lerp(this.push, 1 - Math.exp(-dt * 5)); const d = air.draft.value, gust = this.still ? 0 : Math.sin(t * .31) * Math.sin(t * .83 + 1); air.wind.value.set(this.wind.x + gust * .1 * d, this.wind.y + Math.cos(t * .47) * .06 * d);
     if (this.at && !this.at.hall) { if (this.hour === 'clock' && t - (this.told ?? -99) > 60) { this.told = t; this.goal = this.aimed(); } if (this.paint(this.still ? 1 : 1 - Math.exp(-dt * .9))) this.dirty = 3; }
     if (this.friend?.visible && !this.still) { const on = this.items.get(this.held || this.chosen); const did = this.friend.userData.step(dt, t, { post: this.post, turn, quiet: !!this.hushed?.(), eye: this.cam.position, thing: on && (this.seen ??= new T.Vector3()).copy(on.position).setY(TOP + on.position.y + .1), dark: 1 - this.dim * .7 }); if (this.calling) this.met(); if (did) this.dirty = 3; if (did > 1) this.gl.shadowMap.needsUpdate = true; }
+    if (this.slab?.visible && this.slab.userData.tell(this.paved.way && this.post !== 'middle' ? { altar: 0, desk: Math.PI / 2, studio: Math.PI, signs: -Math.PI / 2 }[this.post] : null, this.paved.way ? this.along?.() ?? null : null, ease)) this.dirty = 3;
     this.burn(dt, t); const out = this.unseen(turn); for (const o of out) o.visible = false; this.gl.render(this.scene, this.cam); for (const o of out) o.visible = true; this.soft(); this.after?.();
   }
   // What stands behind the visitor is not drawn: the half of the hills at their back, a station out of the picture, and one they are standing in (on a narrow screen the altar is seen from where the Ritual Studio is). When the shade is drawn anew, everything is there.
@@ -281,6 +290,7 @@ export class Room {
   // Where the eyes are, and which way they look from there. turn: around the room, seen from above, counted from the altar. up: from straight down (0) over level (half of pi).
   eyes(t, ease) {
     const n = this.now, k = this.look, breathe = this.still ? 0 : Math.sin(t * .23) * .006, tan = Math.tan(this.fov * Math.PI / 360) * this.cam.aspect;
+    if (this.over === 'floor') { const wide = 24, up = .3, half = Math.tan((this.fov + wide) * Math.PI / 360), back = Math.min(3, 1.42 / Math.min(half, half * this.cam.aspect)); return { v: new T.Vector3(0, Math.cos(up) * back, MID + Math.sin(up) * back), turn: 0, up, wide }; }
     if (this.over) { const d = POSTS[this.over], signs = this.over === 'signs', up = signs ? .24 : .3, back = signs ? Math.max(1.12, .42 / tan) : 1.05; return { v: new T.Vector3(d.at[0] - Math.sin(d.side) * Math.sin(up) * back, d.high + Math.cos(up) * back, d.at[1] + Math.cos(d.side) * Math.sin(up) * back), turn: -d.side, up, wide: 0 }; }
     if (this.post === 'middle') return { v: new T.Vector3(0, BETWEEN.eye, MID), turn: n.turn + breathe, up: n.up, wide: 14 };
     const own = POSTS[this.post], aim = this.aimAt ??= new T.Vector3(); let back, side = 0;
@@ -300,7 +310,7 @@ export class Room {
     const lit = []; let busy = false;
     if (this.at?.hall) { if (this.at.hall.step(this.still ? 1 : dt) && this.still) this.changed(); const all = this.at.hall.lamps(t, this.still); this.lamps.forEach((l, i) => { const s = all[i]; l.distance = 16; l.intensity = s ? s.p * (i ? 1 : .45 + this.dim * 1.1) : 0; if (s) l.position.set(s.x, s.y, s.z); }); return; }
     for (const g of this.items.values()) { const u = g.userData; if (u.step && u.step(this.still ? 1 : dt)) busy = true;
-      if (u.power && u.life > 0) { const f = this.still ? 1 : flicker(t, u.seed, air.draft.value); u.beat?.(f); lit.push({ x: g.position.x, y: TOP + g.position.y + u.glow * u.size, z: g.position.z, p: u.power * u.life * f * (this.glow || 1) }); } }
+      if (u.power && u.life > 0) { const f = (this.still ? 1 : flicker(t, u.seed, air.draft.value)) * (u.o?.burn || 1); u.beat?.(f); lit.push({ x: g.position.x, y: TOP + g.position.y + u.glow * u.size, z: g.position.z, p: u.power * u.life * f * (this.glow || 1) }); } }
     if (busy && this.still) this.changed();
     // The candles of each station share its light among themselves. The four lamps go to the station someone is at first.
     const groups = [], share_ = (all, first, along) => { const own = [], part = .92 / (1 + all.length * .1); for (const c of all.sort((a, b) => along(a) - along(b))) { const near = own.length && (own.length === LIGHTS || along(c) - along(own.at(-1)) < .3) ? own.at(-1) : null; if (near) { const s = near.p + c.p; for (const a of ['x', 'y', 'z']) near[a] = (near[a] * near.p + c[a] * c.p) / s; near.p = s; } else own.push({ ...c, first }); } for (const o of own) { o.p *= part; groups.push(o); } };

@@ -12,14 +12,14 @@ const { clamp, smoothstep: edge } = T.MathUtils, lerp = (a, b, k) => a + (b - a)
 // The floor as squares of 10 cm. Nobody comes nearer than a body's width to what stands on it.
 const X0 = -2.3, Z0 = -1.65, CELL = .1, NX = 47, NZ = 57, WIDE = .17;
 export class Ground {
-  constructor(place, boxes) {
+  constructor(place, boxes, rise) { this.rise = rise ? .012 : 0;
     this.map = FLOOR[place] || '.'.repeat(24 * 29).replace(/\./g, 'K'); this.boxes = [{ min: { x: -.93, z: -.47 }, max: { x: .93, z: .47 } }, ...boxes]; this.shut = new Uint8Array(NX * NZ);
     for (let j = 0; j < NZ; j++) for (let i = 0; i < NX; i++) { const x = X0 + i * CELL, z = Z0 + j * CELL; let no = Math.hypot(x, z - MID) > 1.9 && z > 1.4; for (let a = 0; a < 9 && !no; a++) { const r = a ? WIDE : 0, w = a * Math.PI / 4, px = x + Math.cos(w) * r, pz = z + Math.sin(w) * r; no = this.wall(px, pz); } this.shut[j * NX + i] = +no; }
   }
   wall(x, z) { const i = Math.round((x - X0) / .2), j = Math.round((z - Z0) / .2); return i < 0 || j < 0 || i > 23 || j > 28 || this.map[j * 24 + i] === '#' || this.boxes.some(b => x > b.min.x && x < b.max.x && z > b.min.z && z < b.max.z); }
   high(x, z) {  // How high the floor is there. A step becomes a short slope, which a paw does not notice.
     const u = clamp((x - X0) / .2, 0, 22.999), v = clamp((z - Z0) / .2, 0, 27.999), i = u | 0, j = v | 0, at = (a, b) => { const c = this.map[b * 24 + a]; return c === '#' ? null : (c.charCodeAt(0) - 75) * .02; }, q = [at(i, j), at(i + 1, j), at(i, j + 1), at(i + 1, j + 1)], some = q.find(h => h !== null) ?? 0, [a, b, c, d] = q.map(h => h ?? some);
-    return lerp(lerp(a, b, u - i), lerp(c, d, u - i), v - j); }
+    return lerp(lerp(a, b, u - i), lerp(c, d, u - i), v - j) + (this.rise && Math.hypot(x, z - MID) < 1.32 ? this.rise : 0); }
   open(x, z, off) { const i = Math.round((x - X0) / CELL), j = Math.round((z - Z0) / CELL); return i >= 0 && j >= 0 && i < NX && j < NZ && !this.shut[j * NX + i] && !(off && Math.hypot(x - off.x, z - off.z) < .42); }
   free(x, z, off, least = 0) { let best = null; for (let j = 0; j < NZ; j++) for (let i = 0; i < NX; i++) { const a = X0 + i * CELL, b = Z0 + j * CELL, d = Math.hypot(a - x, b - z); if (d >= least && (!best || d < best.d) && this.open(a, b, off)) best = { x: a, z: b, d }; } return best; }  // The nearest free square
   clear(a, b, off) { const n = Math.ceil(Math.hypot(b.x - a.x, b.z - a.z) / .04); for (let i = 0; i <= n; i++) if (!this.open(lerp(a.x, b.x, i / n), lerp(a.z, b.z, i / n), off)) return false; return true; }
@@ -127,9 +127,9 @@ export function live(pet) {
     get body() { return fig().body; }, get state() { return { x: pos.x, y: pos.y, z: pos.z, yaw: me.yaw, on: me.on, out: !!me.out, moving: me.moving, wings }; }, ground: () => me.ground,
     // f: the familiar as it is saved. room: { place, boxes, narrow, eye, still }.
     place(f, room) {
-      const key = [f.key, f.home, room.place, room.narrow, room.boxes.length].join(); eye.copy(room.eye); const rested = me.f && me.f.rest !== f.rest; still = room.still; me.f = f;
-      if (key !== me.key) { me.key = key; me.ground = new Ground(room.place, room.boxes); const h = homeOf(kind, f.home, room.narrow); if (h.else && !me.ground.open(h.x, h.z)) { const p = me.ground.free(h.x, h.z); if (p) { h.x = p.x; h.z = p.z; } } h.top = HIGH[kind] + (h.else ? me.ground.high(h.x, h.z) : 0); me.home = h; pet.seats(h);
-        perches.length = 0; if (!cat && !h.else) perches.push({ x: -h.x, z: h.z, yaw: -h.yaw, top: h.top }); else if (!cat) for (const s of ['left', 'right']) { const o = homeOf(kind, s, room.narrow); perches.push({ ...o, top: HIGH[kind] }); } pet.others(perches); const wide = cat ? .2 : .13; me.ground = new Ground(room.place, [...room.boxes, ...[h, ...perches].map(p => ({ min: { x: p.x - wide, z: p.z - wide }, max: { x: p.x + wide, z: p.z + wide } }))]); reset(); }
+      const key = [f.key, f.home, room.place, room.narrow, room.boxes.length, !!room.rise].join(); eye.copy(room.eye); const rested = me.f && me.f.rest !== f.rest; still = room.still; me.f = f;
+      if (key !== me.key) { me.key = key; me.ground = new Ground(room.place, room.boxes, room.rise); const h = homeOf(kind, f.home, room.narrow); if (h.else && !me.ground.open(h.x, h.z)) { const p = me.ground.free(h.x, h.z); if (p) { h.x = p.x; h.z = p.z; } } h.top = HIGH[kind] + (h.else ? me.ground.high(h.x, h.z) : 0); me.home = h; pet.seats(h);
+        perches.length = 0; if (!cat && !h.else) perches.push({ x: -h.x, z: h.z, yaw: -h.yaw, top: h.top }); else if (!cat) for (const s of ['left', 'right']) { const o = homeOf(kind, s, room.narrow); perches.push({ ...o, top: HIGH[kind] }); } pet.others(perches); const wide = cat ? .2 : .13; me.ground = new Ground(room.place, [...room.boxes, ...[h, ...perches].map(p => ({ min: { x: p.x - wide, z: p.z - wide }, max: { x: p.x + wide, z: p.z + wide } }))], room.rise); reset(); }
       else if (still || rested && (still || cat && !figures.walk)) reset();
       if (!still) for (const n of cat ? ['cat', 'rest', 'walk'] : []) if (!figures[n]) load(n); },
     // Called for every picture. Gives back 2 when its shadow has to be drawn anew, 1 while it is going somewhere, 0 otherwise.
