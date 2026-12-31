@@ -10,7 +10,7 @@ The rules in [master-plan.md](master-plan.md), section 2, apply to every phase. 
 |---|---|---|
 | Research projects | A project is a name, a few words and a list of saved things (`assets/js/projects.js`) | Give it a question, scope, tasks, journal and conclusions |
 | Evidence Board | A room of the workspace. Sentences are picked from records, with their sources (`docs/classroom.md`) | Add components, named connections and more views |
-| Passage-level evidence | Sentences from records, and notes placed on seven scanned documents (`docs/documents.md`) | One evidence card that keeps the passage and where it came from |
+| Passage-level evidence | Sentences from records, and notes placed on six scanned documents (`docs/documents.md`) | One evidence card that keeps the passage and where it came from |
 | Theia in the workspace | The same search as the Evidence Vault | Give it the open project as context |
 | Academy | Nine lessons, all in the first discipline or the third (`docs/academy.md`) | Keep them, and add disciplines around them |
 | Observatory learning | Six guided sky lessons (`docs/observatory.md`) | Link to them and record completion |
