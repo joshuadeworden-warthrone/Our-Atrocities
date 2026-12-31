@@ -26,6 +26,10 @@ export function waiting(s) {
   return out;
 }
 
+// The open tray (apothecary.js) in a few words, for the compass and the studio
+export const tray = s => s.trays.find(x => x.key === s.tray) || s.trays[0] || null;
+export function trayOf(s) { const x = tray(s); if (!x) return say('Get things ready, and send them to the altar', 'Prepara cosas y envíalas al altar'); const n = x.things.length, on = x.things.filter(o => s.things.some(a => a.kit === o.kit)).length; return `“${x.name || say('My tray', 'Mi bandeja')}”: ${n} ${n === 1 ? say('thing', 'cosa') : say('things', 'cosas')}${on ? `, ${on} ${say('on the altar', 'en el altar')}` : ''}`; }
+
 const NS = 'http://www.w3.org/2000/svg', make = (tag, props, ...kids) => { const e = document.createElementNS(NS, tag); for (const k in props) e.setAttribute(k, props[k]); e.append(...kids); return e; };
 export function compass({ el, icon, state, visit, resume, flat }) {
   const beam = make('path', { d: 'M66 66 L40 13 A59 59 0 0 1 92 13 Z', class: 'is-view' }), ticks = Array.from({ length: 24 }, (_, i) => `M66 ${i % 6 ? 6 : 4}V${i % 6 ? 9 : 11}`).map((d, i) => make('path', { d, transform: `rotate(${i * 15} 66 66)` }));
@@ -41,9 +45,9 @@ export function compass({ el, icon, state, visit, resume, flat }) {
       const d = Math.round(deg); if (d === last) return; last = d; beam.setAttribute('transform', `rotate(${d} 66 66)`); const to = order[Math.round(d / 90) % 4]; if (to !== faced) { faced = to; for (const p of order) but[p].classList.toggle('is-faced', p === to); if (box.dataset.at === 'middle') here.textContent = named(to); }
     },
     paint(at) {
-      const wait = waiting(state()), key = JSON.stringify([at, flat(), wait]); if (box.dataset.key === key) return; box.dataset.key = key; box.dataset.at = at; flat() ? but.middle.remove() : but.studio.after(but.middle); if (flat()) this.turn({ altar: 0, desk: 90, studio: 180, signs: 270 }[at] || 0);
+      const wait = waiting(state()), held = tray(state()), lies = held?.things.length ? trayOf(state()) : '', key = JSON.stringify([at, flat(), wait, lies]); if (box.dataset.key === key) return; box.dataset.key = key; box.dataset.at = at; flat() ? but.middle.remove() : but.studio.after(but.middle); if (flat()) this.turn({ altar: 0, desk: 90, studio: 180, signs: 270 }[at] || 0);
       for (const p of order) { const w = wait.find(x => x.post === p), b = but[p]; p === at ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'); b.classList.toggle('is-waiting', !!w); b.setAttribute('aria-label', `${named(p)}: ${say(...FOR[p])}${w ? `. ${say('Waiting there', 'Te espera allí')}: ${[w.text, w.name].filter(Boolean).join(' ')}` : ''}`); }
-      here.textContent = at === 'middle' ? named(faced || 'altar') : named(at); const w = wait.find(x => x.post !== at); next.replaceChildren(...(w ? [el('button', { type: 'button', 'data-next': w.what, onclick: () => resume(w) }, el('span', {}, say('Go on with', 'Sigue con')), el('b', {}, w.name || w.text))] : []));
+      here.textContent = at === 'middle' ? named(faced || 'altar') : named(at); const w = wait.find(x => x.post !== at); next.replaceChildren(...(w ? [el('button', { type: 'button', 'data-next': w.what, onclick: () => resume(w) }, el('span', {}, say('Go on with', 'Sigue con')), el('b', {}, w.name || w.text))] : []), ...(lies ? [el('button', { type: 'button', class: 's-has-tray', 'data-tray': true, title: lies, onclick: () => resume({ what: 'tray' }) }, el('span', {}, say('Your tray', 'Tu bandeja')), ' ', el('b', {}, lies.replace(/^“.*”: /, '')))] : []));
     }
   };
 }

@@ -15,6 +15,8 @@ const today = () => { const d = new Date(); return [d.getFullYear(), d.getMonth(
 
 // Words for anything a step can do: the ones above, or a verb with the name of the thing
 export const VERB = { light: 'Light', dim: 'Put out', use: 'Use', place: 'Set out', symbol: 'Set out a symbol', take: 'Put away', show: 'Show one of your drawings' };
+// The one thing that a deed asks for: its type, or which symbol
+export const aim = v => ({ fill: 'bowl', ring: 'bell', open: 'book' })[v] || (/^(?:light|dim|use|place|symbol):/.test(v || '') ? v.split(':')[1] : '');
 export const task = (v, DATA, say) => { if (DO[v]) return t(DO[v]); const [verb, what] = v.split(':'); if (verb === 'show') return t(VERB.show); return `${t(VERB[verb])}: ${say(...(verb === 'symbol' ? DATA.which.symbol[what] : DATA.things[what]))}`; };
 // Whether a step is part of the way that was chosen, and of this moment. A step that belongs to a way nobody offers is always there.
 const HOUR = { morning: h => h >= 4 && h < 12, evening: h => h >= 17 || h < 4 };
@@ -79,20 +81,20 @@ export function practices(ui) {
   // The step after this one, or before it, on the way that was chosen
   const next = () => ways().find(i => i > now().at) ?? now().ritual.steps.length, before = () => ways().filter(i => i < now().at).at(-1) ?? 0;
   function take(path) { const s = now(), all = step().paths; s.took = [...(s.took || []).filter(p => !all.includes(p)), ...(path ? [path] : [])]; to(next()); }
-  function put(type, lit) {  // Find what the step asks for, or add it. Returns null when the altar is full.
-    const list = S().things; if (lit) { const o = list.find(o => o.type === type && !o.on); if (o) return o; }
+  function put(type, lit, what) {  // Find what the step asks for, or what the visitor chose in its place, or add it. Returns null when the altar is full.
+    const list = S().things, stand = what && list.find(o => o.as && aim(o.as) === aim(what) && !(lit && o.on)); if (stand) return stand; if (lit) { const o = list.find(o => o.type === type && !o.on); if (o) return o; }
     else { const o = list.find(o => o.type === type && (o.made || !TYPES[type].text)); if (o) return o; }
     const at = list.length < MOST && freeSpot(list, type, SPOT[type]); if (!at) { const any = list.find(o => o.type === type && !TYPES[type].text); if (!any) toast(t('The altar is full, so nothing was added. You can go on without it.')); return any || null; }
     const o = clean({ things: [{ type, ...at, on: false, made: true }] }).things[0]; add(o); return o;
   }
   function perform(what) {
     const [verb, type] = what.split(':'), on = o => { if (o && !o.on) { o.on = true; change(o); } return o; }; let ok = true;
-    if (verb === 'light') ok = on(put(type, true)); else if (verb === 'fill') ok = on(put('bowl')); else if (verb === 'open') ok = on(put('book')); else if (verb === 'place') ok = put(type);
-    else if (verb === 'ring') { ok = put('bell'); if (ok) act(ok); } else if (verb === 'out') S().things.filter(o => o.on && TYPES[o.type].does === 'light').forEach(o => { o.on = false; change(o); });
-    else if (verb === 'dim') S().things.filter(o => o.type === type && o.on).forEach(o => { o.on = false; change(o); });
-    else if (verb === 'use') { ok = put(type); if (ok && ['fill', 'open'].includes(TYPES[type].does)) on(ok); else if (ok) act(ok); }
+    if (verb === 'light') ok = on(put(type, true, what)); else if (verb === 'fill') ok = on(put('bowl', false, what)); else if (verb === 'open') ok = on(put('book', false, what)); else if (verb === 'place') ok = put(type, false, what);
+    else if (verb === 'ring') { ok = put('bell', false, what); if (ok) act(ok); } else if (verb === 'out') S().things.filter(o => o.on && TYPES[o.type].does === 'light').forEach(o => { o.on = false; change(o); });
+    else if (verb === 'dim') S().things.filter(o => (o.type === type || o.as && aim(o.as) === type) && o.on).forEach(o => { o.on = false; change(o); });
+    else if (verb === 'use') { ok = put(type, false, what); if (ok && ['fill', 'open'].includes(TYPES[ok.type].does)) on(ok); else if (ok) act(ok); }
     else if (verb === 'take') { const l = S().things, i = l.findLastIndex(o => o.type === type); if (i >= 0) { const [o] = l.splice(i, 1); ui.lift(o.id); } }
-    else if (verb === 'symbol') { const l = S().things; if (!l.some(o => o.type === 'symbol' && o.of === type)) { const at = l.length < MOST && freeSpot(l, 'symbol'); if (at) add(clean({ things: [{ type: 'symbol', of: type, ...at, made: true }] }).things[0]); else { toast(t('The altar is full, so nothing was added. You can go on without it.')); ok = false; } } }
+    else if (verb === 'symbol') { const l = S().things; if (!l.some(o => o.type === 'symbol' && o.of === type || o.as === what)) { const at = l.length < MOST && freeSpot(l, 'symbol'); if (at) add(clean({ things: [{ type: 'symbol', of: type, ...at, made: true }] }).things[0]); else { toast(t('The altar is full, so nothing was added. You can go on without it.')); ok = false; } } }
     else if (verb === 'card') { const p = now(), had = new Set((p.drew || []).map(d => d.c.slice(0, 3))); if (!p.drew?.some(d => d.at === p.at)) (p.drew ??= []).push({ at: p.at, c: shuffle(S().tarot.reversed).find(c => !had.has(c.slice(0, 3))) }); }
     const s = now(); if (ok && !s.did.includes(s.at)) s.did.push(s.at); save(); draw(); app.querySelector('.s-now .s-next')?.focus({ preventScroll: true }); if (ok && DID[verb]) ui.live(t(DID[verb]));
   }
@@ -182,10 +184,14 @@ export function practices(ui) {
       mine && r.from && el('p', { class: 's-hint' }, `${t('Where it comes from, in your words')}: ${r.from}`), mine && r.moon && sky(), ...timing(r), el('p', { class: 's-hint' }, length(r)),
       set && choice(t('Altar'), 'own', [['', t('One set out for this')], ['1', t('Mine, as it is')]], way.own ? '1' : '', v => { way.own = !!v; draw(); }),
       set && !way.own && el('p', { class: 's-hint s-after' }, t('Your own altar is put aside and comes back at the end.')),
-      btn(t('Begin'), () => begin(r), { class: 's-act' }),
+      btn(t('Begin'), () => begin(r), { class: 's-act' }), btn(t('Prepare it on a tray first'), () => ui.prepare(refOf(r)), { class: 's-do' }),
       el('section', {}, el('h3', {}, t('What happens')), el('ol', { class: 's-prose' }, r.steps.map(s => el('li', { lang: s.title && !mine ? EN(s.title) : null }, s.title || (s.do ? task(s.do, DATA, say) : t(PART[s.part])), (s.only || s.when) && el('small', {}, ` ${s.only || t({ new: 'At new moon', full: 'At full moon', morning: 'In the morning', evening: 'In the evening' }[s.when])}`), s.optional && ` (${t('Optional').toLowerCase()})`))))];
   }
   // An address can open a tradition or one practice: sanctuary.html#practice=judaism, or #practice=still
   const find = id => id === 'meditation' ? { at: 'sit' } : faith(id) ? { at: 'faith', id } : ours(id) ? { at: 'ritual', id } : null;
-  return { panel: () => VIEW[view.at](view.id).filter(Boolean), card, tick, sit, start, go, writing: () => view.at === 'edit', timing: () => !!now() && !now().paused && (timed() ? now().left > 0 : !!now().sit && !!step()), find(id) { const v = find(id); if (v) { view = v; mode = 'practice'; } return !!v; }, reset() { view = { at: 'list' }; }, show(i) { view = { at: 'mine', id: i }; }, moved() { if (view.at === 'mine') view = { at: 'list' }; }, rest() { clearInterval(clock); if (now()) now().paused = true; } };
+  // The practice that a tray is prepared for (apothecary.js): its name, its steps and what is set out for it. ready: open it, to be done with the visitor's own altar.
+  const byRef = ref => { const [k, id] = (ref || '').split(':'), i = k === 'ritual' ? S().rituals.findIndex(r => r.key === id) : -1; return k === 'guide' ? ours(id) : S().rituals[i]; };
+  const plans = ref => { const r = byRef(ref); return r && { title: title(r), steps: r.steps, set: setOf(r)?.things || [], say: v => task(v, DATA, say) }; };
+  const refOf = r => { if (ours(r.id)) return `guide:${r.id}`; if (!r.key) { r.key = newKey(); save(); } return `ritual:${r.key}`; };
+  return { plans, all: () => [...P.rituals.map(r => [`guide:${r.id}`, title(r)]), ...S().rituals.map(r => [refOf(r), title(r)])], ready(ref) { const [k, id] = ref.split(':'); way.own = true; view = k === 'guide' ? { at: 'ritual', id } : { at: 'mine', id: S().rituals.findIndex(r => r.key === id) }; mode = 'practice'; }, panel: () => VIEW[view.at](view.id).filter(Boolean), card, tick, sit, start, go, writing: () => view.at === 'edit', timing: () => !!now() && !now().paused && (timed() ? now().left > 0 : !!now().sit && !!step()), find(id) { const v = find(id); if (v) { view = v; mode = 'practice'; } return !!v; }, reset() { view = { at: 'list' }; }, show(i) { view = { at: 'mine', id: i }; }, moved() { if (view.at === 'mine') view = { at: 'list' }; }, rest() { clearInterval(clock); if (now()) now().paused = true; } };
 }
