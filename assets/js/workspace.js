@@ -410,7 +410,7 @@
       var d = ev.detail || {}; if (d.on && project()) P.put(opened, d.kind + ':' + d.id, true);
       // Ask the browser not to clear this site when space runs low. Firefox would put up a question, so it is left alone there.
       if (d.on && navigator.storage && navigator.storage.persist && !/Firefox/.test(navigator.userAgent)) navigator.storage.persist().catch(function () {});
-      changed();
+      changed(); var more = d.on && c.whole(A.needs('')); if (more) more.then(changed);
     });
     // A project that could not be stored goes back to what is stored, and another tab may have changed one.
     P.listen(function (x) { if (x.failed) c.msg(tr('This browser could not save the change.', 'Este navegador no pudo guardar el cambio.')); if (here() && $('w-projects') && (x.failed || !$('w-projects').contains(document.activeElement))) { projects(); shelf(); } });

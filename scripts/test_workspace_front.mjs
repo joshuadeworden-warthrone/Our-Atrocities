@@ -89,6 +89,21 @@ try{await Promise.all([
   await empty('');await load();assert.equal(await attr(p,'deskSpacing'),'compact');assert.equal(await attr(p,'deskHide'),'academy');
   await empty('{"spacing":"comfortable"}');await load();assert.equal(await attr(p,'deskSpacing'),'comfortable');
  }),
+ run('records come whole only when they are needed',{},{...SAVED,'oa-saved-sources':['operation-northwoods:s1']},async p=>{
+  const got=[];p.on('request',r=>{const m=/data\/(events\.json|records\/[^?]+)/.exec(r.url());if(m)got.push(m[1]);});
+  await open(p);await ready(p);assert(!got.includes('events.json'),'the whole archive is not fetched');assert.deepEqual([...new Set(got)].sort(),['records/holocaust.json','records/my-lai-massacre.json','records/operation-northwoods.json']);
+  assert(!/n\.d\./.test(await p.textContent('#w-cites')));await p.click('[data-desk-tab=sources]');assert.equal(await p.locator('#desk-items .desk-item:not(.is-gone)').count(),1,'a saved source keeps its title');
+  // A record used for the first time arrives before its sentences are shown.
+  await p.fill('#ask-q','tuskegee');await p.waitForSelector('#ask-hits a[href*="add=tuskegee-syphilis-study"]');await p.click('#ask-hits a[href*="add=tuskegee-syphilis-study"]');await p.waitForSelector('.find-line');assert(got.includes('records/tuskegee-syphilis-study.json'));
+  const full=JSON.parse(readFileSync(new URL('../data/records/tuskegee-syphilis-study.json',import.meta.url),'utf8')),last=full.sections.what_happened.trim().slice(-40).replace(/\s*\[s\d+\]/g,'').slice(-25);assert((await p.textContent('.find-list')).includes(last),'to the last sentence');
+  await p.click('[data-room=other-record]');await p.fill('#find-q','watergate');await p.waitForSelector('[data-record=watergate-cover-up]');await p.click('[data-record=watergate-cover-up]');await p.waitForSelector('.find-line');assert(await p.locator('.find-line').count()>8);
+  for(const h of ['cases/'+Object.keys(JSON.parse(readFileSync(new URL('../data/cases.json',import.meta.url),'utf8')).cases)[0],'print/research','board','assignments']){await open(p,'#'+h).catch(()=>p.waitForSelector('#paper h1'));}
+  assert(!got.includes('events.json'));
+ }),
+ run('a record that cannot be fetched is never shown cut short',{},SAVED,async p=>{
+  await p.route('**/data/records/**',r=>r.abort());await p.route('**/data/events.json*',r=>r.abort());await open(p,'#board&add=holocaust');await p.waitForSelector('.find-title');
+  assert.equal(await p.locator('.find-line').count(),0);assert.match(await p.textContent('.find-list'),/could not be loaded/);
+ }),
  run('Spanish, and every width',{},{...SAVED,'oa-research-language':'es'},async p=>{
   await open(p);await ready(p);assert.match(await p.textContent('#w-again'),/Continuar mi investigación/);assert.equal(await p.textContent('#desk-prefs'),'Preferencias');await prefs(p);assert(!/Spacing|Shortcuts|Layout/.test(await p.textContent('#w-prefs')));
   for(const w of [320,390,768,1024,1920]){await p.setViewportSize({width:w,height:800});assert(await wide(p)<=0,w+' is too wide');assert(await p.locator('#w-prefs').evaluate(d=>d.scrollWidth<=d.clientWidth+1),w+' dialog');}await p.setViewportSize({width:390,height:800});await shot(p,'prefs-phone');
