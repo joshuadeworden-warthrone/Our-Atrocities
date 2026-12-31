@@ -13,7 +13,7 @@ function station(high) {
   return { g, top, items, add,
     piece(type, x, z, more = {}, turn = 0, y = 0) { const p = build(clean({ things: [{ type, x: 0, z: 0, ...more }] }).things[0]); p.userData.seed = x * 17 + z * 5 + 9; items.push(p); return add(p, x, y, z, turn); },
     opens(name, ...all) { for (const o of all) { o.userData.opens = name; ray.push(o); } },
-    done(name) { g.traverse(o => { if (o.isMesh && !o.material.isShaderMaterial) o.receiveShadow = true; }); return { group: g, items, pick: k => { const hit = k.intersectObjects(ray, true).find(h => h.object.visible && !h.object.material.isShaderMaterial); let o = hit?.object; while (o && !o.userData.opens) o = o.parent; return o ? `${name}:${o.userData.opens}` : null; } }; } };
+    done(name) { g.traverse(o => { if (o.isMesh && !o.material.isShaderMaterial) o.receiveShadow = true; }); return { group: g, items, pick: k => { const seen = o => !o || o.visible && seen(o.parent), hit = k.intersectObjects(ray, true).find(h => seen(h.object) && !h.object.material.isShaderMaterial); let o = hit?.object; while (o && !o.userData.opens) o = o.parent; return o ? `${name}:${o.userData.opens}` : null; } }; } };
 }
 
 // The Ritual Studio: a heavy oak bench with a rack of jars and hanging herbs, where a practice is put together
@@ -50,8 +50,50 @@ function signs() {
   const c = document.createElement('canvas'), x = c.getContext('2d'), W = 1024; c.width = c.height = W; x.fillStyle = '#1b0a12'; x.fillRect(0, 0, W, W); for (let i = 0; i < W; i += 4) { x.fillStyle = `rgba(${i % 8 ? '0,0,0' : '255,220,210'},.05)`; x.fillRect(i, 0, 2, W); x.fillRect(0, i, W, 2); }
   x.translate(W / 2, W / 2); x.strokeStyle = '#b98f45'; const k = W * .5; x.lineCap = 'round'; for (const [r, w] of [[.565, 5], [.545, 2], [.45, 2.500], [.7, 5], [.72, 2]]) { x.lineWidth = w; x.beginPath(); x.arc(0, 0, r * k, 0, 7); x.stroke(); } for (let i = 0; i < 24; i++) { x.save(); x.rotate(i * Math.PI / 12); x.lineWidth = i % 3 ? 2 : 5; x.beginPath(); x.moveTo(0, .47 * k); x.lineTo(0, (i % 3 ? .505 : .53) * k); x.stroke(); x.restore(); } x.lineWidth = 2.5; for (const t of [0, Math.PI / 4]) { x.save(); x.rotate(t); x.strokeRect(-.3 * k, -.3 * k, .6 * k, .6 * k); x.restore(); }
   const thread = new T.CanvasTexture(c); thread.colorSpace = T.SRGBColorSpace; thread.anisotropy = 8; const spread = mesh(cloth, new T.MeshStandardMaterial({ map: thread, roughness: .88, side: T.DoubleSide })); top.add(spread); g.add((m => { m.scale.set(1.9, 1, 1.9); m.position.y = .004; return m; })(shade(1)));
-  const deck = s.piece('deck', -.02, .02, {}, .06, .001), oracle = s.piece('oracle', -.33, .14, {}, .5, .001), runes = s.piece('runes', .3, .16, {}, -.2, .001), coins = s.piece('coins', .2, .4, {}, .3, .001), mirror = s.piece('mirror', 0, -.36, { finish: 'dark' }, 0, .001), stone = s.piece('crystal', -.36, -.2, { finish: 'smoke' }, .4, .001); s.piece('pendulum', .37, -.18, { finish: 'brass' }, -.4, .001); s.piece('taper', -.2, -.42, { on: true, finish: 'red' }, 0, .001); s.piece('taper', .2, -.42, { on: true, finish: 'red' }, 0, .001);
-  s.opens('tarot', deck); s.opens('oracle', oracle); s.opens('runes', runes); s.opens('iching', coins); s.opens('all', mirror, stone); return s.done('signs');
+  const deck = s.piece('deck', -.02, .02, {}, .06, .001), oracle = s.piece('oracle', -.33, .14, {}, .5, .001), runes = s.piece('runes', .3, .16, {}, -.2, .001), coins = s.piece('coins', .2, .4, {}, .3, .001), mirror = s.piece('mirror', 0, -.36, { finish: 'dark' }, 0, .001), stone = s.piece('crystal', -.36, -.2, { finish: 'smoke' }, .4, .001); const weight = s.piece('pendulum', .37, -.18, { finish: 'brass' }, -.4, .001); s.piece('taper', -.2, -.42, { on: true, finish: 'red' }, 0, .001); s.piece('taper', .2, -.42, { on: true, finish: 'red' }, 0, .001);
+  s.opens('tarot', deck); s.opens('oracle', oracle); s.opens('runes', runes); s.opens('iching', coins); s.opens('scrying', mirror); s.opens('pendulum', weight); s.opens('all', stone);
+  return { ...s.done('signs'), lay: laying(s, { tarot: deck, oracle, runes, iching: coins, scrying: mirror, pendulum: weight, all: stone }) };
+}
+
+// Each way of asking has the table to itself while someone is with it: its own surface in the middle, its things at the side, the rest put away. The two candles always stand at the back.
+// kind: a way of asking, or null for the table with something of everything on it. The surfaces are made the first time they are needed.
+function laying(s, own) {
+  const home = Object.fromEntries(Object.entries(own).map(([k, o]) => [k, [o.position.clone(), o.rotation.y, o.scale.x]])), made = {}; let was = null;
+  const paint = (w, h, f) => { const c = document.createElement('canvas'), x = c.getContext('2d'); c.width = w; c.height = h; f(x, w, h); const map = new T.CanvasTexture(c); map.colorSpace = T.SRGBColorSpace; map.anisotropy = 8; return map; };
+  const weave = (x, w, h, base, dark, light) => { x.fillStyle = base; x.fillRect(0, 0, w, h); for (let i = 0; i < w; i += 3) { x.fillStyle = i % 6 ? dark : light; x.globalAlpha = .06 + .05 * Math.abs(Math.sin(i * 3.1)); x.fillRect(i, 0, 1.5, h); if (i < h) x.fillRect(0, i, w, 1.5); } x.globalAlpha = 1; };
+  // A cloth that was folded before it was spread out: the creases stay a little raised, and the edge does not lie quite flat
+  const spread = (w, d, map, lift = .0016) => { const g = new T.PlaneGeometry(w, d, 60, 46).rotateX(-Math.PI / 2), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i), edge = Math.max(Math.abs(x) / w, Math.abs(z) / d) * 2, near = v => Math.exp(-((v * 90) ** 2)); p.setXYZ(i, x + Math.sin(z * 34) * .0016, .0035 + lift * (near(x) + near(z)) + lift * .7 * Math.sin(x * 21 + z * 13) ** 2 + Math.max(0, edge - .9) * .012 * (1 + Math.sin(x * 60 + z * 47)), z + Math.sin(x * 29) * .0016); } g.computeVertexNormals(); return mesh(g, new T.MeshStandardMaterial({ map, roughness: .95, side: T.DoubleSide })); };
+  const border = (x, w, h, color, ...at) => { x.strokeStyle = color; for (const [o, t] of at) { x.lineWidth = t; x.strokeRect(o, o, w - o * 2, h - o * 2); } }, group = (...all) => { const g = new T.Group(); g.add(...all); return g; }, frame = (w, d, h, t, m) => [box(w, h, t, m, 0, h / 2, -d / 2), box(w, h, t, m, 0, h / 2, d / 2), box(t, h, d + t, m, -w / 2, h / 2, 0), box(t, h, d + t, m, w / 2, h / 2, 0)];
+  const wood = worn(mat(0x3a1d10, .45), 'wood');
+  const SURFACE = {
+    tarot: () => spread(.78, .54, paint(1024, 709, (x, w, h) => { weave(x, w, h, '#5a1015', '#1c0306', '#c0454a'); border(x, w, h, '#c79b4b', [34, 5], [48, 1.6]); })),
+    oracle: () => spread(.78, .54, paint(1024, 709, (x, w, h) => { weave(x, w, h, '#16233f', '#050a16', '#6f86b8'); border(x, w, h, '#b9a268', [36, 4], [50, 1.4]); })),
+    runes: () => group(spread(.68, .52, paint(1024, 784, (x, w, h) => { weave(x, w, h, '#cdbf9f', '#8a7850', '#f3ead3'); border(x, w, h, '#8e2226', [40, 5], [54, 1.6]); }), .003)),
+    iching: () => group(box(.7, .014, .46, worn(mat(0x1a0d0a, .22), 'wood'), 0, .007, 0), ...frame(.7, .46, .022, .012, mat(0x7a1a16, .3)), stalks()),
+    geomancy: () => group(box(.7, .008, .5, wood, 0, .004, 0), ...frame(.7, .5, .034, .018, wood), sand()),
+    pendulum: () => { const o = mesh(new T.CylinderGeometry(.27, .27, .012, 90), [wood, new T.MeshStandardMaterial({ roughness: .8, map: paint(1024, 1024, (x, w) => { x.fillStyle = '#d9c9a4'; x.fillRect(0, 0, w, w); x.translate(w / 2, w / 2); x.strokeStyle = '#4a2415'; for (const [r, t] of [[470, 8], [448, 2], [300, 2], [150, 2]]) { x.lineWidth = t; x.beginPath(); x.arc(0, 0, r, 0, 7); x.stroke(); } x.lineWidth = 5; x.beginPath(); x.moveTo(-448, 0); x.lineTo(448, 0); x.moveTo(0, -448); x.lineTo(0, 448); x.stroke(); }) }), wood]); o.position.y = .006; return group(o); },
+    scrying: () => group(spread(.74, .5, paint(768, 520, (x, w, h) => weave(x, w, h, '#0d0a10', '#000000', '#4a3c55'))), water()),
+    astrology: () => group(s.piece('armillary', 0, -.02, { finish: 'brass', size: 1.6 }), s.piece('astrolabe', -.3, .1, { finish: 'brass', size: 1.1 }, .5)),
+    numerology: () => group(s.piece('scroll', 0, .04, { size: 1.5 }), s.piece('quill', .3, .02, {}, -.5))
+  };
+  function stalks() {  // Forty-nine stalks of yarrow, tied in the middle, as they are counted for the I Ching
+    const g = new T.Group(), m = mat(0xa98a52, .8), one = new T.CylinderGeometry(.0017, .0023, .34, 5).rotateX(Math.PI / 2), all = new T.InstancedMesh(one, m, 49), q = new T.Object3D(); all.castShadow = true; for (let i = 0; i < 49; i++) { const r = Math.sqrt(i / 49) * .014, a = i * 2.4; q.position.set(Math.cos(a) * r, .017 + Math.sin(a) * r, Math.sin(i * 5.3) * .012); q.rotation.set(Math.sin(i * 3.7) * .03, Math.sin(i * 7.1) * .05, 0); q.updateMatrix(); all.setMatrixAt(i, q.matrix); }
+    const tie = mesh(new T.TorusGeometry(.0155, .0026, 8, 26), mat(0x7a1a16, .9)); tie.position.y = .017; g.add(all, tie); g.position.set(-.41, .002, .04); g.rotation.y = .1; return g;
+  }
+  function sand() {  // Dry sand, smoothed by hand, with a few rows of dots pressed into it
+    const map = paint(1024, 720, (x, w, h) => { x.fillStyle = '#b08d5a'; x.fillRect(0, 0, w, h); for (let i = 0; i < 9000; i++) { const a = Math.abs(Math.sin(i * 12.9898) * 43758.5453) % 1, b = Math.abs(Math.sin(i * 78.233) * 12543.137) % 1; x.fillStyle = i % 2 ? '#7d6038' : '#d9b987'; x.globalAlpha = .28; x.fillRect(a * w, b * h, 2.4, 2.4); } x.globalAlpha = .2; x.strokeStyle = '#6b4f2b'; x.lineWidth = 5; for (let i = 0; i < 18; i++) { x.beginPath(); x.moveTo(0, i * 42 + 10); x.bezierCurveTo(w * .3, i * 42 - 14, w * .6, i * 42 + 34, w, i * 42 + 6); x.stroke(); }
+      x.globalAlpha = 1; [13, 10, 15, 12].forEach((n, r) => { for (let i = 0; i < n; i++) { const u = 60 + i * 21, v = h - 150 + r * 34 + Math.sin(i * 2.3 + r) * 3; x.fillStyle = '#5b4222'; x.beginPath(); x.ellipse(u, v, 5.5, 4.6, 0, 0, 7); x.fill(); x.fillStyle = '#dcbf8e'; x.beginPath(); x.ellipse(u + 1, v + 5, 5, 1.6, 0, 0, 7); x.fill(); } }); });
+    const o = mesh(new T.PlaneGeometry(.685, .485).rotateX(-Math.PI / 2), new T.MeshStandardMaterial({ map, roughness: 1 })); o.position.y = .017; return o;
+  }
+  const water = () => s.piece('bowl', .37, .05, { finish: 'clay', on: true, size: 1.05 }, 0, .004);
+  // Where the things of each way of asking lie beside its surface: x, z, turn, size. What is not named is put away.
+  const AT = { tarot: { tarot: [-.47, -.04, .12, 1] }, oracle: { oracle: [-.47, -.04, .16, 1] }, runes: { runes: [.45, -.08, -.3, 1.15] }, iching: { iching: [.43, .02, .3, 1.15] }, geomancy: {}, pendulum: { pendulum: [.4, -.12, -.4, 1.2] }, scrying: { scrying: [0, -.12, 0, 1.7] }, astrology: {}, numerology: {} };
+  return kind => {
+    if (!SURFACE[kind]) kind = null; if (kind === was) return false; was = kind; if (kind && !made[kind]) { made[kind] = SURFACE[kind](); made[kind].traverse(o => { if (o.isMesh && !o.material.isShaderMaterial) o.receiveShadow = true; }); s.top.add(made[kind]); }
+    for (const k in made) made[k].visible = k === kind;
+    for (const [k, o] of Object.entries(own)) { const [p, turn, size] = home[k], a = kind && AT[kind][k]; o.visible = !kind || !!a; a ? o.position.set(a[0], .001, a[1]) : o.position.copy(p); o.rotation.y = a ? a[2] : turn; o.scale.setScalar(size * (a ? a[3] : 1)); }
+    return true;
+  };
 }
 
 export async function tables() { if (!known('jar')) await import('./pieces.js'); return { studio: studio(), signs: signs() }; }
