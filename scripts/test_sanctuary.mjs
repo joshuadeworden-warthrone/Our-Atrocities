@@ -1441,6 +1441,8 @@ const PARTS={
   await page.click('.f-call');await shut();const still=await life();await page.waitForTimeout(500);assert.deepEqual([(await life()).x,(await life()).on],[still.x,still.on]);
   // It goes with its visitor to other places, but not into the hall of remembrance.
   await panel('place');await page.check('[name=place][value=woodland]',{force:true});await page.waitForFunction(()=>Sanctuary.room.at.name==='woodland');assert((await life()).seen);await page.click('.s-way >> nth=0');await page.waitForFunction(()=>Sanctuary.room.at.name==='hall');assert.equal((await life()).seen,false);await page.click('.s-way >> nth=0');await page.waitForFunction(()=>Sanctuary.room.at.name==='woodland');assert((await life()).seen);
+  // A phone that is turned: the seat moves closer to the altar and the animal with it.
+  {const wide=await life();await page.setViewportSize({width:390,height:780});await page.waitForFunction(x=>Math.abs(Sanctuary.room.friend.userData.life.state.x)<Math.abs(x)-.05,wide.x);await page.setViewportSize({width:1280,height:760});await page.waitForFunction(x=>Math.abs(Sanctuary.room.friend.userData.life.state.x-x)<.01,wide.x);}
   // A year away changes nothing. What counts is the altar, not when the last file has arrived.
   await drawn(page,'After three places');await page.clock.install({time:Date.now()+365*864e5});await page.reload({waitUntil:'commit'});await page.clock.resume();await page.waitForSelector('#s-stage.is-live:not(.is-changing)');await page.waitForFunction(()=>Sanctuary.room.friend?.userData.kind==='cat');assert.equal((await first()).name,'Mora');assert.deepEqual([errors,away],[[],[]]);await context.close();
   // A message that comes while the page stands still is not gone before anyone could see it.

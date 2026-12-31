@@ -255,7 +255,7 @@ export class Room {
   stir(dx, dy) { if (!this.still) { this.push.x += T.MathUtils.clamp(dx * .0016, -.16, .16); this.push.y += T.MathUtils.clamp(dy * .0008, -.08, .08); } }
 
   sharp() { const most = this.fixed ? Infinity : Math.sqrt(MOST_PIXELS / Math.max(1, this.canvas.clientWidth * this.canvas.clientHeight)); return Math.min(devicePixelRatio || 1, this.ratio, most); }
-  size() { const w = this.canvas.clientWidth, h = this.canvas.clientHeight; if (!w || !h) return; this.gl.setPixelRatio(this.sharp()); if (this.at?.stars) this.at.stars.material.uniforms.uPx.value = this.gl.getPixelRatio(); this.gl.setSize(w, h, false); const thin = this.cam.aspect < .8; this.cam.aspect = w / h; if (this.friend && thin !== w / h < .8) this.friend.userData.place(this.friendly, this.cam.position, !thin); this.cam.fov = this.fov = T.MathUtils.lerp(52, 36, T.MathUtils.smoothstep(w / h, .5, 1.3)); this.changed(); }
+  size() { const w = this.canvas.clientWidth, h = this.canvas.clientHeight; if (!w || !h) return; this.gl.setPixelRatio(this.sharp()); if (this.at?.stars) this.at.stars.material.uniforms.uPx.value = this.gl.getPixelRatio(); this.gl.setSize(w, h, false); const thin = this.cam.aspect < .8; this.cam.aspect = w / h; if (thin !== w / h < .8) this.settle(); this.cam.fov = this.fov = T.MathUtils.lerp(52, 36, T.MathUtils.smoothstep(w / h, .5, 1.3)); this.changed(); }
   changed(shadows) { this.touched = performance.now(); if (shadows) this.gl.shadowMap.needsUpdate = true; this.dirty = 3; if (this.still && this.running && !this.asked) { this.asked = true; requestAnimationFrame(() => { this.asked = false; if (!this.gone) this.frame(.05); }); } }
 
   frame(dt) {
