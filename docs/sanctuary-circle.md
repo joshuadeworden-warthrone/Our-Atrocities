@@ -67,3 +67,13 @@ Each step is one pull request that works by itself.
 - **What a practice needs** is read from its steps (`needs()`), never kept as a second list. Something else can take the place of a thing (`as`), and `practice.js` then uses that.
 - **To add a material:** open its sources and read them, write the profile, add the line in `STUFF`, draw its picture (`node scripts/draw_sanctuary_things.mjs stuff-<id>`), rebuild. The build stops if a material has no source, picture or Spanish.
 - **Still open:** the vase, the branch and the green herbs are general models and their profiles say so. More materials (cinnamon, juniper, sweetgrass, turquoise, jade) need sources first. No reader from any of the traditions has seen the profiles.
+
+## The bar and Settings (Dec 30 2026)
+
+The compass goes to the stations, so the bar at the bottom holds what goes along everywhere. All of it is in `ui.js`.
+
+- **The first button** is the work of the station where someone stands: Altar, Grimoire, Studio or Cards (`hereNow`, from `HOME`). In the middle of the circle it is the altar.
+- **Then** Practice, Tray (with how many things lie on it), Journal, Calendar, Familiar and Settings. My Familiars (step 6) gets the Familiar button.
+- **Settings** has five parts, each a panel of its own: `place`, `light`, `sound`, `view` and `keep` ("Your things"). It opens at the part that was open last. `sets()` says which parts are there: no light without 3D, and in the Eternal Flame neither place nor things.
+- A new setting goes into one of these parts. A new part goes into `SETS` and `PANELS`; five names just fit a screen 320 px wide.
+- What is saved has not changed.
