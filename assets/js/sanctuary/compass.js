@@ -12,7 +12,7 @@ export const POSTS = {
   studio: { at: [0, MID + AROUND], side: 2 * quarter, high: 1.08, most: 2.6, views: { ...views, far: 2.4 }, start: { turn: 0, up: 1.24, far: 2.1 } },
   signs: { at: [-AROUND, MID], side: 3 * quarter, high: .8, most: 2.3, views, start: { turn: 0, up: .98, far: 1.5 } }
 };
-export const BETWEEN = { eye: 1.6, start: { up: 1.42 }, views: { turn: Infinity, near: 1, far: 3, low: 1.9, high: 1.45 } };
+export const BETWEEN = { eye: 1.6, start: { up: 1.42 }, views: { turn: Infinity, near: 1, far: 3, low: 1.9, high: .6 } };
 export const NAME = { altar: ['Main altar', 'Altar principal'], desk: ['Grimoire', 'Grimorio'], studio: ['Ritual Studio', 'Estudio de rituales'], signs: ['Divination', 'Adivinación'], middle: ['The middle', 'El centro'] };
 const FOR = { altar: ['Practice, prayer and remembrance', 'Práctica, oración y recuerdo'], desk: ['Read, write and learn', 'Leer, escribir y aprender'], studio: ['Prepare a practice and what it needs', 'Preparar una práctica y lo que necesita'], signs: ['Tarot, runes and other ways of asking', 'Tarot, runas y otras formas de preguntar'], middle: ['Look around you', 'Mira a tu alrededor'] };
 export const named = p => say(...NAME[p]);

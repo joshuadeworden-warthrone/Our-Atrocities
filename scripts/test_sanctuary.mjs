@@ -1,12 +1,12 @@
 // The Sanctuary: saved data, every thing on the altar, every place, the doors, privacy, and what happens when 3D or the network fails.
-// Run: python3 -m http.server 8765 (repo root), then node scripts/test_sanctuary.mjs   (or name parts: data altar build welcome drawn today places practice own maker desk circle tray tome learn draw tarot signs flame research tabs doors devices library spanish sit sheet layout journal calendar familiar). The site check runs them in two jobs; add a new part to one of them.
+// Run: python3 -m http.server 8765 (repo root), then node scripts/test_sanctuary.mjs   (or name parts: data altar floor build welcome drawn today places practice own maker desk circle tray tome learn draw tarot signs flame research tabs doors devices library spanish sit sheet layout journal calendar familiar). The site check runs them in two jobs; add a new part to one of them.
 import assert from 'node:assert/strict';
 import {readFileSync,statSync,writeFileSync,mkdtempSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {gzipSync} from 'node:zlib';
 import {chromium} from 'playwright';
-import {store,clean,ritual,deed,SORTS,settle,carry,shift,touching,under,reach,altarFile,altarFrom,freeSpot,TYPES,PLACES,OPEN,TABLE,MOST,FIRST,DOES,MOST_STEPS} from '../assets/js/sanctuary/state.js';
+import {store,clean,ritual,deed,SORTS,settle,carry,shift,touching,under,reach,altarFile,altarFrom,freeSpot,FLOOR,TYPES,PLACES,OPEN,TABLE,MOST,FIRST,DOES,MOST_STEPS} from '../assets/js/sanctuary/state.js';
 import {moon,next,sun,season,passes} from '../assets/js/sanctuary/moon.js';
 import {dayOf} from '../assets/js/sanctuary/flame.js';
 import {falls,phases,when} from '../assets/js/sanctuary/calendar.js';
@@ -114,6 +114,47 @@ const PARTS={
   await page.click('.s-card button:has-text("Move or change it")');await page.evaluate(()=>Sanctuary.room.view('above'));await page.waitForTimeout(400);[x,y]=await at(bowl.id);await drag();let now=(await S()).things.find(t=>t.id===bowl.id);assert(Math.hypot(now.x-bowl.x,now.z-bowl.z)>.03,'a drag moves it');
   await page.focus('#s-canvas');await page.keyboard.press('Enter');assert.equal((await S()).things.find(t=>t.id===bowl.id).on,true);await page.keyboard.press('Delete');assert(!(await S()).things.some(t=>t.id===bowl.id));
   assert(!await page.evaluate(()=>document.querySelector('img[src=x]')),'written words stay words');assert.deepEqual(errors,[]);assert.deepEqual(away,[],'nothing is sent anywhere');await context.close();
+ },
+ // The round floor in the middle of the circle, and how things line up on the altar.
+ async floor(){
+  const A=await import('../assets/js/sanctuary/align.js'),usual=clean({}).floor;
+  assert.deepEqual(clean({floor:{design:'swastika',tone:'<b>',line:7,rich:9,glow:'yes',fold:99,seed:-4}}).floor.design,usual.design,'an unknown pattern becomes the usual one');
+  assert(clean({}).v<22&&clean({floor:usual}).v<22);for(const s of [{floor:{design:'moon'}},{loose:true},{things:[{type:'pillar',burn:1.4}]},{saved:[{name:'A',things:[{type:'lamp',burn:.6}]}]}])assert.equal(clean(s).v,22,JSON.stringify(s));
+  assert.deepEqual([clean({things:[{type:'pillar',burn:9}]}).things[0].burn,clean({things:[{type:'stone',burn:1.4}]}).things[0].burn,clean({loose:'x'}).loose],[undefined,undefined,undefined]);
+  // Lining up, without a page
+  const T=(type,x,z)=>({id:type+x,type,x,z,turn:0}),a=T('pillar',-.4,-.1),b=T('pillar',.4,-.1),c=T('stone',.25,.2),all=[a,b,c];
+  assert.deepEqual(A.pull(all,c,.01,-.091),{x:0,z:-.1},'into the row and the middle');assert.deepEqual(A.pull(all,c,.05,-.05),{x:.05,z:-.05},'far from every line it goes where the hand goes');
+  Object.assign(c,{x:0,z:-.1});let w=A.lines(all,c);assert(w.mid&&w.row&&w.even?.length===2&&!w.file);assert.equal(A.told(all,c,o=>o.type,x=>x),', in the middle, evenly spaced, in line with: pillar');
+  c.x=-.1;c.z=.2;assert.deepEqual(A.told(all,c,o=>o.type,x=>x),'');assert.equal(A.next(all,c).z,-.1);
+  {const l=[T('stone',-.6,0),T('stone',-.3,0),T('bell',.2,.1)];assert(Math.abs(A.pull(l,l[2],.005-.0,.004).x)<1e-9,'as far again as the first two');}
+  {const tray=T('tray',0,0),cup=T('chalice',.05,.02);assert.deepEqual(A.pull([tray,cup],tray,.052,.022),{x:.052,z:.022},'a tray does not line up with what stands on it');}
+  // The floor in the room
+  const v=await visit(),{page,S,saved,errors,away,enter,panel}=v;await enter();await page.waitForFunction(()=>Sanctuary.room.slab?.visible);assert.equal(await page.evaluate(()=>Sanctuary.room.paved.design),'compass');
+  await panel('view');await page.click('[data-set=floor]');await page.waitForSelector('.r-all input');assert.equal(await page.locator('.r-all input').count(),FLOOR.design.length);
+  for(const d of FLOOR.design){await page.check(`[name=floor][value=${d}]`,{force:true});assert.equal((await S()).floor.design,d);assert.equal(await page.evaluate(()=>Sanctuary.room.slab.visible),d!=='none',d);assert(await page.locator('.r-about p').first().textContent());assert.equal(await page.locator('.r-about sup').count()>0,await page.locator('.r-from a').count()>0,d+' shows its sources');}
+  assert.equal(await page.locator('[name=floor-tone],[name=floor-line],[name=floor-rich],[name=floor-glow]').count(),0,'a bare floor has nothing more to choose');await page.click('[data-floor=undo]');assert.equal((await S()).floor.design,'own');
+  const seed=(await S()).floor.seed;await page.click('.r-own button');assert.notEqual((await S()).floor.seed,seed);await page.fill('[name=floor-fold]','5');for(const [n,x] of [['tone','sand'],['line','copper'],['rich','2']])await page.check(`[name=floor-${n}][value="${x}"]`,{force:true});await page.check('[name=floor-glow]',{force:true});await page.uncheck('[name=floor-way]',{force:true});
+  {const f=(await saved()).floor;assert.deepEqual([f.fold,f.tone,f.line,f.rich,f.glow,f.way],[5,'sand','copper',2,true,false]);}
+  assert.equal(await page.evaluate(()=>Sanctuary.room.over),'floor','while choosing, the floor is seen from above');await drawn(page,'After the floor');await page.keyboard.press('Escape');assert.notEqual(await page.evaluate(()=>Sanctuary.room.over),'floor');
+  assert.deepEqual(errors,[]);assert.deepEqual(away,[]);await v.context.close();
+  // Carrying a stone between two candles
+  {const v=await visit({state:{place:'study',things:[{type:'pillar',x:-.4,z:-.1},{type:'pillar',x:.4,z:-.1,on:true},{type:'stone',x:.25,z:.2}]}}),{page,S,saved,errors}=v;await v.enter();await v.panel('altar');await toBuild(page);await page.evaluate(()=>Sanctuary.room.view('above'));await page.waitForTimeout(500);
+   const at=(x,z)=>page.evaluate(([x,z])=>{const R=Sanctuary.room,v=R.landing.position.clone().set(x,R.lift,z);R.altar.localToWorld(v);v.project(R.cam);const r=document.querySelector('#s-canvas').getBoundingClientRect();return [r.left+(v.x+1)/2*r.width,r.top+(1-v.y)/2*r.height];},[x,z]),stone=async()=>{const o=(await S()).things[2];return [o.x,o.z].map(n=>+n.toFixed(4));},glow=()=>page.evaluate(()=>Sanctuary.room.altar.children.some(c=>c.name==='band'));
+   const carryTo=async(x,z,key)=>{const [a,b]=await stone();await page.mouse.move(...await at(a,b));await page.mouse.down();await page.mouse.move(...await at((a+x)/2,(b+z)/2));await page.waitForFunction(()=>performance.getEntriesByType('resource').some(e=>/align\.js/.test(e.name)&&e.responseEnd));await page.waitForTimeout(200);if(key)await page.keyboard.down(key);await page.mouse.move(...await at(x,z),{steps:3});const lit=await glow();await page.mouse.up();if(key)await page.keyboard.up(key);assert.equal(await glow(),false,'the line goes when the hand lets go');return lit;};
+   assert.equal(await carryTo(.008,-.092),true,'a line shows what it is in line with');assert.deepEqual(await stone(),[0,-.1]);
+   assert.equal(await carryTo(.008,.1,'Shift'),false,'with Shift nothing pulls');assert.notEqual((await stone())[0],0);
+   if(!await page.locator('.s-small').count())await page.click('[data-more=thing]');if(await page.locator('[data-more=thing][aria-expanded=false]').count())await page.click('[data-more=thing]');await page.click('.s-panel button:has-text("To the middle")');assert.equal((await stone())[0],0);assert.equal(await page.locator('.s-panel button:has-text("To the middle")').count(),0);
+   await page.click('.s-panel button:has-text("Into line with the nearest")');assert.equal((await stone())[1],-.1);await page.waitForFunction(()=>/evenly spaced, in line with: /.test(document.querySelector('#s-live,[aria-live]')?.textContent||[...document.querySelectorAll('[aria-live],[role=status]')].map(e=>e.textContent).join(' ')));
+   await page.click('.s-panel .s-small');await page.click('.s-things .is-on [aria-label=Left]');assert.deepEqual(await stone(),[-.01,-.1],'a small step is one centimeter');await page.click('.s-things .is-on [aria-label="Turn right"]');assert.equal((await S()).things[2].turn,5);
+   await page.focus('#s-canvas');await page.keyboard.press('Shift+ArrowRight');assert.deepEqual(await stone(),[0,-.1]);await page.keyboard.press('Shift+Comma');assert.equal((await S()).things[2].turn,0);
+   await page.click('[data-more=tools]');await page.click('.s-tools button:has-text("Line up")');assert.equal((await saved()).loose,true);assert.equal(await carryTo(.008,.1),false,'turned off, nothing pulls');
+   // How high a flame burns, and how much light it gives
+   await page.click('.s-things .s-thing-name >> nth=1');const pick=page.locator('.s-finer select').filter({has:page.locator('option[value="1.4"]:has-text("High")')});await pick.selectOption('1.4');assert.equal((await saved()).things[1].burn,1.4);await pick.selectOption('1');assert.equal((await saved()).things[1].burn,undefined);
+   await drawn(page,'After lining up');assert.deepEqual(errors,[]);await v.context.close();}
+  // On a small phone in Spanish, and without 3D
+  for(const flat of [false,true]){const v=await visit({state:{flat,floor:{design:'labyrinth'}},size:[320,640],hasTouch:true,init:()=>localStorage.setItem('oa-research-language','"es"')}),{page,errors}=v,fits=()=>page.evaluate(()=>{const p=document.querySelector('.s-panel');return p.scrollWidth<=p.clientWidth;});flat?await page.click('#s-enter'):await v.enter();await v.panel('view');
+   if(flat)assert.equal(await page.locator('[data-set=floor]').count(),0,'without 3D there is no floor to choose');else{await page.click('[data-set=floor]');await page.waitForSelector('.r-all input');assert.equal(await page.isChecked('[name=floor][value=labyrinth]'),true);assert.match(await page.textContent('.r-about'),/Laberinto/);assert(await fits(),'nothing is cut off');}
+   await v.panel('altar');await toBuild(page);await page.click('.s-things .s-thing-name >> nth=0');assert(await page.locator('.s-small:has-text("Pasos cortos")').count());assert(await fits());if(!flat)await drawn(page,'After the phone');assert.deepEqual(errors,[]);await v.context.close();}
  },
  // The tools for building: undo, grid, several at once, copies, the other side, trays, sizes, materials, tops, files and a photograph.
  async build(){
