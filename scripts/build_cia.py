@@ -63,13 +63,13 @@ def build(header, seo, footer, version):
             rid, words = c["from_claim"]
             key = next((x["label"] for x in record(rid)["claims"] if x["claim"].startswith(words)), None) or stop(f"{rid} has no claim \"{words}\"")
         else: key = record(c["record"])["evidence_strength"] if c.get("from_record") else c["label"]
-        return f'<li><h3>{e_(c["claim"])}</h3>{rating(key)}<p>{cite(c["t"])}</p><p class="cia-see">{to(c["record"])}</p></li>'
+        return f'<li><h3>{e_(c["claim"])}</h3>{rating(key)}<p>{cite(c["t"])}</p><p class="cia-see link-row">{to(c["record"])}</p></li>'
 
     facts = "".join(f'<li><p>{es(f["k"], f["es"])}</p><b>{e_(f["big"])}</b><p>{cite(f["t"])}</p></li>' for f in d["facts"])
     leaders = {l["id"] for l in read("leaders.json")["leaders"]}
     if any("leader" in p and p["leader"] not in leaders for p in d["people"]): stop("a leader has no page")
     named = lambda p: f'<a href="people/{e_(p["leader"])}.html">{e_(p["name"])}</a>' if p.get("leader") else e_(p["name"])
-    people = "".join(f'<li><h3>{es(p["role"], p["es"])}</h3>{f"""<p class="cia-name">{named(p)}</p>""" if p["name"] else ""}<p>{cite(p["t"])}</p></li>' for p in d["people"])
+    people = "".join(f'<li><h3>{es(p["role"], p["es"])}</h3>{f"""<p class="cia-name{" link-row" if p.get("leader") else ""}">{named(p)}</p>""" if p["name"] else ""}<p>{cite(p["t"])}</p></li>' for p in d["people"])
     checks = "".join(f'<li><h3>{es(c["name"], c["es"])}</h3><p class="cia-who">{cite(c["who"])}</p><div><h4>{es("What it can do", "Qué puede hacer")}</h4><p>{cite(c["can"])}</p></div>'
                      f'<div class="is-stop"><h4>{es("Where it stops", "Dónde termina")}</h4><p>{cite(c["stops"])}</p></div></li>' for c in d["checks"])
     steps = "".join(f'<li><p>{cite(f["t"])}</p></li>' for f in d["finding"])
@@ -89,7 +89,7 @@ def build(header, seo, footer, version):
 <link rel="icon" href="assets/img/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="assets/img/favicon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png"><link rel="stylesheet" href="assets/css/research.css{v}"><link rel="stylesheet" href="assets/css/now.css{v}"><link rel="stylesheet" href="assets/css/cia.css{v}"></head>
 <body><!-- Written by scripts/build_cia.py from data/cia.json. Edit those files, not this one. --><a class="skip" href="#main">Skip to content</a>{header}
 <main class="now-page cia-page" id="main">
-<section class="cia-hero" aria-labelledby="cia-title"><p class="cia-up"><a href="power.html" data-es="Poder y rendición de cuentas">Power and Accountability</a></p><h1 id="cia-title" data-es="La CIA">The CIA</h1>
+<section class="cia-hero" aria-labelledby="cia-title"><p class="cia-up link-row"><a href="power.html" data-es="Poder y rendición de cuentas">Power and Accountability</a></p><h1 id="cia-title" data-es="La CIA">The CIA</h1>
 <p class="now-lede" data-es="Qué es, ante quién responde y qué han demostrado sus propios archivos, los tribunales y el Congreso.">What it is, who it answers to, and what its own files, the courts and Congress have established.</p>
 <ul class="cia-facts">{facts}</ul></section>
 <section aria-labelledby="chain-h"><header><h2 id="chain-h" data-es="Quién manda">Who is in charge</h2><p>{es(f"As of {asof}", f"A fecha de {asof_es}")}</p></header><ol class="cia-chain">{people}</ol></section>
@@ -103,7 +103,7 @@ def build(header, seo, footer, version):
 <section class="is-dark cia-gaps" aria-labelledby="gaps-h"><h2 id="gaps-h" data-es="Lo que sigue siendo secreto">What is still secret</h2><ul>{gaps}</ul></section>
 <section class="cia-sources" id="sources" aria-labelledby="sources-h"><h2 id="sources-h" data-es="Fuentes">Sources</h2><ol>{listed}</ol>
 <p class="link-row"><a href="government.html" data-es="Quién dirige el gobierno de EE. UU.">Who runs the U.S. government</a> <a href="report.html" data-es="Informar de un error">Report a mistake</a> <a href="corrections.html" data-es="Ver nuestras correcciones">See our corrections</a> <a href="methodology.html" data-es="Cómo revisamos los registros">How we check records</a></p></section>
-</main>{footer}<script defer src="assets/js/research-tools.js{v}"></script><script defer src="assets/js/theia.js{v}"></script><script defer src="assets/js/shared-navigation.js{v}"></script></body></html>
+</main>{footer}<script defer src="assets/js/research-tools.js{v}"></script><script defer src="assets/js/agency.js{v}"></script><script defer src="assets/js/theia.js{v}"></script><script defer src="assets/js/shared-navigation.js{v}"></script></body></html>
 """, len(order)
 
 def write(header, seo, footer, version):
