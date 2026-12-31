@@ -394,7 +394,7 @@ function library(){
   var cards=$('library-results').children,shortList=page==='library'&&opening&&layout!=='table'&&!wholeList&&cards.length>PHONE_FIRST+2;
   $('library-results').classList.toggle('is-short',shortList);
   var rest=$('library-more-phone');if(!rest){rest=document.createElement('button');rest.type='button';rest.id='library-more-phone';rest.className='btn library-more-phone';$('library-results').after(rest);
-   rest.addEventListener('click',function(){wholeList=true;rest.hidden=true;var next=$('library-results').children[PHONE_FIRST];$('library-results').classList.remove('is-short');var link=next&&next.querySelector('h3 a, a:not([tabindex="-1"])');if(link)link.focus({preventScroll:true});});}
+   rest.addEventListener('click',function(){wholeList=true;rest.hidden=true;var next=$('library-results').children[PHONE_FIRST];$('library-results').classList.remove('is-short');var link=next&&(next.querySelector('h3 a')||next.querySelector('.record-actions a'));if(link)link.focus({preventScroll:true});});}
   rest.hidden=!shortList;if(shortList)rest.textContent=tr('Show '+(cards.length-PHONE_FIRST)+' more','Mostrar '+(cards.length-PHONE_FIRST)+' más');
   bindRecordImages($('library-results'));
   $('library-page').textContent=tr('Page','Página')+' '+currentPage+' / '+pages;

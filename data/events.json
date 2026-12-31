@@ -21184,7 +21184,7 @@
   {
     "id": "moon-landing-hoax",
     "title": "Moon landing hoax claim",
-    "status": "review",
+    "status": "published",
     "location": {
       "name": "Kennedy Space Center, Florida (Launch Complex 39A)",
       "country": "United States",
@@ -21195,7 +21195,7 @@
     "date": {
       "start": "1969",
       "end": "",
-      "display": "1969 to 1972 (claim since 1976)"
+      "display": "1969 to 1972 (the landings)"
     },
     "responsible": [
       {
@@ -21218,9 +21218,9 @@
     "evidence_strength": "unproven",
     "content_warning": false,
     "sections": {
-      "what_happened": "Between July 1969 and December 1972, NASA's Apollo program landed 12 astronauts on the Moon in six missions (Apollo 11, 12, 14, 15, 16 and 17). The claim that the landings were staged has circulated since the 1970s through books, TV specials, hoax films such as Bart Sibrel's and, later, YouTube and TikTok. Believers argue the U.S. faked the landings to beat the Soviet Union in the space race, and point to photos, video and gaps in the record. This entry lays out each major claim, then the evidence on it, so you can judge for yourself.",
-      "who_was_affected": "No direct victims. The claim targets the 12 astronauts who walked on the Moon and the people who worked on Apollo. Hoax filmmaker Bart Sibrel repeatedly confronted astronauts, demanding they swear on a Bible; in 2002 Buzz Aldrin punched him after one such confrontation.",
-      "what_the_records_show": "The landings left physical evidence, some of it checked outside NASA. NASA's Lunar Reconnaissance Orbiter began photographing the Apollo landing sites in 2009, and its sharper 2011 images of the Apollo 12, 14 and 17 sites show the descent stages, science equipment and the paths the astronauts walked. Orbiters from other countries have since imaged the Apollo 11 site too, including India's Chandrayaan-2 and Japanese and Chinese missions. Apollo crews also brought back lunar samples studied by scientists around the world. In April 2026 NASA's Artemis II carried four astronauts, including Canadian Jeremy Hansen, on a flyby of the Moon, the first people to travel to the Moon in more than half a century.",
+      "what_happened": "Between July 1969 and December 1972, NASA's Apollo program landed 12 astronauts on the Moon [s12]. Claims that the landings were staged have lasted for about 50 years [s3]. Believers point to photos, video and gaps in the record. This entry sets out each major claim, then the evidence on it, so you can judge for yourself.",
+      "who_was_affected": "No direct victims. The claim targets the 12 astronauts who walked on the Moon and the roughly 400,000 people who worked on Apollo [s12]. Hoax filmmaker Bart Sibrel confronted astronauts and demanded that they swear on a Bible. In 2002 Buzz Aldrin punched him after one such demand [s6].",
+      "what_the_records_show": "The landings left physical evidence, some of it checked outside NASA. NASA's Lunar Reconnaissance Orbiter photographed landing sites in July 2009 and showed the descent stages the crews left behind [s2]. Its sharper 2011 images of the Apollo 12, 14 and 17 sites show equipment and the paths the astronauts walked [s1]. Orbiters from India, Japan and China have also imaged Apollo sites [s4][s13]. The crews brought back 382 kilograms of Moon rock [s12]. Lick Observatory in California detected a laser signal returned from the Apollo 11 reflector on August 1, 1969 [s8].",
       "what_those_responsible_said": [],
       "what_is_disputed": [
         {
@@ -21256,8 +21256,8 @@
         "publisher": "Arizona State University, Lunar Reconnaissance Orbiter Camera team",
         "url": "https://lroc.im-ldi.com/images/157",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "old lroc.asu.edu URL now redirects here 2026-12-17; not yet re-read"
+        "checked": "2026-12-31",
+        "link_status": "opened and read; claims checked 2026-12-31"
       },
       {
         "id": "s3",
@@ -21266,8 +21266,8 @@
         "publisher": "Royal Museums Greenwich (Royal Observatory)",
         "url": "https://www.rmg.co.uk/stories/space-astronomy/moon-landing-conspiracy-theories-debunked",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-31",
+        "link_status": "opened and read; claims checked again, and statements it does not support were removed 2026-12-31"
       },
       {
         "id": "s4",
@@ -21296,8 +21296,8 @@
         "publisher": "Logically Facts",
         "url": "https://www.logicallyfacts.com/en/fact-check/false-video-shows-man-exposing-astronaut-neil-armstrong-for-the-fake-moon-landing",
         "archived_url": "https://web.archive.org/web/20240724070235/https://www.logicallyfacts.com/en/fact-check/false-video-shows-man-exposing-astronaut-neil-armstrong-for-the-fake-moon-landing",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-31",
+        "link_status": "opened and read; claims checked 2026-12-31"
       },
       {
         "id": "s7",
@@ -21321,33 +21321,23 @@
       },
       {
         "id": "s9",
-        "tier": 2,
-        "title": "Neil Armstrong's remarks at the White House, Apollo 11 25th anniversary (July 20, 1994), video",
-        "publisher": "YouTube",
-        "url": "https://www.youtube.com/watch?v=AA6Z0R9AVK0",
+        "tier": 1,
+        "title": "Remarks by Mr. Neil Armstrong, The White House, July 20, 1994 (Congressional Record, volume 140, number 95)",
+        "publisher": "U.S. Government Publishing Office",
+        "url": "https://govinfo.gov/content/pkg/CREC-1994-07-20/html/CREC-1994-07-20-pt1-PgE15.htm",
         "archived_url": "",
-        "checked": "",
-        "link_status": "not yet opened"
+        "checked": "2026-12-31",
+        "link_status": "opened and read; claims checked 2026-12-31"
       },
       {
         "id": "s10",
-        "tier": 1,
-        "title": "Neil Armstrong interview with Ed Bradley, 60 Minutes (2005), video",
-        "publisher": "YouTube",
-        "url": "https://www.youtube.com/watch?v=wcvNqrTrLwU",
-        "archived_url": "",
-        "checked": "",
-        "link_status": "not yet opened"
-      },
-      {
-        "id": "s11",
         "tier": 2,
-        "title": "Apollo 16 'C' rock explained, video",
-        "publisher": "YouTube",
-        "url": "https://www.youtube.com/watch?v=QZm2fpaZAH8",
+        "title": "Being The First Man On The Moon (60 Minutes interview by Ed Bradley, first aired November 6, 2005)",
+        "publisher": "CBS News",
+        "url": "https://cbsnews.com/news/being-the-first-man-on-the-moon/2",
         "archived_url": "",
-        "checked": "",
-        "link_status": "not yet opened"
+        "checked": "2026-12-31",
+        "link_status": "opened and read; claims checked 2026-12-31"
       },
       {
         "id": "s12",
@@ -21356,8 +21346,8 @@
         "publisher": "Institute of Physics",
         "url": "https://www.iop.org/explore-physics/moon/how-do-we-know-we-went-to-the-moon",
         "archived_url": "",
-        "checked": "",
-        "link_status": "not yet opened"
+        "checked": "2026-12-31",
+        "link_status": "opened and read; claims checked 2026-12-31"
       },
       {
         "id": "s13",
@@ -21368,12 +21358,22 @@
         "archived_url": "",
         "checked": "2026-12-17",
         "link_status": "opened and read 2026-12-17"
+      },
+      {
+        "id": "s14",
+        "tier": 1,
+        "title": "The Apollo 11 Telemetry Data Recordings: A Final Report (2009)",
+        "publisher": "NASA",
+        "url": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/Apollo_11_TV_Tapes_Report.pdf",
+        "archived_url": "",
+        "checked": "2026-12-31",
+        "link_status": "opened and read; claims checked 2026-12-31"
       }
     ],
     "related": [
       "flat-earth"
     ],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-31",
     "changelog": [
       {
         "date": "2026-12-16",
@@ -21402,18 +21402,17 @@
       {
         "date": "2026-12-24",
         "change": "Laid out as the seven questions every claim answers. Added the claim in one exact sentence, what has been checked independently, what is missing and what would change the assessment, from the sources already cited here. No source was read again."
+      },
+      {
+        "date": "2026-12-31",
+        "change": "Published. Video links were replaced with the Congressional Record, CBS News and NASA’s own report on the lost tapes. Three claim cards (computers, camera film and the “C” rock) and several details were taken out because the sources cited for them did not support them."
       }
     ],
     "timeline": [
       {
-        "date": "1961-05-25",
-        "event": "President Kennedy asks Congress to land a man on the Moon before the decade is out.",
-        "source_id": "s3"
-      },
-      {
         "date": "1969-07-20",
-        "event": "Apollo 11's Armstrong and Aldrin land; about 600 million people watch on TV.",
-        "source_id": "s3"
+        "event": "Apollo 11's Armstrong and Aldrin land on the Moon.",
+        "source_id": "s12"
       },
       {
         "date": "1969-08-01",
@@ -21451,17 +21450,12 @@
       "A clip can be real but cut so it means the opposite. How would you check the full context of a viral video?",
       "What evidence would change your mind about the landings, in either direction?"
     ],
-    "review_notes": [
-      "s8 is Wikipedia (not citable): replace it or remove it. Its claims (Kaguya 2008 Apollo 15 halo, Chandrayaan-2 Apollo 12 image) were cut from the text until sourced.",
-      "Cut until sourced (primary or Tier 2): 382 kg of samples, laser reflectors still in use, Soviet tracking, Luna sample match, Kaysing's 1976 book, the 2001 Fox special, 5-10% polling, and prosecutors declining to charge Aldrin. RMG (s3) does not contain them.",
-      "Re-read s2 at its new address (lroc.im-ldi.com).",
-      "Dec 17: five claim cards added from the editor's research doc (Armstrong 1994 and 2005 quotes, erased tapes, film heat, 'C' rock). Their sources are YouTube links from the doc; replace with official transcripts (CBS, NASA, the 2009 NASA tape report) before publishing."
-    ],
+    "review_notes": [],
     "claims": [
       {
         "claim": "The flag waves, but there is no wind on the Moon.",
         "believers_say": "Video shows the flag moving, so it must have been filmed in air on Earth.",
-        "evidence": "The flag hung from a horizontal rod sewn into its top edge, which kept it spread out. It moves only while astronauts twist the pole to plant it, then stops completely. In air it would slow and flutter; in vacuum it swings and stops abruptly, which is what the film shows. The wrinkles are fold lines from being packed for four days.",
+        "evidence": "A telescopic pole along the top edge held the flag out. The wrinkles are fold lines from being packed for four days on the way to the Moon.",
         "verdict": "Explained",
         "sources_for": [
           "s3"
@@ -21471,7 +21465,7 @@
       {
         "claim": "There are no stars in the photos.",
         "believers_say": "The black sky should be full of stars; leaving them out avoided mistakes in a fake star map.",
-        "evidence": "The astronauts landed in lunar daytime, with the ground and their white suits in full sunlight. Cameras set for bright sunlit scenes use fast shutter speeds that cannot record faint stars. Photos of the Earth's sunlit surface from the International Space Station show the same black, starless sky.",
+        "evidence": "The Moon's surface was brightly lit by the Sun. The cameras were set for that light, with a fast shutter and a very small opening, so faint stars did not show.",
         "verdict": "Explained",
         "sources_for": [
           "s3"
@@ -21481,7 +21475,7 @@
       {
         "claim": "Shadows point in different directions, so there were multiple studio lights.",
         "believers_say": "One Sun should cast parallel shadows; different angles mean spotlights.",
-        "evidence": "Parallel shadows look non-parallel in photos because of perspective and uneven ground, the same way railway tracks seem to meet. Multiple light sources would cast multiple shadows from each object, which the photos do not show.",
+        "evidence": "Shadows that are parallel can look as if they are not in a photo, because of perspective. The same thing happens on Earth when the Sun is low.",
         "verdict": "Explained",
         "sources_for": [
           "s3"
@@ -21491,10 +21485,11 @@
       {
         "claim": "The astronauts could not have survived the Van Allen radiation belts.",
         "believers_say": "The radiation belts around Earth would have killed anyone passing through.",
-        "evidence": "Apollo's path crossed the thinner edges of the belts in a few hours. Dosimeters worn by every crew recorded doses well below those that cause radiation sickness. The belts are dangerous for long exposure, not for a fast crossing.",
+        "evidence": "The spacecraft crossed the belts quickly, which kept the dose low [s3]. The average radiation dose for an Apollo astronaut was 0.46 rad [s12].",
         "verdict": "Explained",
         "sources_for": [
-          "s3"
+          "s3",
+          "s12"
         ],
         "label": "disproven"
       },
@@ -21512,30 +21507,20 @@
       {
         "claim": "The landing engine left no blast crater, and there is no dust on the lander's feet.",
         "believers_say": "A rocket engine landing should blast a crater and cover the footpads in dust.",
-        "evidence": "The descent engine was throttled down to about a quarter of its power for landing and spread its thrust over a wide area in low gravity, onto a thin layer of dust over hard ground. Photos show the dust blown away in streaks under the lander, and the 'blast zone' halos are visible from orbit today.",
-        "verdict": "Explained",
+        "evidence": "The engine did leave a mark. In 2008 Japan's Kaguya orbiter detected the bright halo that the Apollo 15 engine blast left on the ground. The claim about dust on the lander's feet has no source here yet.",
+        "verdict": "Partly answered",
         "sources_for": [
-          "s1",
           "s13"
         ],
-        "label": "disproven"
-      },
-      {
-        "claim": "1960s computers were too weak to get to the Moon.",
-        "believers_say": "A phone today is millions of times more powerful than the Apollo Guidance Computer.",
-        "evidence": "Spaceflight navigation is mostly physics that can be worked out in advance; much of the heavy computing was done on large mainframes on Earth and radioed up. The onboard computer only needed to run a few well-tested programs. The Soviet Union reached the Moon with robots using similar technology.",
-        "verdict": "Explained",
-        "sources_for": [
-          "s3"
-        ],
-        "label": "disproven"
+        "label": "unproven"
       },
       {
         "claim": "If we went in 1969, why did no one go back for over 50 years?",
         "believers_say": "Going back would be easy if the technology really existed.",
-        "evidence": "Apollo cost about $25 billion (several hundred billion in today's money) at a time when Congress was willing to pay to beat the Soviets. After 1972 funding went to Skylab, the Space Shuttle and the space station. When NASA was funded to go back, it did: Artemis II flew four astronauts around the Moon in April 2026.",
+        "evidence": "Apollo 17, in 1972, was the last landing with a crew. Priorities changed: the Vietnam War was under way and many felt the space race had been won [s3]. In April 2026 Artemis II flew four astronauts around the Moon [s7].",
         "verdict": "Explained",
         "sources_for": [
+          "s3",
           "s7"
         ],
         "label": "disproven"
@@ -21543,18 +21528,19 @@
       {
         "claim": "Hundreds of thousands of people could have been fooled or kept silent.",
         "believers_say": "NASA controlled everything, so it could fake it.",
-        "evidence": "About 400,000 people worked on Apollo, and the landings were tracked by independent observatories, radio amateurs and the Soviet Union. In more than 50 years no participant has produced evidence of a fake, and the physical evidence (rocks, reflectors, orbital photos from other countries) does not depend on trusting NASA.",
+        "evidence": "About 400,000 people worked on Apollo [s12]. Some of the physical evidence does not depend on trusting NASA, such as photographs of Apollo sites taken by missions from India, Japan and China [s4][s13].",
         "verdict": "Not supported",
         "sources_for": [
-          "s3",
-          "s4"
+          "s12",
+          "s4",
+          "s13"
         ],
         "label": "unproven"
       },
       {
         "claim": "Armstrong hinted at a cover-up when he spoke of 'truth's protective layers'.",
         "believers_say": "At the White House in 1994, Armstrong told students there are breakthroughs for 'those who can remove one of truth's protective layers', read as a coded confession.",
-        "evidence": "In the full speech Armstrong was urging young people to make scientific discoveries. He went straight on to say there are places to go beyond belief and that those challenges are theirs, in many fields, not least space. Nothing in the speech refers to the landings being staged.",
+        "evidence": "The full speech is printed in the Congressional Record. Armstrong was speaking to a group of students about discoveries still to be made. He told them the challenges ahead were theirs, in many fields, space among them. Nothing in the speech says the landings were staged.",
         "verdict": "Misquoted",
         "sources_for": [
           "s9"
@@ -21564,7 +21550,7 @@
       {
         "claim": "Armstrong admitted the landing was 'a bit of a sham'.",
         "believers_say": "Headlines and hoax videos say Armstrong called the mission 'a sham' in a 2005 TV interview.",
-        "evidence": "In the 2005 60 Minutes interview Armstrong used the phrase about the confident thumbs-up he gave cameras before launch, because the crew expected technical problems to delay liftoff. He was not talking about the landing.",
+        "evidence": "In the 2005 interview Ed Bradley said the thumbs-up Armstrong gave on the morning of the launch looked very confident. Armstrong said that it was a bit of a sham, because crews often climbed in and then something went wrong and they came back down. He was not talking about the landing.",
         "verdict": "Misquoted",
         "sources_for": [
           "s10"
@@ -21574,36 +21560,15 @@
       {
         "claim": "NASA erased the original Apollo 11 tapes to hide tampering.",
         "believers_say": "The original high-quality slow-scan TV tapes of the moonwalk are missing, so the evidence was destroyed.",
-        "evidence": "The original slow-scan tapes were among many data tapes NASA wiped and reused during a tape shortage in the 1970s and 1980s. The moonwalk had already been converted and broadcast live worldwide, and copies of the broadcast survive; NASA released restored footage in 2009.",
+        "evidence": "NASA's 2009 report says the Apollo-era data tapes no longer exist. It concludes that they were either reused during a tape shortage in the early 1980s or thrown away. The search did find broadcast recordings of the moonwalk, and NASA had 15 scenes restored for the 40th anniversary.",
         "verdict": "Explained",
         "sources_for": [
-          "s3"
-        ],
-        "label": "disproven"
-      },
-      {
-        "claim": "The camera film would have melted in the lunar heat.",
-        "believers_say": "Surface temperatures of up to 250°F (121°C) and radiation would have ruined ordinary film in the Hasselblad cameras.",
-        "evidence": "The cameras had silver-coated bodies to reflect heat, the film used a thin, durable polyester (Estar) base, and the landings were timed for lunar morning so the Sun was low and the surface had not reached peak temperature. The astronauts were outside for hours, not days.",
-        "verdict": "Explained",
-        "sources_for": [
-          "s3",
-          "s12"
-        ],
-        "label": "disproven"
-      },
-      {
-        "claim": "A rock in an Apollo 16 photo has a letter 'C' on it, so it was a studio prop.",
-        "believers_say": "One print shows a rock marked with a neat 'C', like a labeled prop.",
-        "evidence": "The 'C' does not appear on NASA's original film or on earlier prints. It was a stray hair or fiber on a later copy.",
-        "verdict": "False",
-        "sources_for": [
-          "s11"
+          "s14"
         ],
         "label": "disproven"
       }
     ],
-    "verified_on": "2026-12-18",
+    "verified_on": "2026-12-31",
     "context": [
       {
         "title": "Why this is listed as unproven",
@@ -21611,13 +21576,13 @@
       },
       {
         "title": "What is missing from the record",
-        "text": "NASA's original slow-scan videotapes of the Apollo 11 moonwalk are gone: they were among the data tapes wiped and reused during a tape shortage in the 1970s and 1980s. Copies of the live broadcast survive, and NASA released restored footage in 2009. [s3]"
+        "text": "NASA's original slow-scan recordings of the Apollo 11 moonwalk are gone. A 2009 NASA report concluded that the tapes were reused during a shortage in the early 1980s or thrown away. Recordings of the broadcast survive, and some scenes were restored in 2009. [s14]"
       }
     ],
     "record": {
       "description": "Twelve astronauts walked on the Moon in 1969-72; hoax claims persist, but orbiters from several countries have photographed the landing sites.",
-      "background": "Between July 1969 and December 1972, NASA's Apollo program landed 12 astronauts on the Moon in six missions [s3].",
-      "origins": "Believers argue the U.S. faked the landings to beat the Soviet Union, pointing to photos, video and gaps in the record [s3].",
+      "background": "Between July 1969 and December 1972, NASA's Apollo program landed 12 astronauts on the Moon [s12].",
+      "origins": "Theories that the landings were faked have lasted for about 50 years [s3].",
       "documented_facts": [
         {
           "text": "NASA's Lunar Reconnaissance Orbiter images of the Apollo 12, 14 and 17 sites show descent stages, equipment and astronauts' paths.",
@@ -21638,9 +21603,9 @@
           ]
         },
         {
-          "text": "NASA's original Apollo 11 slow-scan tapes were wiped and reused; copies of the broadcast survive and restored footage was released in 2009.",
+          "text": "The original Apollo 11 data tapes no longer exist. NASA concluded in 2009 that they were reused or thrown away. Recordings of the broadcast survive.",
           "sources_for": [
-            "s3"
+            "s14"
           ]
         }
       ],
@@ -21673,27 +21638,27 @@
       ],
       "alternative_explanations": [
         {
-          "text": "The landings happened; gaps such as the erased tapes reflect 1970s record-keeping, not a cover-up [s3].",
+          "text": "The landings happened. The missing tapes reflect how NASA stored and reused tape, not a cover-up [s14].",
           "sources_for": [
-            "s3"
+            "s14"
           ]
         }
       ],
       "unanswered_questions": [
         {
-          "text": "The original slow-scan tapes cannot be recovered [s3].",
+          "text": "The original slow-scan tapes cannot be recovered, and NASA could not say for certain whether they were reused or thrown away [s14].",
           "sources_for": [
-            "s3"
+            "s14"
           ]
         }
       ],
       "assessment": "Listed as Unproven (the editor's decision): no investigation or independent study has found the landings were staged, and each claim card keeps its own evidence label [s1][s3][s4].",
-      "last_reviewed": "2026-12-18",
+      "last_reviewed": "2026-12-31",
       "inquiry": {
         "claim": "That NASA staged the Moon landings of 1969 to 1972 and that no one walked on the Moon.",
         "independent": "yes",
         "verified": "Missions run by India, Japan and China have photographed Apollo sites [s4]. Lick Observatory received a laser signal back from the Apollo 11 reflector on August 1, 1969 [s8].",
-        "missing": "The original Apollo 11 slow-scan tapes, which were wiped and reused. Several sources on this page are also still under review.",
+        "missing": "The original Apollo 11 slow-scan tapes, which were reused or thrown away [s14].",
         "would_strengthen": "A production record, payment, film element or participant's account that can be checked and that shows staging, or new images showing no equipment at a landing site.",
         "would_weaken": "Sharper images of more landing sites taken by agencies with no tie to NASA."
       }
@@ -21702,7 +21667,7 @@
   {
     "id": "nine-eleven-inside-job",
     "title": "9/11: \"inside job\" and controlled demolition claims",
-    "status": "review",
+    "status": "published",
     "location": {
       "name": "World Trade Center, New York City",
       "country": "United States",
@@ -21898,28 +21863,18 @@
         "publisher": "Government Executive",
         "url": "https://www.govexec.com/federal-news/2006/09/federal-report-responds-to-internets-911-theories/22652/",
         "archived_url": "",
-        "checked": "",
-        "link_status": "not yet opened"
-      },
-      {
-        "id": "s15",
-        "tier": 1,
-        "title": "The September 11 Detainees (Office of the Inspector General, June 2003), Chapter 2",
-        "publisher": "U.S. Department of Justice",
-        "url": "https://oig.justice.gov/sites/default/files/archive/special/0306/chapter2.htm",
-        "archived_url": "",
-        "checked": "",
-        "link_status": "not yet opened"
+        "checked": "2026-12-31",
+        "link_status": "opened and read; claims checked 2026-12-31"
       },
       {
         "id": "s16",
         "tier": 2,
-        "title": "Fact check: Epstein allegedly owned painting of George W. Bush with paper planes and towers",
-        "publisher": "Yahoo News",
+        "title": "Fact check: Epstein allegedly owned painting of George W. Bush with paper planes (January 2024)",
+        "publisher": "Snopes, republished by Yahoo News",
         "url": "https://www.yahoo.com/news/fact-check-epstein-allegedly-owned-180600772.html",
         "archived_url": "",
-        "checked": "",
-        "link_status": "not yet opened"
+        "checked": "2026-12-31",
+        "link_status": "opened and read; claims checked 2026-12-31"
       },
       {
         "id": "s17",
@@ -21950,13 +21905,33 @@
         "archived_url": "",
         "checked": "2026-12-17",
         "link_status": "opened and read; claims checked 2026-12-17"
+      },
+      {
+        "id": "s20",
+        "tier": 1,
+        "title": "Questions and Answers about the NIST WTC Towers Investigation",
+        "publisher": "National Institute of Standards and Technology",
+        "url": "https://www.nist.gov/el/faqs-nist-wtc-towers-investigation",
+        "archived_url": "",
+        "checked": "2026-12-31",
+        "link_status": "opened and read; claims checked 2026-12-31"
+      },
+      {
+        "id": "s21",
+        "tier": 2,
+        "title": "How 9/11 enabled a preconceived vision of an imperial US foreign policy (September 2021)",
+        "publisher": "Responsible Statecraft",
+        "url": "https://responsiblestatecraft.org/2021/09/11/how-9-11-enabled-a-preconceived-vision-of-an-imperial-us-foreign-policy/",
+        "archived_url": "",
+        "checked": "2026-12-31",
+        "link_status": "opened and read; claims checked 2026-12-31"
       }
     ],
     "related": [
       "nine-eleven-unresolved-questions",
       "operation-northwoods"
     ],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-31",
     "changelog": [
       {
         "date": "2026-12-16",
@@ -21993,6 +21968,10 @@
       {
         "date": "2026-12-24",
         "change": "The assessment now says why two allegations are rated Contested. Their labels did not change."
+      },
+      {
+        "date": "2026-12-31",
+        "change": "Published. The cards on jet fuel, molten metal, puffs of smoke and thermite now cite NIST’s own answers. Details about a journal, a chain of custody and paint were removed because no source here supported them, and a source that did not mention the arrested men was dropped."
       }
     ],
     "timeline": [
@@ -22037,10 +22016,7 @@
       "WTC 7 really did fall at free-fall speed for 2.25 seconds. What would you need to know to decide what that means?",
       "Why might some theories about 9/11 shift the blame from the hijackers to Jews or Israel? Who benefits from that?"
     ],
-    "review_notes": [
-      "Dec 17: five claim cards added from the editor's notes (jet fuel, South Tower molten flow, squibs, 2009 nano-thermite paper, PNAC). Need sources: NIST FAQ on molten aluminum and squibs, the PNAC report itself, and a source on the Bentham journal editor's resignation. The documented failures stay in nine-eleven-unresolved-questions.",
-      "Dec 17: dancing-Israelis card expanded (company, owner, van contents, arrest statement, TV quote, 71 days, polygraphs, visa deportation) and 'War Games' painting card added from the editor's notes. The 5 men are not named here: they were never charged. Need direct sources for the van contents, the arrest quote and the Israeli TV quote, and a better source than Yahoo for the painting."
-    ],
+    "review_notes": [],
     "claims": [
       {
         "claim": "Building 7 was not hit by a plane, yet it fell straight down at free-fall speed. Only a controlled demolition does that.",
@@ -22099,12 +22075,11 @@
       {
         "claim": "The 'dancing Israelis' had advance knowledge.",
         "believers_say": "Five young Israeli men were seen on a van roof in New Jersey photographing the burning towers and appearing to celebrate. They worked for Urban Moving Systems, which some U.S. officials suspected was a front for Israeli intelligence; its owner left for Israel soon after. Police reported cash, foreign passports and a box cutter in the van, and one man reportedly told officers 'we are not your problem.' On Israeli TV months later, one said they had been there to 'document the event.'",
-        "evidence": "The arrests and the suspicions are real. ABC's 20/20 reported in 2002 that officials suspected the moving company of being an Israeli intelligence front, and that its owner left the U.S. before the FBI could re-interview him. The men were held for 71 days and given polygraph tests during the FBI's 9/11 investigation (PENTTBOM), then deported for immigration violations, mainly working on tourist visas. The FBI said it had found no one in the U.S. with advance knowledge of the attacks, and no link between the men and al-Qaeda. The Forward reported that the FBI concluded two of them were Israeli intelligence operatives, which they and Israel denied. Celebrating, filming, and even spying on local radical networks are not evidence of foreknowledge of or a role in the attacks. The details about the van's contents and the arrest statement come from police reports quoted in the press and still need a direct source here.",
+        "evidence": "The arrests and the suspicions are real. ABC's 20/20 reported in 2002 that officials suspected the moving company of being an Israeli intelligence front, and that its owner left the U.S. before the FBI could re-interview him. The men were held for 71 days and given polygraph tests during the FBI's 9/11 investigation (PENTTBOM), then deported for immigration violations, mainly working on tourist visas. The FBI said it had found no one in the U.S. with advance knowledge of the attacks, and no link between the men and al-Qaeda. The Forward reported that the FBI concluded two of them were Israeli intelligence operatives, which they and Israel denied. Celebrating, filming, and even spying on local radical networks are not evidence of foreknowledge of or a role in the attacks. ABC reported the van's contents as $4,700 in cash, two foreign passports and a box cutter, and it reported the driver's words to the officers.",
         "verdict": "Partly true, overstated",
         "sources_for": [
           "s6",
-          "s7",
-          "s15"
+          "s7"
         ],
         "label": "contested"
       },
@@ -22132,10 +22107,10 @@
       {
         "claim": "Jet fuel can't melt steel beams.",
         "believers_say": "Burning jet fuel reaches about 800 to 1,000°C (1,500 to 1,800°F), but structural steel melts at about 1,500°C (2,750°F), so fire could not have brought the towers down.",
-        "evidence": "Steel does not need to melt to fail. It loses about half its strength at around 600°C (1,100°F). NIST found that the plane impacts stripped fireproofing from the steel, and the fires (mostly office contents, not just jet fuel) heated the floor trusses until they sagged and pulled the outer columns inward until they buckled.",
+        "evidence": "Steel does not need to melt to fail. NIST never said the steel in the towers melted. It found that air in the fires reached about 1,000°C and that steel without its fireproofing softened enough to bend and buckle [s20]. A NIST spokesman said the heat cost the steel about half its strength [s14].",
         "verdict": "Explained",
         "sources_for": [
-          "s3",
+          "s20",
           "s14"
         ],
         "label": "disproven"
@@ -22143,47 +22118,48 @@
       {
         "claim": "Orange molten metal poured from the South Tower, and molten metal was found in the rubble, so thermite was used.",
         "believers_say": "Video shows glowing orange liquid pouring from the South Tower before it fell, and workers reported molten metal in the debris pile for weeks.",
-        "evidence": "NIST concluded the flow from the South Tower was most likely molten aluminum from the plane, mixed with burning debris, which glows orange at these temperatures. Hot spots in the rubble are expected in a huge, smoldering, oxygen-starved debris pile. No investigation found thermite or cut columns.",
+        "evidence": "NIST concluded that the liquid was aluminum alloy from the plane. Those alloys melt well below the temperature of the fires, and burning material mixed into the liquid would make it glow orange. NIST also found no evidence that steel melted in the fires before the collapse. It did not test the steel for traces of thermite, but called thermite an unlikely way to bring the towers down.",
         "verdict": "Explained",
         "sources_for": [
-          "s3",
-          "s14"
+          "s20"
         ],
         "label": "disproven"
       },
       {
         "claim": "Puffs of debris shot out of windows below the collapse, like demolition charges ('squibs').",
         "believers_say": "Video shows jets of dust bursting from windows many floors below the falling top section, just like cutter charges.",
-        "evidence": "Engineers explain that the falling floors acted like a piston, forcing air and pulverized concrete out through shafts and weak windows ahead of the collapse. Demolition charges go off before a building starts to fall, not during the fall, and leave cut columns, which investigators did not find.",
+        "evidence": "NIST says the falling mass pushed the air ahead of it like a piston, and that forced smoke and debris out of the windows. It also notes that the collapse began at the floors where the planes hit and the fires burned.",
         "verdict": "Explained",
         "sources_for": [
-          "s3",
-          "s14"
+          "s20"
         ],
         "label": "disproven"
       },
       {
         "claim": "A 2009 study found unreacted nano-thermite in the World Trade Center dust.",
         "believers_say": "Niels Harrit, Steven Jones and others reported red-gray chips of military-grade 'nano-thermite' in Ground Zero dust in The Open Chemical Physics Journal.",
-        "evidence": "The paper appeared in a pay-to-publish journal whose editor resigned over it. The dust samples had no verified chain of custody, and the chips' iron oxide and aluminum match the primer paint used on the towers' steel. No independent lab has reproduced the finding, and NIST found no blast damage or severed columns.",
+        "evidence": "NIST did not test the steel for thermite residue, so its reports do not settle the point directly. It calls thermite unlikely, because thousands of pounds would have had to be placed against hundreds of parts of the building [s20]. It also notes that metals cited as signs of thermite occur in ordinary building materials [s2]. No source here shows that another laboratory has repeated the 2009 result.",
         "verdict": "Not supported",
         "sources_for": [
-          "s3"
+          "s2",
+          "s20"
         ],
         "label": "unproven"
       },
       {
         "claim": "A think tank wanted 'a new Pearl Harbor' a year before 9/11.",
-        "believers_say": "A September 2000 report by the Project for the New American Century said military transformation would be slow without 'some catastrophic and catalyzing event, like a new Pearl Harbor', which shows motive.",
-        "evidence": "The quote is real. The report, Rebuilding America's Defenses, argued for higher defense spending and said change would be slow without such an event. It is a public policy paper; no investigation has found it linked to planning the attacks. Motive is not evidence that someone carried out an act.",
+        "believers_say": "A September 2000 report by the Project for the New American Century said change would be slow without an event 'like a new Pearl Harbor', which shows motive.",
+        "evidence": "The phrase is real. The September 2000 report, Rebuilding America's Defenses, argued for more military power and said change would probably be slow without a catastrophic event 'like a new Pearl Harbor.' It is a public policy paper. No investigation cited here linked it to planning the attacks, and a motive is not evidence that someone carried out an act.",
         "verdict": "Partly true, overstated",
-        "sources_for": [],
+        "sources_for": [
+          "s21"
+        ],
         "label": "contested"
       },
       {
         "claim": "A painting of Bush playing with paper planes and two toppled towers hung in Jeffrey Epstein's house as a 9/11 clue.",
         "believers_say": "Viral posts show a painting of George W. Bush in the Oval Office holding paper airplanes beside two fallen Jenga towers, and say it hung in Epstein's Manhattan mansion.",
-        "evidence": "The painting is real: 'War Games' by Australian artist Petrina Ryan-Kleid, made in 2012 for her master's thesis show at the New York Academy of Art as political satire. Epstein bought a different painting from the same show, 'Parsing Bill', which shows Bill Clinton in a blue dress and was photographed in his home in 2019. Fact-checkers found no evidence Epstein owned 'War Games'; the two paintings were merged in online posts. Even if he had, owning satire would not be evidence about 9/11.",
+        "evidence": "The painting is real. Petrina Ryan-Kleid made it as a student at the New York Academy of Art, as part of her master's thesis. Reports in 2019 said a different painting by her hung in Epstein's home: 'Parsing Bill', which shows Bill Clinton in a blue dress. Snopes found no evidence that Epstein ever owned or showed the Bush painting. Even if he had, owning satire would not be evidence about 9/11.",
         "verdict": "False",
         "sources_for": [
           "s16"
@@ -22194,7 +22170,7 @@
     "additions": [
       "Add the Commission's Chapter 5 note on put options as Tier 1, the FBI FOIA file on the five Israelis, Harrit et al. (2009) for the thermite claim, and sources for the Silverstein 'pull it' and BBC early-report claims if the entry covers them."
     ],
-    "verified_on": "2026-12-18",
+    "verified_on": "2026-12-31",
     "context": [
       {
         "title": "Why this is listed as unproven",
@@ -22284,7 +22260,7 @@
         }
       ],
       "assessment": "Listed as Unproven (the editor's decision) because key records stayed secret and some remain redacted. Each claim card keeps its own evidence label: no investigation has found government planning or controlled demolition [s1][s2]. Two allegations, that the government knew and let it happen and that five arrested Israeli men knew in advance, are rated Contested because the warnings and the arrests behind them are documented. No inquiry cited here found that either allegation is true.",
-      "last_reviewed": "2026-12-18",
+      "last_reviewed": "2026-12-31",
       "inquiry": {
         "claim": "That the U.S. government planned the September 11 attacks or brought down the World Trade Center with explosives.",
         "independent": "partly",
@@ -85564,6 +85540,785 @@
     "changelog": [
       {
         "date": "2026-12-30",
+        "change": "Created. Sources opened and claims checked."
+      }
+    ]
+  },
+  {
+    "id": "golden-temple-assault-1984",
+    "title": "Assault on the Golden Temple (Operation Blue Star)",
+    "status": "review",
+    "location": {
+      "name": "Golden Temple (Sri Harmandir Sahib), Amritsar, Punjab",
+      "country": "India",
+      "lat": 31.62,
+      "lng": 74.8765,
+      "precision": "exact"
+    },
+    "date": {
+      "start": "1984-06-05",
+      "end": "1984-06-07",
+      "display": "June 5 to 7, 1984"
+    },
+    "responsible": [
+      {
+        "party": "India",
+        "unit": "Indian Army, under the government of Indira Gandhi"
+      }
+    ],
+    "type": {
+      "primary": "massacre",
+      "secondary": [
+        "repression"
+      ]
+    },
+    "classification": {
+      "subject": "attack",
+      "misconduct": [
+        {
+          "kind": "killing",
+          "quote": "some civilians held in the hostels were shot"
+        },
+        {
+          "kind": "prisoners",
+          "quote": "made to sit in the sun without food or water"
+        }
+      ]
+    },
+    "scale": {
+      "killed": {
+        "low": 493,
+        "high": 3000,
+        "note": "Low: 493 people, the figure in the Indian government’s white paper [s3]. India’s official figure is also reported as 575. High: other reports, cited by the UK government in 2014, suggest as many as 3,000, including pilgrims [s1]."
+      },
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "well-documented",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "Armed Sikh militants led by Jarnail Singh Bhindranwale had occupied and fortified the Golden Temple complex, the holiest shrine of the Sikh faith [s3][s4]. From June 5 to 7, 1984, the Indian Army took it by a ground assault [s2]. Infantry who met heavy fire were backed by tanks, whose shells left the Akal Takht, one of the main shrines, in ruins [s3].",
+      "who_was_affected": "The complex was crowded, because Sikhs were marking the anniversary of the martyrdom of Guru Arjan [s3]. The dead included pilgrims, militants and security personnel [s4]. The journalist Mark Tully, who covered the assault, wrote that some civilians held in the hostels were shot, and that others were made to sit in the sun without food or water [s3]. The dead were cremated quickly and without being identified, so the true number is not known [s3].",
+      "what_the_records_show": "A 2014 review by Britain’s Cabinet Secretary found that one British officer had visited India in February 1984 and advised on a plan. He said that force should be a last resort, and that surprise and helicopters would lower the number of deaths [s2]. The June operation used neither, and the review found that the advice had limited effect on it [s1][s2].",
+      "what_those_responsible_said": [
+        {
+          "date": "1984",
+          "speaker": "Government of India, white paper",
+          "summary": "The white paper put the dead at 493 people and army casualties at 332.",
+          "source_id": "s3"
+        }
+      ],
+      "what_is_disputed": [
+        {
+          "question": "How many people were killed?",
+          "positions": [
+            {
+              "view": "The Indian government’s white paper said 493. An official figure of 575 is also cited.",
+              "source_id": "s3"
+            },
+            {
+              "view": "Other reports suggest as many as 3,000, including pilgrims caught in the crossfire.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "India: 1984 Operation in Sri Harmandir Sahib, statement (February 4, 2014)",
+        "publisher": "UK Parliament, Hansard (House of Lords)",
+        "url": "https://hansard.parliament.uk/Lords/2014-02-04/debates/14020486000485/India1984OperationInSriHarmandirSahib",
+        "archived_url": "",
+        "checked": "2026-12-31",
+        "link_status": "opened and read; claims checked 2026-12-31"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Allegations of UK Involvement in the Indian Operation at Sri Harmandir Sahib, Amritsar 1984 (2014)",
+        "publisher": "UK Cabinet Secretary",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cc96ced915d63cc65cd7b/Cabinet_Secretary_report_to_PM_on_allegations_of_UK_involveme....pdf",
+        "archived_url": "",
+        "checked": "2026-12-31",
+        "link_status": "opened and read; claims checked 2026-12-31"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "Into The Temple, With Boots On, by Mark Tully (October 2009)",
+        "publisher": "Outlook India",
+        "url": "https://www.outlookindia.com/national/into-the-temple-with-boots-on-news-262215",
+        "archived_url": "",
+        "checked": "2026-12-31",
+        "link_status": "opened and read; claims checked 2026-12-31"
+      },
+      {
+        "id": "s4",
+        "tier": 2,
+        "title": "India: No Justice for 1984 Anti-Sikh Bloodshed (October 2014)",
+        "publisher": "Human Rights Watch",
+        "url": "https://www.hrw.org/news/2014/10/29/india-no-justice-1984-anti-sikh-bloodshed",
+        "archived_url": "",
+        "checked": "2026-12-31",
+        "link_status": "opened and read; claims checked 2026-12-31"
+      }
+    ],
+    "us_role": {
+      "bucket": "none",
+      "text": "The sources gathered for this entry record little or no direct US role."
+    },
+    "related": [
+      "anti-sikh-massacres-1984",
+      "air-india-182-bombing",
+      "amritsar-massacre-1919"
+    ],
+    "last_checked": "2026-12-31",
+    "verified_on": "",
+    "review_notes": [
+      "New record: waiting for the editor to read it."
+    ],
+    "changelog": [
+      {
+        "date": "2026-12-31",
+        "change": "Created. Sources opened and claims checked."
+      }
+    ]
+  },
+  {
+    "id": "anti-sikh-massacres-1984",
+    "title": "Killings of Sikhs in Delhi and other cities, 1984",
+    "status": "review",
+    "location": {
+      "name": "Delhi (the violence also reached other cities)",
+      "country": "India",
+      "lat": 28.6139,
+      "lng": 77.209,
+      "precision": "city"
+    },
+    "date": {
+      "start": "1984-10-31",
+      "end": "1984-11-05",
+      "display": "October 31 to November 5, 1984"
+    },
+    "responsible": [
+      {
+        "party": "Mobs in Delhi and other cities",
+        "unit": "often led by activists of the ruling Congress Party"
+      },
+      {
+        "party": "India",
+        "unit": "Delhi police, who stood by and at times took part"
+      }
+    ],
+    "type": {
+      "primary": "massacre",
+      "secondary": []
+    },
+    "classification": {
+      "subject": "violence",
+      "misconduct": [
+        {
+          "kind": "killing",
+          "quote": "Many Sikhs were burned alive"
+        },
+        {
+          "kind": "sexual",
+          "quote": "Women were raped"
+        },
+        {
+          "kind": "destruction",
+          "quote": "Shops and taxis were looted and burned"
+        },
+        {
+          "kind": "failure",
+          "quote": "police were indifferent or negligent"
+        }
+      ],
+      "legal": [
+        {
+          "status": "convicted",
+          "by": "Delhi High Court (2018)",
+          "quote": "convicted the former Congress member of parliament Sajjan Kumar"
+        },
+        {
+          "status": "inquiry",
+          "by": "Misra Commission, as reported by the Nanavati Commission",
+          "quote": "police were indifferent or negligent"
+        }
+      ]
+    },
+    "scale": {
+      "killed": {
+        "low": 2733,
+        "high": null,
+        "covers": "Delhi only",
+        "note": "2,733 is the official count for Delhi, from the Ahuja Committee; the Nanavati Commission accepted it as more or less correct [s1]. An earlier government figure for the rest of the country was 586 [s1]."
+      },
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "well-documented",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "On October 31, 1984, two of Prime Minister Indira Gandhi’s Sikh bodyguards killed her, in revenge for the assault on the Golden Temple [s2]. Mobs then attacked Sikhs in Delhi and other places until November 5 [s1]. Most of the deaths came on November 1 and 2 [s1]. Many Sikhs were burned alive [s1]. Shops and taxis were looted and burned [s1].",
+      "who_was_affected": "At least 2,733 Sikhs were killed in Delhi, and hundreds more elsewhere [s1][s2]. Women were raped, and no one was prosecuted for it [s2].",
+      "what_the_records_show": "The first inquiry, the Misra Commission, found that the police were indifferent or negligent, and that some officers took part. It also found that the army was called in late, although about 5,000 soldiers were available by midnight on October 31 [s1]. Human Rights Watch reported that inquiries found activists and supporters of the ruling Congress Party had led much of the violence [s2]. Police closed more than 230 cases, and by 2014 only 30 people had been convicted [s2]. On December 17, 2018, the Delhi High Court convicted the former Congress member of parliament Sajjan Kumar over five murders and gave him life in prison. The court called the violence “crimes against humanity” [s3]. A second life sentence followed in February 2025. In January 2026 he was acquitted in two other cases. He died in custody on August 20, 2026, while his appeal to the Supreme Court was still waiting [s3].",
+      "what_those_responsible_said": [
+        {
+          "date": "2005",
+          "speaker": "Prime Minister Manmohan Singh",
+          "summary": "He apologized to the Sikh community and to the whole nation. He also said there was no evidence against the top leaders of the Congress Party.",
+          "source_id": "s2"
+        }
+      ],
+      "what_is_disputed": [
+        {
+          "question": "Did the Congress Party organize the killings?",
+          "positions": [
+            {
+              "view": "The Misra Commission ruled out a part for the party or its leaders, and said that some members acted for reasons of their own.",
+              "source_id": "s1"
+            },
+            {
+              "view": "Human Rights Watch says fact-finding bodies found that party activists and supporters led much of the violence.",
+              "source_id": "s2"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Justice Nanavati Commission of Inquiry (1984 Anti-Sikh Riots), Report, Volume I (2005)",
+        "publisher": "Government of India (copy at the Delhi High Court)",
+        "url": "https://delhihighcourt.nic.in/files/reports/nanavati-i_eng_0.pdf",
+        "archived_url": "",
+        "checked": "2026-12-31",
+        "link_status": "opened; the introduction, the summary of earlier inquiries and the Delhi district accounts read 2026-12-31"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "India: No Justice for 1984 Anti-Sikh Bloodshed (October 2014)",
+        "publisher": "Human Rights Watch",
+        "url": "https://www.hrw.org/news/2014/10/29/india-no-justice-1984-anti-sikh-bloodshed",
+        "archived_url": "",
+        "checked": "2026-12-31",
+        "link_status": "opened and read; claims checked 2026-12-31"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "1984 Anti-Sikh Riots: What Were The Cases Against Ex-Congress MP Sajjan Kumar? (August 2026)",
+        "publisher": "The Free Press Journal",
+        "url": "https://www.freepressjournal.in/amp/india/1984-anti-sikh-riots-what-were-the-cases-against-ex-congress-mp-sajjan-kumar",
+        "archived_url": "",
+        "checked": "2026-12-31",
+        "link_status": "opened and read; claims checked 2026-12-31"
+      }
+    ],
+    "us_role": {
+      "bucket": "none",
+      "text": "The sources gathered for this entry record little or no direct US role."
+    },
+    "related": [
+      "golden-temple-assault-1984",
+      "air-india-182-bombing",
+      "partition-of-india-violence"
+    ],
+    "last_checked": "2026-12-31",
+    "verified_on": "",
+    "review_notes": [
+      "New record: waiting for the editor to read it."
+    ],
+    "changelog": [
+      {
+        "date": "2026-12-31",
+        "change": "Created. Sources opened and claims checked."
+      }
+    ]
+  },
+  {
+    "id": "air-india-182-bombing",
+    "title": "Bombing of Air India Flight 182",
+    "status": "review",
+    "location": {
+      "name": "Atlantic Ocean, off the coast of Ireland",
+      "country": "Ireland",
+      "lat": 51.06,
+      "lng": -12.82,
+      "precision": "approximate"
+    },
+    "date": {
+      "start": "1985-06-23",
+      "end": "1985-06-23",
+      "display": "June 23, 1985"
+    },
+    "responsible": [
+      {
+        "party": "Militants seeking a separate Sikh state (Khalistan)",
+        "unit": "a small group of conspirators based in Canada; not the Sikh community"
+      }
+    ],
+    "type": {
+      "primary": "massacre",
+      "secondary": []
+    },
+    "classification": {
+      "subject": "attack",
+      "misconduct": [
+        {
+          "kind": "killing",
+          "quote": "All 329 passengers and crew were killed"
+        },
+        {
+          "kind": "failure",
+          "quote": "Canada’s agencies were not prepared"
+        }
+      ],
+      "legal": [
+        {
+          "status": "convicted",
+          "by": "Canadian courts (1991 and 2003)",
+          "quote": "Inderjit Singh Reyat was convicted of manslaughter"
+        },
+        {
+          "status": "inquiry",
+          "by": "Commission of Inquiry (2010)",
+          "quote": "Canada’s agencies were not prepared"
+        }
+      ]
+    },
+    "scale": {
+      "killed": {
+        "low": 331,
+        "high": 331,
+        "note": "329 people on Flight 182, and two baggage handlers killed the same day by a second bomb at Narita Airport in Japan [s1]."
+      },
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "On June 22, 1985, a bag holding a bomb was checked in at Vancouver. It went on to Toronto and was put on Air India Flight 182, though its owner never boarded [s1]. The plane exploded off the coast of Ireland the next day. All 329 passengers and crew were killed [s1]. A second bomb went off at Narita Airport in Japan and killed two baggage handlers, Hideo Asano and Hideharu Koda [s1].",
+      "who_was_affected": "Most of the passengers were Canadians, and many were families with children [s1].",
+      "what_the_records_show": "A 2005 report to the Canadian government traced the plot to extremists in Vancouver who wanted a separate country, Khalistan. It said that Talwinder Singh Parmar had been clearly identified as one of the conspirators. Indian police killed him in 1992, and he was never tried [s1]. Inderjit Singh Reyat was convicted of manslaughter in 1991, and pleaded guilty to manslaughter again in 2003 [s1]. In March 2005 a judge found Ripudaman Singh Malik and Ajaib Singh Bagri not guilty on all counts [s1]. A public inquiry reported in 2010. It found that Canada’s agencies were not prepared for such an attack [s3]. It also found that the intelligence service, CSIS, had erased recordings of Parmar’s calls, and that police did not protect witnesses well [s4].",
+      "what_those_responsible_said": [
+        {
+          "date": "2010-06-17",
+          "speaker": "Prime Minister Stephen Harper of Canada",
+          "summary": "He called the bombing the worst terrorist attack in Canadian history.",
+          "source_id": "s2"
+        }
+      ],
+      "what_is_disputed": []
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Lessons to Be Learned, by the Honourable Bob Rae (2005)",
+        "publisher": "Public Safety and Emergency Preparedness Canada",
+        "url": "https://www.publicsafety.gc.ca/lbrr/archives/cn3156-eng.pdf",
+        "archived_url": "",
+        "checked": "2026-12-31",
+        "link_status": "opened; the account of the bombing, the investigation and the trials read 2026-12-31"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Final Report of the Commission of Inquiry Tabled (June 17, 2010)",
+        "publisher": "Government of Canada",
+        "url": "https://www.canada.ca/en/news/archive/2010/06/final-report-commission-inquiry-into-investigation-bombing-air-india-flight-tabled.html",
+        "archived_url": "",
+        "checked": "2026-12-31",
+        "link_status": "opened and read; claims checked 2026-12-31"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "Canada’s agencies were unprepared for the Air India bombing, inquiry finds (June 2010)",
+        "publisher": "Dawn",
+        "url": "https://www.dawn.com/news/816868",
+        "archived_url": "",
+        "checked": "2026-12-31",
+        "link_status": "opened and read; claims checked 2026-12-31"
+      },
+      {
+        "id": "s4",
+        "tier": 2,
+        "title": "John Major’s Air India Flight 182 inquiry’s key findings (June 2010)",
+        "publisher": "The Georgia Straight",
+        "url": "https://www.straight.com/article-329953/vancouver/john-majors-air-india-flight-182-inquiry-findings-after-bomb-exploded-1985-killing-329-people",
+        "archived_url": "",
+        "checked": "2026-12-31",
+        "link_status": "opened and read; claims checked 2026-12-31"
+      }
+    ],
+    "us_role": {
+      "bucket": "none",
+      "text": "The sources gathered for this entry record little or no direct US role."
+    },
+    "related": [
+      "golden-temple-assault-1984",
+      "anti-sikh-massacres-1984"
+    ],
+    "last_checked": "2026-12-31",
+    "verified_on": "",
+    "review_notes": [
+      "New record: waiting for the editor to read it."
+    ],
+    "changelog": [
+      {
+        "date": "2026-12-31",
+        "change": "Created. Sources opened and claims checked."
+      }
+    ]
+  },
+  {
+    "id": "chechnya-wars",
+    "title": "Wars in Chechnya",
+    "status": "review",
+    "location": {
+      "name": "Chechnya (marker at Grozny)",
+      "country": "Russia",
+      "lat": 43.3178,
+      "lng": 45.6949,
+      "precision": "region"
+    },
+    "date": {
+      "start": "1994-12",
+      "end": "2009",
+      "display": "1994 to 1996, and 1999 to 2009"
+    },
+    "responsible": [
+      {
+        "party": "Russia",
+        "unit": "federal forces, and Chechen security forces under Russian command"
+      }
+    ],
+    "type": {
+      "primary": "war",
+      "secondary": [
+        "massacre"
+      ]
+    },
+    "classification": {
+      "subject": "war",
+      "misconduct": [
+        {
+          "kind": "killing",
+          "quote": "summarily executed at least 60 civilians"
+        },
+        {
+          "kind": "disappearance",
+          "quote": "at least 2,090 people had disappeared"
+        }
+      ],
+      "legal": [
+        {
+          "status": "court",
+          "by": "European Court of Human Rights (2005 and 2006)",
+          "quote": "violated the right to life"
+        }
+      ]
+    },
+    "scale": {
+      "killed": {
+        "low": 30000,
+        "high": null,
+        "covers": "civilians in the first war only",
+        "note": "30,000 to 40,000 civilians in the 1994 to 1996 war, by Russia’s State Statistics Committee; the rights group Memorial said at least 50,000. For the war that began in 1999, a Memorial researcher said around 50,000, while official bodies said no more than 1,000 [s3]."
+      },
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "well-documented",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "Russia fought two wars in Chechnya, the first from 1994 to 1996 and the second from 1999 [s5]. On February 4, 2000, Russian planes bombed the village of Katyr-Yurt with heavy bombs, while civilians were there [s1]. The next day, Russian forces summarily executed at least 60 civilians in Aldy and Chernorechie, on the edge of Grozny [s2].",
+      "who_was_affected": "Chechen civilians above all. Russia’s own figure for Katyr-Yurt was 46 civilians killed and 53 wounded [s1]. In Aldy the dead included five members of the Estamirov family: a woman eight months pregnant and her one-year-old son were among them [s2]. By early 2005 the government counted at least 2,090 people had disappeared since 1999, and rights groups said 3,000 to 5,000 [s4].",
+      "what_the_records_show": "In 2005 the European Court of Human Rights ruled that the use of indiscriminate weapons at Katyr-Yurt violated the right to life, and that Russia had not properly investigated [s6]. In 2006 it held Russia responsible for the killing of the Estamirov family [s2]. Human Rights Watch found that government agents, Russian or Chechen, were behind most of the disappearances it studied. It said that 1,814 criminal cases had led to no convictions it could confirm [s4].",
+      "what_those_responsible_said": [
+        {
+          "date": "2005",
+          "speaker": "Government of Russia, to the European Court",
+          "summary": "It said that fighters in Katyr-Yurt had used civilians as a human shield. Military investigators had called the force used proportionate.",
+          "source_id": "s1"
+        }
+      ],
+      "what_is_disputed": [
+        {
+          "question": "How many civilians were killed after 1999?",
+          "positions": [
+            {
+              "view": "Official bodies said no more than 1,000.",
+              "source_id": "s3"
+            },
+            {
+              "view": "A researcher at the rights group Memorial said around 50,000. Memorial’s later estimate was lower, at 15,000 to 25,000.",
+              "source_id": "s5"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Isayeva v. Russia, no. 57950/00 (February 24, 2005)",
+        "publisher": "European Court of Human Rights (copy at lagen.nu)",
+        "url": "https://lagen.nu/dom/echr/001-68381",
+        "archived_url": "",
+        "checked": "2026-12-31",
+        "link_status": "opened; the facts, the parties’ positions and paragraphs 160 to 175 read 2026-12-31"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "Russia Condemned for Chechnya Killings (October 2006)",
+        "publisher": "Human Rights Watch",
+        "url": "https://www.hrw.org/news/2006/10/12/russia-condemned-chechnya-killings",
+        "archived_url": "",
+        "checked": "2026-12-31",
+        "link_status": "opened and read; claims checked 2026-12-31"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "Group Claims 25,000 Russian Soldiers Have Died In Chechnya (May 2004)",
+        "publisher": "The Jamestown Foundation",
+        "url": "https://jamestown.org/?p=62443",
+        "archived_url": "",
+        "checked": "2026-12-31",
+        "link_status": "opened and read; claims checked 2026-12-31"
+      },
+      {
+        "id": "s4",
+        "tier": 2,
+        "title": "Worse Than a War: “Disappearances” in Chechnya, a background briefing (March 2005)",
+        "publisher": "Human Rights Watch",
+        "url": "https://www.hrw.org/backgrounder/eca/chechnya0305/3.htm",
+        "archived_url": "",
+        "checked": "2026-12-31",
+        "link_status": "opened and read; claims checked 2026-12-31"
+      },
+      {
+        "id": "s5",
+        "tier": 2,
+        "title": "A Chain of Wars, a Chain of Crimes, a Chain of Impunity (abstract)",
+        "publisher": "Memorial",
+        "url": "https://chainofwars.memorialcenter.org/report/Abstract_of_the_report_Memorial.pdf",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened and read; claims checked 2026-12-24"
+      },
+      {
+        "id": "s6",
+        "tier": 1,
+        "title": "Isayeva v. Russia: summary of the ruling",
+        "publisher": "UN Refugee Agency, Refworld",
+        "url": "https://www.refworld.org/node/19994",
+        "archived_url": "",
+        "checked": "2026-12-31",
+        "link_status": "opened and read; claims checked 2026-12-31"
+      }
+    ],
+    "us_role": {
+      "bucket": "none",
+      "text": "The sources gathered for this entry record little or no direct US role."
+    },
+    "related": [
+      "soviet-deportation-of-peoples",
+      "circassian-genocide",
+      "russia-ukraine-war"
+    ],
+    "last_checked": "2026-12-31",
+    "verified_on": "",
+    "review_notes": [
+      "New record: waiting for the editor to read it."
+    ],
+    "changelog": [
+      {
+        "date": "2026-12-31",
+        "change": "Created. Sources opened and claims checked."
+      }
+    ]
+  },
+  {
+    "id": "kashmir-conflict",
+    "title": "Conflict and abuses in Kashmir since 1989",
+    "status": "review",
+    "location": {
+      "name": "Kashmir (marker at Srinagar, in the part India administers)",
+      "country": "India",
+      "lat": 34.0837,
+      "lng": 74.7973,
+      "precision": "region"
+    },
+    "date": {
+      "start": "1989",
+      "end": "",
+      "display": "1989 to today"
+    },
+    "responsible": [
+      {
+        "party": "India",
+        "unit": "army, paramilitary forces and police in Jammu and Kashmir"
+      },
+      {
+        "party": "Armed separatist groups",
+        "unit": "several groups; the UN and Human Rights Watch report that Pakistan has supported them, which Pakistan denies"
+      },
+      {
+        "party": "Pakistan",
+        "unit": "restrictions on rights in the part of Kashmir it administers"
+      }
+    ],
+    "type": {
+      "primary": "repression",
+      "secondary": [
+        "massacre"
+      ]
+    },
+    "classification": {
+      "subject": "violence",
+      "misconduct": [
+        {
+          "kind": "killing",
+          "quote": "fired on marchers near Gawakadal Bridge"
+        },
+        {
+          "kind": "disappearance",
+          "quote": "at least 8,000 people have disappeared"
+        },
+        {
+          "kind": "torture",
+          "quote": "torture of detainees was the norm"
+        },
+        {
+          "kind": "removal",
+          "quote": "At least 300,000 Kashmiri Hindus were still displaced"
+        }
+      ],
+      "legal": [
+        {
+          "status": "inquiry",
+          "by": "UN Human Rights Office (2018)",
+          "quote": "no member of the armed forces had been prosecuted"
+        }
+      ]
+    },
+    "scale": {
+      "killed": {
+        "low": 20000,
+        "high": null,
+        "covers": "civilians, up to 2006",
+        "note": "At least 20,000 civilians by 2006, according to Human Rights Watch; Kashmiri groups say many more [s2]."
+      },
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "well-documented",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "An armed revolt against Indian rule began in 1989 [s2]. In January 1990 Indian paramilitary police fired on marchers near Gawakadal Bridge in Srinagar. At least 35 people died, and many estimates are near 100 [s3]. On October 22, 1993, border police fired on a crowd in Bijbehara and killed at least 37 [s3]. Armed groups have killed civilians, taken hostages and murdered nearly 600 politicians [s1][s2].",
+      "who_was_affected": "At least 20,000 civilians had been killed by 2006 [s2]. Militants threatened, abducted and killed Hindu Kashmiris, known as Pandits, and thousands fled the valley. At least 300,000 Kashmiri Hindus were still displaced in 2006 [s3]. Rights groups say at least 8,000 people have disappeared since the conflict began. The authorities put the number of missing at about 4,000 and say most crossed into Pakistan’s side [s1][s2].",
+      "what_the_records_show": "The UN Human Rights Office published its first report on Kashmir in 2018. It found that Indian forces had used excessive force against protests, and civil society groups counted 130 to 145 civilians killed by security forces from mid-2016 to March 2018. They counted 16 to 20 killed by armed groups [s1]. Shotguns that fire metal pellets killed 17 people in about a year [s1]. A special powers law protects soldiers from trial without the central government’s permission. In nearly 28 years no member of the armed forces had been prosecuted with that permission [s1]. Human Rights Watch reported in 2006 that torture of detainees was the norm [s2]. The UN also reported limits on speech and the use of anti-terrorism laws against critics in the part that Pakistan administers [s1][s4].",
+      "what_those_responsible_said": [
+        {
+          "date": "2019-07",
+          "speaker": "Government of India",
+          "summary": "It called the second UN report false and motivated, and said the report ignored terrorism from across the border.",
+          "source_id": "s4"
+        },
+        {
+          "date": "2019-07",
+          "speaker": "Government of Pakistan",
+          "summary": "It welcomed the report, but asked for parts about its own side to be changed or removed.",
+          "source_id": "s4"
+        }
+      ],
+      "what_is_disputed": [
+        {
+          "question": "How many civilians were killed in 2018?",
+          "positions": [
+            {
+              "view": "A Srinagar rights coalition counted 160.",
+              "source_id": "s4"
+            },
+            {
+              "view": "The Indian government counted 37.",
+              "source_id": "s4"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Report on the Situation of Human Rights in Kashmir (June 14, 2018)",
+        "publisher": "UN Human Rights Office (copy at the Rafto Foundation)",
+        "url": "https://www.rafto.no/assets/documents/Reports/OHCHR-Report-on-the-Situation-of-Human-Rights-in-Kashmir-14-June-2018.pdf",
+        "archived_url": "",
+        "checked": "2026-12-31",
+        "link_status": "opened; the summary, paragraphs 1 to 95 and the section on disappearances read 2026-12-31"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "“Everyone Lives in Fear”: Patterns of Impunity in Jammu and Kashmir (September 2006)",
+        "publisher": "Human Rights Watch",
+        "url": "https://www.hrw.org/reports/2006/09/11/everyone-lives-fear-0",
+        "archived_url": "",
+        "checked": "2026-12-31",
+        "link_status": "opened; the summary and the main findings read 2026-12-31"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "“Everyone Lives in Fear,” chapter on abuses since the start of the conflict (September 2006)",
+        "publisher": "Human Rights Watch",
+        "url": "https://hrw.org/reports/2006/india0906/5.htm",
+        "archived_url": "",
+        "checked": "2026-12-31",
+        "link_status": "opened and read; claims checked 2026-12-31"
+      },
+      {
+        "id": "s4",
+        "tier": 2,
+        "title": "Kashmir: UN Reports Serious Abuses (July 2019)",
+        "publisher": "Human Rights Watch",
+        "url": "https://www.hrw.org/news/2019/07/10/kashmir-un-reports-serious-abuses",
+        "archived_url": "",
+        "checked": "2026-12-31",
+        "link_status": "opened and read; claims checked 2026-12-31"
+      }
+    ],
+    "us_role": {
+      "bucket": "none",
+      "text": "The sources gathered for this entry record little or no direct US role."
+    },
+    "related": [
+      "partition-of-india-violence"
+    ],
+    "last_checked": "2026-12-31",
+    "verified_on": "",
+    "review_notes": [
+      "New record: waiting for the editor to read it."
+    ],
+    "changelog": [
+      {
+        "date": "2026-12-31",
         "change": "Created. Sources opened and claims checked."
       }
     ]

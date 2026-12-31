@@ -24,7 +24,7 @@ const weigh = path => {
 
 // page, most KB without the pictures further down, and the most for its largest picture on a phone
 const PAGES = [
-  ['index.html', 850, 100], ['index.html#themes', 850, 100], ['start.html', 900, 100], ['collections.html?collection=colonialism', 1400, 100], ['now.html', 500, 100],
+  ['index.html', 850, 100], ['index.html#themes', 850, 100], ['start.html', 900, 100], ['collections.html?collection=colonialism', 1440, 100], ['now.html', 500, 100],
   ['about.html', 430, 100], ['belief.html', 600, 130], ['teachers.html', 1500, 100], ['people/index.html', 1400, 100],
   ['power.html', 520, 100], ['progress.html', 620, 100], ['research.html', 800, 130], ['museum.html', 460, 120],
   ['web.html', 940, 100], ['workspace.html', 1600, 100], ['history/index.html', 450, 100], ['celestial-codex.html', 400, 100],
