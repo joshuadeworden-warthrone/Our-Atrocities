@@ -20,7 +20,7 @@ STAGES = [  # stages in the data, heading, Spanish
     (("verdict", "sentence"), "Decided", "Decidido"),
 ]
 REGIONS = {
-    "Americas": ("América", "United States;El Salvador;Haiti;Venezuela;International waters"),
+    "Americas": ("América", "United States;El Salvador;Haiti;Cuba;Venezuela;International waters"),
     "Europe": ("Europa", "Ukraine;Netherlands"),
     "Middle East": ("Oriente Medio", "Palestine;Iran;Lebanon;Israel;Syria;Yemen;Iraq"),
     "Africa": ("África", "Sudan;South Sudan;Ethiopia;Tanzania;Democratic Republic of the Congo;Mali;Nigeria;Kenya;Uganda;Somalia"),
