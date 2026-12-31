@@ -71,7 +71,7 @@ export function welcome(ui) {
   const VIEW = {
     ask: () => [el('h2', { tabindex: -1 }, say('What brings you here?', '¿Qué te trae aquí?')), el('p', { class: 's-hint' }, say('Your answer only chooses an altar to start from. It is not saved or sent.', 'Tu respuesta solo elige un altar para empezar. No se guarda ni se envía.')),
       el('ul', { class: 'w-ways' }, REASONS.map(([k, pic, en, es]) => el('li', {}, btn([picture(pic), el('b', {}, say(en, es))], () => { if (k === 'learn') to('learn'); else if (set(k)) to('altar'); }, { 'data-why': k })))),
-      el('div', { class: 's-steps' }, btn(say('Just look around', 'Solo mirar'), () => end(false)))],
+      el('div', { class: 's-steps' }, btn(say('Show me around', 'Muéstrame el lugar'), () => { stop(false); draw(); ui.tour(); }), btn(say('Just look around', 'Solo mirar'), () => end(false)))],
     learn: () => [top(), el('h2', { tabindex: -1 }, say('Every object here has a history', 'Cada objeto tiene una historia')), el('p', { class: 's-hint' }, say('Choose one to read where it comes from, with sources.', 'Elige uno para leer de dónde viene, con fuentes.')),
       el('ul', { class: 'w-ways is-six' }, TOLD.map(type => el('li', {}, btn([picture(type), el('b', {}, name(type))], () => learn(about({ type })), { 'data-told': type })))),
       el('div', { class: 's-steps' }, btn(t('Back'), () => to('ask'), { class: 's-link' }), btn(t('Research on the traditions'), () => { stop(false); ui.study(); }), btn(say('Make an altar', 'Montar un altar'), () => { if (set('full')) to('altar'); }, { class: 's-act s-next' }))],
