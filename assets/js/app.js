@@ -506,7 +506,7 @@
     if (mode) {
       $('discover').scrollTop = 0; closeFilters(); if (!$('story').hidden) closeStory();
       showTopics(false); if (window.OAAtlas) window.OAAtlas.closeCluster(false);
-      researchPart().then(function (R) { if (way === mode) { R.discover(mode); shelfMoved(); } }).catch(function () {});
+      researchPart().then(function (R) { if (way === mode) { R.discover(mode); shelfMoved(); requestAnimationFrame(function () { if (way === mode) shelfMoved(); }); } }).catch(function () {});   // once more in the next frame: a panel that empties and fills within one frame was measured empty, and its size never changes for the observer
     }
     if (up || shelfUp()) shelfMoved();
   }
