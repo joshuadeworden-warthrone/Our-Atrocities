@@ -81,7 +81,9 @@ async function steps() {
   for (const [w, h, more] of [[1280, 800, {}], [390, 844, { isMobile: true, hasTouch: true }]]) {
     const page = await open('', { width: w, height: h }, more), whole = async what => {
       const free = () => page.evaluate(() => { const g = OAAtlas.globeCenter(), top = Math.max(...['.topbar', '.main-row'].map(q => document.querySelector(q).getBoundingClientRect().bottom)); return { y: g.y, r: g.r, top, end: Math.min(...['#discover', '#timeline', '.oa-mapbar'].map(q => document.querySelector(q)).filter(e => e.offsetHeight).map(e => e.getBoundingClientRect().top)) }; });
-      let f; for (let i = 0; i < 60; i++) { f = await free(); if (f.y - f.r >= f.top - 2 && f.y + f.r <= f.end + 2 && f.r > 60) return; await page.waitForTimeout(200); } assert.fail(what + ': the Earth is not whole above the panel ' + JSON.stringify(f));
+      // The Earth moves only in drawn frames. Without a graphics card the page can answer for many seconds before the next one, so time alone does not count: 12 seconds and 20 frames do.
+      const drawn = () => page.evaluate(() => { if (globalThis.__frames == null) { globalThis.__frames = 0; (function next() { globalThis.__frames++; requestAnimationFrame(next); })(); } return globalThis.__frames; }), first = await drawn(), start = Date.now();
+      let f, n = 0; for (let i = 0; i < 60 || n < 20 && Date.now() - start < 90000; i++) { n = await drawn() - first; f = await free(); if (f.y - f.r >= f.top - 2 && f.y + f.r <= f.end + 2 && f.r > 60) return; await page.waitForTimeout(200); } assert.fail(what + ': the Earth is not whole above the panel after ' + n + ' frames ' + JSON.stringify(f));
     };
     for (const way of ['subject', 'place', 'journeys', 'period']) { await press(page, '#discover-' + way); await page.waitForTimeout(300); await whole(way); }
     await press(page, '#discover-subject'); await press(page, '#toggle-facts'); await there(page, '#shelf-narrow [data-pick=region]'); await whole('narrow');
