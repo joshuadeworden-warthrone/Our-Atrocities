@@ -5636,14 +5636,30 @@
         {
           "year": "1952 to 1958",
           "title": "Batista's dictatorship",
-          "text": "Fulgencio Batista seized power on March 10, 1952. After Fidel Castro's failed attack on the Moncada barracks in 1953, he suspended constitutional rights, and his police used open brutality to frighten people. He fled on New Year's Eve 1958.",
-          "source": "s9"
+          "text": "Fulgencio Batista seized power on March 10, 1952. After Fidel Castro's failed attack on the Moncada barracks in 1953, he suspended constitutional rights, and his police used open brutality to frighten people. He fled on New Year's Eve 1958. U.S. companies owned about 40 percent of the sugar land, 90 percent of the mines and nearly all the oil industry, John F. Kennedy said in 1960. Washington backed Batista but held back combat arms in March 1958.",
+          "source": "s9",
+          "also": [
+            "s24",
+            "s25"
+          ]
         },
         {
           "year": "1959",
           "title": "The firing squads",
           "text": "Castro's new government tried officials of the old one in special revolutionary tribunals. The Inter-American Commission on Human Rights reported mass executions by firing squad, at times 20 to 25 a week, and said basic legal protections were suspended.",
           "source": "s10"
+        },
+        {
+          "year": "1960 to 1962",
+          "title": "Nationalization and the U.S. embargo",
+          "text": "A U.S. State Department memorandum of April 1960, by Lester Mallory, proposed denying Cuba money and supplies 'to bring about hunger, desperation and overthrow of government.' Cuba nationalized foreign companies that year. Washington banned most exports in October 1960 and all trade in February 1962, citing Cuba's ties to the Soviet Union.",
+          "source": "s21",
+          "also": [
+            "s22",
+            "s23",
+            "s26"
+          ],
+          "event": "us-embargo-cuba"
         },
         {
           "year": "1961 to 1962",
@@ -5675,6 +5691,18 @@
           "source": "s16"
         },
         {
+          "year": "1992 to 2026",
+          "title": "A tighter embargo, and votes against it",
+          "text": "A 1992 law punished ships that trade with Cuba. The Helms-Burton Act of 1996 let Americans sue those who profit from property Cuba had confiscated, a right presidents suspended until 2019. The UN General Assembly has called for an end to the embargo 34 times since 1992, most recently in October 2026 by 130 votes to 17.",
+          "source": "s28",
+          "also": [
+            "s27",
+            "s30",
+            "s29"
+          ],
+          "event": "us-embargo-cuba"
+        },
+        {
           "year": "2003",
           "title": "The arrest of 75 critics",
           "text": "Cuba jailed 75 rights defenders, journalists, trade unionists and other critics. Human Rights Watch said many served years in inhumane prisons. It also said the U.S. embargo caused hardship for all Cubans and did nothing for human rights.",
@@ -5685,15 +5713,6 @@
           "title": "The July 11 protests",
           "text": "Mass protests broke out in July 2021. In its 2026 report Human Rights Watch said 359 people connected with the protests were still in prison, with sentences of up to 22 years. Cuba has lost about 10 percent of its population in recent years.",
           "source": "s18"
-        },
-        {
-          "year": "2026",
-          "title": "The fuel blockade",
-          "text": "In January 2026 the United States moved to stop oil reaching Cuba, calling its government 'an unusual and extraordinary threat.' UN experts said fuel shortages and blackouts were breaking down energy, transport and basic services. Washington says it is open to a deal that leads to democracy.",
-          "source": "s19",
-          "also": [
-            "s20"
-          ]
         }
       ],
       "sources": [
@@ -5876,6 +5895,96 @@
           "url": "https://www.everycrsreport.com/files/2026-12-02_R49526_d84007d1202046932737f3bd98838a1fd99b1887.html",
           "checked": "2026-12-24",
           "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s21",
+          "tier": 1,
+          "title": "Memorandum from Deputy Assistant Secretary of State Lester Mallory, “The Decline and Fall of Castro” (April 6, 1960), FRUS 1958–1960, Volume VI, Document 499",
+          "publisher": "US Department of State, Office of the Historian",
+          "url": "https://history.state.gov/historicaldocuments/frus1958-60v06/d499",
+          "checked": "2026-12-31",
+          "link_status": "opened and read; claims checked 2026-12-31"
+        },
+        {
+          "id": "s22",
+          "tier": 1,
+          "title": "Proclamation 3447: Embargo on All Trade with Cuba (February 3, 1962)",
+          "publisher": "The American Presidency Project",
+          "url": "https://www.presidency.ucsb.edu/documents/proclamation-3447-embargo-all-trade-with-cuba",
+          "checked": "2026-12-31",
+          "link_status": "opened and read; claims checked 2026-12-31"
+        },
+        {
+          "id": "s23",
+          "tier": 1,
+          "title": "Cuba: U.S. Policy in the 116th Congress and Through the Trump Administration (R45657, January 22, 2021)",
+          "publisher": "Congressional Research Service",
+          "url": "https://www.everycrsreport.com/files/2021-01-22_R45657_fad0487b6ec228d765afe4efa0a73ca16f17a02c.html",
+          "checked": "2026-12-31",
+          "link_status": "opened and read; claims checked 2026-12-31"
+        },
+        {
+          "id": "s24",
+          "tier": 1,
+          "title": "Speech of Senator John F. Kennedy, Cincinnati, Ohio (October 6, 1960)",
+          "publisher": "The American Presidency Project",
+          "url": "https://www.presidency.ucsb.edu/documents/speech-senator-john-f-kennedy-cincinnati-ohio-democratic-dinner",
+          "checked": "2026-12-31",
+          "link_status": "opened and read; claims checked 2026-12-31"
+        },
+        {
+          "id": "s25",
+          "tier": 1,
+          "title": "Telegram from the Department of State to the Embassy in Cuba (March 26, 1958), FRUS 1958–1960, Volume VI, Document 43",
+          "publisher": "US Department of State, Office of the Historian",
+          "url": "https://history.state.gov/historicaldocuments/frus1958-60v06/d43",
+          "checked": "2026-12-31",
+          "link_status": "opened and read; claims checked 2026-12-31"
+        },
+        {
+          "id": "s26",
+          "tier": 2,
+          "title": "Nationalization of Cuba’s Oil Refineries",
+          "publisher": "University of Florida, Cuban Studies",
+          "url": "https://cubanstudies.history.ufl.edu/gems-of-the-archive/nationalization-of-cubas-oil-refineries",
+          "checked": "2026-12-31",
+          "link_status": "opened and read; claims checked 2026-12-31"
+        },
+        {
+          "id": "s27",
+          "tier": 2,
+          "title": "Court rules against cruise lines in Cuban confiscation case (May 21, 2026)",
+          "publisher": "SCOTUSblog",
+          "url": "https://www.scotusblog.com/2026/05/court-rules-against-cruise-lines-in-cuban-confiscation-case/",
+          "checked": "2026-12-31",
+          "link_status": "opened and read; claims checked 2026-12-31"
+        },
+        {
+          "id": "s28",
+          "tier": 1,
+          "title": "Backing for UN call to end Cuba embargo falls to 20-year low (October 28, 2026)",
+          "publisher": "UN News",
+          "url": "https://news.un.org/en/story/2026/10/1168694",
+          "checked": "2026-12-31",
+          "link_status": "opened and read; claims checked 2026-12-31"
+        },
+        {
+          "id": "s29",
+          "tier": 1,
+          "title": "US abstains for first time in annual UN vote on ending embargo against Cuba (October 26, 2016)",
+          "publisher": "UN News",
+          "url": "https://news.un.org/en/story/2016/10/543832-us-abstains-first-time-annual-un-vote-ending-embargo-against-cuba",
+          "checked": "2026-12-31",
+          "link_status": "opened and read; claims checked 2026-12-31"
+        },
+        {
+          "id": "s30",
+          "tier": 1,
+          "title": "22 U.S. Code § 6005, Sanctions (Cuban Democracy Act of 1992)",
+          "publisher": "Legal Information Institute, Cornell Law School",
+          "url": "https://www.law.cornell.edu/uscode/text/22/6005",
+          "checked": "2026-12-31",
+          "link_status": "opened and read; claims checked 2026-12-31"
         }
       ]
     },

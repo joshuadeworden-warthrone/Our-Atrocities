@@ -117,6 +117,7 @@
   "minab-school-strike-2026": {"kind": "area"},
   "us-venezuela-raid-2026": {"kind": "area"},
   "us-strikes-cuba-2026": {"kind": "site"},
+  "us-embargo-cuba": {"kind": "policy", "areas": ["CUB"]},
   "operation-metro-surge-2026": {"kind": "area"},
   "ice-detention-deaths-2025": {"kind": "policy", "areas": ["USA"]},
   "no-kings-protests": {"kind": "several"},
