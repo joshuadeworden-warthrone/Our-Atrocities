@@ -1,0 +1,858 @@
+{
+ "_about": "The page cia.html, The CIA: what it is, who it answers to and its documented record. scripts/build_cia.py writes it. Cite every statement with [source id]. A source with \"record\" and \"source\" is taken from that record in data/events.json or data/good.json, so it is never typed twice. A row with \"record\" takes its evidence rating and its link from that record. When the people in charge change, edit people and checks and move as_of.",
+ "as_of": "2026-12-31",
+ "facts": [
+  {
+   "k": "Created",
+   "es": "Creación",
+   "big": "1947",
+   "t": "The National Security Act established the agency on September 18, 1947 [hist]."
+  },
+  {
+   "k": "Budget",
+   "es": "Presupuesto",
+   "big": "Secret",
+   "t": "Congress gave the National Intelligence Program, which pays for the CIA and other agencies, $78.1 billion for 2026. The CIA's share is classified [nip26]. A leaked 2013 budget put it at $14.7 billion [black]."
+  },
+  {
+   "k": "Main work",
+   "es": "Tarea principal",
+   "big": "Spying abroad",
+   "t": "It gathers intelligence through human sources, analyzes it, and carries out covert action [usc3036] [dir]."
+  },
+  {
+   "k": "Police powers",
+   "es": "Poderes policiales",
+   "big": "None",
+   "t": "By law the director has \"no police, subpoena, or law enforcement powers or internal security functions\" [usc3036]."
+  }
+ ],
+ "people": [
+  {
+   "role": "The President",
+   "es": "El presidente",
+   "name": "Donald Trump",
+   "leader": "donald-trump",
+   "t": "Nominates the director. No covert action is lawful without the President's written approval [usc3093] [dir]."
+  },
+  {
+   "role": "Director of National Intelligence",
+   "es": "Director de Inteligencia Nacional",
+   "name": "Jay Clayton",
+   "t": "The CIA director reports to this office by law [usc3036]. The Senate confirmed Clayton 51 to 47 on July 28, 2026, after Tulsi Gabbard resigned and Bill Pulte served as acting director [clayton]."
+  },
+  {
+   "role": "Director of the CIA",
+   "es": "Director de la CIA",
+   "name": "John Ratcliffe",
+   "t": "Runs the agency's operations, staff and budget [org]. Sworn in on January 23, 2025 [dir]."
+  },
+  {
+   "role": "Deputy Director of the CIA",
+   "es": "Subdirector de la CIA",
+   "name": "Michael Ellis",
+   "t": "Takes the director's place when the director is absent or the post is empty. Sworn in on February 10, 2025 [dir]."
+  },
+  {
+   "role": "Five directorates and eleven mission centers",
+   "es": "Cinco direcciones y once centros de misión",
+   "name": "",
+   "t": "The directorates are Analysis, Operations, Science and Technology, Mission Systems, and Support. The mission centers work on regions and high-priority problems [org]."
+  }
+ ],
+ "checks": [
+  {
+   "name": "Congress",
+   "es": "El Congreso",
+   "who": "Until January 3, 2027, Tom Cotton chairs the Senate committee [ssci] and Rick Crawford the House committee [hpsci]. In the new Congress, Mark Warner is due to chair the Senate committee [warner] and Jim Himes the House committee [himes].",
+   "can": "Two intelligence committees must be kept \"fully and currently informed\", and told promptly of any illegal activity [usc3091]. A covert action may not be funded until a signed finding exists [crs].",
+   "stops": "The law says the committees' approval is not needed before an operation begins [usc3091]. In extraordinary cases the President may tell only a few leaders, known as the Gang of Eight [crs]."
+  },
+  {
+   "name": "The CIA's inspector general",
+   "es": "El inspector general de la CIA",
+   "who": "Peter Thomson, confirmed by the Senate 51 to 47 in September 2025 [thomson].",
+   "can": "Audits and investigates the agency from inside. The President appoints the inspector general with the Senate's consent, and must give Congress written reasons 30 days before removing one [usc3517].",
+   "stops": "The CIA director may stop an investigation to protect vital national security interests, and must then explain why to the committees within seven days [usc3517]."
+  },
+  {
+   "name": "The courts",
+   "es": "Los tribunales",
+   "who": "Federal courts, up to the Supreme Court.",
+   "can": "Judges can rule on whether the government may keep something secret. The Supreme Court did so in 2022 [zubaydah].",
+   "stops": "The government can claim that a case would reveal state secrets. That year it accepted such a claim and stopped Abu Zubaydah from getting evidence about a CIA site in Poland, although its location was already publicly known [zubaydah] [scotus]."
+  },
+  {
+   "name": "The President's own advisers",
+   "es": "Los asesores del presidente",
+   "who": "The President's Intelligence Advisory Board. Devin Nunes was named chairman in December 2024 [piab].",
+   "can": "Gives the President independent views on whether intelligence work is effective and proper [piab].",
+   "stops": "Its chairman was chosen by the President whom the board advises [piab]."
+  },
+  {
+   "name": "The public",
+   "es": "El público",
+   "who": "Anyone who asks for records under the Freedom of Information Act.",
+   "can": "Many of the records on this page came out through requests, lawsuits and reviews. The CIA's first formal admission of its part in the 1953 Iran coup was released that way in 2013 [ajax13].",
+   "stops": "The director may exempt the agency's operational files from being searched at all, with some exceptions, such as files on an official inquiry into wrongdoing [usc3141]."
+  }
+ ],
+ "finding": [
+  {
+   "t": "The President decides that the action supports a foreign policy goal and is important to national security, and says so in a written finding [usc3093]."
+  },
+  {
+   "t": "The finding may not approve anything that breaks the Constitution or a federal law [usc3093]."
+  },
+  {
+   "t": "The finding is reported to the two intelligence committees before the action starts. In extraordinary cases it goes only to a few leaders, or is reported late with the reasons [usc3093] [crs]."
+  },
+  {
+   "t": "The CIA carries it out. A standing executive order gives the agency the task of conducting covert action that the President has approved [eo12333]."
+  },
+  {
+   "t": "It may not be meant to influence politics, public opinion or the media in the United States [usc3093]."
+  }
+ ],
+ "forbidden": [
+  "Killing foreign leaders: executive orders since 1976 forbid assassination by anyone working for the U.S. government [plots50] [eo12333].",
+  "Experiments on people without their documented consent [eo12333].",
+  "Electronic surveillance inside the United States, apart from training, testing and countermeasures [eo12333].",
+  "Asking someone else to do what the order forbids [eo12333]."
+ ],
+ "forbidden_note": "These four rules stand in an executive order. A President can change an executive order without a vote in Congress.",
+ "eras": [
+  {
+   "name": "1947 to 1974: few questions asked",
+   "es": "1947 a 1974: pocas preguntas",
+   "t": "In 1948 a secret directive told the agency to run operations so that, if they came to light, the government could \"plausibly disclaim any responsibility\" [nsc102]. The Church Committee later counted more than 900 major covert projects from 1961 to 1975, and several thousand smaller ones. Three-quarters were never reviewed outside the agency [church900].",
+   "rows": [
+    {
+     "year": "1953",
+     "record": "operation-ajax-iran-1953",
+     "t": "The CIA planned and carried out the overthrow of Iran's prime minister, Mohammad Mosaddeq, with British money and contacts [ajax].",
+     "after": "U.S. agencies refused for decades to confirm it. The CIA's first formal acknowledgement was published in 2013 [ajax13]."
+    },
+    {
+     "year": "1953 to 1964",
+     "record": "mkultra",
+     "t": "In MKUltra the CIA tested drugs on people who had not agreed and did not know. The surviving files show 149 projects at 80 institutions [mk77].",
+     "after": "The agency's own inspector general criticized the secrecy in 1963 [mkig]. Most of the files were destroyed ten years later [mk77]."
+    },
+    {
+     "year": "1954",
+     "record": "operation-pbsuccess-guatemala-1954",
+     "t": "A force organized by the CIA drove out Guatemala's elected president, Jacobo Árbenz. The planning files include a list of 58 people to be assassinated, with the names blacked out [guat].",
+     "after": "Hundreds of Guatemalans were rounded up and killed after the new ruler took power [guat]. The CIA released the records in 1997 [guat]."
+    },
+    {
+     "year": "1955 to 1974",
+     "name": "The secret war in Laos",
+     "rating": "well-documented",
+     "t": "The CIA directed local forces against North Vietnamese units for more than 13 years. Its own historian called it, in 1999, the largest paramilitary operation the agency had ever undertaken [laos].",
+     "after": "Laos fell to the Communists in the end [laos]. Our record of the Vietnam War covers the bombing of Laos.",
+     "see": [
+      "vietnam-war"
+     ]
+    },
+    {
+     "year": "1960 to 1965",
+     "record": "cia-assassination-plots",
+     "t": "The CIA plotted to kill Fidel Castro and, in 1960, sent poison to the Congo for use against Patrice Lumumba. It was never used, and the Church Committee found no U.S. part in his killing in 1961 [plots].",
+     "after": "President Ford asked the Senate not to publish the report. It did, and he banned political assassination in 1976 [plots50]."
+    },
+    {
+     "year": "1960 to 1968",
+     "name": "Covert money in the Congo",
+     "rating": "well-documented",
+     "t": "A CIA program set out to remove Lumumba from power, then paid to support the governments that followed. Joseph Mobutu, who took over in September 1960, received the last payment in 1966. The approved budget came to about $11.7 million [congo].",
+     "after": "The State Department's earlier histories left this program out. It published the documents in 2013 [congopre]."
+    },
+    {
+     "year": "1961 to 1962",
+     "record": "bay-of-pigs-and-operation-mongoose",
+     "t": "Cuban exiles trained by the CIA landed at the Bay of Pigs and were defeated. The White House then ordered a new covert program to overthrow Castro [cubafrus].",
+     "after": ""
+    },
+    {
+     "year": "1963 to 1973",
+     "record": "chile-coup-1973",
+     "t": "The Senate found covert U.S. involvement in Chile \"extensive and continuous\". In 1970 President Nixon told the CIA to try to organize a military coup against Salvador Allende [chile].",
+     "after": "The Senate found no hard evidence of direct U.S. help in the coup of September 11, 1973 itself [chile]."
+    },
+    {
+     "year": "1967 to 1974",
+     "record": "operation-chaos-shamrock-minaret",
+     "t": "Operation CHAOS gathered files on Americans who protested. It indexed more than 300,000 people and groups, and found no evidence that foreign governments controlled the movements [chaos].",
+     "after": "The program ended in March 1974. The Rockefeller Commission reported on it in 1975 [chaos]."
+    },
+    {
+     "year": "1967 to 1971",
+     "name": "The Phoenix Program in South Vietnam",
+     "rating": "contested",
+     "t": "The CIA funded and administered Phoenix, a campaign that Saigon formally ran against the Viet Cong's political organization [phoenix].",
+     "after": "Critics called it an assassination program aimed at civilians. An article in the CIA's own journal says that the units it advised did 14 percent of the killing, and calls the military's claim of more than 80,000 people \"eliminated\" a high estimate [phoenix]."
+    }
+   ]
+  },
+  {
+   "name": "1975 to 2000: rules, and ways around them",
+   "es": "1975 a 2000: reglas y cómo eludirlas",
+   "t": "The Church Committee concluded that intelligence agencies had \"undermined the constitutional rights of citizens\". The Senate created a permanent committee to watch them, and a 1978 law set up a court for wiretaps [church].",
+   "rows": [
+    {
+     "year": "1975 to 1976",
+     "record": "church-committee-and-fisa",
+     "t": "The Senate's inquiry heard about 800 witnesses and made 96 recommendations [church].",
+     "after": "The Senate's permanent intelligence committee followed in 1976 and the wiretap court in 1978 [church]."
+    },
+    {
+     "year": "From 1979",
+     "name": "Arming the Afghan resistance",
+     "rating": "well-documented",
+     "t": "On July 3, 1979, President Carter approved propaganda, cash and non-military supplies for Afghan insurgents [afg79]. Two days after the Soviet invasion that December, he approved weapons as well [afgpre].",
+     "after": "Our record of the Soviet war covers what followed for Afghans.",
+     "see": [
+      "soviet-afghan-war"
+     ]
+    },
+    {
+     "year": "1980s",
+     "record": "cia-contras-crack",
+     "t": "The CIA's inspector general found that the agency kept working with some people tied to drug traffickers during the Contra war, and handled the allegations inconsistently [ig2].",
+     "after": "He found no information that the agency as an organization took part in trafficking [ig2]."
+    },
+    {
+     "year": "1985 to 1987",
+     "record": "iran-contra-affair",
+     "t": "Officials sold arms to Iran in secret and used the money for the Contras in Nicaragua, although Congress had banned that aid [walsh]. A member of the White House's National Security Council staff ran the operation [walsh].",
+     "after": "Fourteen people were charged and 11 convicted. Two convictions were overturned, and President George H. W. Bush pardoned six people [walshsum]."
+    },
+    {
+     "year": "1985 to 1994",
+     "name": "Aldrich Ames, a Soviet spy inside the CIA",
+     "rating": "well-documented",
+     "t": "A CIA officer sold secrets to Moscow for nine years. As many as 30 CIA and FBI operations were compromised or in trouble in 1985 and 1986, and at least four people who had helped the United States were later executed [ames].",
+     "after": "His supervisors put nothing about his misconduct on any official record and rated him a strong performer. He spent about $1.4 million while his take-home pay came to $336,164 [ames]."
+    }
+   ]
+  },
+  {
+   "name": "Since 2001: secret prisons and open secrets",
+   "es": "Desde 2001: cárceles secretas y secretos a voces",
+   "t": "",
+   "rows": [
+    {
+     "year": "2001",
+     "name": "What the CIA knew before September 11",
+     "rating": "well-documented",
+     "t": "The CIA's inspector general found that 50 to 60 people at the agency had read a cable about two of the hijackers, but the information did not reach the offices that needed it. He found no single point of failure [oig911].",
+     "after": "He recommended accountability boards for senior officers. The director refused [oig911].",
+     "see": [
+      "nine-eleven-unresolved-questions"
+     ]
+    },
+    {
+     "year": "2002 to 2009",
+     "record": "cia-detention-interrogation",
+     "t": "The CIA held at least 119 people in secret prisons and used methods that, the committee's chair said, amounted in some cases to torture. The Senate committee found that at least 26 people were wrongfully held, that the methods did not work, and that the agency gave false information to the White House and Congress [crec].",
+     "after": "In the case of Khaled El-Masri, Europe's human rights court found torture by the CIA team and held Macedonia responsible. He received 60,000 euros and, in 2018, that country's apology [masri]."
+    },
+    {
+     "year": "2002 to 2003",
+     "record": "iraq-wmd-claims",
+     "t": "Before the invasion of Iraq, most key judgments of the main intelligence estimate were \"overstated, or were not supported by, the underlying intelligence\" [wmd].",
+     "after": "An official commission called it a major intelligence failure [wmdc]."
+    },
+    {
+     "year": "2005 to 2010",
+     "name": "The interrogation tapes",
+     "rating": "well-documented",
+     "t": "In November 2005 the CIA destroyed 92 videotapes. A few showed harsh methods being used on two prisoners, Abu Zubaydah and Abd al-Rahim al-Nashiri [tapesnpr].",
+     "after": "After an investigation of almost three years, the prosecutor John Durham decided in November 2010 not to bring charges [tapes]."
+    },
+    {
+     "year": "2014",
+     "name": "Searching the Senate's computers",
+     "rating": "established",
+     "t": "While the Senate was investigating the CIA's prisons, CIA staff searched the part of a shared network that belonged to the Senate's investigators. The inspector general found that they had broken the agreement between the two sides, and Director John Brennan apologized [senpc].",
+     "after": "A board named by the agency called the reading of five Senate emails \"clearly inappropriate\", but found a mistake rather than bad faith. No one was disciplined [senboard].",
+     "see": [
+      "senate-torture-report-2014"
+     ]
+    },
+    {
+     "year": "2017 to 2019",
+     "name": "Afghan strike forces",
+     "rating": "well-documented",
+     "t": "Human Rights Watch documented 14 cases of serious abuse by Afghan units that the CIA recruited, trained and equipped [hrw].",
+     "after": "The CIA did not confirm or deny a role. It said that many, if not all, of the claims were likely false or exaggerated [hrwnpr].",
+     "see": [
+      "afghanistan-war"
+     ]
+    },
+    {
+     "year": "2025 to 2026",
+     "name": "Venezuela",
+     "rating": "well-documented",
+     "t": "In October 2025 President Trump said publicly that he had authorized covert CIA action in Venezuela [ven25]. The agency's deputy director later said that CIA cyber teams helped to find Nicolás Maduro for the raid of January 3, 2026 [ellis].",
+     "after": "Two unnamed people told the Associated Press that the CIA carried out a drone strike on a Venezuelan dock in December 2025. The agency declined to comment [dock].",
+     "see": [
+      "us-venezuela-raid-2026"
+     ]
+    },
+    {
+     "year": "2026",
+     "name": "Cuba",
+     "rating": "well-documented",
+     "t": "CIA Director Ratcliffe went to Havana in May 2026 and told Cuban leaders: \"Don't let what happened to Maduro happen to you.\" In October the agency published a video in Spanish asking Cubans to contact it in secret. In December he said that the team behind Venezuela was now focused on Cuba [cuba26].",
+     "after": "Since then U.S. forces have struck Havana, on December 28. We have found no source that says what part, if any, the CIA had in it.",
+     "see": [
+      "us-strikes-cuba-2026"
+     ]
+    }
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "claim": "The CIA as an organization ran or profited from the crack trade.",
+   "label": "unproven",
+   "record": "cia-contras-crack",
+   "t": "Its inspector general found no information that it did, but that is the agency checking itself. He did find that it kept working with people tied to traffickers [ig2]."
+  },
+  {
+   "claim": "The CIA planned the assassination of President Kennedy.",
+   "from_claim": [
+    "jfk-assassination-conspiracy",
+    "The CIA or another U.S. agency planned"
+   ],
+   "record": "jfk-assassination-conspiracy",
+   "t": "No released record shows it. A House task force reported in November 2026 that CIA officials gave false or misleading accounts of what the agency knew about Lee Harvey Oswald. It said that this does not solve the crime [jfk26]."
+  },
+  {
+   "claim": "The CIA killed Patrice Lumumba.",
+   "label": "unproven",
+   "record": "cia-assassination-plots",
+   "t": "It plotted to poison him, and worked to remove him from power [plots] [congo]. He was killed by Katangan soldiers and a Belgian officer, a CIA report said at the time [congo], and the Church Committee found no U.S. part in the killing [plots]."
+  },
+  {
+   "claim": "The CIA created programmed killers.",
+   "label": "unproven",
+   "record": "mkultra",
+   "t": "It did try to control behavior with drugs and hypnosis. No surviving record shows that it worked, but most of the files were destroyed [mk77]."
+  },
+  {
+   "claim": "The CIA controls the American news media.",
+   "label": "unproven",
+   "record": "operation-mockingbird",
+   "t": "The real project called Mockingbird was a wiretap on two Washington columnists in 1963 [mock] [mockfj]. Our record also covers secret ties between the CIA and some journalists. Neither shows control of the press."
+  },
+  {
+   "claim": "A \"deep state\" in the CIA and FBI secretly runs the government.",
+   "from_record": true,
+   "record": "deep-state-theory",
+   "t": "Inquiries have proved real abuses by both agencies [deep]. We know of none that found a single network controlling the government."
+  }
+ ],
+ "credit": [
+  {
+   "record": "cuban-missile-crisis-intelligence",
+   "t": "Its analysis helped to show in October 1962 that Soviet missiles were in Cuba [cubamis]."
+  },
+  {
+   "record": "medea-corona-declassification",
+   "t": "Early spy satellites took more than 860,000 pictures of the Earth from 1960 to 1972. They are public now, and scientists use them to study how the planet has changed [corona]."
+  },
+  {
+   "record": "argo-canadian-six",
+   "t": "In 1980 a CIA team and Canadian diplomats brought six Americans out of Iran [argo]."
+  }
+ ],
+ "gaps": [
+  "The budget. Only the total for the whole National Intelligence Program is published [nip26]. For 2027 the government asked for $81.9 billion [nip27].",
+  "MKUltra. The files destroyed in 1973 cannot be recovered, and those that survive still have passages blacked out [mkfiles].",
+  "Torture. The Senate published a summary of its report. The full text, about 6,700 pages, was still classified when the summary came out [crec].",
+  "Venezuela and Cuba. No official record of what the CIA did there in 2025 and 2026 has been released. What we know comes from officials' own statements and from unnamed sources [ven25] [ellis] [dock] [cuba26]."
+ ],
+ "sources": [
+  {
+   "id": "dir",
+   "tier": 1,
+   "title": "Director of the CIA",
+   "publisher": "Central Intelligence Agency",
+   "url": "https://www.cia.gov/about/director-of-cia/",
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "org",
+   "tier": 1,
+   "title": "Organization",
+   "publisher": "Central Intelligence Agency",
+   "url": "https://www.cia.gov/about/organization/",
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "hist",
+   "tier": 1,
+   "title": "History of CIA",
+   "publisher": "Central Intelligence Agency",
+   "url": "https://cia.gov/legacy/cia-history",
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "nsc102",
+   "tier": 1,
+   "title": "National Security Council Directive on Office of Special Projects (NSC 10/2), June 18, 1948",
+   "publisher": "U.S. Department of State, Office of the Historian",
+   "url": "https://history.state.gov/historicaldocuments/frus1945-50Intel/d292",
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "usc3036",
+   "tier": 1,
+   "title": "50 U.S. Code § 3036, Director of the Central Intelligence Agency",
+   "publisher": "Legal Information Institute, Cornell Law School",
+   "url": "https://www.law.cornell.edu/uscode/text/50/3036",
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "usc3091",
+   "tier": 1,
+   "title": "50 U.S. Code § 3091, General congressional oversight provisions",
+   "publisher": "Legal Information Institute, Cornell Law School",
+   "url": "https://www.law.cornell.edu/uscode/text/50/3091",
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "usc3093",
+   "tier": 1,
+   "title": "50 U.S. Code § 3093, Presidential approval and reporting of covert actions",
+   "publisher": "Legal Information Institute, Cornell Law School",
+   "url": "https://www.law.cornell.edu/uscode/text/50/3093",
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "usc3517",
+   "tier": 1,
+   "title": "50 U.S. Code § 3517, Inspector General for the Agency",
+   "publisher": "Legal Information Institute, Cornell Law School",
+   "url": "https://www.law.cornell.edu/uscode/text/50/3517",
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "usc3141",
+   "tier": 1,
+   "title": "50 U.S. Code § 3141, Operational files of the Central Intelligence Agency",
+   "publisher": "Legal Information Institute, Cornell Law School",
+   "url": "https://www.law.cornell.edu/uscode/text/50/3141",
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "eo12333",
+   "tier": 1,
+   "title": "Executive Order 12333, United States Intelligence Activities (1981, as amended through 2008)",
+   "publisher": "U.S. Senate Select Committee on Intelligence",
+   "url": "https://www.intelligence.senate.gov/sites/default/files/laws/amended12333.pdf",
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "crs",
+   "tier": 1,
+   "title": "Covert Action: Legislative Background and Possible Policy Questions (RL33715, April 6, 2011)",
+   "publisher": "Congressional Research Service",
+   "url": "https://www.everycrsreport.com/files/20110406_RL33715_95a0a4b4c887c26e03ee30170cd7772ebf043335.html",
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "nip26",
+   "tier": 1,
+   "title": "DNI Releases Appropriated Budget Figure for 2026 National Intelligence Program",
+   "publisher": "Office of the Director of National Intelligence",
+   "url": "https://www.odni.gov/14356/pr-13-26/",
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "nip27",
+   "tier": 1,
+   "title": "DNI Releases FY 2027 Budget Request Figure for the National Intelligence Program",
+   "publisher": "Office of the Director of National Intelligence",
+   "url": "https://www.odni.gov/13170/pr-07-26/",
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "black",
+   "tier": 2,
+   "title": "Report: Spy Agencies' 'Black Budget' Reveals Intelligence Gaps (August 29, 2013)",
+   "publisher": "NPR",
+   "url": "https://www.npr.org/sections/thetwo-way/2013/08/29/216873944/report-spy-agencies-black-budget-reveals-intelligence-gaps",
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "clayton",
+   "tier": 2,
+   "title": "Senate confirms Jay Clayton as director of national intelligence (July 28, 2026)",
+   "publisher": "PBS News",
+   "url": "https://www.pbs.org/newshour/politics/watch-live-senate-expected-to-vote-on-jay-claytons-nomination-for-director-of-national-intelligence",
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "thomson",
+   "tier": 2,
+   "title": "New Orleans lawyer confirmed as CIA Inspector General (September 23, 2025)",
+   "publisher": "Legal Newsline",
+   "url": "https://www.legalnewsline.com/louisiana-record/new-orleans-lawyer-confirmed-as-cia-inspector-general/article_fcd453ee-bf6b-4bde-b906-bd1c11cc5563.html",
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "tapesnpr",
+   "tier": 2,
+   "title": "No Charges in Destruction of CIA Interrogation Tapes (November 9, 2010)",
+   "publisher": "NPR",
+   "url": "https://www.npr.org/2010/11/09/131184938/no-charges-in-destruction-of-cia-interrogation-tapes",
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "scotus",
+   "tier": 2,
+   "title": "Fractured majority allows government to withhold information on torture at CIA black sites (March 2022)",
+   "publisher": "SCOTUSblog",
+   "url": "https://www.scotusblog.com/2022/03/fractured-majority-allows-government-to-withhold-information-on-torture-at-cia-black-sites",
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "congopre",
+   "tier": 1,
+   "title": "Foreign Relations of the United States, 1964-1968, Volume XXIII, Congo, 1960-1968: Preface (December 2013)",
+   "publisher": "U.S. Department of State, Office of the Historian",
+   "url": "https://history.state.gov/historicaldocuments/frus1964-68v23/preface",
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "ssci",
+   "tier": 1,
+   "title": "Report to accompany S. 4615, Intelligence Authorization Act for Fiscal Year 2027 (August 5, 2026)",
+   "publisher": "U.S. Senate Select Committee on Intelligence",
+   "url": "https://www.intelligence.senate.gov/2026/08/05/report-to-accompany-s-4615-intelligence-authorization-act-for-fiscal-year-2027/",
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "warner",
+   "tier": 1,
+   "title": "Warner to Chair Senate Intelligence Committee (December 16, 2026)",
+   "publisher": "Office of Senator Mark Warner",
+   "url": "https://www.warner.senate.gov/newsroom/press-releases/warner-to-chair-senate-intelligence-committee/",
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "hpsci",
+   "tier": 1,
+   "title": "About the committee",
+   "publisher": "U.S. House Permanent Select Committee on Intelligence",
+   "url": "https://intelligence.house.gov/about/",
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "himes",
+   "tier": 1,
+   "title": "Statement of the speaker-designate and incoming chairs Raskin and Himes (December 16, 2026)",
+   "publisher": "Office of the Democratic Leader, U.S. House",
+   "url": "https://democraticleader.house.gov/media/press-releases/speaker-designate-jeffries-incoming-chairs-raskin-and-himes-statement-fisa",
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "piab",
+   "tier": 1,
+   "title": "Statement announcing the appointment of Devin Nunes as chairman of the President's Intelligence Advisory Board (December 17, 2024)",
+   "publisher": "The American Presidency Project",
+   "url": "https://www.presidency.ucsb.edu/documents/statement-president-elect-donald-j-trump-announcing-the-appointment-devin-nunes-chairman",
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "zubaydah",
+   "tier": 1,
+   "title": "United States v. Zubaydah (March 3, 2022)",
+   "publisher": "Supreme Court of the United States, via Cornell Law School",
+   "url": "https://law.cornell.edu/supremecourt/text/20-287_2022-03-03",
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "church900",
+   "tier": 2,
+   "title": "Covert Action Investigated by the Church Committee, 1975-76",
+   "publisher": "GlobalSecurity.org",
+   "url": "https://www.globalsecurity.org/intell/ops/covert-action-church.htm",
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "church",
+   "tier": 1,
+   "title": "Senate Select Committee to Study Governmental Operations with Respect to Intelligence Activities (Church Committee)",
+   "publisher": "U.S. Senate",
+   "url": "https://www.senate.gov/about/powers-procedures/investigations/church-committee.htm",
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "laos",
+   "tier": 1,
+   "title": "CIA Air Operations in Laos, 1955-1974 (Studies in Intelligence, Winter 1999-2000)",
+   "publisher": "CIA Center for the Study of Intelligence",
+   "url": "https://cia.gov/resources/csi/studies-in-intelligence/studies-in-intelligence-winter-1999-2000/cia-air-operations-in-laos-1955-1974",
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "congo",
+   "tier": 1,
+   "title": "Foreign Relations of the United States, 1964-1968, Volume XXIII, Congo, 1960-1968: Editorial Note",
+   "publisher": "U.S. Department of State, Office of the Historian",
+   "url": "https://history.state.gov/historicaldocuments/frus1964-68v23/d1",
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "phoenix",
+   "tier": 1,
+   "title": "The Tay Ninh Provincial Reconnaissance Unit (Studies in Intelligence, 51:2, 2007)",
+   "publisher": "CIA Center for the Study of Intelligence",
+   "url": "https://www.cia.gov/resources/csi/static/The-Tay-Ninh-PRU-Studies-51-2-2007.pdf",
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "afg79",
+   "tier": 1,
+   "title": "Foreign Relations of the United States, 1977-1980, Volume XII, Afghanistan: Document 53, note 5",
+   "publisher": "U.S. Department of State, Office of the Historian",
+   "url": "https://history.state.gov/historicaldocuments/frus1977-80v12/d53fn5",
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "afgpre",
+   "tier": 1,
+   "title": "Foreign Relations of the United States, 1977-1980, Volume XII, Afghanistan: Preface",
+   "publisher": "U.S. Department of State, Office of the Historian",
+   "url": "https://history.state.gov/historicaldocuments/frus1977-80v12/preface",
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "ames",
+   "tier": 1,
+   "title": "An Assessment of the Aldrich H. Ames Espionage Case and Its Implications for U.S. Intelligence (November 1994)",
+   "publisher": "U.S. Senate Select Committee on Intelligence, via Federation of American Scientists",
+   "url": "https://irp.fas.org/congress/1994_rpt/ssci_ames.htm",
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "oig911",
+   "tier": 2,
+   "title": "Report Cites Major CIA Lapses Before 9/11 (August 2007)",
+   "publisher": "CBS News",
+   "url": "https://www.cbsnews.com/news/report-cites-major-cia-lapses-before-9-11",
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "masri",
+   "tier": 1,
+   "title": "El-Masri v. the former Yugoslav Republic of Macedonia: compensation and official apology",
+   "publisher": "Council of Europe",
+   "url": "https://www.coe.int/web/impact-convention-human-rights/-/compensation-and-official-apology-for-victim-of-cia-torture-and-secret-rendition-",
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "tapes",
+   "tier": 1,
+   "title": "Department of Justice Statement on the Investigation into the Destruction of Videotapes by CIA Personnel (November 9, 2010)",
+   "publisher": "U.S. Department of Justice",
+   "url": "https://www.justice.gov/archives/opa/pr/department-justice-statement-investigation-destruction-videotapes-cia-personnel",
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "senpc",
+   "tier": 2,
+   "title": "CIA director apologizes for Senate computer searches (July 31, 2014)",
+   "publisher": "PBS News / Associated Press",
+   "url": "https://www.pbs.org/newshour/nation/cia-director-apologizes-senate-computer-searches",
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "senboard",
+   "tier": 1,
+   "title": "Statements on Agency Accountability Board Findings Regarding CIA Computer Network Issue (January 14, 2015)",
+   "publisher": "Central Intelligence Agency",
+   "url": "https://www.cia.gov/stories/story/statements-on-agency-accountability-board-findings-regarding-cia-computer-network-issue",
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "hrw",
+   "tier": 2,
+   "title": "Afghanistan: CIA-Backed Forces Commit Atrocities (October 31, 2019)",
+   "publisher": "Human Rights Watch",
+   "url": "https://www.hrw.org/news/2019/10/31/afghanistan-cia-backed-forces-commit-atrocities",
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "hrwnpr",
+   "tier": 2,
+   "title": "CIA-Backed Afghan Forces Committed Atrocities, Human Rights Group Says (October 31, 2019)",
+   "publisher": "NPR",
+   "url": "https://www.npr.org/2019/10/31/775044361/cia-backed-afghan-forces-committed-atrocities-human-rights-group-says",
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "ven25",
+   "tier": 2,
+   "title": "Trump confirms the CIA is conducting covert operations inside Venezuela (October 16, 2025)",
+   "publisher": "NPR",
+   "url": "https://www.npr.org/2025/10/16/g-s1-93677/trump-confirms-cia-operations-venezuela",
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "dock",
+   "tier": 2,
+   "title": "CIA behind strike at Venezuelan dock that Trump claims was used by drug smugglers, AP sources say",
+   "publisher": "Associated Press, via Yahoo News",
+   "url": "https://www.yahoo.com/news/articles/cia-behind-strike-venezuelan-dock-034600572.html",
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "ellis",
+   "tier": 2,
+   "title": "CIA's Michael Ellis says cyber intelligence is changing how the agency operates (September 2026)",
+   "publisher": "CyberScoop",
+   "url": "https://cyberscoop.com/cia-cyber-operations-operation-absolute-resolve-michael-ellis-billington-cybersecurity/",
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "cuba26",
+   "tier": 2,
+   "title": "Cuba now focus of US team that captured Venezuela's Nicolás Maduro: CIA director (December 7, 2026)",
+   "publisher": "ABC News (Australia)",
+   "url": "https://www.abc.net.au/news/2026-12-07/cuba-now-focus-of-us-military-cia-director-says/107469716",
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "mkfiles",
+   "tier": 2,
+   "title": "MKULTRA: Declassification Task Force Should Focus on Real Secrets (June 29, 2026)",
+   "publisher": "National Security Archive",
+   "url": "https://nsarchive.gwu.edu/briefing-book/intelligence/2026-06-29/mkultra-declassification-task-force-should-focus-real-secrets",
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "crec",
+   "tier": 1,
+   "title": "Senate floor statements on the release of the Committee Study (Congressional Record, December 9, 2014)",
+   "publisher": "U.S. Government Publishing Office",
+   "url": "https://www.govinfo.gov/content/pkg/CREC-2014-12-09/html/CREC-2014-12-09-pt1-PgS6405-4.htm",
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "ajax",
+   "record": "operation-ajax-iran-1953",
+   "source": "s4"
+  },
+  {
+   "id": "ajax13",
+   "record": "operation-ajax-iran-1953",
+   "source": "s1"
+  },
+  {
+   "id": "guat",
+   "record": "operation-pbsuccess-guatemala-1954",
+   "source": "s1"
+  },
+  {
+   "id": "mk77",
+   "record": "mkultra",
+   "source": "s1"
+  },
+  {
+   "id": "mkig",
+   "record": "mkultra",
+   "source": "s12"
+  },
+  {
+   "id": "plots",
+   "record": "cia-assassination-plots",
+   "source": "s1"
+  },
+  {
+   "id": "plots50",
+   "record": "cia-assassination-plots",
+   "source": "s2"
+  },
+  {
+   "id": "cubafrus",
+   "record": "bay-of-pigs-and-operation-mongoose",
+   "source": "s1"
+  },
+  {
+   "id": "chile",
+   "record": "chile-coup-1973",
+   "source": "s1"
+  },
+  {
+   "id": "chaos",
+   "record": "operation-chaos-shamrock-minaret",
+   "source": "s1"
+  },
+  {
+   "id": "ig2",
+   "record": "cia-contras-crack",
+   "source": "s2"
+  },
+  {
+   "id": "walsh",
+   "record": "iran-contra-affair",
+   "source": "s4"
+  },
+  {
+   "id": "walshsum",
+   "record": "iran-contra-affair",
+   "source": "s3"
+  },
+  {
+   "id": "wmd",
+   "record": "iraq-wmd-claims",
+   "source": "s1"
+  },
+  {
+   "id": "wmdc",
+   "record": "iraq-wmd-claims",
+   "source": "s4"
+  },
+  {
+   "id": "jfk26",
+   "record": "jfk-assassination-conspiracy",
+   "source": "s4"
+  },
+  {
+   "id": "mock",
+   "record": "operation-mockingbird",
+   "source": "s2"
+  },
+  {
+   "id": "mockfj",
+   "record": "operation-mockingbird",
+   "source": "s1"
+  },
+  {
+   "id": "deep",
+   "record": "deep-state-theory",
+   "source": "s2"
+  },
+  {
+   "id": "cubamis",
+   "record": "cuban-missile-crisis-intelligence",
+   "source": "s1"
+  },
+  {
+   "id": "corona",
+   "record": "medea-corona-declassification",
+   "source": "s2"
+  },
+  {
+   "id": "argo",
+   "record": "argo-canadian-six",
+   "source": "s1"
+  }
+ ]
+}
