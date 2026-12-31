@@ -29,7 +29,7 @@ The brief of December 30, 2026 has 21 parts. It asks for one round room with the
 Each step is one pull request that works by itself.
 
 1. **The circle and the compass.** Four stations in one scene, smooth turns, a view from the middle, the side behind the visitor, the compass with what is unfinished.
-2. **The Tray and the Apothecary**, because ceremonies are prepared with them.
+2. **The Tray and the Apothecary** (built, see the end), because ceremonies are prepared with them.
 3. **The Ceremony Director**: what a ceremony needs, free mode, repeat, clearing up, and the way from studio to altar to journal.
 4. **The Living Grimoire**: the book opens in the room, with the journal in it, and the Bookbinder's additions.
 5. **Divination**: a surface for each method, better cards, and the way into the Grimoire.
@@ -58,3 +58,12 @@ Each step is one pull request that works by itself.
 - The other three stations are about 32 KB, fetched after the altar shows. The page and the room stay inside their limits (369 and 356 KB of 380 on a phone, 702 of 750 on a large screen).
 - What stands behind the visitor is not drawn (`unseen()` in `scene.js`), and the candles of the other stations light nothing while someone is at the altar. On a machine without a graphics card a picture takes about as long as before; Under the Stars on a phone takes about 17% longer.
 - Not tried: a real phone, Safari, Firefox, a screen reader.
+
+## Step 2: the Tray and the Apothecary (Dec 30 2026)
+
+- **Files:** `apothecary.js` (both panels, fetched when first opened), `sanctuary-apothecary.css`, `data/sanctuary-apothecary.json` (shelves and 18 profiles in both languages), `STUFF` in `state.js` (which model a material is), test part `tray`.
+- **A thing is on the tray or on the altar, never on both.** Each thing of a tray has a key (`kit`). While an altar thing carries the same key, the tray shows its place as empty. So whatever takes it off the altar (the visitor, clearing it, opening a saved altar), it is on its tray again.
+- **Room:** the tray is 51 cm wide and each thing takes the space it takes on the altar. A tray goes to the altar as it is laid out if there is room for that somewhere; if not, each thing gets the nearest free place. Nothing that stands there is moved. What does not fit stays on the tray and is named.
+- **What a practice needs** is read from its steps (`needs()`), never kept as a second list. Something else can take the place of a thing (`as`), and `practice.js` then uses that.
+- **To add a material:** open its sources and read them, write the profile, add the line in `STUFF`, draw its picture (`node scripts/draw_sanctuary_things.mjs stuff-<id>`), rebuild. The build stops if a material has no source, picture or Spanish.
+- **Still open:** the vase, the branch and the green herbs are general models and their profiles say so. More materials (cinnamon, juniper, sweetgrass, turquoise, jade) need sources first. No reader from any of the traditions has seen the profiles.

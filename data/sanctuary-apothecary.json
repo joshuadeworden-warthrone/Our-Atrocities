@@ -1,0 +1,886 @@
+{
+ "_note": "The Apothecary of the Ritual Studio (assets/js/sanctuary/apothecary.js). shelves: id, English, Spanish, and the altar's things on it. materials: what each statement rests on is its first word: found (documented), belief (what people of a tradition hold or held), today (how it is used now), unknown (not certain, or a gap in our sources). Every source was opened. closed: told about and not offered. Names and models of the materials are in STUFF in state.js.",
+ "shelves": [
+  [
+   "herbs",
+   "Herbs",
+   "Hierbas",
+   [
+    "herbs",
+    "mortar",
+    "jar",
+    "seeds"
+   ]
+  ],
+  [
+   "flowers",
+   "Flowers",
+   "Flores",
+   [
+    "flowers"
+   ]
+  ],
+  [
+   "stones",
+   "Crystals and stones",
+   "Cristales y piedras",
+   [
+    "crystal",
+    "stone"
+   ]
+  ],
+  [
+   "candles",
+   "Candles and light",
+   "Velas y luz",
+   [
+    "pillar",
+    "taper",
+    "lantern",
+    "candelabra"
+   ]
+  ],
+  [
+   "resins",
+   "Incense and resins",
+   "Incienso y resinas",
+   [
+    "incense",
+    "brazier"
+   ]
+  ],
+  [
+   "oils",
+   "Oil",
+   "Aceite",
+   [
+    "lamp"
+   ]
+  ],
+  [
+   "water",
+   "Water vessels",
+   "Recipientes para agua",
+   [
+    "bowl",
+    "chalice",
+    "cauldron",
+    "artifact:lota"
+   ]
+  ],
+  [
+   "salt",
+   "Salt",
+   "Sal",
+   []
+  ],
+  [
+   "woods",
+   "Woods and branches",
+   "Maderas y ramas",
+   [
+    "branch",
+    "wand",
+    "broom"
+   ]
+  ],
+  [
+   "bowls",
+   "Bowls and plates",
+   "Cuencos y platos",
+   [
+    "plate",
+    "singing",
+    "artifact:kiddush"
+   ]
+  ],
+  [
+   "cloths",
+   "Cloths",
+   "Telas",
+   [
+    "cloth"
+   ]
+  ],
+  [
+   "symbols",
+   "Symbols and holy things",
+   "Símbolos y cosas sagradas",
+   [
+    "beads",
+    "symbol:ankh",
+    "symbol:crescent",
+    "symbol:cross",
+    "symbol:wheel",
+    "symbol:khanda",
+    "symbol:ninestar",
+    "symbol:om",
+    "symbol:hand",
+    "symbol:pentacle",
+    "symbol:david",
+    "symbol:hammer",
+    "symbol:torii",
+    "symbol:yinyang",
+    "artifact:cone",
+    "artifact:lamp",
+    "artifact:shell",
+    "artifact:stupa",
+    "bell",
+    "athame",
+    "seashell",
+    "feather"
+   ]
+  ],
+  [
+   "writing",
+   "Reading and writing",
+   "Leer y escribir",
+   [
+    "book",
+    "quill",
+    "scroll",
+    "note",
+    "lectern"
+   ]
+  ],
+  [
+   "asking",
+   "Ways of asking",
+   "Formas de preguntar",
+   [
+    "deck",
+    "oracle",
+    "runes",
+    "coins",
+    "pendulum",
+    "mirror",
+    "key"
+   ]
+  ],
+  [
+   "sky",
+   "Sun and moon",
+   "Sol y luna",
+   [
+    "armillary",
+    "astrolabe",
+    "sundial",
+    "moonglobe"
+   ]
+  ],
+  [
+   "memory",
+   "Remembrance",
+   "Recuerdo",
+   [
+    "memorial",
+    "name",
+    "frame",
+    "plaque"
+   ]
+  ]
+ ],
+ "materials": [
+  {
+   "id": "rosemary",
+   "shelf": "herbs",
+   "name": [
+    "Rosemary",
+    "Romero"
+   ],
+   "line": [
+    "An emblem of remembrance",
+    "Un emblema del recuerdo"
+   ],
+   "says": [
+    [
+     "belief",
+     "People have believed since ancient times that rosemary helps the memory. It became an emblem of faithfulness and remembrance in literature and folklore.[1]",
+     "Desde la antigüedad se ha creído que el romero ayuda a la memoria. En la literatura y el folclore se convirtió en emblema de la fidelidad y el recuerdo.[1]"
+    ],
+    [
+     "today",
+     "Australians wear a sprig of it on Anzac Day, and sometimes on Remembrance Day. It grows wild on the Gallipoli peninsula, where many of their soldiers died in 1915.[1]",
+     "En Australia se lleva una ramita el Día de Anzac y a veces el Día del Recuerdo. Crece silvestre en la península de Galípoli, donde murieron muchos de sus soldados en 1915.[1]"
+    ]
+   ],
+   "ours": [
+    "A tied bunch with narrow green leaves.",
+    "Un manojo atado, de hojas verdes y estrechas."
+   ],
+   "sources": [
+    [
+     "Rosemary",
+     "Australian War Memorial",
+     "https://www.awm.gov.au/commemoration/customs/rosemary"
+    ]
+   ]
+  },
+  {
+   "id": "lavender",
+   "shelf": "herbs",
+   "name": [
+    "Lavender",
+    "Lavanda"
+   ],
+   "line": [
+    "Hung over doors and laid under pillows",
+    "Colgada sobre las puertas y puesta bajo la almohada"
+   ],
+   "says": [
+    [
+     "found",
+     "Lavender has long been used to make bed linen smell good.[1]",
+     "La lavanda se usa desde hace mucho para que la ropa de cama huela bien.[1]"
+    ],
+    [
+     "belief",
+     "Dried bunches were hung over doors and windows to keep out evil spirits, witches and the evil eye. Laid under a pillow, lavender was thought to keep nightmares away.[1]",
+     "Se colgaban ramos secos sobre puertas y ventanas para que no entraran malos espíritus, brujas ni el mal de ojo. Bajo la almohada, se creía que la lavanda alejaba las pesadillas.[1]"
+    ],
+    [
+     "unknown",
+     "Our source is a short page by the gardeners of a castle’s herb garden. It does not say where and when each custom was kept, so we cannot either.",
+     "Nuestra fuente es una página breve de los jardineros del huerto de hierbas de un castillo. No dice dónde ni cuándo se seguía cada costumbre, así que nosotros tampoco podemos decirlo."
+    ]
+   ],
+   "ours": [
+    "A tied bunch with violet flowers.",
+    "Un manojo atado, con flores violetas."
+   ],
+   "sources": [
+    [
+     "Medieval herb garden blog 84: Lavender",
+     "Pontefract Castle, Wakefield Museums and Castles",
+     "https://museumsandcastles.wakefield.gov.uk/visit/pontefract-castle/medieval-herb-garden-blogs/lavender/"
+    ]
+   ]
+  },
+  {
+   "id": "tulsi",
+   "shelf": "herbs",
+   "name": [
+    "Tulsi, or holy basil",
+    "Tulsi, o albahaca sagrada"
+   ],
+   "line": [
+    "Holy in Hindu homes",
+    "Sagrada en los hogares hindúes"
+   ],
+   "says": [
+    [
+     "today",
+     "Tulsi is treated as sacred in Hindu households. It is common to ask the plant’s permission before picking from it, and its leaves are offered in prayer.[1]",
+     "El tulsi se considera sagrado en los hogares hindúes. Es habitual pedir permiso a la planta antes de cortarla, y sus hojas se ofrecen en la oración.[1]"
+    ],
+    [
+     "unknown",
+     "We read about it in a text by a university garden and not in one by Hindus. Families and regions may do it differently.",
+     "Lo hemos leído en un texto de un jardín universitario y no en uno escrito por hindúes. Cada familia y región puede hacerlo de otro modo."
+    ]
+   ],
+   "ours": [
+    "A tied green bunch that stands for it. In Hindu homes tulsi is usually a living plant.",
+    "Un manojo verde que la representa. En los hogares hindúes el tulsi suele ser una planta viva."
+   ],
+   "sources": [
+    [
+     "Holy Basil Brings Scent and Sanctity to the Herb or Pollinator Garden",
+     "Karen Caspary, University of Tennessee Gardens",
+     "https://utianews.tennessee.edu/?p=13537"
+    ]
+   ]
+  },
+  {
+   "id": "white-sage",
+   "shelf": "herbs",
+   "name": [
+    "White sage",
+    "Salvia blanca"
+   ],
+   "line": [
+    "Belongs to Native nations. Not on our shelf",
+    "Pertenece a naciones originarias. No está en nuestro estante"
+   ],
+   "says": [
+    [
+     "found",
+     "Indigenous peoples of California and Mexico have used white sage for thousands of years, as food and medicine and in ceremony. Burning it, which many now call smudging, is sacred to many Indigenous nations.[1]",
+     "Los pueblos indígenas de California y México usan la salvia blanca desde hace miles de años, como alimento, como medicina y en ceremonias. Quemarla es sagrado para muchas naciones indígenas.[1]"
+    ],
+    [
+     "today",
+     "Shops sell bundles that promise to clear bad energy from a room. Most of the white sage sold in the United States has been taken illegally from private or public land.[1]",
+     "Las tiendas venden manojos que prometen limpiar de malas energías una habitación. La mayor parte de la salvia blanca que se vende en Estados Unidos se ha tomado ilegalmente de terrenos privados o públicos.[1]"
+    ]
+   ],
+   "ours": [
+    "We tell its history and do not offer it for the altar. Another herb can stand there in its place.",
+    "Contamos su historia y no la ofrecemos para el altar. Otra hierba puede ocupar su lugar."
+   ],
+   "sources": [
+    [
+     "Plant of the Month: White Sage",
+     "Anna Kate Cannon, JSTOR Daily, July 27, 2022",
+     "https://daily.jstor.org/plant-of-the-month-white-sage"
+    ]
+   ],
+   "closed": true
+  },
+  {
+   "id": "laurel",
+   "shelf": "woods",
+   "name": [
+    "Laurel",
+    "Laurel"
+   ],
+   "line": [
+    "Apollo’s tree",
+    "El árbol de Apolo"
+   ],
+   "says": [
+    [
+     "found",
+     "In ancient Greece the laurel was the sacred tree of Apollo, whose most famous oracle was at Delphi. In Rome it was a sacred tree as well.[1]",
+     "En la antigua Grecia el laurel era el árbol sagrado de Apolo, cuyo oráculo más famoso estaba en Delfos. También en Roma era un árbol sagrado.[1]"
+    ],
+    [
+     "unknown",
+     "What put the Pythia, the priestess at Delphi, into her trance has been argued over for centuries. Laurel leaves hold nothing that causes visions.[1]",
+     "Durante siglos se ha discutido qué hacía entrar en trance a la Pitia, la sacerdotisa de Delfos. Las hojas de laurel no contienen nada que provoque visiones.[1]"
+    ]
+   ],
+   "ours": [
+    "A leafy branch.",
+    "Una rama con hojas."
+   ],
+   "sources": [
+    [
+     "Blood, a tree and the sun: the myth-filled history of the laurel wreath",
+     "University of Helsinki",
+     "https://www.helsinki.fi/en/projects/conferment-ceremony-faculty-philosophy/blood-tree-and-sun-myth-filled-history-laurel-wreath"
+    ]
+   ]
+  },
+  {
+   "id": "rose",
+   "shelf": "flowers",
+   "name": [
+    "Rose",
+    "Rosa"
+   ],
+   "line": [
+    "Aphrodite, Mary and the way to God",
+    "Afrodita, María y el camino hacia Dios"
+   ],
+   "says": [
+    [
+     "found",
+     "Greeks and Romans tied the rose to Aphrodite and Venus. Ambrose of Milan taught in the fourth century that roses in Eden had no thorns, and Mary became the “rose without thorns.” The word rosary comes from the Latin for a rose garden.[1]",
+     "Griegos y romanos unían la rosa a Afrodita y Venus. Ambrosio de Milán enseñaba en el siglo IV que en el Edén las rosas no tenían espinas, y María pasó a ser la «rosa sin espinas». La palabra rosario viene del latín para un jardín de rosas.[1]"
+    ],
+    [
+     "belief",
+     "In Islam the rose stands for the Prophet Muhammad and for divine beauty. For Sufis, the flower on its long thorny stem is the mystic path to God.[2]",
+     "En el islam la rosa representa al profeta Mahoma y la belleza divina. Para los sufíes, la flor sobre su largo tallo espinoso es el camino místico hacia Dios.[2]"
+    ],
+    [
+     "today",
+     "The cloth of the Kaaba in Mecca is sprinkled with rose water at the time of the Hajj.[2]",
+     "La tela de la Kaaba, en La Meca, se rocía con agua de rosas en la época del hach.[2]"
+    ]
+   ],
+   "ours": [
+    "Our vase of plain flowers, in red. They are not drawn as roses.",
+    "Nuestro florero de flores sencillas, en rojo. No están dibujadas como rosas."
+   ],
+   "sources": [
+    [
+     "The Secret History of Roses",
+     "Dave Roos, History.com",
+     "https://www.history.com/articles/roses-symbolism-rome-christianity-china"
+    ],
+    [
+     "The rose: a flower with deep roots in Turkish culture",
+     "Jennifer Çelik, Daily Sabah, April 12, 2015",
+     "https://www.dailysabah.com/feature/2015/04/12/the-rose-a-flower-with-deep-roots-in-turkish-culture"
+    ]
+   ]
+  },
+  {
+   "id": "marigold",
+   "shelf": "flowers",
+   "name": [
+    "Marigold",
+    "Cempasúchil"
+   ],
+   "line": [
+    "Mexico’s flower for the dead, and India’s garlands",
+    "La flor de los muertos en México y las guirnaldas de la India"
+   ],
+   "says": [
+    [
+     "found",
+     "Marigolds have had a part in ceremonies in Mexico since before the Spanish came. The Nahua believed that the flowers were a gift of the sun god, so that they could honor their dead. Traders brought them to India more than 350 years ago.[1]",
+     "El cempasúchil forma parte de las ceremonias de México desde antes de la llegada de los españoles. Los nahuas creían que era un regalo del dios del sol para que pudieran honrar a sus muertos. Los comerciantes lo llevaron a la India hace más de 350 años.[1]"
+    ],
+    [
+     "belief",
+     "On the Day of the Dead its scent is said to lead souls from the grave to the homes of their families.[2]",
+     "En el Día de Muertos se dice que su aroma guía a las almas desde la tumba hasta la casa de su familia.[2]"
+    ],
+    [
+     "today",
+     "In India it is made into garlands for celebrations and for statues.[1]",
+     "En la India se hacen con él guirnaldas para las fiestas y las estatuas.[1]"
+    ]
+   ],
+   "ours": [
+    "Our vase of plain flowers, in gold. They are not drawn as marigolds.",
+    "Nuestro florero de flores sencillas, en dorado. No están dibujadas como cempasúchil."
+   ],
+   "sources": [
+    [
+     "How the soulful marigold became an icon, from Mexico to India",
+     "Amy McKeever, National Geographic, October 24, 2022",
+     "https://www.nationalgeographic.com/history/article/how-the-marigold-became-a-global-icon-from-mexico-to-india"
+    ],
+    [
+     "Why marigolds, or cempasúchil, are the iconic flower of Día de los Muertos",
+     "NPR, October 30, 2021",
+     "https://www.npr.org/2021/10/30/1050726374/why-marigolds-or-cempasuchil-are-the-iconic-flower-of-dia-de-los-muertos"
+    ]
+   ]
+  },
+  {
+   "id": "lotus",
+   "shelf": "flowers",
+   "name": [
+    "Lotus",
+    "Loto"
+   ],
+   "line": [
+    "Morning in Egypt, awakening in Buddhism",
+    "La mañana en Egipto, el despertar en el budismo"
+   ],
+   "says": [
+    [
+     "found",
+     "What we call the lotus of ancient Egypt was a water lily. Its flower closes at night and opens in the morning, so Egyptians joined it to the sun and to being born again each day.[1]",
+     "Lo que llamamos loto del antiguo Egipto era un nenúfar. Su flor se cierra de noche y se abre por la mañana, y por eso los egipcios lo unían al sol y a nacer de nuevo cada día.[1]"
+    ],
+    [
+     "belief",
+     "In every form of Buddhism the lotus stands for the highest spiritual attainment. Buddhas are often shown seated on one.[2]",
+     "En todas las formas del budismo el loto representa el mayor logro espiritual. A menudo se muestra a los budas sentados sobre uno.[2]"
+    ]
+   ],
+   "ours": [
+    "Our vase of plain flowers, in white. They are not drawn as lotuses.",
+    "Nuestro florero de flores sencillas, en blanco. No están dibujadas como lotos."
+   ],
+   "sources": [
+    [
+     "Model lotus flower, about 2051–1981 BC",
+     "The Metropolitan Museum of Art",
+     "https://www.metmuseum.org/art/collection/search/545284"
+    ],
+    [
+     "The Lotus",
+     "Allan Baillie and Suzanne Ostro, Tricycle, Spring 1999",
+     "https://tricycle.org/article/the-lotus/"
+    ]
+   ]
+  },
+  {
+   "id": "amethyst",
+   "shelf": "stones",
+   "name": [
+    "Amethyst",
+    "Amatista"
+   ],
+   "line": [
+    "The stone against drunkenness",
+    "La piedra contra la embriaguez"
+   ],
+   "says": [
+    [
+     "belief",
+     "Early Greek legends joined amethyst, for its color of wine, to the god Dionysus. People believed that whoever wore it would not get drunk, and stayed clear-headed in battle.[1]",
+     "Las antiguas leyendas griegas unían la amatista, por su color de vino, al dios Dioniso. Se creía que quien la llevara no se emborracharía y mantendría la cabeza clara en la batalla.[1]"
+    ],
+    [
+     "unknown",
+     "Stones like it are sold today as healing. We know of no evidence that they heal, and nothing here claims it.",
+     "Hoy se venden piedras como esta para curar. No conocemos ninguna prueba de que curen, y aquí nada lo afirma."
+    ]
+   ],
+   "ours": [
+    "A cluster of violet crystal.",
+    "Un grupo de cristales violetas."
+   ],
+   "sources": [
+    [
+     "Amethyst History and Lore",
+     "Gemological Institute of America",
+     "https://www.gia.edu/amethyst-history-lore"
+    ]
+   ]
+  },
+  {
+   "id": "lapis",
+   "shelf": "stones",
+   "name": [
+    "Lapis lazuli",
+    "Lapislázuli"
+   ],
+   "line": [
+    "The blue hair of the gods",
+    "El cabello azul de los dioses"
+   ],
+   "says": [
+    [
+     "found",
+     "The mines of northern Afghanistan are the oldest gem mines known, and they are still worked. The stone was made into bowls, combs, dagger handles and amulets.[1] It reached Egypt from more than 3,000 miles away, passed on from one trading center to the next, and it was among the gifts that foreign kings sent.[2]",
+     "Las minas del norte de Afganistán son las minas de gemas más antiguas que se conocen y siguen en uso. Con la piedra se hacían cuencos, peines, mangos de puñal y amuletos.[1] Llegaba a Egipto desde casi 5.000 kilómetros, de un centro de comercio a otro, y estaba entre los regalos que enviaban los reyes extranjeros.[2]"
+    ],
+    [
+     "belief",
+     "An Egyptian text says that the aging sun god Ra had flesh of gold, bones of silver and hair of real lapis lazuli.[2]",
+     "Un texto egipcio dice que Ra, el dios del sol, ya anciano, tenía la carne de oro, los huesos de plata y el cabello de auténtico lapislázuli.[2]"
+    ]
+   ],
+   "ours": [
+    "A polished stone in deep blue.",
+    "Una piedra pulida de azul intenso."
+   ],
+   "sources": [
+    [
+     "Lapis Lazuli History and Lore",
+     "Gemological Institute of America",
+     "https://www.gia.edu/lapis-lazuli-history-lore"
+    ],
+    [
+     "Hilary Wilson on… Lapis Lazuli",
+     "Ancient Egypt magazine 143, June 17, 2024",
+     "https://the-past.com/feature/hilary-wilson-on-lapis-lazuli/"
+    ]
+   ]
+  },
+  {
+   "id": "frankincense",
+   "shelf": "resins",
+   "name": [
+    "Frankincense",
+    "Olíbano"
+   ],
+   "line": [
+    "The resin that made Arabia rich",
+    "La resina que enriqueció a Arabia"
+   ],
+   "says": [
+    [
+     "found",
+     "Frankincense is a tree resin. In ancient times it came only from southern Arabia, Ethiopia and Somalia, and merchants brought it to Rome by camel along the Incense Route.[1] Egyptians burned incense in temples and scented the living and the dead with it. Tests suggest that much of that incense was another resin, from the pistachio tree and its relatives.[2]",
+     "El olíbano es una resina de árbol. En la antigüedad solo llegaba del sur de Arabia, Etiopía y Somalia, y los mercaderes lo llevaban a Roma en camello por la Ruta del Incienso.[1] Los egipcios quemaban incienso en los templos y perfumaban con él a los vivos y a los muertos. Los análisis indican que buena parte de aquel incienso era otra resina, del pistacho y árboles parecidos.[2]"
+    ],
+    [
+     "today",
+     "The trees that give most of it are declining fast. In 18 of 23 places that were studied, hardly any young trees grew up, and the harvest may halve within twenty years.[3]",
+     "Los árboles que dan la mayor parte están disminuyendo deprisa. En 18 de los 23 lugares estudiados apenas crecían árboles jóvenes, y la cosecha podría reducirse a la mitad en veinte años.[3]"
+    ]
+   ],
+   "ours": [
+    "A glass jar with pale lumps of resin.",
+    "Un tarro de vidrio con trozos claros de resina."
+   ],
+   "sources": [
+    [
+     "Trade between Arabia and the Empires of Rome and Asia",
+     "The Metropolitan Museum of Art",
+     "https://www.metmuseum.org/essays/trade-between-arabia-and-the-empires-of-rome-and-asia"
+    ],
+    [
+     "Incense in ancient Egypt",
+     "Egypt Centre, Swansea University",
+     "https://egypt.swan.ac.uk/?p=743"
+    ],
+    [
+     "Frankincense in peril",
+     "Wageningen University & Research",
+     "https://www.wur.nl/en/newsarticle/frankincense-in-peril.htm"
+    ]
+   ]
+  },
+  {
+   "id": "myrrh",
+   "shelf": "resins",
+   "name": [
+    "Myrrh",
+    "Mirra"
+   ],
+   "line": [
+    "Brought to Egypt from Punt",
+    "Traída a Egipto desde Punt"
+   ],
+   "says": [
+    [
+     "found",
+     "Myrrh is a fragrant resin of certain trees. Egyptian texts say it came from the land of Punt, and a temple at Deir el-Bahari shows lumps of it, painted red, in pictures of an expedition there. Egyptians also used it in perfume.[1]",
+     "La mirra es una resina fragante de ciertos árboles. Los textos egipcios dicen que venía del país de Punt, y un templo de Deir el-Bahari muestra trozos de ella, pintados de rojo, en escenas de una expedición a ese lugar. Los egipcios también la usaban en perfumes.[1]"
+    ],
+    [
+     "unknown",
+     "Scholars still argue about where Punt was.",
+     "Los estudiosos todavía discuten dónde estaba Punt."
+    ]
+   ],
+   "ours": [
+    "A glass jar with dark, reddish lumps of resin.",
+    "Un tarro de vidrio con trozos oscuros y rojizos de resina."
+   ],
+   "sources": [
+    [
+     "Myrrh",
+     "Global Egyptian Museum, glossary",
+     "https://globalegyptianmuseum.org/glossary.aspx?id=253"
+    ]
+   ]
+  },
+  {
+   "id": "copal",
+   "shelf": "resins",
+   "name": [
+    "Copal",
+    "Copal"
+   ],
+   "line": [
+    "Maya incense, then and now",
+    "El incienso maya, antes y ahora"
+   ],
+   "says": [
+    [
+     "found",
+     "A Maya bowl was found at the bottom of the Sacred Cenote, a deep pool. It still held twenty pellets of copal, a tree resin burned as incense, and five beads of jadeite.[1]",
+     "En el fondo del Cenote Sagrado, un pozo natural profundo, se encontró un cuenco maya. Aún contenía veinte bolitas de copal, una resina de árbol que se quemaba como incienso, y cinco cuentas de jadeíta.[1]"
+    ],
+    [
+     "belief",
+     "Lacandon Maya families burned copal in clay censers. A visitor wrote in 1946 that its black smoke stood for the rain cloud, and that it was believed to heal when handled rightly.[2]",
+     "Las familias mayas lacandonas quemaban copal en incensarios de barro. Un texto de 1946 cuenta que su humo negro representaba la nube de lluvia y que se creía que curaba si se manejaba bien.[2]"
+    ],
+    [
+     "unknown",
+     "Both accounts are by museums. We have not found one by Maya people that we could open.",
+     "Ambos relatos son de museos. No hemos encontrado uno escrito por mayas que pudiéramos abrir."
+    ]
+   ],
+   "ours": [
+    "A glass jar with pale lumps of resin.",
+    "Un tarro de vidrio con trozos claros de resina."
+   ],
+   "sources": [
+    [
+     "Tripod Bowl Containing Copal and Jadeite Beads",
+     "The Metropolitan Museum of Art",
+     "https://www.metmuseum.org/art/collection/search/722176"
+    ],
+    [
+     "Incense Burning at Piedras Negras",
+     "L. S. Jr., University Museum Bulletin XI, 4, Penn Museum, April 1946",
+     "https://www.penn.museum/sites/bulletin/?p=2834"
+    ]
+   ]
+  },
+  {
+   "id": "sandalwood",
+   "shelf": "woods",
+   "name": [
+    "Sandalwood",
+    "Sándalo"
+   ],
+   "line": [
+    "The first image of the Buddha, says a legend",
+    "La primera imagen del Buda, según una leyenda"
+   ],
+   "says": [
+    [
+     "belief",
+     "A Buddhist legend tells that King Udayana missed the Buddha, who had gone to teach his mother in heaven, and had his image carved in sandalwood.[1]",
+     "Una leyenda budista cuenta que el rey Udayana echaba de menos al Buda, que había ido al cielo a enseñar a su madre, y mandó tallar su imagen en sándalo.[1]"
+    ],
+    [
+     "today",
+     "Sandalwood is sacred to Hindus, who use the wood and its oil in worship. At a cremation a small piece is laid on the pyre. The tree is listed as vulnerable, and India has banned the export of its timber.[2]",
+     "El sándalo es sagrado para los hindúes, que usan la madera y su aceite en el culto. En una cremación se pone un trozo pequeño en la pira. El árbol figura como vulnerable, y la India ha prohibido exportar su madera.[2]"
+    ]
+   ],
+   "ours": [
+    "A stick of incense in a bowl. The smoke is drawn.",
+    "Una varilla de incienso en un cuenco. El humo está dibujado."
+   ],
+   "sources": [
+    [
+     "Buddha Image described as “King Udayana Image”",
+     "Tamami Hamada, MAVCOR, Yale University",
+     "https://mavcor.yale.edu/conversations/object-narratives/buddha-image-described-king-udayana-image"
+    ],
+    [
+     "Santalum album",
+     "Wikipedia, which cites the IUCN Red List (2019) and Ellena, Atlas of Perfumed Botany (2022)",
+     "https://en.wikipedia.org/wiki/Santalum_album"
+    ]
+   ]
+  },
+  {
+   "id": "cedar",
+   "shelf": "woods",
+   "name": [
+    "Cedar of Lebanon",
+    "Cedro del Líbano"
+   ],
+   "line": [
+    "Beams for the houses of gods",
+    "Vigas para las casas de los dioses"
+   ],
+   "says": [
+    [
+     "found",
+     "A king of Babylon had 6,000 cedar beams laid for the ceiling of the sun god’s temple at Sippar. Cedar was also used in the temple in Jerusalem, and Egyptians used it when they mummified their dead.[1]",
+     "Un rey de Babilonia mandó poner 6.000 vigas de cedro en el techo del templo del dios del sol en Sippar. También se usó cedro en el templo de Jerusalén, y los egipcios lo empleaban al momificar a sus muertos.[1]"
+    ],
+    [
+     "today",
+     "The felling began in ancient times. Of the great forest only a few protected groves are left.[1]",
+     "La tala empezó en la antigüedad. Del gran bosque solo quedan algunas arboledas protegidas.[1]"
+    ]
+   ],
+   "ours": [
+    "A leafy branch in silver green. It is not drawn as cedar.",
+    "Una rama con hojas de verde plateado. No está dibujada como cedro."
+   ],
+   "sources": [
+    [
+     "Lebanon cedar",
+     "Jona Lendering, Livius.org",
+     "https://www.livius.org/articles/misc/cedar/"
+    ]
+   ]
+  },
+  {
+   "id": "olive-oil",
+   "shelf": "oils",
+   "name": [
+    "Olive oil",
+    "Aceite de oliva"
+   ],
+   "line": [
+    "Light for lamps, and the base of chrism",
+    "Luz para las lámparas y base del crisma"
+   ],
+   "says": [
+    [
+     "found",
+     "Small lamps in the ancient Mediterranean usually burned olive oil. They were given as offerings and placed in burial chambers.[1] Mixed with balsam and blessed by a bishop, olive oil becomes chrism, which Catholics use at baptism, confirmation and ordination, and to consecrate altars.[2]",
+     "Las lámparas pequeñas del Mediterráneo antiguo solían quemar aceite de oliva. Se daban como ofrenda y se ponían en las cámaras funerarias.[1] Mezclado con bálsamo y bendecido por un obispo, el aceite de oliva se convierte en crisma, que los católicos usan en el bautismo, la confirmación y la ordenación, y para consagrar altares.[2]"
+    ]
+   ],
+   "ours": [
+    "An oil lamp of clay with a flame.",
+    "Una lámpara de aceite de barro con su llama."
+   ],
+   "sources": [
+    [
+     "Ancient oil lamps",
+     "Archaeology and Anthropology Collections, Wesleyan University",
+     "https://www.wesleyan.edu/libr/collections/arch-anth/highlights/ancient_oil_lamps.html"
+    ],
+    [
+     "Chrism",
+     "Patrick Morrisroe, Catholic Encyclopedia, 1908",
+     "https://www.newadvent.org/cathen/03696b.htm"
+    ]
+   ]
+  },
+  {
+   "id": "salt",
+   "shelf": "salt",
+   "name": [
+    "Salt",
+    "Sal"
+   ],
+   "line": [
+    "The covenant that lasts",
+    "La alianza que perdura"
+   ],
+   "says": [
+    [
+     "found",
+     "In the Hebrew Bible salt belonged to every sacrifice, and a promise that could not be broken was called a covenant of salt. After the Temple was destroyed, rabbis called the dining table an altar and advised that salt be set on it.[1]",
+     "En la Biblia hebrea la sal acompañaba a todo sacrificio, y a una promesa que no podía romperse se la llamaba alianza de sal. Tras la destrucción del Templo, los rabinos llamaron altar a la mesa y aconsejaron poner sal en ella.[1]"
+    ],
+    [
+     "today",
+     "In Shinto rites, such as blessing the ground before building, salt water is used to purify.[2] Sumo wrestlers throw salt to purify the ring.[3]",
+     "En ritos sintoístas, como bendecir el terreno antes de construir, se usa agua con sal para purificar.[2] Los luchadores de sumo lanzan sal para purificar el ring.[3]"
+    ]
+   ],
+   "ours": [
+    "A glass jar of coarse salt.",
+    "Un tarro de vidrio con sal gruesa."
+   ],
+   "sources": [
+    [
+     "Salt",
+     "Jewish Encyclopedia, 1906",
+     "https://www.jewishencyclopedia.com/articles/13043-salt.html"
+    ],
+    [
+     "Entō",
+     "Inoue Nobutaka, Encyclopedia of Shinto, Kokugakuin University",
+     "https://d-museum.kokugakuin.ac.jp/eos/detail/?id=9651"
+    ],
+    [
+     "Why do you sprinkle salt before sumo?",
+     "Gakken Kids Net",
+     "https://kids.gakken.co.jp/en/kagaku/kagaku110/science0533/"
+    ]
+   ]
+  },
+  {
+   "id": "beeswax",
+   "shelf": "candles",
+   "name": [
+    "Beeswax candle",
+    "Vela de cera de abeja"
+   ],
+   "line": [
+    "Once the rule for Catholic altars",
+    "Antes, la norma en los altares católicos"
+   ],
+   "says": [
+    [
+     "found",
+     "Until the 1960s, candles on Catholic altars had to be made mostly, or in large part, of pure beeswax. It stood for the pure flesh that Christ received from his mother.[1]",
+     "Hasta los años sesenta, las velas de los altares católicos debían ser en su mayor parte, o en buena parte, de cera pura de abeja. Representaba la carne pura que Cristo recibió de su madre.[1]"
+    ],
+    [
+     "today",
+     "The present rules of the Catholic Church in the United States ask only for wax.[1]",
+     "Las normas actuales de la Iglesia católica en Estados Unidos solo piden que sean de cera.[1]"
+    ]
+   ],
+   "ours": [
+    "A thick candle in gold.",
+    "Una vela gruesa de color dorado."
+   ],
+   "sources": [
+    [
+     "Composition of Candles for Use in the Liturgy",
+     "United States Conference of Catholic Bishops",
+     "https://www.usccb.org/prayer-and-worship/sacred-art-and-music/architecture-and-environment/composition-of-candles"
+    ]
+   ]
+  }
+ ]
+}

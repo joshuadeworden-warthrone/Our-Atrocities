@@ -1,13 +1,13 @@
 // Draws the small pictures of the altar's catalogue from the models themselves, so a picture always shows what will stand on the altar.
 // Run after a model changes: python3 -m http.server 8765 (repo root), then node scripts/draw_sanctuary_things.mjs [names]. Writes assets/sanctuary/things/<name>.webp; look at each new picture before committing it.
-import {mkdirSync,writeFileSync} from 'node:fs';
+import {mkdirSync,readFileSync,writeFileSync} from 'node:fs';
 import {chromium} from 'playwright';
-import {TYPES} from '../assets/js/sanctuary/state.js';
+import {TYPES,STUFF} from '../assets/js/sanctuary/state.js';
 // With --cut it draws the cut-out pictures for the altar without 3D instead: every material, lit and unlit, from the front and a little above, with nothing behind, all to one scale.
-// They go to assets/sanctuary/cut/, and cut.json there says how large each is and where its foot stands. Run it with --cut and no names, or cut.json will only know the names given.
+// They go to assets/sanctuary/cut/, and cut.json there says how large each is and where its foot stands. With names, it draws those types again and leaves the others as they are.
 const CUT=process.argv.includes('--cut'),want=process.argv.slice(2).filter(a=>a!=='--cut'),base=process.env.OA_BASE||'http://127.0.0.1:8765/',out=process.env.OA_OUT||'assets/sanctuary/things/';
-// One picture for each type, and one for each symbol and museum piece, which the catalogue lists by themselves.
-const list=Object.entries(TYPES).flatMap(([type,t])=>t.of?t.of.map(of=>({name:type+'-'+of,type,of})):[{name:type,type}]).filter(o=>!want.length||want.includes(o.name));
+// One picture for each type, one for each symbol and museum piece, which the catalogue lists by themselves, and one for each material of the Apothecary (stuff-<id>).
+const list=Object.entries(TYPES).flatMap(([type,t])=>t.of?t.of.map(of=>({name:type+'-'+of,type,of})):[{name:type,type}]).concat(Object.entries(STUFF).map(([id,[type,look]])=>({name:'stuff-'+id,type,...look}))).filter(o=>!want.length||want.includes(o.name));
 const browser=await chromium.launch({args:['--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader']}),page=await browser.newPage();
 page.on('pageerror',e=>{console.error('PAGE',e.message);process.exitCode=1;});page.on('console',m=>!/ReadPixels/.test(m.text())&&['error','warning'].includes(m.type())&&console.error(m.type(),m.text().slice(0,900)));
 await page.route('**/draw.html',r=>r.fulfill({contentType:'text/html',body:'<!doctype html><script type="importmap">{"imports":{"three":"./assets/vendor/three/three.module.min.js"}}</script><canvas width="360" height="360"></canvas>'}));
@@ -45,7 +45,7 @@ await page.evaluate(async()=>{
 });
 if(CUT){const {cuts,UP,PX}=await import('../assets/js/sanctuary/sketch.js'),dir=process.env.OA_OUT||'assets/sanctuary/cut/',book={};mkdirSync(dir,{recursive:true});
   for(const {key,o} of cuts()){if(want.length&&!want.includes(o.type))continue;const p=await page.evaluate(([o,up,px])=>cut(o,up,px,o.type==='incense'?960:480),[o,UP,PX]);if(p.edge)console.error('Does not fit:',key);book[key]=p.at;writeFileSync(dir+key+'.webp',Buffer.from(p.url.split(',')[1],'base64'));}
-  if(!want.length)writeFileSync(dir+'cut.json',JSON.stringify(book));console.log(Object.keys(book).length,'cut-outs');await browser.close();process.exit();}
+  writeFileSync(dir+'cut.json',JSON.stringify(want.length?{...JSON.parse(readFileSync(dir+'cut.json','utf8')),...book}:book));console.log(Object.keys(book).length,'cut-outs');await browser.close();process.exit();}
 mkdirSync(out,{recursive:true});
 for(const o of list){const p=await page.evaluate(o=>draw(o),o);writeFileSync(out+o.name+'.webp',Buffer.from(p.url.split(',')[1],'base64'));console.log(o.name,p.size.join(' x '),'lowest',p.low);}
 await browser.close();

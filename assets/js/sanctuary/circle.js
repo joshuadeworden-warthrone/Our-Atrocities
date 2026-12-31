@@ -1,7 +1,7 @@
 // The two stations that join the altar and the desk (desk.js) around the visitor: the Ritual Studio behind, and the table for divination on the left. compass.js says where they stand.
 // Each is made once and then stands in every place. What lies on them are the altar's own pieces; what can be opened carries the name of what it opens.
 import * as T from 'three';
-import { M, mat, worn, build, known, mesh, lathe } from './things.js';
+import { M, mat, worn, build, known, mesh, lathe, drop } from './things.js';
 import { clean } from './state.js';
 import { shade } from './effects.js';
 
@@ -27,14 +27,17 @@ function studio() {
   const jars = ['herbs', 'seeds', 'petals', 'salt', 'herbs', 'petals', 'seeds'].map((holds, i) => s.piece('jar', -.66 + i * .22, -B / 2 + .085, { holds, size: [1.1, 1, 1.2, 1, 1.1, .9, 1.2][i] }, i, .371)), more = [s.piece('stone', -.68, -B / 2 + .085, { finish: 'red' }, .4, .671), s.piece('crystal', -.5, -B / 2 + .085, { finish: 'violet', size: .8 }, .2, .671), s.piece('seashell', -.3, -B / 2 + .085, {}, .5, .671), s.piece('jar', .3, -B / 2 + .085, { holds: 'salt', size: 1.2 }, 0, .671), s.piece('crystal', .5, -B / 2 + .085, { finish: 'clear', size: .7 }, 1, .671), s.piece('stone', .67, -B / 2 + .085, { finish: 'pale' }, 2, .671)];
   // Three bundles hang from the rail by a cord, stems up
   for (const [x, finish, turn] of [[-.52, 'violet', .3], [-.05, 'green', 1.2], [.42, 'silver', 2.2]]) { const h = new T.Group(), p = build(clean({ things: [{ type: 'herbs', x: 0, z: 0, finish }] }).things[0]), b = new T.Box3().setFromObject(p), size = b.getSize(new T.Vector3()), mid = b.getCenter(new T.Vector3()); p.position.sub(mid); const lie = new T.Group(); lie.add(p); lie.rotation.z = size.x > size.z ? Math.PI / 2 : 0; if (size.x <= size.z) lie.rotation.x = Math.PI / 2; h.add(lie); const cord = mesh(new T.CylinderGeometry(.0018, .0018, .1, 5), mat(0x8a744c, .9)); cord.position.y = Math.max(size.x, size.z) / 2 + .03; h.add(cord); more.push(s.add(h, x, 1.0 - Math.max(size.x, size.z) / 2 - .07, -B / 2 + .15, turn)); }
-  // On the bench: the mortar, a bowl, an empty tray, the page a practice is written on, and a lamp to see by
-  const mortar = s.piece('mortar', -.5, .1, { holds: 'herbs', size: 1.2 }, .6), bowl = s.piece('bowl', -.22, -.06, { finish: 'copper', size: .9 }), tray = s.piece('tray', .5, .08, { finish: 'dark' }, -.06), quill = s.piece('quill', .2, -.05, {}, -.3); s.piece('lamp', -.72, -.12, { on: true }, .7); s.piece('taper', .74, -.16, { on: true, finish: 'ivory' });
+  // On the bench: the mortar, a bowl, the tray, the page a practice is written on, and a lamp to see by
+  const mortar = s.piece('mortar', -.5, .1, { holds: 'herbs', size: 1.2 }, .6), bowl = s.piece('bowl', -.22, -.06, { finish: 'copper', size: .9 }), tray = s.piece('tray', .5, .09, { finish: 'dark', size: 1.4 }), quill = s.piece('quill', .07, -.13, {}, -.3); s.piece('lamp', -.72, -.12, { on: true }, .7); s.piece('taper', .79, -.2, { on: true, finish: 'ivory' });
   const c = document.createElement('canvas'), x = c.getContext('2d'); c.width = 512; c.height = 704; x.fillStyle = '#e2d3b0'; x.fillRect(0, 0, 512, 704); for (let i = 0; i < 1600; i++) { x.fillStyle = `rgba(110,78,36,${.06 * Math.abs(Math.sin(i * 7.7))})`; x.fillRect(Math.abs(Math.sin(i * 12.9)) * 512, Math.abs(Math.sin(i * 78.2)) * 704, 14, 1.6); }
   x.strokeStyle = '#a8782a'; x.lineWidth = 3; x.strokeRect(34, 34, 444, 636); x.fillStyle = x.strokeStyle = '#2b1a10'; x.lineWidth = 3; for (let i = 0; i < 6; i++) { const y = 130 + i * 88; x.strokeRect(74, y - 22, 26, 26); if (i < 2) { x.save(); x.strokeStyle = '#8a1c1c'; x.lineWidth = 6; x.beginPath(); x.moveTo(78, y - 10); x.lineTo(87, y); x.lineTo(106, y - 28); x.stroke(); x.restore(); } x.fillStyle = 'rgba(43,26,16,.62)'; for (let j = 0, w = 124; w < 430 - (i * 37) % 90; j++) { const l = 22 + Math.abs(Math.sin(i * 5 + j * 3)) * 48; x.fillRect(w, y - 12, l, 5); w += l + 14; } }
   const ink = new T.CanvasTexture(c); ink.colorSpace = T.SRGBColorSpace; ink.anisotropy = 8; const leaf = new T.PlaneGeometry(.2, .275, 10, 10).rotateX(-Math.PI / 2), q = leaf.attributes.position; for (let i = 0; i < q.count; i++) q.setY(i, .002 + .014 * Math.max(0, (q.getX(i) - q.getZ(i) * .7) * 6 - .85) ** 2); leaf.computeVertexNormals(); const page = s.add(mesh(leaf, new T.MeshStandardMaterial({ map: ink, roughness: .9, side: T.DoubleSide })), .06, .001, .16, .08);
   // Under the bench: two crocks and a folded cloth
   const crock = lathe([[0, 0], [.1, 0], [.135, .05], [.14, .16], [.11, .235], [.1, .25], [.108, .262], [.095, .262], [.09, .24]]), clay = worn(mat(0x6b4630, .8), 'clay'); for (const [x_, k] of [[-.5, 1], [-.2, .82]]) { const o = mesh(crock, clay); o.position.set(x_, .254, -.02); o.scale.setScalar(k); g.add(o); } const linen = worn(mat(0x5a1014, .95), 'clay'); for (let i = 0; i < 4; i++) g.add(box(.36 - i * .006, .032, .26 - i * .006, linen, .42, .272 + i * .033, 0));
-  s.opens('write', page, quill); s.opens('shelf', ...jars, ...more, mortar, bowl); s.opens('altars', tray); return s.done('studio');
+  s.opens('write', page, quill); s.opens('shelf', ...jars, ...more, mortar, bowl); 
+  // What lies on the open tray and does not stand on the altar now (apothecary.js). It lies here as it lies in the panel.
+  const lain = new T.Group(); lain.position.set(.5, .0172, .09); top.add(lain); s.opens('tray', tray, lain); let was = '';
+  return { ...s.done('studio'), lay(things) { const key = JSON.stringify(things.map(({ id, ...o }) => o)); if (key === was) return false; was = key; for (const g of [...lain.children]) drop(g); for (const o of things) { const g = build(o); g.position.set(o.x, 0, o.z); g.rotation.y = -o.turn * Math.PI / 180; g.traverse(m => { if (m.isMesh && !m.material.isShaderMaterial) m.receiveShadow = true; }); lain.add(g); } return true; } };
 }
 
 // The table for divination: a round table under a heavy cloth, with the ways of asking laid out on it

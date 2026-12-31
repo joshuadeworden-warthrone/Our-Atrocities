@@ -213,7 +213,7 @@ jobs:
         run: |
           python -m http.server 8765 --bind 127.0.0.1 >/tmp/oa-server-sanctuary.log 2>&1 &
           sleep 1
-          node scripts/test_sanctuary.mjs data today altar circle
+          node scripts/test_sanctuary.mjs data today altar
   sanctuary-places:
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -247,7 +247,7 @@ jobs:
         run: |
           python -m http.server 8765 --bind 127.0.0.1 >/tmp/oa-server-sanctuary-more.log 2>&1 &
           sleep 1
-          node scripts/test_sanctuary.mjs research tabs doors devices library spanish layout journal calendar
+          node scripts/test_sanctuary.mjs circle research tabs doors devices library spanish layout journal calendar
   sanctuary-cards:
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -264,7 +264,7 @@ jobs:
         run: |
           python -m http.server 8765 --bind 127.0.0.1 >/tmp/oa-server-sanctuary-cards.log 2>&1 &
           sleep 1
-          node scripts/test_sanctuary.mjs tarot signs flame sit binder
+          node scripts/test_sanctuary.mjs tarot signs flame sit binder tray
   sanctuary-grimoire:
     runs-on: ubuntu-latest
     # On a slow machine the lessons alone can take eleven minutes, so 20 minutes cut the last parts off.
