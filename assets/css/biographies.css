@@ -1,0 +1,20 @@
+/* Biographies (biographies/). Loads after research.css and profile.css, which give these pages the look of the personal profiles. */
+.bio-page .wall-head p{max-width:34em}
+.bio-list{list-style:none;margin:0;padding:0;border-top:1px solid #39342c}
+.bio-list li{border-bottom:1px solid #39342c}
+.bio-list a{display:grid;grid-template-columns:88px minmax(0,1.15fr) minmax(0,1fr);grid-template-rows:auto 1fr;grid-template-areas:"face name line" "face years line";gap:4px clamp(18px,3vw,44px);align-items:start;padding:26px 0;color:var(--text);text-decoration:none}
+.bio-list img{grid-area:face;width:88px;height:112px;object-fit:cover;object-position:50% 20%;border-radius:3px;filter:grayscale(1)}
+.bio-name{grid-area:name;font:400 clamp(30px,3.9vw,54px)/1.06 var(--serif);letter-spacing:-.018em}
+.bio-years{grid-area:years;font-size:14.5px;color:var(--muted)}
+.bio-line{grid-area:line;padding-top:.5em;font:400 19px/1.5 var(--serif);color:#d6d2c8}
+.bio-list a:hover .bio-name,.bio-list a:focus-visible .bio-name{color:var(--accent)}
+.bio-more{margin:28px 0 0;max-width:44em;color:var(--muted)}
+.pf-review ul{margin:8px 0 0;padding-left:1.2em}.pf-review li{padding:3px 0;line-height:1.5}
+.bio-claims{list-style:none;margin:0;padding:0;max-width:46em}
+.bio-claims li{padding:18px 0;border-top:1px solid #332e27}
+.pf-part .bio-claims h3{margin:0;font:500 20px/1.35 var(--serif)}
+.bio-claims p{margin:6px 0 0;line-height:1.65;color:#e7e0d5}
+.bio-claims .bio-label{font-size:14px;font-weight:600;color:#d5cdc1}
+.bio-claims .is-established,.bio-claims .is-well-documented{color:#7bd88f}.bio-claims .is-contested{color:#f0c85a}.bio-claims .is-disproven{color:#ff7b86}
+@media(max-width:650px){.bio-list a{grid-template-columns:72px minmax(0,1fr);grid-template-rows:auto;grid-template-areas:"face name" "face years" "face line";gap:3px 16px;padding:20px 0}.bio-list img{width:72px;height:92px}.bio-line{padding-top:6px;font-size:17px}}
+@media print{.bio-page .bio-label{color:#111!important}}
