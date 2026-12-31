@@ -1104,7 +1104,7 @@
       return '<div class="lg-row"><i class="oa-kind-mark" data-spot="' + k + '" aria-hidden="true"></i>' + esc((window.OAPrefs && window.OAPrefs.t || String)(window.OAPlaces.SPOTS[k][0])) + '</div>';
     }).join('') + '<h4>' + esc((window.OAPrefs && window.OAPrefs.t || String)('Color and symbol: what happened')) + '</h4>' + rows;
     lg.classList.toggle('collapsed', !legendOpen);
-    lg.innerHTML = '<button type="button" class="legend-head" aria-expanded="' + legendOpen + '">Map key <span aria-hidden="true">' + (legendOpen ? '&#9662;' : '&#9652;') + '</span></button><div class="legend-rows">' + rows + '</div>';
+    lg.innerHTML = '<button type="button" class="legend-head" aria-expanded="' + legendOpen + '">' + L('Map key', 'Clave del mapa') + ' <span aria-hidden="true">' + (legendOpen ? '&#9662;' : '&#9652;') + '</span></button><div class="legend-rows">' + rows + '</div>';
   }
   function setupLegend() {
     $('legend').addEventListener('click', function (ev) {
@@ -1456,14 +1456,15 @@
   // to show that era. Positions run 0..1000.
   var BINS = 48, TL_MAX = 1000;
   var ERAS = [
-    { name: 'Ancient', short: 'Ancient', tight: 'Anc.', to: 499, w: 1 },
-    { name: 'Medieval', short: 'Medieval', tight: 'Med.', from: 500, to: 1499, w: 1.1 },
-    { name: 'Early modern (1500–1799)', short: '1500–1799', tight: '1500+', from: 1500, to: 1799, w: 1.4 },
-    { name: 'The 1800s', short: '1800s', from: 1800, to: 1899, w: 1.6 },
-    { name: 'World wars (1900–1945)', short: 'World wars', tight: '1900–45', from: 1900, to: 1945, w: 1.8 },
-    { name: 'Cold War (1946–1991)', short: 'Cold War', tight: 'Cold War', from: 1946, to: 1991, w: 2 },
-    { name: 'Since 1992', short: 'Since 1992', tight: '1992+', from: 1992, w: 2.2 }
+    { es: ['Antigüedad', 'Antigüedad', 'Ant.'], name: 'Ancient', short: 'Ancient', tight: 'Anc.', to: 499, w: 1 },
+    { es: ['Edad Media', 'Edad Media', 'E. Media'], name: 'Medieval', short: 'Medieval', tight: 'Med.', from: 500, to: 1499, w: 1.1 },
+    { es: ['Edad Moderna (1500–1799)', '1500–1799', '1500+'], name: 'Early modern (1500–1799)', short: '1500–1799', tight: '1500+', from: 1500, to: 1799, w: 1.4 },
+    { es: ['El siglo XIX', 'Siglo XIX', 'S. XIX'], name: 'The 1800s', short: '1800s', from: 1800, to: 1899, w: 1.6 },
+    { es: ['Guerras mundiales (1900–1945)', 'Guerras mundiales', '1900–45'], name: 'World wars (1900–1945)', short: 'World wars', tight: '1900–45', from: 1900, to: 1945, w: 1.8 },
+    { es: ['Guerra Fría (1946–1991)', 'Guerra Fría', '1946–91'], name: 'Cold War (1946–1991)', short: 'Cold War', tight: 'Cold War', from: 1946, to: 1991, w: 2 },
+    { es: ['Desde 1992', 'Desde 1992', '1992+'], name: 'Since 1992', short: 'Since 1992', tight: '1992+', from: 1992, w: 2.2 }
   ];
+  function eraName(er, i) { return es() ? er.es[i] : [er.name, er.short, er.tight || er.short][i]; }   // name stays the key atlas-research.js knows it by
   var tlStops = null, liveEras = [];
   function buildStops() {
     // Keep only eras that overlap the data, and size each band by its weight.
@@ -1493,7 +1494,7 @@
     }
     return TL_MAX;
   }
-  function fmtYear(y) { return y < 0 ? (-y) + ' BCE' : String(y); }
+  function fmtYear(y) { return y < 0 ? (-y) + L(' BCE', ' a. C.') : String(y); }
   function binOf(y) { return Math.min(BINS - 1, Math.max(0, Math.floor(yearToPos(y) / TL_MAX * BINS))); }
   function setRange(from, to) {
     state.from = from == null || from <= yearMin ? null : from;
@@ -1502,6 +1503,7 @@
   }
   function setupTimeline() {
     buildStops();
+    if (es()) { document.querySelector('#timeline .shelf-h').textContent = 'Elige un período'; $('t-all').textContent = 'Todos los años'; $('t-next').textContent = 'Siguiente: elige un lugar'; $('t-eras').setAttribute('aria-label', 'Épocas: elige una para mostrarla'); }
     [$('t-from'), $('t-to')].forEach(function (r) { r.min = 0; r.max = TL_MAX; r.step = 1; });
     var onInput = function () {
       var pa = parseInt($('t-from').value, 10), pb = parseInt($('t-to').value, 10);
@@ -1519,7 +1521,7 @@
     $('timeline').addEventListener('transitionend', timelineRoom);
     window.addEventListener('resize', function () { timelineRoom(); setTimeout(timelineRoom, 200); }); timelineRoom();  // the width rules can apply a moment after the event
     $('t-eras').innerHTML = liveEras.map(function (er, i) {
-      return '<button type="button" data-i="' + i + '" style="left:' + (er.p0 / 10) + '%;width:' + ((er.p1 - er.p0) / 10) + '%" title="' + esc(er.name) + '" aria-label="' + esc(er.name) + '"><span class="era-full">' + esc(er.short) + '</span><span class="era-tight">' + esc(er.tight || er.short) + '</span><small></small></button>';
+      return '<button type="button" data-i="' + i + '" style="left:' + (er.p0 / 10) + '%;width:' + ((er.p1 - er.p0) / 10) + '%" title="' + esc(eraName(er, 0)) + '" aria-label="' + esc(eraName(er, 0)) + '"><span class="era-full">' + esc(eraName(er, 1)) + '</span><span class="era-tight">' + esc(eraName(er, 2)) + '</span><small></small></button>';
     }).join('');
     $('t-eras').addEventListener('click', function (ev) {
       var b = ev.target.closest('button[data-i]'); if (!b) return;
@@ -1543,7 +1545,7 @@
   // How many records every era holds, with the other choices in force.
   function eraCounts() {
     var r = state.quiet ? researchHost.whole() : result();
-    Array.prototype.forEach.call(document.querySelectorAll('#t-eras button'), function (b) { var er = liveEras[+b.getAttribute('data-i')], n = r.period(er.from == null ? null : er.from, er.to == null ? null : er.to); b.lastChild.textContent = n; b.setAttribute('aria-label', er.name + ', ' + n + ' ' + L('records', 'registros')); });
+    Array.prototype.forEach.call(document.querySelectorAll('#t-eras button'), function (b) { var er = liveEras[+b.getAttribute('data-i')], n = r.period(er.from == null ? null : er.from, er.to == null ? null : er.to); b.lastChild.textContent = n; b.setAttribute('aria-label', eraName(er, 0) + ', ' + n + ' ' + L('records', 'registros')); });
     $('t-next').hidden = state.from == null && state.to == null;
   }
   function syncTimeline() {
