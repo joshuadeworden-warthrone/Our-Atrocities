@@ -1,16 +1,16 @@
 // The private journal: a book that holds the visitor's own pages beside everything else they kept here, that is reflections, practices, readings and saved altars.
 // Nothing is copied. A reading or an altar is shown from where it is saved, and the journal only adds a folder, tags, a star or a ribbon to it (MARKS in state.js). Searching happens in the browser and is sent nowhere.
-import { KINDS, MOST_ENTRIES, MOST_FOLDERS, LONGEST, entry, folder, tags, plain, newId } from './state.js';
+import { KINDS, MOST_ENTRIES, MOST_FOLDERS, MOST_LINKS, LONGEST, entry, folder, tags, plain, newId } from './state.js';
 import { t, lang } from './words.js';
 
-const KIND = { reflection: 'Reflection', prayer: 'Prayer', intention: 'Intention', spellwork: 'Spellwork', dream: 'Dream', research: 'Historical research', excerpt: 'Sacred text', symbol: 'Symbol', note: 'Personal note', practice: 'Practice', tarot: 'Tarot reading', cast: 'Oracle or other reading', altar: 'Saved altar' };
+const KIND = { reflection: 'Reflection', prayer: 'Prayer', intention: 'Intention', spellwork: 'Spellwork', dream: 'Dream', research: 'Historical research', excerpt: 'Sacred text', symbol: 'Symbol', note: 'Personal note', practice: 'Practice', tarot: 'Tarot reading', cast: 'Oracle or other reading', altar: 'Saved altar', gratitude: 'Gratitude', noticed: 'What I noticed', writing: 'My own writing' };
 const FROM = { notes: 'reflection', rituals: 'practice', readings: 'tarot', casts: 'cast', saved: 'altar' }, LISTS = ['entries', ...Object.keys(FROM)];
 const today = () => { const d = new Date(); return [d.getFullYear(), d.getMonth() + 1, d.getDate()].map(n => String(n).padStart(2, '0')).join('-'); };
-const bare = s => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase(), empty = e => ![e.title, e.text, e.source].some(s => s.trim()) && !e.tags;
+const bare = s => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase(), empty = e => ![e.title, e.text, e.source].some(s => s.trim()) && !e.tags && !e.links;
 
 export function journal(ui) {
   const { el, btn, icon, iconBtn, DATA, app, state, save, toast, draw, say, live } = ui, S = () => state();
-  let here = false, cur = null, edit = false, side = '', q = '', want = { kind: '', folder: '', tag: '', only: '', sort: 'new' }, adding = false, snap = '', stamp = 0, drawn = '', headed = '';
+  let linking = false, tome = null, here = false, cur = null, edit = false, side = '', q = '', want = { kind: '', folder: '', tag: '', only: '', sort: 'new' }, adding = false, snap = '', stamp = 0, drawn = '', headed = '';
   const head = el('div', { class: 'b-head' }), list = el('div', { class: 'b-list' }), leaf = el('div', { class: 'b-leaf' }), box = el('section', { class: 's-table is-book', hidden: true, 'aria-label': t('Your journal') }, el('nav', { class: 'b-contents', 'aria-label': t('Pages') }, head, list), leaf);
   const on = () => here && ui.free(), date = d => d ? new Date(d + 'T12:00').toLocaleDateString(lang, { dateStyle: 'long' }) : '';
 
@@ -33,13 +33,13 @@ export function journal(ui) {
   /* ---------- Moving about ---------- */
   const focus = sel => box.querySelector(sel)?.focus({ preventScroll: true }), get = () => cur && page(cur.k, cur.o), note = () => { snap = cur ? plain(cur.o) : ''; };
   function tidy() { const l = S().entries; if (cur?.k === 'entries' && empty(cur.o) && l.includes(cur.o)) { l.splice(l.indexOf(cur.o), 1); save(); } }  // A new page that stayed empty is not kept.
-  function turn(k, o, write = false) { if (cur?.o !== o) tidy(); cur = o ? { k, o } : null; edit = write; side = ''; adding = false; note(); draw(); leaf.scrollTop = 0; focus(write ? '.b-title' : o ? '.b-leaf h2' : '.b-search input'); }
+  function turn(k, o, write = false) { if (cur?.o !== o) tidy(); cur = o ? { k, o } : null; edit = write; linking = false; side = ''; adding = false; note(); draw(); leaf.scrollTop = 0; focus(write ? '.b-title' : o ? '.b-leaf h2' : '.b-search input'); }
   function view(name) { tidy(); cur = null; edit = false; side = name; draw(); leaf.scrollTop = 0; focus('.b-leaf h2'); }
   function start(more = {}) {
     if (S().entries.length >= MOST_ENTRIES) return toast(`${t('The journal is full. It can hold')} ${MOST_ENTRIES} ${t('pages of your own.')}`);
     tidy(); const e = entry({ kind: want.kind, folder: want.folder === '-' ? '' : want.folder, when: today(), ...more }); if (!KINDS.includes(want.kind) && !more.kind) e.kind = 'reflection'; S().entries.unshift(e); q = ''; save(); turn('entries', e, true);
   }
-  function show() { here = true; ui.close(); draw(); focus('h2'); }
+  function show() { here = true; ui.bound(); ui.close(); draw(); focus('h2'); }
   function close() { tidy(); here = false; edit = false; cur = null; side = ''; draw(); ui.home(); }
 
   /* ---------- Keeping order ---------- */
@@ -96,8 +96,16 @@ export function journal(ui) {
     const p = get(), { k, o } = p;
     return [all0(), el('header', {}, el('p', { class: 'b-kind' }, [t(KIND[p.kind]), date(p.when)].filter(Boolean).join(', ')), el('h2', { tabindex: -1 }, p.title)),
       k === 'entries' || k === 'notes' ? [paras(o.text) || el('p', { class: 'b-sub' }, t('Nothing is written here yet.')), extras(p)] : [extras(p), o.text && [el('h3', {}, t('What you wrote')), paras(o.text)]],
-      (o.folder || o.tags) && el('p', { class: 'b-filed' }, o.folder && btn(`${t('Folder')}: ${o.folder}`, () => { want = { ...want, folder: o.folder }; draw(); if (narrow()) turn(null, null); }, { class: 's-link' }), (o.tags || []).map(x => btn(x, () => { want = { ...want, tag: x }; draw(); if (narrow()) turn(null, null); }, { class: 'b-tag', 'aria-label': `${t('Tag')}: ${x}` }))),
-      el('footer', { class: 'b-tools' }, btn(t(k === 'entries' || k === 'notes' ? 'Edit' : 'Folder, tags and words'), () => { edit = true; draw(); leaf.scrollTop = 0; focus(k === 'rituals' ? '[name=folder]' : '.b-title,.b-leaf textarea'); }, { class: 'b-do' }), toggle('fav', 'star', 'Favorite'), toggle('ribbon', 'keep', 'Bookmark'), place[k] && btn(t(place[k][0]), () => { const [, go] = place[k]; here = false; cur = null; go(o); }, { class: 's-link' }), btn(t('Delete'), remove, { class: 's-link' }))];
+      linked(o), (o.folder || o.tags) && el('p', { class: 'b-filed' }, o.folder && btn(`${t('Folder')}: ${o.folder}`, () => { want = { ...want, folder: o.folder }; draw(); if (narrow()) turn(null, null); }, { class: 's-link' }), (o.tags || []).map(x => btn(x, () => { want = { ...want, tag: x }; draw(); if (narrow()) turn(null, null); }, { class: 'b-tag', 'aria-label': `${t('Tag')}: ${x}` }))),
+      el('footer', { class: 'b-tools' }, btn(t(k === 'entries' || k === 'notes' ? 'Edit' : 'Folder, tags and words'), () => { edit = true; draw(); leaf.scrollTop = 0; focus(k === 'rituals' ? '[name=folder]' : '.b-title,.b-leaf textarea'); }, { class: 'b-do' }), toggle('fav', 'star', 'Favorite'), toggle('ribbon', 'keep', 'Bookmark'), k === 'entries' && !linking && btn([icon('link'), t('Connect')], () => { linking = true; draw(); gather(); }, { class: 'b-do', 'data-do': 'connect' }), place[k] && btn(t(place[k][0]), () => { const [, go] = place[k]; here = false; cur = null; go(o); }, { class: 's-link' }), btn(t('Delete'), remove, { class: 's-link' }))];
+  }
+  // What the page is connected with. My Grimoire knows the names of everything, so it is asked (grimoire.js).
+  async function gather() { try { tome = await ui.tome(); if (!on()) return; draw(); await tome.ready(); stamp++; if (on()) { draw(); if (linking) focus('[name=seek]'); } } catch (e) { linking = false; toast(t('This did not load. Check your connection and try again.')); if (on()) draw(); } }
+  function connect(ref) { const o = cur.o, l = o.links || [], i = l.indexOf(ref); if (i < 0 && l.length >= MOST_LINKS) return toast(`${t('A page can be connected with this many things')}: ${MOST_LINKS}`); const next = i < 0 ? [...l, ref] : l.filter(r => r !== ref); next.length ? o.links = next : delete o.links; note(); save(); draw(); live(t(i < 0 ? 'Connected' : 'No longer connected')); }
+  function linked(o) {
+    const l = o.links || []; if (!l.length && !linking) return ''; if (!tome) { if (!linking) queueMicrotask(gather); return el('p', { class: 'b-sub' }, t('Opening')); }
+    return [l.length > 0 && [el('h3', {}, t('Connected with')), el('ul', { class: 'g-list b-links' }, l.map(r => { const x = tome.thing(r); return el('li', {}, x ? el('button', { type: 'button', class: 'g-row', 'data-to': r, onclick: () => { here = false; cur = null; tome.page(r); } }, el('span', { class: 'g-face' + (x.face ? ' is-picture' : '') }, x.face ? el('img', { src: x.face, alt: '' }) : icon('link')), el('span', { class: 'g-name' }, el('b', {}, x.title), el('small', {}, [x.kind, x.sub].filter(Boolean).join(', ')))) : el('span', { class: 'b-sub' }, t(x === null ? 'Something that is no longer here' : 'Opening')), (linking || x === null) && btn(t('Remove'), () => { connect(r); focus(linking ? '[name=seek]' : '.b-leaf h2'); }, { class: 's-link', 'aria-label': `${t('Remove')}: ${x?.title || ''}` })); }))],
+      linking && tome.linker({ has: l, skip: [], pick: r => { connect(r); focus(`[data-pick="${r}"]`); }, done: () => { linking = false; tome.clearSeek(); draw(); focus('[data-do=connect]'); } })];
   }
   const toggle = (k, i, name) => el('button', { type: 'button', class: 'b-do', 'data-mark': k, 'aria-pressed': String(!!cur.o[k]), onclick: () => mark(k) }, icon(i), t(name)), narrow = () => getComputedStyle(box).getPropertyValue('--one').trim() === '1';
   function write() {
@@ -113,7 +121,7 @@ export function journal(ui) {
   }
   const grow = a => { a.style.height = 'auto'; a.style.height = `${a.scrollHeight + 4}px`; };
   const SIDE = {
-    '': () => [el('header', { class: 'b-cover' }, el('h2', { tabindex: -1 }, t('Your journal')), el('p', {}, t('A book for prayers, dreams, intentions, passages you want to keep, and anything else. Your reflections, practices, readings and saved altars are in it too.')), el('p', {}, t('Only you write in it. We cannot read it, and it is kept apart from the records of this site.'))), el('div', { class: 'b-tools' }, btn(t('Write a new page'), () => start(), { class: 'b-do is-main' })), el('p', { class: 'b-sub' }, t('Every page has a kind, and may have a date, a folder and tags. A star makes it a favorite. A ribbon keeps it at the top.'))],
+    '': () => [el('header', { class: 'b-cover' }, el('h2', { tabindex: -1 }, t('Your journal')), el('p', {}, t('A book for prayers, dreams, intentions, passages you want to keep, and anything else. Your reflections, practices, readings and saved altars are in it too.')), el('p', {}, t('Only you write in it. We cannot read it, and it is kept apart from the records of this site.'))), el('div', { class: 'b-begin' }, el('h3', {}, t('Write a new page')), el('div', { class: 'b-kinds' }, ['reflection', 'dream', 'gratitude', 'noticed', 'intention', 'prayer', 'research', 'writing'].map((k, i) => btn(t(KIND[k]), () => start({ kind: k }), { class: 'b-do' + (i ? '' : ' is-main'), 'data-kind': k })))), el('p', { class: 'b-sub' }, t('Every page has a kind, and may have a date, a folder and tags. A star makes it a favorite. A ribbon keeps it at the top.'))],
     folders: () => { const F = names(); return [all0(), el('h2', { tabindex: -1 }, t('Folders')), el('p', { class: 'b-sub' }, t('Change a name and press Enter. Two folders with the same name become one.')), F.length ? el('ul', { class: 'b-folders' }, F.map(f => el('li', {}, el('form', { onsubmit: e => { e.preventDefault(); rename(f, e.target.elements.name.value); } }, el('label', { class: 'b-field' }, el('span', { class: 'b-said' }, `${t('Name')}: ${f}`), el('input', { name: 'name', maxlength: 40, value: f, autocomplete: 'off', onchange: e => rename(f, e.target.value) }))), btn(t('Show its pages'), () => { want = { ...want, folder: f }; turn(null, null); }, { class: 's-link', 'aria-label': `${t('Show its pages')}: ${f}` }), btn(t('Delete'), () => drop(f), { class: 's-link', 'aria-label': `${t('Delete')} ${f}` })))) : el('p', { class: 'b-sub' }, t('No folders yet.')),
       el('form', { class: 'b-new', onsubmit: e => { e.preventDefault(); const i = e.target.elements.name, f = folder(i.value); if (!f || names().includes(f)) return; if (S().folders.length >= MOST_FOLDERS) return toast(t('You can have 40 folders.')); S().folders.push({ id: newId(), name: f }); save(); draw(); focus('.b-new input'); } }, el('label', { class: 'b-field' }, t('New folder'), el('input', { name: 'name', maxlength: 40, autocomplete: 'off' })), el('button', { class: 'b-do' }, t('Add')))]; }
   };
@@ -124,22 +132,22 @@ export function journal(ui) {
   }
   function sync() {  // Called by every redraw. True while the book is open.
     const open = on(); app.classList.toggle('has-book', open); if (box.hidden === open) { box.hidden = !open; drawn = headed = ''; if (!open) { head.replaceChildren(); list.replaceChildren(); leaf.replaceChildren(); } } if (!open) return false;
-    find(); heading(); contents(); box.classList.toggle('is-open', !!(cur || side));
-    const x = cur && tell(cur.k, cur.o), token = [cur ? cur.k + cur.o.id : side, edit, stamp, edit ? adding : cur ? plain(cur.o) : '', !!x, !cur && side === 'folders' ? names().join('\n') : ''].join('|');
-    if (token !== drawn) { drawn = token; const a = document.activeElement, was = leaf.contains(a) && a.name, y = leaf.scrollTop, spot = was && a.selectionStart; leaf.replaceChildren(el('div', { class: 'b-paper' + (cur?.o.ribbon ? ' has-ribbon' : '') }, (cur ? edit ? write() : read() : SIDE[side]()).flat(9).filter(x => x != null && x !== false && x !== ''))); leaf.scrollTop = y; const b = was && leaf.querySelector(`[name="${was}"]`); if (b) { b.focus({ preventScroll: true }); try { b.setSelectionRange(spot, spot); } catch (e) {} } leaf.querySelectorAll('textarea').forEach(grow); }
+    ui.volume()?.paint(); find(); heading(); contents(); box.classList.toggle('is-open', !!(cur || side));
+    const x = cur && tell(cur.k, cur.o), token = [cur ? cur.k + cur.o.id : side, edit, stamp, linking, !!tome, ui.volume()?.page(), edit ? adding : cur ? plain(cur.o) : '', !!x, !cur && side === 'folders' ? names().join('\n') : ''].join('|');
+    if (token !== drawn) { drawn = token; const a = document.activeElement, was = leaf.contains(a) && a.name, y = leaf.scrollTop, spot = was && a.selectionStart; leaf.replaceChildren(el('div', { class: `b-paper ${ui.volume()?.page() || ''}` + (cur?.o.ribbon ? ' has-ribbon' : '') }, (cur ? edit ? write() : read() : SIDE[side]()).flat(9).filter(x => x != null && x !== false && x !== ''))); leaf.scrollTop = y; const b = was && leaf.querySelector(`[name="${was}"]`); if (b) { b.focus({ preventScroll: true }); try { b.setSelectionRange(spot, spot); } catch (e) {} } leaf.querySelectorAll('textarea').forEach(grow); }
     const k = leaf.querySelector('.b-kept'); if (k) { const s = t(ui.kept() ? 'Kept in this browser as you write' : CANNOT); if (k.textContent !== s) k.textContent = s; k.classList.toggle('is-bad', !ui.kept()); }
     return true;
   }
 
   return {
     box, sync, on, show, write(more) { here = true; ui.close(); want = { ...want, kind: '', folder: '', tag: '', only: '' }; start({ kind: 'reflection', ...more }); },
-    about(k, o) { here = true; ui.close(); turn(k, o, true); focus('.b-leaf textarea'); },  // A page that was just kept elsewhere, open to write on
+    about(k, o, write = true) { here = true; ui.close(); turn(k, o, write); if (write) focus('.b-leaf textarea'); },  // A page that was just kept elsewhere, open to write on
     // Everything with a date, for the calendar
     pages: () => ['entries', 'notes', 'readings', 'casts'].flatMap(k => S()[k].filter(o => o.when).map(o => ({ id: k + (o.key || o.id), when: o.when, title: page(k, o).title, open: () => { here = true; ui.close(); turn(k, o); } }))),
     text() {  // The whole journal as a plain file that any program can read
       return `${t('My journal')}\n${date(today())}\n\n` + all().sort((a, b) => a.when.localeCompare(b.when)).map(p => { const { o, k } = p, x = tell(k, o); return [p.title, [t(KIND[p.kind]), date(p.when)].filter(Boolean).join(', '), o.folder && `${t('Folder')}: ${o.folder}`, o.tags && `${t('Tags')}: ${o.tags.join(', ')}`, o.source && `${t('Where it comes from')}: ${o.source}`, '', ...(k === 'rituals' ? [o.intention, ...o.steps.map((s, i) => `${i + 1}. ${[s.title, s.text].filter(Boolean).join(': ')}`)] : k === 'saved' ? o.things.map(a => `- ${ui.called(a)}${a.text ? `: ${a.text}` : ''}`) : x ? [x.name, ...x.lines.map(([a, own]) => `- ${a}${own ? `\n  ${own}` : ''}`)] : []), o.text].filter(s => s != null && s !== false).join('\n').trim(); }).join(`\n\n${'-'.repeat(40)}\n\n`) + '\n';
     },
-    esc() { if (!on()) return false; if (adding) { adding = false; drawn = ''; draw(); focus('[name=folder]'); } else if (edit) { if (cur.k === 'entries' && empty(cur.o)) turn(null, null); else { edit = false; draw(); focus('.b-leaf h2'); } } else if (cur || side) turn(null, null); else close(); return true; },
+    leave() { tidy(); here = edit = linking = false; cur = null; side = ''; }, esc() { if (!on()) return false; if (linking) { linking = false; draw(); focus('[data-do=connect]'); } else if (adding) { adding = false; drawn = ''; draw(); focus('[name=folder]'); } else if (edit) { if (cur.k === 'entries' && empty(cur.o)) turn(null, null); else { edit = false; draw(); focus('.b-leaf h2'); } } else if (cur || side) turn(null, null); else close(); return true; },
     moved: () => { headed = ''; }, reset() { tidy(); here = edit = adding = false; cur = null; side = q = ''; want = { kind: '', folder: '', tag: '', only: '', sort: 'new' }; }
   };
 }

@@ -10,9 +10,9 @@ The brief of December 30, 2026 has 21 parts. It asks for one round room with the
 | 2, 4 Connections, shared context | One saved state (`state.js`), one practice engine (`practice.js`), drafts kept as they are typed, a practice that can be picked up again | Which station someone was at; what is unfinished, told in one place |
 | 3 Compass | Nothing | All of it |
 | 5 Next steps at each station | A practice that starts at the desk is done at the altar, and the desk is there again afterwards | The same for the other stations, always as an offer |
-| 6 Living Grimoire | Contents, reading, writing, lessons, books, encyclopedia, drawings, the visitor's own bound book on the desk | Opening the book in the room itself, on readable pages |
-| 7 Bookbinder | Covers, paper, borders, live preview, kept bindings | Undo, more materials, chapters' own look |
-| 8 Journal in the Grimoire | Journal, search, tags, dates, export, delete, links | One book instead of two; gratitude and own kinds; "keep this reading?" |
+| 6 Living Grimoire | Contents, reading, writing, lessons, books, encyclopedia, drawings, the visitor's own bound book on the desk | Done in step 4, see the end of this file |
+| 7 Bookbinder | Covers, paper, borders, live preview, undo | Done in step 4; chapters' own look is still open |
+| 8 Journal in the Grimoire | Journal, search, tags, dates, export, delete | Done in step 4 |
 | 9 Ritual Studio | Builder with three levels over the same draft, blocks, checks, saved altars | A station of its own; substitutions; a list of what a ceremony needs |
 | 10 Apothecary | 46 objects with histories and sources, the object encyclopedia | Shelves by material, profiles for herbs, woods, oils, salts and incense, collections. Never a stock to run out of |
 | 11 Tray | A tray as an object on the altar, free places, carrying things together | The tray between stations, kits, required and optional things |
@@ -91,3 +91,17 @@ There is still one engine. `practice.js` runs a practice; `director.js` (fetched
 - **Put it aside:** up to six practices wait in `aside`, each with its own altar if it had one. The visitor's own altar comes back at once. "Go on with" in the compass and the list under Practice bring a practice back. Nothing there is ever overwritten; the file version is 18.
 - **The closing** names what was left out, each as a way back, and offers to put out the lights and to put a tray's things back on the tray. Every one of these can be passed over.
 - **Still open:** a step's deed that takes something away (`take`) cannot be repeated or undone. Only the practices' own steps are known, so nothing says how a tradition would order them differently.
+
+## Step 4: the Living Grimoire (Dec 30 2026)
+
+My Grimoire and the journal are two parts of one bound book. No engine was replaced: `grimoire.js` and `journal.js` still write their own parts, and `volume.js` (fetched when either opens) puts them between the same covers. Test part `volume`.
+
+- **In the room** the desk is seen from above behind the open book (`read()` in `scene.js`), then the picture rests until the book closes. The visitor's place in the circle does not change. Everything on the pages is ordinary text that can be selected, searched and read aloud. Without 3D it is the same book.
+- **The binding is the visitor's own** wherever the book opens: cover, corners, paper, border, ink, ribbon.
+- **On a phone** there is one page at a time. The contents are a page of their own.
+- **The tools:** "Only the page" hides the contents, the moon turns the pages dark for reading at night (`desk.night`), and two buttons change the size of the letters (`desk.size`).
+- **New kinds of journal page:** gratitude, something noticed, own writing. A visitor's own kinds are the folders that existed already.
+- **Connections** are always made by hand. A journal page keeps them in `links`, with the same names My Grimoire uses (`ritual:`, `about:` and so on). My Grimoire shows them the other way round under "In your journal"; nothing is kept twice. What was deleted leaves a line that can be removed.
+- **The Bookbinder** also has "Bindings you keep" (up to 12, in `covers`), lined or dotted paper where you write, and three kinds of letters. The file version is 19.
+- **Private:** everything stays in this browser, and the journal says so on its contents page. It is not locked, so anyone using the same browser can read it.
+- **Still open:** a chapter cannot have its own look. Not tried on a real phone, in Safari or Firefox, or with a screen reader.
