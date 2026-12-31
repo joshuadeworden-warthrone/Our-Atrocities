@@ -1,0 +1,2605 @@
+{
+  "_about": "Everything on government.html, which scripts/build_government.py writes. Change it here, then run scripts/build_pages.py. Every statement needs English, Spanish and at least one source id. as_of is the day every name was last checked: change it only after opening the sources again. Rules: docs/evidence-standard.md, section 24.",
+  "as_of": "2026-12-31",
+  "tops": [
+    {
+      "id": "congress",
+      "name": {
+        "en": "Congress",
+        "es": "El Congreso"
+      },
+      "job": {
+        "en": "Makes the laws, controls the money, declares war",
+        "es": "Hace las leyes, controla el dinero, declara la guerra"
+      },
+      "article": "I",
+      "src": [
+        "constitution"
+      ],
+      "people": [
+        {
+          "post": {
+            "en": "Speaker of the House",
+            "es": "Presidente de la Cámara"
+          },
+          "who": "Mike Johnson",
+          "src": [
+            "houselead"
+          ]
+        },
+        {
+          "post": {
+            "en": "Senate Majority Leader",
+            "es": "Líder de la mayoría del Senado"
+          },
+          "who": "John Thune",
+          "src": [
+            "senlead"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "executive",
+      "name": {
+        "en": "The President",
+        "es": "El presidente"
+      },
+      "job": {
+        "en": "Carries out the laws, commands the military",
+        "es": "Ejecuta las leyes, manda las fuerzas armadas"
+      },
+      "article": "II",
+      "src": [
+        "constitution"
+      ],
+      "people": [
+        {
+          "post": {
+            "en": "President",
+            "es": "Presidente"
+          },
+          "who": "Donald Trump",
+          "src": [
+            "admin"
+          ],
+          "person": "donald-trump"
+        },
+        {
+          "post": {
+            "en": "Vice President",
+            "es": "Vicepresidente"
+          },
+          "who": "JD Vance",
+          "src": [
+            "admin"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "courts",
+      "name": {
+        "en": "The Courts",
+        "es": "Los tribunales"
+      },
+      "job": {
+        "en": "Decide cases, and whether laws and orders are constitutional",
+        "es": "Resuelven casos y si las leyes y órdenes son constitucionales"
+      },
+      "article": "III",
+      "src": [
+        "constitution",
+        "marbury"
+      ],
+      "people": [
+        {
+          "post": {
+            "en": "Chief Justice",
+            "es": "Presidente del Tribunal Supremo"
+          },
+          "who": "John G. Roberts Jr.",
+          "src": [
+            "justices"
+          ]
+        }
+      ]
+    }
+  ],
+  "change": {
+    "intro": {
+      "en": "Voters chose a new Congress in November 2026. The terms of the old one end at noon on January 3, 2027. The President, the Cabinet and the courts stay as they are.",
+      "es": "Los votantes eligieron un nuevo Congreso en noviembre de 2026. El mandato del anterior termina al mediodía del 3 de enero de 2027. El presidente, el gabinete y los tribunales siguen igual.",
+      "src": [
+        "amend",
+        "results"
+      ]
+    },
+    "rows": [
+      {
+        "what": {
+          "en": "House of Representatives",
+          "es": "Cámara de Representantes"
+        },
+        "now": {
+          "en": "217 Republicans, 213 Democrats, 1 independent, 4 seats empty",
+          "es": "217 republicanos, 213 demócratas, 1 independiente, 4 escaños vacíos"
+        },
+        "then": {
+          "en": "260 Democrats, 175 Republicans elected",
+          "es": "260 demócratas y 175 republicanos electos"
+        },
+        "src": [
+          "housenow",
+          "glance"
+        ]
+      },
+      {
+        "what": {
+          "en": "Senate",
+          "es": "Senado"
+        },
+        "now": {
+          "en": "Republican majority",
+          "es": "Mayoría republicana"
+        },
+        "then": {
+          "en": "56 in the Democratic caucus (2 are independents), 44 Republicans",
+          "es": "56 en el grupo demócrata (2 son independientes), 44 republicanos"
+        },
+        "src": [
+          "senlead",
+          "results",
+          "glance"
+        ]
+      },
+      {
+        "what": {
+          "en": "Speaker of the House",
+          "es": "Presidente de la Cámara"
+        },
+        "now": {
+          "en": "Mike Johnson",
+          "es": "Mike Johnson"
+        },
+        "then": {
+          "en": "Hakeem Jeffries is the majority’s nominee. The full House still has to vote.",
+          "es": "Hakeem Jeffries es el candidato de la mayoría. Falta el voto de toda la Cámara."
+        },
+        "src": [
+          "houselead",
+          "jeffries"
+        ]
+      },
+      {
+        "what": {
+          "en": "House majority leader",
+          "es": "Líder de la mayoría de la Cámara"
+        },
+        "now": {
+          "en": "Steve Scalise",
+          "es": "Steve Scalise"
+        },
+        "then": {
+          "en": "Katherine Clark",
+          "es": "Katherine Clark"
+        },
+        "src": [
+          "houselead",
+          "jeffries"
+        ]
+      },
+      {
+        "what": {
+          "en": "House minority leader",
+          "es": "Líder de la minoría de la Cámara"
+        },
+        "now": {
+          "en": "Hakeem Jeffries",
+          "es": "Hakeem Jeffries"
+        },
+        "then": {
+          "en": "Jim Jordan",
+          "es": "Jim Jordan"
+        },
+        "src": [
+          "houselead",
+          "jordan"
+        ]
+      },
+      {
+        "what": {
+          "en": "Senate majority leader",
+          "es": "Líder de la mayoría del Senado"
+        },
+        "now": {
+          "en": "John Thune",
+          "es": "John Thune"
+        },
+        "then": {
+          "en": "Chuck Schumer",
+          "es": "Chuck Schumer"
+        },
+        "src": [
+          "senlead",
+          "schumer"
+        ]
+      },
+      {
+        "what": {
+          "en": "Senate minority leader",
+          "es": "Líder de la minoría del Senado"
+        },
+        "now": {
+          "en": "Chuck Schumer",
+          "es": "Chuck Schumer"
+        },
+        "then": {
+          "en": "John Thune",
+          "es": "John Thune"
+        },
+        "src": [
+          "senlead",
+          "jordan"
+        ]
+      },
+      {
+        "what": {
+          "en": "President pro tempore of the Senate, third in line to the presidency",
+          "es": "Presidente pro tempore del Senado, tercero en la línea de sucesión"
+        },
+        "now": {
+          "en": "Chuck Grassley",
+          "es": "Chuck Grassley"
+        },
+        "then": {
+          "en": "Patty Murray is expected. The Senate still has to vote.",
+          "es": "Se espera a Patty Murray. Falta el voto del Senado."
+        },
+        "src": [
+          "senlead",
+          "protem"
+        ]
+      }
+    ]
+  },
+  "inner": [
+    {
+      "post": {
+        "en": "White House Chief of Staff",
+        "es": "Jefe de gabinete de la Casa Blanca"
+      },
+      "who": "Stephen Miller",
+      "src": [
+        "miller"
+      ],
+      "note": {
+        "en": "Named November 6, 2026, after Susie Wiles. Needs no Senate vote.",
+        "es": "Nombrado el 6 de noviembre de 2026, tras Susie Wiles. No requiere voto del Senado.",
+        "src": [
+          "miller"
+        ]
+      }
+    },
+    {
+      "post": {
+        "en": "National Security Adviser",
+        "es": "Asesor de seguridad nacional"
+      },
+      "who": "Marco Rubio",
+      "src": [
+        "rubio"
+      ],
+      "note": {
+        "en": "Also Secretary of State. Acting from May 2025, made permanent in September 2026.",
+        "es": "También es secretario de Estado. Interino desde mayo de 2025, fijo desde septiembre de 2026.",
+        "src": [
+          "rubio"
+        ]
+      }
+    },
+    {
+      "post": {
+        "en": "Director, Office of Management and Budget",
+        "es": "Director de la Oficina de Administración y Presupuesto"
+      },
+      "who": "Russ Vought",
+      "src": [
+        "cabinet"
+      ]
+    },
+    {
+      "post": {
+        "en": "Director of National Intelligence",
+        "es": "Director de Inteligencia Nacional"
+      },
+      "who": "Jay Clayton",
+      "src": [
+        "cabinet"
+      ],
+      "note": {
+        "en": "Heads an Intelligence Community of 18 organizations.",
+        "es": "Encabeza una comunidad de inteligencia de 18 organismos.",
+        "src": [
+          "odni"
+        ]
+      }
+    },
+    {
+      "post": {
+        "en": "Director, Central Intelligence Agency",
+        "es": "Director de la CIA"
+      },
+      "who": "John Ratcliffe",
+      "src": [
+        "cabinet"
+      ],
+      "link": "cia.html"
+    },
+    {
+      "post": {
+        "en": "U.S. Trade Representative",
+        "es": "Representante de Comercio"
+      },
+      "who": "Jamieson Greer",
+      "src": [
+        "cabinet"
+      ]
+    },
+    {
+      "post": {
+        "en": "Administrator, Environmental Protection Agency",
+        "es": "Administrador de la Agencia de Protección Ambiental"
+      },
+      "who": "Lee Zeldin",
+      "src": [
+        "cabinet"
+      ]
+    },
+    {
+      "post": {
+        "en": "Administrator, Small Business Administration",
+        "es": "Administradora de la Agencia para Pequeñas Empresas"
+      },
+      "who": "Kelly Loeffler",
+      "src": [
+        "cabinet"
+      ]
+    },
+    {
+      "post": {
+        "en": "Ambassador to the United Nations",
+        "es": "Embajador ante las Naciones Unidas"
+      },
+      "who": "Mike Waltz",
+      "src": [
+        "un"
+      ],
+      "note": {
+        "en": "Becomes White House press secretary on January 1, 2027. We found no named successor at the UN.",
+        "es": "Será secretario de prensa de la Casa Blanca el 1 de enero de 2027. No hallamos un sucesor nombrado en la ONU.",
+        "src": [
+          "waltz",
+          "un"
+        ]
+      }
+    }
+  ],
+  "departments": [
+    {
+      "post": {
+        "en": "State",
+        "es": "Estado"
+      },
+      "who": "Marco Rubio",
+      "does": {
+        "en": "Foreign policy, embassies, visas",
+        "es": "Política exterior, embajadas, visados"
+      },
+      "parts": {
+        "en": "",
+        "es": ""
+      },
+      "src": [
+        "cabinet",
+        "depts"
+      ],
+      "records": []
+    },
+    {
+      "post": {
+        "en": "Treasury",
+        "es": "Tesoro"
+      },
+      "who": "Scott Bessent",
+      "does": {
+        "en": "Taxes, federal borrowing, currency, sanctions",
+        "es": "Impuestos, deuda federal, moneda, sanciones"
+      },
+      "parts": {
+        "en": "",
+        "es": ""
+      },
+      "src": [
+        "cabinet",
+        "depts"
+      ],
+      "records": []
+    },
+    {
+      "post": {
+        "en": "Defense",
+        "es": "Defensa"
+      },
+      "who": "Pete Hegseth",
+      "does": {
+        "en": "The armed forces",
+        "es": "Las fuerzas armadas"
+      },
+      "parts": {
+        "en": "Army, Navy, Air Force, Space Force, National Security Agency, Defense Intelligence Agency",
+        "es": "Ejército, Armada, Fuerza Aérea, Fuerza Espacial, NSA, DIA"
+      },
+      "src": [
+        "cabinet",
+        "depts"
+      ],
+      "records": [
+        "us-boat-strikes-2025",
+        "us-venezuela-raid-2026",
+        "iran-war-2026",
+        "minab-school-strike-2026",
+        "us-strikes-cuba-2026"
+      ],
+      "note": {
+        "en": "The White House calls it the Department of War. A 2025 order allows that as a second name. The legal name is still Department of Defense, and Congress declined to change it in December 2026.",
+        "es": "La Casa Blanca lo llama Departamento de Guerra. Una orden de 2025 lo permite como segundo nombre. El nombre legal sigue siendo Departamento de Defensa, y el Congreso no lo cambió en diciembre de 2026.",
+        "src": [
+          "cabinet",
+          "warname"
+        ]
+      }
+    },
+    {
+      "post": {
+        "en": "Justice",
+        "es": "Justicia"
+      },
+      "who": "Todd Blanche",
+      "does": {
+        "en": "Federal prosecutions, federal police, prisons",
+        "es": "Acusación federal, policía federal, prisiones"
+      },
+      "parts": {
+        "en": "FBI (director Kash Patel), DEA, ATF, Marshals Service, Bureau of Prisons, U.S. Attorneys",
+        "es": "FBI (director Kash Patel), DEA, ATF, Alguaciles, Oficina de Prisiones, fiscales federales"
+      },
+      "src": [
+        "cabinet",
+        "doj",
+        "depts"
+      ],
+      "records": [],
+      "note": {
+        "en": "The head is called the Attorney General. Blanche followed Pam Bondi, who was removed in April 2026.",
+        "es": "Quien lo dirige es el fiscal general. Blanche siguió a Pam Bondi, apartada en abril de 2026.",
+        "src": [
+          "doj",
+          "exits"
+        ]
+      }
+    },
+    {
+      "post": {
+        "en": "Interior",
+        "es": "Interior"
+      },
+      "who": "Doug Burgum",
+      "does": {
+        "en": "Public land, wildlife, water, trust duties to tribes",
+        "es": "Tierras públicas, fauna, agua, deberes con las tribus"
+      },
+      "parts": {
+        "en": "",
+        "es": ""
+      },
+      "src": [
+        "cabinet",
+        "depts"
+      ],
+      "records": []
+    },
+    {
+      "post": {
+        "en": "Agriculture",
+        "es": "Agricultura"
+      },
+      "who": "Brooke Rollins",
+      "does": {
+        "en": "Farming, food aid, food safety, forests",
+        "es": "Agricultura, ayuda alimentaria, seguridad de los alimentos, bosques"
+      },
+      "parts": {
+        "en": "Food and Nutrition Service, Forest Service",
+        "es": "Servicio de Alimentos y Nutrición, Servicio Forestal"
+      },
+      "src": [
+        "cabinet",
+        "depts"
+      ],
+      "records": []
+    },
+    {
+      "post": {
+        "en": "Commerce",
+        "es": "Comercio"
+      },
+      "who": "Howard Lutnick",
+      "does": {
+        "en": "Business, exports, patents, economic data",
+        "es": "Empresas, exportaciones, patentes, datos económicos"
+      },
+      "parts": {
+        "en": "",
+        "es": ""
+      },
+      "src": [
+        "cabinet",
+        "depts"
+      ],
+      "records": []
+    },
+    {
+      "post": {
+        "en": "Labor",
+        "es": "Trabajo"
+      },
+      "who": "Keith Sonderling",
+      "does": {
+        "en": "Wages, workplace safety, unemployment insurance",
+        "es": "Salarios, seguridad laboral, seguro de desempleo"
+      },
+      "parts": {
+        "en": "Bureau of Labor Statistics, OSHA",
+        "es": "Oficina de Estadísticas Laborales, OSHA"
+      },
+      "src": [
+        "cabinet",
+        "depts"
+      ],
+      "records": []
+    },
+    {
+      "post": {
+        "en": "Health and Human Services",
+        "es": "Salud y Servicios Humanos"
+      },
+      "who": "Robert F. Kennedy Jr.",
+      "does": {
+        "en": "Public health, Medicare, Medicaid",
+        "es": "Salud pública, Medicare, Medicaid"
+      },
+      "parts": {
+        "en": "CDC, FDA, National Institutes of Health",
+        "es": "CDC, FDA, Institutos Nacionales de Salud"
+      },
+      "src": [
+        "cabinet",
+        "depts"
+      ],
+      "records": []
+    },
+    {
+      "post": {
+        "en": "Housing and Urban Development",
+        "es": "Vivienda y Desarrollo Urbano"
+      },
+      "who": "Scott Turner",
+      "does": {
+        "en": "Housing policy, fair housing law",
+        "es": "Vivienda y leyes contra la discriminación en ella"
+      },
+      "parts": {
+        "en": "Federal Housing Administration",
+        "es": "Administración Federal de Vivienda"
+      },
+      "src": [
+        "cabinet",
+        "depts"
+      ],
+      "records": []
+    },
+    {
+      "post": {
+        "en": "Transportation",
+        "es": "Transporte"
+      },
+      "who": "Sean Duffy",
+      "does": {
+        "en": "Roads, air travel, rail, transit",
+        "es": "Carreteras, aviación, trenes, transporte público"
+      },
+      "parts": {
+        "en": "FAA, Federal Highway Administration",
+        "es": "FAA, Administración Federal de Carreteras"
+      },
+      "src": [
+        "cabinet",
+        "depts"
+      ],
+      "records": []
+    },
+    {
+      "post": {
+        "en": "Energy",
+        "es": "Energía"
+      },
+      "who": "Chris Wright",
+      "does": {
+        "en": "Energy, research, nuclear weapons security and cleanup",
+        "es": "Energía, investigación, seguridad y limpieza nuclear"
+      },
+      "parts": {
+        "en": "",
+        "es": ""
+      },
+      "src": [
+        "cabinet",
+        "depts"
+      ],
+      "records": []
+    },
+    {
+      "post": {
+        "en": "Education",
+        "es": "Educación"
+      },
+      "who": "Linda McMahon",
+      "does": {
+        "en": "Student aid, school data, equal access",
+        "es": "Ayuda estudiantil, datos escolares, igualdad de acceso"
+      },
+      "parts": {
+        "en": "",
+        "es": ""
+      },
+      "src": [
+        "cabinet",
+        "depts"
+      ],
+      "records": []
+    },
+    {
+      "post": {
+        "en": "Veterans Affairs",
+        "es": "Asuntos de Veteranos"
+      },
+      "who": "Doug Collins",
+      "does": {
+        "en": "Health care and benefits for veterans",
+        "es": "Salud y prestaciones para veteranos"
+      },
+      "parts": {
+        "en": "",
+        "es": ""
+      },
+      "src": [
+        "cabinet",
+        "depts"
+      ],
+      "records": []
+    },
+    {
+      "post": {
+        "en": "Homeland Security",
+        "es": "Seguridad Nacional"
+      },
+      "who": "Markwayne Mullin",
+      "does": {
+        "en": "Borders, immigration enforcement, disasters, airports",
+        "es": "Fronteras, control migratorio, desastres, aeropuertos"
+      },
+      "parts": {
+        "en": "ICE, Customs and Border Protection, FEMA, TSA, Secret Service, Coast Guard",
+        "es": "ICE, CBP, FEMA, TSA, Servicio Secreto, Guardia Costera"
+      },
+      "src": [
+        "cabinet",
+        "dhs",
+        "depts"
+      ],
+      "records": [
+        "cecot-deportations-2025",
+        "operation-metro-surge-2026",
+        "ice-detention-deaths-2025"
+      ],
+      "note": {
+        "en": "Mullin took office on March 24, 2026, after Kristi Noem. ICE is led by an acting director, David Venturella. When he was named in May 2026, it had not had a director confirmed by the Senate since 2017.",
+        "es": "Mullin asumió el 24 de marzo de 2026, tras Kristi Noem. Dirige ICE un interino, David Venturella. Cuando fue nombrado, en mayo de 2026, la agencia no tenía un director confirmado por el Senado desde 2017.",
+        "src": [
+          "exits",
+          "ice"
+        ]
+      }
+    }
+  ],
+  "independent": {
+    "intro": {
+      "en": "Congress set some agencies apart from the departments and gave their leaders fixed terms. In June 2026 the Supreme Court ruled that the President may fire the heads of agencies that use executive power. It treated the Federal Reserve differently.",
+      "es": "El Congreso separó algunas agencias de los departamentos y dio a sus directivos mandatos fijos. En junio de 2026 el Tribunal Supremo resolvió que el presidente puede despedir a quienes dirigen agencias con poder ejecutivo. Trató de otro modo a la Reserva Federal.",
+      "src": [
+        "slaughter",
+        "slaughterlaw"
+      ]
+    },
+    "list": [
+      {
+        "post": {
+          "en": "Federal Reserve: interest rates, banks",
+          "es": "Reserva Federal: tipos de interés, bancos"
+        },
+        "who": "Kevin Warsh, chair",
+        "src": [
+          "fed"
+        ],
+        "who_es": "Kevin Warsh, presidente"
+      },
+      {
+        "post": {
+          "en": "Securities and Exchange Commission: stock markets",
+          "es": "SEC: mercados de valores"
+        },
+        "who": "Paul Atkins, chair. 2 of 5 seats filled",
+        "src": [
+          "sec"
+        ],
+        "who_es": "Paul Atkins, presidente. 2 de 5 puestos ocupados"
+      },
+      {
+        "post": {
+          "en": "Federal Trade Commission: fraud, monopolies",
+          "es": "FTC: fraude, monopolios"
+        },
+        "who": "Andrew Ferguson, chair. 2 of 5 seats filled",
+        "src": [
+          "ftc"
+        ],
+        "who_es": "Andrew Ferguson, presidente. 2 de 5 puestos ocupados"
+      },
+      {
+        "post": {
+          "en": "National Labor Relations Board: unions, employers",
+          "es": "NLRB: sindicatos y empresas"
+        },
+        "who": "James Murphy, chair. 4 of 5 seats filled",
+        "src": [
+          "nlrb"
+        ],
+        "who_es": "James Murphy, presidente. 4 de 5 puestos ocupados"
+      },
+      {
+        "post": {
+          "en": "Federal Election Commission: campaign money",
+          "es": "FEC: dinero de las campañas"
+        },
+        "who": "Shana Broussard, acting chair. 2 of 6 seats filled",
+        "src": [
+          "fec"
+        ],
+        "who_es": "Shana Broussard, presidenta interina. 2 de 6 puestos ocupados"
+      }
+    ]
+  },
+  "chains": [
+    {
+      "id": "military",
+      "name": {
+        "en": "A military strike",
+        "es": "Un ataque militar"
+      },
+      "steps": [
+        {
+          "who": {
+            "en": "President",
+            "es": "Presidente"
+          },
+          "name": "Donald Trump",
+          "does": {
+            "en": "Commander in chief. Gives the order.",
+            "es": "Comandante en jefe. Da la orden."
+          },
+          "src": [
+            "constitution",
+            "chain"
+          ]
+        },
+        {
+          "who": {
+            "en": "Secretary of Defense",
+            "es": "Secretario de Defensa"
+          },
+          "name": "Pete Hegseth",
+          "does": {
+            "en": "Passes it on, directly to the command.",
+            "es": "La transmite directamente al mando."
+          },
+          "src": [
+            "chain",
+            "cabinet"
+          ]
+        },
+        {
+          "who": {
+            "en": "Combatant commander",
+            "es": "Jefe del mando de combate"
+          },
+          "name": "",
+          "does": {
+            "en": "Runs the forces in that region.",
+            "es": "Dirige las fuerzas de esa región."
+          },
+          "src": [
+            "chain"
+          ]
+        }
+      ],
+      "note": {
+        "en": "The Chairman of the Joint Chiefs, Gen. Dan Caine, is the highest-ranking officer. He advises; the law does not put him in this chain. The President can direct otherwise.",
+        "es": "El presidente del Estado Mayor Conjunto, el general Dan Caine, es el oficial de mayor rango. Asesora; la ley no lo sitúa en esta cadena. El presidente puede disponer otra cosa.",
+        "src": [
+          "caine",
+          "chain"
+        ]
+      }
+    },
+    {
+      "id": "arrest",
+      "name": {
+        "en": "An immigration arrest",
+        "es": "Una detención migratoria"
+      },
+      "steps": [
+        {
+          "who": {
+            "en": "President",
+            "es": "Presidente"
+          },
+          "name": "Donald Trump",
+          "does": {
+            "en": "Must see that the laws are carried out.",
+            "es": "Debe velar por que se cumplan las leyes."
+          },
+          "src": [
+            "constitution"
+          ]
+        },
+        {
+          "who": {
+            "en": "Secretary of Homeland Security",
+            "es": "Secretario de Seguridad Nacional"
+          },
+          "name": "Markwayne Mullin",
+          "does": {
+            "en": "Runs the department.",
+            "es": "Dirige el departamento."
+          },
+          "src": [
+            "cabinet"
+          ]
+        },
+        {
+          "who": {
+            "en": "Acting director of ICE",
+            "es": "Director interino de ICE"
+          },
+          "name": "David Venturella",
+          "does": {
+            "en": "Runs the agency.",
+            "es": "Dirige la agencia."
+          },
+          "src": [
+            "ice",
+            "dhs"
+          ]
+        }
+      ],
+      "note": {
+        "en": "Border Patrol is a separate agency, Customs and Border Protection, in the same department.",
+        "es": "La Patrulla Fronteriza pertenece a otra agencia, CBP, del mismo departamento.",
+        "src": [
+          "dhs"
+        ]
+      }
+    },
+    {
+      "id": "case",
+      "name": {
+        "en": "A federal criminal case",
+        "es": "Un caso penal federal"
+      },
+      "steps": [
+        {
+          "who": {
+            "en": "Attorney General",
+            "es": "Fiscal general"
+          },
+          "name": "Todd Blanche",
+          "does": {
+            "en": "Heads the Justice Department. The President appoints this person with the Senate’s consent.",
+            "es": "Dirige el Departamento de Justicia. Lo nombra el presidente con la aprobación del Senado."
+          },
+          "src": [
+            "cabinet",
+            "constitution"
+          ]
+        },
+        {
+          "who": {
+            "en": "FBI",
+            "es": "FBI"
+          },
+          "name": "Kash Patel",
+          "does": {
+            "en": "Investigates.",
+            "es": "Investiga."
+          },
+          "src": [
+            "fbi",
+            "doj"
+          ]
+        },
+        {
+          "who": {
+            "en": "U.S. Attorneys",
+            "es": "Fiscales federales"
+          },
+          "name": "",
+          "does": {
+            "en": "Bring the case.",
+            "es": "Presentan la acusación."
+          },
+          "src": [
+            "doj"
+          ]
+        },
+        {
+          "who": {
+            "en": "Judge and jury",
+            "es": "Juez y jurado"
+          },
+          "name": "",
+          "does": {
+            "en": "Decide it. They answer to no one in this chain.",
+            "es": "Lo deciden. No responden ante nadie de esta cadena."
+          },
+          "src": [
+            "constitution",
+            "rights"
+          ]
+        }
+      ],
+      "note": null
+    }
+  ],
+  "committees": [
+    {
+      "watch": {
+        "en": "The Justice Department and the FBI",
+        "es": "El Departamento de Justicia y el FBI"
+      },
+      "house": "Jamie Raskin, Judiciary",
+      "senate": "Sheldon Whitehouse, Judiciary"
+    },
+    {
+      "watch": {
+        "en": "The military",
+        "es": "Las fuerzas armadas"
+      },
+      "house": "Adam Smith, Armed Services",
+      "senate": "Jack Reed, Armed Services"
+    },
+    {
+      "watch": {
+        "en": "Homeland Security, ICE, Border Patrol",
+        "es": "Seguridad Nacional, ICE, Patrulla Fronteriza"
+      },
+      "house": "Bennie Thompson, Homeland Security",
+      "senate": "Maggie Hassan, Homeland Security"
+    },
+    {
+      "watch": {
+        "en": "Diplomacy and war powers",
+        "es": "Diplomacia y poderes de guerra"
+      },
+      "house": "Gregory Meeks, Foreign Affairs",
+      "senate": "Chris Coons, Foreign Relations"
+    },
+    {
+      "watch": {
+        "en": "All federal spending",
+        "es": "Todo el gasto federal"
+      },
+      "house": "Rosa DeLauro, Appropriations",
+      "senate": "Patty Murray, Appropriations"
+    },
+    {
+      "watch": {
+        "en": "Any part of the government",
+        "es": "Cualquier parte del gobierno"
+      },
+      "house": "Robert Garcia, Oversight",
+      "senate": "Maggie Hassan, Governmental Affairs"
+    }
+  ],
+  "congress": [
+    {
+      "en": "The House has 435 voting members and the Senate has 100. A bill must pass both.",
+      "es": "La Cámara tiene 435 miembros con voto y el Senado 100. Una ley debe aprobarse en ambas.",
+      "src": [
+        "constitution",
+        "glance"
+      ]
+    },
+    {
+      "en": "Only the House can impeach, and tax bills must start there. Only the Senate can hold the trial, confirm judges and Cabinet members, and approve treaties.",
+      "es": "Solo la Cámara puede acusar en un juicio político, y las leyes de impuestos empiezan en ella. Solo el Senado celebra el juicio, confirma jueces y miembros del gabinete y aprueba tratados.",
+      "src": [
+        "constitution"
+      ]
+    },
+    {
+      "en": "Ending debate on most bills in the Senate takes 60 votes, so 56 seats is not enough to pass most laws alone.",
+      "es": "Cerrar el debate de la mayoría de las leyes en el Senado exige 60 votos, así que 56 escaños no bastan para aprobarlas en solitario.",
+      "src": [
+        "cloture",
+        "results"
+      ]
+    },
+    {
+      "en": "The Government Accountability Office is Congress’s auditor. Orice Williams Brown has led it as acting head since December 30, 2025. In December 2026 the Senate dropped a vote on the President’s nominee.",
+      "es": "La GAO es la auditora del Congreso. Orice Williams Brown la dirige de forma interina desde el 30 de diciembre de 2025. En diciembre de 2026 el Senado renunció a votar al candidato del presidente.",
+      "src": [
+        "gao",
+        "ueland"
+      ]
+    }
+  ],
+  "justices": [
+    [
+      "John G. Roberts Jr.",
+      "George W. Bush",
+      2005,
+      "chief"
+    ],
+    [
+      "Clarence Thomas",
+      "George H. W. Bush",
+      1991,
+      ""
+    ],
+    [
+      "Samuel A. Alito Jr.",
+      "George W. Bush",
+      2006,
+      ""
+    ],
+    [
+      "Sonia Sotomayor",
+      "Barack Obama",
+      2009,
+      ""
+    ],
+    [
+      "Elena Kagan",
+      "Barack Obama",
+      2010,
+      ""
+    ],
+    [
+      "Neil M. Gorsuch",
+      "Donald Trump",
+      2017,
+      ""
+    ],
+    [
+      "Brett M. Kavanaugh",
+      "Donald Trump",
+      2018,
+      ""
+    ],
+    [
+      "Amy Coney Barrett",
+      "Donald Trump",
+      2020,
+      ""
+    ],
+    [
+      "Ketanji Brown Jackson",
+      "Joe Biden",
+      2022,
+      ""
+    ]
+  ],
+  "courts": [
+    {
+      "n": "9",
+      "name": {
+        "en": "Supreme Court justices",
+        "es": "jueces del Tribunal Supremo"
+      },
+      "text": {
+        "en": "The last word on what the Constitution means. The number has been nine since 1869.",
+        "es": "La última palabra sobre la Constitución. Son nueve desde 1869."
+      },
+      "src": [
+        "courts",
+        "nine"
+      ]
+    },
+    {
+      "n": "179",
+      "name": {
+        "en": "appeals court judgeships",
+        "es": "plazas en tribunales de apelación"
+      },
+      "text": {
+        "en": "In 13 courts of appeals, which sit just below the Supreme Court.",
+        "es": "En 13 tribunales de apelación, justo por debajo del Tribunal Supremo."
+      },
+      "src": [
+        "courts",
+        "judges"
+      ]
+    },
+    {
+      "n": "677",
+      "name": {
+        "en": "district court judgeships",
+        "es": "plazas en tribunales de distrito"
+      },
+      "text": {
+        "en": "In 94 district courts, where trials happen. 20 were empty on December 16, 2026.",
+        "es": "En 94 tribunales de distrito, donde se celebran los juicios. 20 estaban vacías el 16 de diciembre de 2026."
+      },
+      "src": [
+        "courts",
+        "judges"
+      ]
+    }
+  ],
+  "courts_note": {
+    "en": "The President nominates these judges and the Senate confirms them. They serve “during good Behaviour”, which means for life unless they resign, retire or are impeached and removed. The courts command no troops and control no money, so they depend on the other branches to obey.",
+    "es": "El presidente propone a estos jueces y el Senado los confirma. Sirven mientras observen «buena conducta», es decir, de por vida salvo que dimitan, se retiren o sean destituidos en un juicio político. Los tribunales no mandan tropas ni controlan el dinero, así que dependen de que las otras ramas obedezcan.",
+    "src": [
+      "constitution"
+    ]
+  },
+  "checks": [
+    {
+      "by": "congress",
+      "on": "executive",
+      "items": [
+        {
+          "en": "Overrides a veto with two-thirds of both chambers.",
+          "es": "Anula un veto con dos tercios de ambas cámaras.",
+          "src": [
+            "constitution"
+          ],
+          "used": {
+            "en": "December 17, 2026: the Epstein Files Transparency Act II became law over the President’s veto, 415 to 5 and 98 to 1. Two other vetoes this term stood.",
+            "es": "17 de diciembre de 2026: la segunda ley de transparencia sobre los archivos Epstein se aprobó pese al veto, por 415 a 5 y 98 a 1. Otros dos vetos de este mandato se mantuvieron.",
+            "src": [
+              "vetoes",
+              "override"
+            ]
+          }
+        },
+        {
+          "en": "Controls the money. Nothing leaves the Treasury without a law.",
+          "es": "Controla el dinero. Nada sale del Tesoro sin una ley.",
+          "src": [
+            "constitution"
+          ]
+        },
+        {
+          "en": "Impeaches and removes a president, judge or other officer.",
+          "es": "Acusa y destituye a un presidente, juez u otro funcionario.",
+          "src": [
+            "constitution"
+          ],
+          "used": {
+            "en": "Trump was impeached in 2019 and 2021 and acquitted both times.",
+            "es": "Trump fue acusado en 2019 y 2021 y absuelto ambas veces.",
+            "src": [],
+            "link": "people/donald-trump.html#line-f0"
+          }
+        },
+        {
+          "en": "Convicts in about half of impeachment trials since 1789.",
+          "es": "Condena en cerca de la mitad de los juicios políticos desde 1789.",
+          "src": [
+            "impeach"
+          ]
+        },
+        {
+          "en": "Confirms or rejects nominees.",
+          "es": "Confirma o rechaza a los candidatos.",
+          "src": [
+            "constitution"
+          ]
+        },
+        {
+          "en": "Investigates.",
+          "es": "Investiga.",
+          "src": [
+            "investigate"
+          ]
+        },
+        {
+          "en": "Alone may declare war.",
+          "es": "Es el único que puede declarar la guerra.",
+          "src": [
+            "constitution"
+          ]
+        }
+      ]
+    },
+    {
+      "by": "congress",
+      "on": "courts",
+      "items": [
+        {
+          "en": "Creates the lower courts and sets how many judges there are.",
+          "es": "Crea los tribunales inferiores y fija cuántos jueces hay.",
+          "src": [
+            "constitution",
+            "nine"
+          ]
+        },
+        {
+          "en": "Impeaches and removes judges.",
+          "es": "Acusa y destituye a los jueces.",
+          "src": [
+            "constitution"
+          ]
+        },
+        {
+          "en": "Answers a ruling with a new law, or proposes an amendment.",
+          "es": "Responde a un fallo con otra ley o propone una enmienda.",
+          "src": [
+            "constitution"
+          ]
+        }
+      ]
+    },
+    {
+      "by": "executive",
+      "on": "congress",
+      "items": [
+        {
+          "en": "Vetoes bills.",
+          "es": "Veta leyes.",
+          "src": [
+            "constitution"
+          ],
+          "used": {
+            "en": "Three vetoes from January 2025 to December 30, 2026.",
+            "es": "Tres vetos entre enero de 2025 y el 30 de diciembre de 2026.",
+            "src": [
+              "vetoes"
+            ]
+          }
+        },
+        {
+          "en": "The Vice President breaks ties in the Senate.",
+          "es": "El vicepresidente desempata en el Senado.",
+          "src": [
+            "constitution"
+          ]
+        }
+      ]
+    },
+    {
+      "by": "executive",
+      "on": "courts",
+      "items": [
+        {
+          "en": "Nominates the justices and the other judges who serve for life.",
+          "es": "Propone a los jueces del Supremo y a los demás jueces vitalicios.",
+          "src": [
+            "constitution"
+          ],
+          "used": {
+            "en": "Trump appointed three of the nine justices, all in his first term.",
+            "es": "Trump nombró a tres de los nueve jueces del Supremo, todos en su primer mandato.",
+            "src": [
+              "justices"
+            ]
+          }
+        },
+        {
+          "en": "Pardons federal crimes, except in impeachment.",
+          "es": "Indulta delitos federales, salvo en un juicio político.",
+          "src": [
+            "constitution"
+          ],
+          "used": {
+            "en": "On January 20, 2025 Trump pardoned about 1,500 January 6 defendants.",
+            "es": "El 20 de enero de 2025 Trump indultó a unos 1500 acusados por el 6 de enero.",
+            "src": [],
+            "link": "people/donald-trump.html#line-f1"
+          }
+        }
+      ]
+    },
+    {
+      "by": "courts",
+      "on": "executive",
+      "items": [
+        {
+          "en": "Strike down orders that break the law or the Constitution.",
+          "es": "Anulan órdenes contrarias a la ley o a la Constitución.",
+          "src": [
+            "marbury"
+          ],
+          "used": {
+            "en": "February 20, 2026: emergency tariffs. The law the President used “does not authorize” them.",
+            "es": "20 de febrero de 2026: aranceles de emergencia. La ley que usó el presidente no los autoriza.",
+            "src": [
+              "tariffs"
+            ]
+          }
+        },
+        {
+          "en": "Can rule against the president who appointed them.",
+          "es": "Pueden fallar contra el presidente que los nombró.",
+          "src": [
+            "constitution"
+          ],
+          "used": {
+            "en": "June 30, 2026: the order ending birthright citizenship was struck down.",
+            "es": "30 de junio de 2026: se anuló la orden que ponía fin a la ciudadanía por nacimiento.",
+            "src": [
+              "birth"
+            ]
+          }
+        },
+        {
+          "en": "Pause an action while a case goes on.",
+          "es": "Suspenden una medida mientras se decide el caso.",
+          "src": [
+            "guard"
+          ],
+          "used": {
+            "en": "December 23, 2025: the Supreme Court refused to let National Guard troops deploy in Illinois for now.",
+            "es": "23 de diciembre de 2025: el Supremo se negó a permitir por ahora el despliegue de la Guardia Nacional en Illinois.",
+            "src": [
+              "guard"
+            ],
+            "link": "events/national-guard-deployments-2025.html"
+          }
+        }
+      ]
+    },
+    {
+      "by": "courts",
+      "on": "congress",
+      "items": [
+        {
+          "en": "Strike down laws that break the Constitution. The power is not written there; the Supreme Court claimed it in 1803.",
+          "es": "Anulan leyes contrarias a la Constitución. Ese poder no está escrito en ella; el Supremo lo afirmó en 1803.",
+          "src": [
+            "marbury"
+          ],
+          "used": {
+            "en": "June 29, 2026: the limits Congress had set on firing trade commissioners.",
+            "es": "29 de junio de 2026: los límites que el Congreso puso al despido de los comisionados de comercio.",
+            "src": [
+              "slaughter"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "strain": [
+    {
+      "id": "firing",
+      "name": {
+        "en": "Who can be fired",
+        "es": "A quién se puede despedir"
+      },
+      "text": [
+        {
+          "en": "Since 1935 the Court had let Congress protect the heads of independent agencies from being fired at will. On June 29, 2026, in Trump v. Slaughter, it overruled that case by 6 to 3.",
+          "es": "Desde 1935 el Tribunal permitía al Congreso proteger del despido libre a quienes dirigen agencias independientes. El 29 de junio de 2026, en Trump v. Slaughter, anuló ese precedente por 6 a 3.",
+          "src": [
+            "slaughter",
+            "slaughternpr"
+          ]
+        }
+      ],
+      "sides": [
+        {
+          "en": "The majority: officers who use executive power “must be removable by the President”, to stay accountable to him.",
+          "es": "La mayoría: el presidente debe poder destituir a quienes ejercen poder ejecutivo, para que respondan ante él.",
+          "src": [
+            "slaughterlaw"
+          ]
+        },
+        {
+          "en": "The dissent: the ruling gives the President “a power unknown even to the English Crown”.",
+          "es": "La disidencia: el fallo da al presidente un poder que ni la Corona inglesa tuvo.",
+          "src": [
+            "slaughternpr"
+          ]
+        }
+      ],
+      "left": {
+        "en": "The same day the Court kept Lisa Cook on the Federal Reserve Board while her case goes on, 5 to 4.",
+        "es": "El mismo día el Tribunal mantuvo a Lisa Cook en la Reserva Federal mientras sigue su caso, por 5 a 4.",
+        "src": [
+          "cook"
+        ]
+      }
+    },
+    {
+      "id": "watchdogs",
+      "name": {
+        "en": "The watchdogs inside",
+        "es": "Los vigilantes internos"
+      },
+      "text": [
+        {
+          "en": "Inspectors general look for waste and abuse inside each agency. Days into his second term the President fired 17 of them without telling Congress first.",
+          "es": "Los inspectores generales buscan abusos y despilfarro dentro de cada agencia. A los pocos días de su segundo mandato, el presidente despidió a 17 sin avisar antes al Congreso.",
+          "src": [
+            "igs"
+          ]
+        }
+      ],
+      "sides": [
+        {
+          "en": "Judge Ana Reyes, September 2025: “President Trump violated the IGA. That much is obvious.”",
+          "es": "La jueza Ana Reyes, septiembre de 2025: el presidente violó la ley de inspectores generales, y eso es evidente.",
+          "src": [
+            "igs"
+          ]
+        }
+      ],
+      "left": {
+        "en": "She did not give them their jobs back: the President could lawfully fire them again with 30 days’ notice and a reason.",
+        "es": "No les devolvió el puesto: el presidente podría volver a despedirlos legalmente con 30 días de aviso y un motivo.",
+        "src": [
+          "igs"
+        ]
+      }
+    },
+    {
+      "id": "money",
+      "name": {
+        "en": "Spending what Congress voted",
+        "es": "Gastar lo que votó el Congreso"
+      },
+      "text": [
+        {
+          "en": "A 1974 law lets a president hold back money only for short periods and only after telling Congress. The Government Accountability Office has found several violations since 2025, among them research grants at the National Institutes of Health.",
+          "es": "Una ley de 1974 solo permite al presidente retener fondos por poco tiempo y tras avisar al Congreso. La GAO ha hallado varias infracciones desde 2025, entre ellas en becas de investigación de los Institutos Nacionales de Salud.",
+          "src": [
+            "ica",
+            "nih"
+          ]
+        }
+      ],
+      "sides": [
+        {
+          "en": "GAO: the law does not allow holding money until it expires, known as a pocket rescission.",
+          "es": "GAO: la ley no permite retener el dinero hasta que caduque.",
+          "src": [
+            "ica"
+          ]
+        }
+      ],
+      "left": {
+        "en": "GAO can sue to have money released. Its findings do not release it by themselves.",
+        "es": "La GAO puede demandar para que se libere el dinero. Sus conclusiones no lo liberan por sí solas.",
+        "src": [
+          "ica"
+        ]
+      }
+    },
+    {
+      "id": "war",
+      "name": {
+        "en": "Going to war",
+        "es": "Ir a la guerra"
+      },
+      "text": [
+        {
+          "en": "Only Congress can declare war. The War Powers Resolution says that forces must leave within 60 days, or 90 at most, unless Congress approves.",
+          "es": "Solo el Congreso puede declarar la guerra. La Resolución de Poderes de Guerra ordena retirar las fuerzas en 60 días, 90 como máximo, salvo que el Congreso lo apruebe.",
+          "src": [
+            "constitution",
+            "wpr"
+          ]
+        },
+        {
+          "en": "On June 23, 2026 Congress told the President to end the Iran war. The Senate vote was 50 to 48. It was a concurrent resolution, which does not go to the President and which ABC News reported does not have the force of law.",
+          "es": "El 23 de junio de 2026 el Congreso pidió al presidente poner fin a la guerra con Irán. El Senado votó 50 a 48. Era una resolución concurrente, que no pasa por el presidente y que, según ABC News, no tiene fuerza de ley.",
+          "src": [
+            "iranjune",
+            "iranjuly"
+          ]
+        }
+      ],
+      "sides": [
+        {
+          "en": "The White House: the vote had “no significance”, and hostilities had ended with the ceasefire in April.",
+          "es": "La Casa Blanca: el voto no tenía importancia y las hostilidades habían terminado con el alto el fuego de abril.",
+          "src": [
+            "iranjune"
+          ]
+        }
+      ],
+      "left": {
+        "en": "A binding resolution can be vetoed. After the strikes on Havana, Democrats in the new majority promised another vote.",
+        "es": "Una resolución vinculante puede vetarse. Tras los ataques a La Habana, los demócratas de la nueva mayoría prometieron otra votación.",
+        "src": [
+          "cubawar"
+        ],
+        "link": "events/us-strikes-cuba-2026.html"
+      }
+    },
+    {
+      "id": "crime",
+      "name": {
+        "en": "A president and the criminal law",
+        "es": "El presidente y la ley penal"
+      },
+      "text": [
+        {
+          "en": "The Justice Department has held since 2000 that a sitting president cannot be prosecuted. In 2024 the Supreme Court ruled that former presidents have full immunity for core powers, at least presumptive immunity for other official acts, and none for unofficial acts.",
+          "es": "El Departamento de Justicia sostiene desde 2000 que no se puede procesar a un presidente en ejercicio. En 2024 el Supremo resolvió que los expresidentes tienen inmunidad total por sus poderes esenciales, al menos presunta por otros actos oficiales, y ninguna por los no oficiales.",
+          "src": [
+            "olc",
+            "immunity"
+          ]
+        }
+      ],
+      "sides": [],
+      "left": {
+        "en": "Impeachment does not depend on either rule. It needs a House majority and two-thirds of the Senate.",
+        "es": "El juicio político no depende de ninguna de las dos reglas. Requiere mayoría en la Cámara y dos tercios del Senado.",
+        "src": [
+          "constitution"
+        ]
+      }
+    },
+    {
+      "id": "orders",
+      "name": {
+        "en": "How far one judge can reach",
+        "es": "Hasta dónde llega un solo juez"
+      },
+      "text": [
+        {
+          "en": "In June 2025 the Supreme Court ruled 6 to 3 that orders by one judge blocking a policy for the whole country likely go beyond the courts’ power.",
+          "es": "En junio de 2025 el Supremo resolvió por 6 a 3 que las órdenes de un juez que bloquean una política en todo el país probablemente exceden el poder de los tribunales.",
+          "src": [
+            "casa"
+          ]
+        }
+      ],
+      "sides": [],
+      "left": {
+        "en": "An order can still give full relief to the people who sued.",
+        "es": "Una orden aún puede proteger por completo a quienes demandaron.",
+        "src": [
+          "casa"
+        ]
+      }
+    }
+  ],
+  "remove": [
+    {
+      "who": {
+        "en": "The President",
+        "es": "El presidente"
+      },
+      "how": {
+        "en": "Impeachment by a House majority, then conviction by two-thirds of the Senate. Or voters, at the next election.",
+        "es": "Acusación por mayoría de la Cámara y condena por dos tercios del Senado. O los votantes, en la siguiente elección."
+      },
+      "src": [
+        "constitution"
+      ]
+    },
+    {
+      "who": {
+        "en": "The President, if unable to serve",
+        "es": "El presidente, si no puede ejercer"
+      },
+      "how": {
+        "en": "The Vice President and a majority of the Cabinet can hand the powers to the Vice President. If the President objects, Congress decides, by two-thirds of both chambers.",
+        "es": "El vicepresidente y la mayoría del gabinete pueden pasar los poderes al vicepresidente. Si el presidente se opone, decide el Congreso, por dos tercios de ambas cámaras."
+      },
+      "src": [
+        "amend"
+      ]
+    },
+    {
+      "who": {
+        "en": "A Cabinet secretary",
+        "es": "Un miembro del gabinete"
+      },
+      "how": {
+        "en": "The President, at any time. Congress, by impeachment.",
+        "es": "El presidente, en cualquier momento. El Congreso, por juicio político."
+      },
+      "src": [
+        "constitution",
+        "slaughterlaw"
+      ]
+    },
+    {
+      "who": {
+        "en": "A federal judge or justice",
+        "es": "Un juez federal"
+      },
+      "how": {
+        "en": "Only Congress, by impeachment and conviction.",
+        "es": "Solo el Congreso, por juicio político y condena."
+      },
+      "src": [
+        "constitution"
+      ]
+    },
+    {
+      "who": {
+        "en": "A member of Congress",
+        "es": "Un miembro del Congreso"
+      },
+      "how": {
+        "en": "Voters, or two-thirds of that member’s own chamber.",
+        "es": "Los votantes, o dos tercios de su propia cámara."
+      },
+      "src": [
+        "constitution"
+      ]
+    },
+    {
+      "who": {
+        "en": "A Federal Reserve governor",
+        "es": "Un gobernador de la Reserva Federal"
+      },
+      "how": {
+        "en": "The President, but only for cause, with notice and a hearing.",
+        "es": "El presidente, pero solo con causa, con aviso y audiencia."
+      },
+      "src": [
+        "slaughterlaw"
+      ]
+    }
+  ],
+  "acting": {
+    "en": "When a post that needs the Senate falls empty, the President can choose an acting head without a vote: the deputy, another confirmed official, or a senior employee of the agency. The law limits how long.",
+    "es": "Cuando queda vacío un puesto que requiere al Senado, el presidente puede elegir sin votación a un interino: el segundo al mando, otro cargo confirmado o un empleado de alto nivel de la agencia. La ley limita el tiempo.",
+    "src": [
+      "vacancies"
+    ]
+  },
+  "line": [
+    [
+      "Vice President",
+      "Vicepresidente",
+      "JD Vance"
+    ],
+    [
+      "Speaker of the House",
+      "Presidente de la Cámara",
+      "Mike Johnson"
+    ],
+    [
+      "President pro tempore of the Senate",
+      "Presidente pro tempore del Senado",
+      "Chuck Grassley"
+    ],
+    [
+      "Secretary of State",
+      "Secretario de Estado",
+      "Marco Rubio"
+    ],
+    [
+      "Secretary of the Treasury",
+      "Secretario del Tesoro",
+      "Scott Bessent"
+    ],
+    [
+      "Secretary of Defense",
+      "Secretario de Defensa",
+      "Pete Hegseth"
+    ],
+    [
+      "Attorney General",
+      "Fiscal general",
+      "Todd Blanche"
+    ],
+    [
+      "Secretary of the Interior",
+      "Secretario del Interior",
+      "Doug Burgum"
+    ],
+    [
+      "Secretary of Agriculture",
+      "Secretaria de Agricultura",
+      "Brooke Rollins"
+    ],
+    [
+      "Secretary of Commerce",
+      "Secretario de Comercio",
+      "Howard Lutnick"
+    ],
+    [
+      "Secretary of Labor",
+      "Secretario de Trabajo",
+      "Keith Sonderling"
+    ],
+    [
+      "Secretary of Health and Human Services",
+      "Secretario de Salud",
+      "Robert F. Kennedy Jr."
+    ],
+    [
+      "Secretary of Housing and Urban Development",
+      "Secretario de Vivienda",
+      "Scott Turner"
+    ],
+    [
+      "Secretary of Transportation",
+      "Secretario de Transporte",
+      "Sean Duffy"
+    ],
+    [
+      "Secretary of Energy",
+      "Secretario de Energía",
+      "Chris Wright"
+    ],
+    [
+      "Secretary of Education",
+      "Secretaria de Educación",
+      "Linda McMahon"
+    ],
+    [
+      "Secretary of Veterans Affairs",
+      "Secretario de Asuntos de Veteranos",
+      "Doug Collins"
+    ],
+    [
+      "Secretary of Homeland Security",
+      "Secretario de Seguridad Nacional",
+      "Markwayne Mullin"
+    ]
+  ],
+  "line_note": {
+    "en": "Numbers two and three change with the new Congress. Anyone who is not eligible to be president is passed over.",
+    "es": "El segundo y el tercero cambian con el nuevo Congreso. Se salta a quien no cumpla los requisitos para ser presidente.",
+    "src": [
+      "line",
+      "linelaw"
+    ]
+  },
+  "people": [
+    {
+      "en": "Vote. The whole House is elected every two years, a third of the Senate every two years, and the President every four. No one can be elected president more than twice.",
+      "es": "Votar. Toda la Cámara se elige cada dos años, un tercio del Senado cada dos años y el presidente cada cuatro. Nadie puede ser elegido presidente más de dos veces.",
+      "src": [
+        "constitution",
+        "amend"
+      ]
+    },
+    {
+      "en": "Speak, publish, gather and petition. The First Amendment protects all four from the government.",
+      "es": "Hablar, publicar, reunirse y presentar peticiones. La Primera Enmienda protege todo ello frente al gobierno.",
+      "src": [
+        "rights"
+      ]
+    },
+    {
+      "en": "Sit on a jury. In a criminal trial, the accused has a right to one.",
+      "es": "Ser jurado. En un juicio penal, el acusado tiene derecho a un jurado.",
+      "src": [
+        "rights"
+      ]
+    },
+    {
+      "en": "Ask for records. Anyone can request them from a federal agency under the Freedom of Information Act.",
+      "es": "Pedir documentos. Cualquiera puede solicitarlos a una agencia federal con la ley de libertad de información.",
+      "src": [
+        "foia"
+      ]
+    },
+    {
+      "en": "Act through your state. Powers the Constitution does not give the federal government belong to the states or the people.",
+      "es": "Actuar desde su estado. Los poderes que la Constitución no da al gobierno federal son de los estados o del pueblo.",
+      "src": [
+        "rights"
+      ]
+    },
+    {
+      "en": "Change the Constitution. Two-thirds of both chambers propose an amendment and three-fourths of the states must agree.",
+      "es": "Cambiar la Constitución. Dos tercios de ambas cámaras proponen una enmienda y deben aceptarla tres cuartas partes de los estados.",
+      "src": [
+        "constitution"
+      ]
+    }
+  ],
+  "justices_src": [
+    "justices"
+  ],
+  "committees_src": [
+    "investigate",
+    "housechairs",
+    "senchairs"
+  ],
+  "sources": [
+    {
+      "id": "cabinet",
+      "tier": 1,
+      "title": "The Cabinet",
+      "publisher": "The White House",
+      "date": "",
+      "url": "https://www.whitehouse.gov/administration/the-cabinet/",
+      "archived_url": "",
+      "checked": "2026-12-31",
+      "link_status": "opened and read 2026-12-31"
+    },
+    {
+      "id": "admin",
+      "tier": 1,
+      "title": "The Administration",
+      "publisher": "The White House",
+      "date": "",
+      "url": "https://www.whitehouse.gov/administration/",
+      "archived_url": "",
+      "checked": "2026-12-31",
+      "link_status": "opened and read 2026-12-31"
+    },
+    {
+      "id": "miller",
+      "tier": 1,
+      "title": "President Trump Names Stephen Miller as 33rd White House Chief of Staff",
+      "publisher": "The White House",
+      "date": "2026-11-06",
+      "url": "https://www.whitehouse.gov/releases/2026/11/president-trump-names-stephen-miller-as-33rd-white-house-chief-of-staff/",
+      "archived_url": "",
+      "checked": "2026-12-31",
+      "link_status": "opened and read 2026-12-31"
+    },
+    {
+      "id": "waltz",
+      "tier": 1,
+      "title": "President Trump Names Mike Waltz as White House Press Secretary",
+      "publisher": "The White House",
+      "date": "2026-12-07",
+      "url": "https://www.whitehouse.gov/releases/2026/12/president-trump-names-decorated-green-beret-and-un-ambassador-mike-waltz-as-white-house-press-secretary/",
+      "archived_url": "",
+      "checked": "2026-12-31",
+      "link_status": "opened and read 2026-12-31"
+    },
+    {
+      "id": "un",
+      "tier": 2,
+      "title": "Who could be the next US ambassador to the UN?",
+      "publisher": "The National",
+      "date": "2026-12-18",
+      "url": "https://www.thenationalnews.com/news/us/2026/12/18/who-could-be-the-next-us-ambassador-to-the-un/",
+      "archived_url": "",
+      "checked": "2026-12-31",
+      "link_status": "opened and read 2026-12-31"
+    },
+    {
+      "id": "rubio",
+      "tier": 2,
+      "title": "Rubio named NSA after 16 months as acting",
+      "publisher": "Washington Examiner, in Colorado Politics",
+      "date": "2026-09-22",
+      "url": "https://www.coloradopolitics.com/2026/09/22/rubio-named-nsa-after-16-months-as-acting/",
+      "archived_url": "",
+      "checked": "2026-12-31",
+      "link_status": "opened and read 2026-12-31"
+    },
+    {
+      "id": "exits",
+      "tier": 2,
+      "title": "Who goes next? Trump’s Cabinet faces exit pressure before Dem Senate takeover",
+      "publisher": "Yahoo News",
+      "date": "2026-12",
+      "url": "https://www.yahoo.com/news/politics/articles/goes-next-trump-cabinet-faces-110006541.html",
+      "archived_url": "",
+      "checked": "2026-12-31",
+      "link_status": "opened and read 2026-12-31"
+    },
+    {
+      "id": "warname",
+      "tier": 2,
+      "title": "Congress rejects Trump’s Department of War name change",
+      "publisher": "ABC News",
+      "date": "2026-12-09",
+      "url": "https://abcnews.com/Politics/congress-rejects-trumps-department-war-change/story?id=138799969",
+      "archived_url": "",
+      "checked": "2026-12-31",
+      "link_status": "opened and read 2026-12-31"
+    },
+    {
+      "id": "depts",
+      "tier": 1,
+      "title": "The Executive Branch",
+      "publisher": "The White House (archived site, 2017 to 2021)",
+      "date": "",
+      "url": "https://trumpwhitehouse.archives.gov/about-the-white-house/the-executive-branch/",
+      "archived_url": "",
+      "checked": "2026-12-31",
+      "link_status": "opened and read 2026-12-31"
+    },
+    {
+      "id": "doj",
+      "tier": 1,
+      "title": "Agencies of the Department of Justice",
+      "publisher": "U.S. Department of Justice",
+      "date": "",
+      "url": "https://www.justice.gov/agencies/chart/map",
+      "archived_url": "",
+      "checked": "2026-12-31",
+      "link_status": "opened and read 2026-12-31"
+    },
+    {
+      "id": "dhs",
+      "tier": 1,
+      "title": "Operational and Support Components",
+      "publisher": "U.S. Department of Homeland Security",
+      "date": "",
+      "url": "https://www.dhs.gov/operational-and-support-components",
+      "archived_url": "",
+      "checked": "2026-12-31",
+      "link_status": "opened and read 2026-12-31"
+    },
+    {
+      "id": "fbi",
+      "tier": 1,
+      "title": "Leadership and Structure",
+      "publisher": "Federal Bureau of Investigation",
+      "date": "",
+      "url": "https://www.fbi.gov/about/leadership-and-structure",
+      "archived_url": "",
+      "checked": "2026-12-31",
+      "link_status": "opened and read 2026-12-31"
+    },
+    {
+      "id": "ice",
+      "tier": 2,
+      "title": "Dave Venturella to serve as acting ICE director, DHS announces",
+      "publisher": "ABC News",
+      "date": "2026-05-12",
+      "url": "https://abcnews.com/Politics/dave-venturella-serve-acting-ice-director-dhs-announces/story?id=132903321",
+      "archived_url": "",
+      "checked": "2026-12-31",
+      "link_status": "opened and read 2026-12-31"
+    },
+    {
+      "id": "odni",
+      "tier": 1,
+      "title": "About the Intelligence Community",
+      "publisher": "Office of the Director of National Intelligence",
+      "date": "",
+      "url": "https://www.odni.gov/about/",
+      "archived_url": "",
+      "checked": "2026-12-31",
+      "link_status": "opened and read 2026-12-31"
+    },
+    {
+      "id": "caine",
+      "tier": 1,
+      "title": "Chairman of the Joint Chiefs of Staff",
+      "publisher": "U.S. Department of Defense (styled Department of War)",
+      "date": "",
+      "url": "https://www.war.gov/About/Chairman-of-the-Joint-Chiefs-of-Staff/",
+      "archived_url": "",
+      "checked": "2026-12-31",
+      "link_status": "opened and read 2026-12-31"
+    },
+    {
+      "id": "chain",
+      "tier": 1,
+      "title": "10 U.S.C. § 162, combatant commands and the chain of command",
+      "publisher": "U.S. Code, at the Legal Information Institute",
+      "date": "",
+      "url": "https://www.law.cornell.edu/uscode/text/10/162",
+      "archived_url": "",
+      "checked": "2026-12-31",
+      "link_status": "opened and read 2026-12-31"
+    },
+    {
+      "id": "fed",
+      "tier": 1,
+      "title": "Board Members",
+      "publisher": "Board of Governors of the Federal Reserve System",
+      "date": "",
+      "url": "https://www.federalreserve.gov/aboutthefed/bios/board/default.htm",
+      "archived_url": "",
+      "checked": "2026-12-31",
+      "link_status": "opened and read 2026-12-31"
+    },
+    {
+      "id": "sec",
+      "tier": 1,
+      "title": "SEC Commissioners",
+      "publisher": "U.S. Securities and Exchange Commission",
+      "date": "",
+      "url": "https://www.sec.gov/about/sec-commissioners",
+      "archived_url": "",
+      "checked": "2026-12-31",
+      "link_status": "opened and read 2026-12-31"
+    },
+    {
+      "id": "ftc",
+      "tier": 2,
+      "title": "FTC in 2027: Five Seats, Two Commissioners, and an Uncertain Future",
+      "publisher": "Kilpatrick Townsend",
+      "date": "2026-12-21",
+      "url": "https://ktslaw.com/blog/kilpatrick%20ad%20vantage/2026/12/ftc%20in%202027",
+      "archived_url": "",
+      "checked": "2026-12-31",
+      "link_status": "opened and read 2026-12-31"
+    },
+    {
+      "id": "fec",
+      "tier": 1,
+      "title": "Commissioners",
+      "publisher": "Federal Election Commission",
+      "date": "",
+      "url": "https://www.fec.gov/about/leadership-and-structure/commissioners/",
+      "archived_url": "",
+      "checked": "2026-12-31",
+      "link_status": "opened and read 2026-12-31"
+    },
+    {
+      "id": "nlrb",
+      "tier": 1,
+      "title": "The Board",
+      "publisher": "National Labor Relations Board",
+      "date": "",
+      "url": "https://www.nlrb.gov/about-nlrb/who-we-are/the-board",
+      "archived_url": "",
+      "checked": "2026-12-31",
+      "link_status": "opened and read 2026-12-31"
+    },
+    {
+      "id": "senlead",
+      "tier": 1,
+      "title": "Leadership and Officers",
+      "publisher": "United States Senate",
+      "date": "",
+      "url": "https://www.senate.gov/senators/leadership.htm",
+      "archived_url": "",
+      "checked": "2026-12-31",
+      "link_status": "opened and read 2026-12-31"
+    },
+    {
+      "id": "houselead",
+      "tier": 1,
+      "title": "Leadership",
+      "publisher": "United States House of Representatives",
+      "date": "",
+      "url": "https://www.house.gov/leadership",
+      "archived_url": "",
+      "checked": "2026-12-31",
+      "link_status": "opened and read 2026-12-31"
+    },
+    {
+      "id": "housenow",
+      "tier": 1,
+      "title": "Party Breakdown",
+      "publisher": "House Press Gallery",
+      "date": "2026-12-24",
+      "url": "https://pressgallery.house.gov/member-data/party-breakdown",
+      "archived_url": "",
+      "checked": "2026-12-31",
+      "link_status": "opened and read 2026-12-31"
+    },
+    {
+      "id": "results",
+      "tier": 2,
+      "title": "Final 2026 midterm election results",
+      "publisher": "Yahoo News",
+      "date": "2026-11-25",
+      "url": "https://www.yahoo.com/news/politics/article/final-2026-midterm-election-results-democrats-reach-258-house-seats-their-most-since-1992-as-foxx-concedes-in-north-carolina-what-they-can-and-cant-do-next-182515399.html",
+      "archived_url": "",
+      "checked": "2026-12-31",
+      "link_status": "opened and read 2026-12-31"
+    },
+    {
+      "id": "glance",
+      "tier": 2,
+      "title": "The 120th Congress at a Glance",
+      "publisher": "Mortar Strategies",
+      "date": "2026-12-20",
+      "url": "https://img1.wsimg.com/blobby/go/14f15c86-2e0c-4e6c-a6c6-bffe3a8df3b7/120th%20Congress%20at%20a%20Glance%202027.pdf",
+      "archived_url": "",
+      "checked": "2026-12-31",
+      "link_status": "opened and read 2026-12-31"
+    },
+    {
+      "id": "jeffries",
+      "tier": 2,
+      "title": "House Democrats nominate Hakeem Jeffries for speaker of the House",
+      "publisher": "ABC News",
+      "date": "2026-11-18",
+      "url": "https://abcnews.com/Politics/hakeem-jeffries-poised-become-black-speaker-house/story?id=138119938",
+      "archived_url": "",
+      "checked": "2026-12-31",
+      "link_status": "opened and read 2026-12-31"
+    },
+    {
+      "id": "jordan",
+      "tier": 2,
+      "title": "House Republicans elect Jim Jordan as minority leader for the next Congress",
+      "publisher": "ABC News",
+      "date": "2026-11-10",
+      "url": "https://abcnews.com/Politics/house-republicans-elect-jim-jordan-minority-leader-congress/story?id=138016685",
+      "archived_url": "",
+      "checked": "2026-12-31",
+      "link_status": "opened and read 2026-12-31"
+    },
+    {
+      "id": "schumer",
+      "tier": 2,
+      "title": "Schumer elected Senate majority leader",
+      "publisher": "CBS News",
+      "date": "2026-12-01",
+      "url": "https://www.cbsnews.com/news/chuck-schumer-senate-majority-leader-democrats-chris-van-hollen/",
+      "archived_url": "",
+      "checked": "2026-12-31",
+      "link_status": "opened and read 2026-12-31"
+    },
+    {
+      "id": "protem",
+      "tier": 2,
+      "title": "Ruling the Senate: Chairs of the 120th Congress",
+      "publisher": "DemList",
+      "date": "2026-12",
+      "url": "https://demlist.substack.com/p/demdaily-senate-leaders-committee-chairs-120th-congress",
+      "archived_url": "",
+      "checked": "2026-12-31",
+      "link_status": "opened and read 2026-12-31"
+    },
+    {
+      "id": "senchairs",
+      "tier": 1,
+      "title": "Committee Chairmanships for the 120th Congress",
+      "publisher": "Senate Democratic leader",
+      "date": "2026-12-16",
+      "url": "https://www.democrats.senate.gov/newsroom/press-releases/leader-schumer-announces-committee-chairmanships-for-the-120th-congress",
+      "archived_url": "",
+      "checked": "2026-12-31",
+      "link_status": "opened and read 2026-12-31"
+    },
+    {
+      "id": "housechairs",
+      "tier": 1,
+      "title": "House Democratic Committee Chairs for the 120th Congress",
+      "publisher": "New Democrat Coalition, U.S. House",
+      "date": "2026-12-10",
+      "url": "https://newdemocratcoalition.house.gov/media-center/press-releases/new-dem-chair-elect-budzinski-congratulates-house-democratic-committee-chairs-for-the-120th-congress",
+      "archived_url": "",
+      "checked": "2026-12-31",
+      "link_status": "opened and read 2026-12-31"
+    },
+    {
+      "id": "constitution",
+      "tier": 1,
+      "title": "The Constitution of the United States: A Transcription",
+      "publisher": "National Archives",
+      "date": "",
+      "url": "https://www.archives.gov/founding-docs/constitution-transcript",
+      "archived_url": "",
+      "checked": "2026-12-31",
+      "link_status": "opened and read 2026-12-31"
+    },
+    {
+      "id": "amend",
+      "tier": 1,
+      "title": "Amendments 11 to 27",
+      "publisher": "National Archives",
+      "date": "",
+      "url": "https://www.archives.gov/founding-docs/amendments-11-27",
+      "archived_url": "",
+      "checked": "2026-12-31",
+      "link_status": "opened and read 2026-12-31"
+    },
+    {
+      "id": "rights",
+      "tier": 1,
+      "title": "The Bill of Rights: A Transcription",
+      "publisher": "National Archives",
+      "date": "",
+      "url": "https://www.archives.gov/founding-docs/bill-of-rights-transcript",
+      "archived_url": "",
+      "checked": "2026-12-31",
+      "link_status": "opened and read 2026-12-31"
+    },
+    {
+      "id": "usagov",
+      "tier": 1,
+      "title": "Branches of the U.S. government",
+      "publisher": "USA.gov",
+      "date": "",
+      "url": "https://www.usa.gov/branches-of-government",
+      "archived_url": "",
+      "checked": "2026-12-31",
+      "link_status": "opened and read 2026-12-31"
+    },
+    {
+      "id": "line",
+      "tier": 1,
+      "title": "Order of presidential succession",
+      "publisher": "USA.gov",
+      "date": "",
+      "url": "https://www.usa.gov/presidential-succession",
+      "archived_url": "",
+      "checked": "2026-12-31",
+      "link_status": "opened and read 2026-12-31"
+    },
+    {
+      "id": "linelaw",
+      "tier": 1,
+      "title": "3 U.S.C. § 19, vacancy in both offices",
+      "publisher": "U.S. Code, at the Legal Information Institute",
+      "date": "",
+      "url": "https://www.law.cornell.edu/uscode/text/3/19",
+      "archived_url": "",
+      "checked": "2026-12-31",
+      "link_status": "opened and read 2026-12-31"
+    },
+    {
+      "id": "justices",
+      "tier": 1,
+      "title": "Current Members",
+      "publisher": "Supreme Court of the United States",
+      "date": "",
+      "url": "https://www.supremecourt.gov/about/biographies.aspx",
+      "archived_url": "",
+      "checked": "2026-12-31",
+      "link_status": "opened and read 2026-12-31"
+    },
+    {
+      "id": "nine",
+      "tier": 1,
+      "title": "The Court as an Institution",
+      "publisher": "Supreme Court of the United States",
+      "date": "",
+      "url": "https://www.supremecourt.gov/about/institution.aspx",
+      "archived_url": "",
+      "checked": "2026-12-31",
+      "link_status": "opened and read 2026-12-31"
+    },
+    {
+      "id": "courts",
+      "tier": 1,
+      "title": "Court Role and Structure",
+      "publisher": "United States Courts",
+      "date": "",
+      "url": "https://www.uscourts.gov/about-federal-courts/court-role-and-structure",
+      "archived_url": "",
+      "checked": "2026-12-31",
+      "link_status": "opened and read 2026-12-31"
+    },
+    {
+      "id": "judges",
+      "tier": 1,
+      "title": "Vacancy Summary for December 2026",
+      "publisher": "United States Courts",
+      "date": "2026-12-16",
+      "url": "https://www.uscourts.gov/judges-judgeships/judicial-vacancies/archive-judicial-vacancies/2026/12/summary",
+      "archived_url": "",
+      "checked": "2026-12-31",
+      "link_status": "opened and read 2026-12-31"
+    },
+    {
+      "id": "marbury",
+      "tier": 1,
+      "title": "Marbury v. Madison (1803)",
+      "publisher": "National Archives",
+      "date": "",
+      "url": "https://www.archives.gov/milestone-documents/marbury-v-madison",
+      "archived_url": "",
+      "checked": "2026-12-31",
+      "link_status": "opened and read 2026-12-31"
+    },
+    {
+      "id": "vetoes",
+      "tier": 1,
+      "title": "Vetoes by President Donald J. Trump, second term",
+      "publisher": "United States Senate",
+      "date": "",
+      "url": "https://www.senate.gov/legislative/vetoes/TrumpDJ2.htm",
+      "archived_url": "",
+      "checked": "2026-12-31",
+      "link_status": "opened and read 2026-12-31"
+    },
+    {
+      "id": "override",
+      "tier": 2,
+      "title": "Congress votes to force the release of more Epstein records, overriding Trump’s veto",
+      "publisher": "Associated Press, at KCTV5",
+      "date": "2026-12-17",
+      "url": "https://www.kctv5.com/2026/12/17/house-votes-overwhelmingly-override-trumps-veto-epstein-transparency-bill/?outputType=amp",
+      "archived_url": "",
+      "checked": "2026-12-31",
+      "link_status": "opened and read 2026-12-31"
+    },
+    {
+      "id": "cloture",
+      "tier": 1,
+      "title": "About Filibusters and Cloture",
+      "publisher": "United States Senate",
+      "date": "",
+      "url": "https://www.senate.gov/about/powers-procedures/filibusters-cloture.htm",
+      "archived_url": "",
+      "checked": "2026-12-31",
+      "link_status": "opened and read 2026-12-31"
+    },
+    {
+      "id": "investigate",
+      "tier": 1,
+      "title": "About Investigations",
+      "publisher": "United States Senate",
+      "date": "",
+      "url": "https://www.senate.gov/about/powers-procedures/investigations.htm",
+      "archived_url": "",
+      "checked": "2026-12-31",
+      "link_status": "opened and read 2026-12-31"
+    },
+    {
+      "id": "impeach",
+      "tier": 1,
+      "title": "About Impeachment",
+      "publisher": "United States Senate",
+      "date": "",
+      "url": "https://www.senate.gov/about/powers-procedures/impeachment.htm",
+      "archived_url": "",
+      "checked": "2026-12-31",
+      "link_status": "opened and read 2026-12-31"
+    },
+    {
+      "id": "tariffs",
+      "tier": 2,
+      "title": "A breakdown of the court’s tariff decision",
+      "publisher": "SCOTUSblog",
+      "date": "2026-02-20",
+      "url": "https://www.scotusblog.com/2026/02/a-breakdown-of-the-courts-tariff-decision/",
+      "archived_url": "",
+      "checked": "2026-12-31",
+      "link_status": "opened and read 2026-12-31"
+    },
+    {
+      "id": "birth",
+      "tier": 2,
+      "title": "Supreme Court strikes down Trump’s order ending birthright citizenship",
+      "publisher": "SCOTUSblog",
+      "date": "2026-06-30",
+      "url": "https://www.scotusblog.com/2026/06/supreme-court-strikes-down-trumps-order-ending-birthright-citizenship/",
+      "archived_url": "",
+      "checked": "2026-12-31",
+      "link_status": "opened and read 2026-12-31"
+    },
+    {
+      "id": "guard",
+      "tier": 1,
+      "title": "Trump v. Illinois, No. 25A443",
+      "publisher": "Supreme Court of the United States",
+      "date": "2025-12-23",
+      "url": "https://www.supremecourt.gov/opinions/25pdf/25a443_new_b07d.pdf",
+      "archived_url": "",
+      "checked": "2026-12-31",
+      "link_status": "opened and read 2026-12-31"
+    },
+    {
+      "id": "slaughter",
+      "tier": 1,
+      "title": "Trump v. Slaughter: Statutory Removal Protections and Independent Agencies",
+      "publisher": "Constitution Annotated, Library of Congress",
+      "date": "2026-06-29",
+      "url": "https://constitution.congress.gov/browse/essay/intro.9-4-6/ALDE_00000130/",
+      "archived_url": "",
+      "checked": "2026-12-31",
+      "link_status": "opened and read 2026-12-31"
+    },
+    {
+      "id": "slaughterlaw",
+      "tier": 2,
+      "title": "US Supreme Court Reshapes Independent Agency Removals, Carves Out Fed",
+      "publisher": "Morgan Lewis",
+      "date": "2026-06",
+      "url": "https://www.morganlewis.com/pubs/2026/06/us-supreme-court-reshapes-independent-agency-removals-carves-out-fed",
+      "archived_url": "",
+      "checked": "2026-12-31",
+      "link_status": "opened and read 2026-12-31"
+    },
+    {
+      "id": "slaughternpr",
+      "tier": 2,
+      "title": "Supreme Court cements Trump’s power over agencies long considered independent",
+      "publisher": "NPR",
+      "date": "2026-06-29",
+      "url": "https://www.npr.org/2026/06/29/nx-s1-5816232/supreme-court-ftc-independent-agencies-humphreys-executor",
+      "archived_url": "",
+      "checked": "2026-12-31",
+      "link_status": "opened and read 2026-12-31"
+    },
+    {
+      "id": "cook",
+      "tier": 2,
+      "title": "Trump v. Cook",
+      "publisher": "SCOTUSblog case file",
+      "date": "2026-06-29",
+      "url": "https://www.scotusblog.com/cases/trump-v-cook/",
+      "archived_url": "",
+      "checked": "2026-12-31",
+      "link_status": "opened and read 2026-12-31"
+    },
+    {
+      "id": "igs",
+      "tier": 2,
+      "title": "Trump unlawfully fired 17 agency IGs, judge finds, but won’t reinstate them",
+      "publisher": "Federal News Network",
+      "date": "2025-09",
+      "url": "https://federalnewsnetwork.com/agency-oversight/2025/09/trump-unlawfully-fired-17-agency-igs-judge-finds-but-wont-reinstate-them/",
+      "archived_url": "",
+      "checked": "2026-12-31",
+      "link_status": "opened and read 2026-12-31"
+    },
+    {
+      "id": "ica",
+      "tier": 1,
+      "title": "Impoundment Control Act",
+      "publisher": "U.S. Government Accountability Office",
+      "date": "",
+      "url": "https://www.gao.gov/legal/appropriations-law/impoundment-control-act",
+      "archived_url": "",
+      "checked": "2026-12-31",
+      "link_status": "opened and read 2026-12-31"
+    },
+    {
+      "id": "nih",
+      "tier": 1,
+      "title": "National Institutes of Health: Application of Impoundment Control Act (B-337203)",
+      "publisher": "U.S. Government Accountability Office",
+      "date": "2025-08-05",
+      "url": "https://www.gao.gov/products/b-337203",
+      "archived_url": "",
+      "checked": "2026-12-31",
+      "link_status": "opened and read 2026-12-31"
+    },
+    {
+      "id": "gao",
+      "tier": 1,
+      "title": "Orice W. Brown, Acting Comptroller General",
+      "publisher": "U.S. Government Accountability Office",
+      "date": "",
+      "url": "https://www.gao.gov/about/comptroller-general/biography",
+      "archived_url": "",
+      "checked": "2026-12-31",
+      "link_status": "opened and read 2026-12-31"
+    },
+    {
+      "id": "ueland",
+      "tier": 2,
+      "title": "Senate won’t vote on Eric Ueland’s nomination to lead GAO",
+      "publisher": "FedScoop",
+      "date": "2026-12-17",
+      "url": "https://fedscoop.com/eric-ueland-no-senate-confirmation-vote-gao/",
+      "archived_url": "",
+      "checked": "2026-12-31",
+      "link_status": "opened and read 2026-12-31"
+    },
+    {
+      "id": "wpr",
+      "tier": 1,
+      "title": "50 U.S.C. § 1544, War Powers Resolution, congressional action",
+      "publisher": "U.S. Code, at the Legal Information Institute",
+      "date": "",
+      "url": "https://www.law.cornell.edu/uscode/text/50/1544",
+      "archived_url": "",
+      "checked": "2026-12-31",
+      "link_status": "opened and read 2026-12-31"
+    },
+    {
+      "id": "iranjune",
+      "tier": 2,
+      "title": "Congress passes war powers resolution, offering rare rebuke of Trump",
+      "publisher": "ABC News",
+      "date": "2026-06-23",
+      "url": "https://abcnews.com/Politics/senate-house-pass-war-powers-resolution-1st-time/story?id=134145998",
+      "archived_url": "",
+      "checked": "2026-12-31",
+      "link_status": "opened and read 2026-12-31"
+    },
+    {
+      "id": "iranjuly",
+      "tier": 2,
+      "title": "House, Senate split on war powers resolutions",
+      "publisher": "CQ-Roll Call, in Stars and Stripes",
+      "date": "2026-07-24",
+      "url": "https://www.stripes.com/theaters/us/2026-07-23/house-senate-split-war-powers-resolutions-22351084.html",
+      "archived_url": "",
+      "checked": "2026-12-31",
+      "link_status": "opened and read 2026-12-31"
+    },
+    {
+      "id": "cubawar",
+      "tier": 2,
+      "title": "Democrats Want to Stop Trump’s Cuba Strikes. The War Powers Act Won’t Help.",
+      "publisher": "Mother Jones",
+      "date": "2026-12-29",
+      "url": "https://www.motherjones.com/politics/2026/12/democrats-want-to-stop-trumps-cuba-strikes-the-war-powers-act-wont-help/",
+      "archived_url": "",
+      "checked": "2026-12-31",
+      "link_status": "opened and read 2026-12-31"
+    },
+    {
+      "id": "immunity",
+      "tier": 1,
+      "title": "Trump v. United States, No. 23-939",
+      "publisher": "Supreme Court of the United States, at the Legal Information Institute",
+      "date": "2024-07-01",
+      "url": "https://www.law.cornell.edu/supremecourt/text/23-939",
+      "archived_url": "",
+      "checked": "2026-12-31",
+      "link_status": "opened and read 2026-12-31"
+    },
+    {
+      "id": "olc",
+      "tier": 1,
+      "title": "A Sitting President’s Amenability to Indictment and Criminal Prosecution",
+      "publisher": "Office of Legal Counsel, U.S. Department of Justice",
+      "date": "2000-10-16",
+      "url": "https://www.justice.gov/olc/opinion/sitting-president’s-amenability-indictment-and-criminal-prosecution",
+      "archived_url": "",
+      "checked": "2026-12-31",
+      "link_status": "opened and read 2026-12-31"
+    },
+    {
+      "id": "casa",
+      "tier": 2,
+      "title": "Trump v. CASA, Inc.",
+      "publisher": "SCOTUSblog case file",
+      "date": "2025-06-27",
+      "url": "https://www.scotusblog.com/cases/trump-v-casa-inc/",
+      "archived_url": "",
+      "checked": "2026-12-31",
+      "link_status": "opened and read 2026-12-31"
+    },
+    {
+      "id": "vacancies",
+      "tier": 1,
+      "title": "5 U.S.C. § 3345, acting officer",
+      "publisher": "U.S. Code, at the Legal Information Institute",
+      "date": "",
+      "url": "https://www.law.cornell.edu/uscode/text/5/3345",
+      "archived_url": "",
+      "checked": "2026-12-31",
+      "link_status": "opened and read 2026-12-31"
+    },
+    {
+      "id": "foia",
+      "tier": 1,
+      "title": "About FOIA",
+      "publisher": "U.S. Department of Justice",
+      "date": "",
+      "url": "https://www.foia.gov/about.html",
+      "archived_url": "",
+      "checked": "2026-12-31",
+      "link_status": "opened and read 2026-12-31"
+    }
+  ]
+}
