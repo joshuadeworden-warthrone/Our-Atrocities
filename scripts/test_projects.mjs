@@ -59,6 +59,20 @@ const T=[
  const a=await open(),b=await open();await Promise.all([edit(a,W,{name:'Name from a'}),edit(b,W,{about:'About from b'}),a.evaluate(id=>{OAProjects.put(id,'record:one',true);return OAProjects.saved();},W),b.evaluate(id=>{OAProjects.put(id,'record:two',true);return OAProjects.saved();},W)]);
  for(const p of [a,b]){await p.waitForFunction(id=>{const x=OAProjects.get(id);return x.name==='Name from a'&&x.about==='About from b'&&x.items.length===3;},W);}
 }],
+['a change the browser had no time to store is kept, once',async({open,blank})=>{
+ // Leaving the page stops unfinished work in the larger storage. Here it never starts, which is the same to the next visit.
+ let p=await open();const id=await p.evaluate(w=>{const dead=()=>new Proxy({},{get:(_,k)=>k==='index'?dead:()=>({}),set:()=>true});IDBDatabase.prototype.transaction=()=>({objectStore:dead,abort(){}});
+  OAProjects.change(w,x=>{x.about='Last words';x.tasks=[{id:'aaaa',text:'one'}];});OAProjects.change(w,x=>{x.tasks=[...x.tasks,{id:'bbbb',text:'two'}];});return OAProjects.add('Brand new');},W);
+ const late=await blank.evaluate(()=>localStorage['oa-projects-late']);await p.close();
+ // The second time stands for a page that closed after the change was stored and before it was crossed out.
+ for(let i=0;i<2;i++){p=await open();const x=await all(p);assert.equal(x[W].about,'Last words');assert.deepEqual(x[W].tasks.map(t=>t.text),['one','two']);assert.equal(x[id]?.name,'Brand new');
+  assert.equal(await p.evaluate(async id=>(await OAProjects.history(id)).length,W),3,'each change is in the history once');assert.equal(await blank.evaluate(()=>localStorage['oa-projects-late']),undefined,'nothing is left waiting');
+  await p.close();await blank.evaluate(t=>{localStorage['oa-projects-late']=t;},late);}
+}],
+['a project deleted just before leaving does not come back',async({open,blank})=>{
+ let p=await open();await p.evaluate(w=>{const dead=()=>new Proxy({},{get:(_,k)=>k==='index'?dead:()=>({}),set:()=>true});IDBDatabase.prototype.transaction=()=>({objectStore:dead,abort(){}});OAProjects.change(w,x=>{x.name='Then deleted';});OAProjects.drop(w);},W);await p.close();
+ for(let i=0;i<2;i++){p=await open();assert.deepEqual(Object.keys(await all(p)),[J]);assert.equal(await p.evaluate(async id=>(await OAProjects.history(id)).length,W),0,'its history is gone too');assert.equal(await blank.evaluate(()=>localStorage['oa-projects-late']),undefined);await p.close();}
+}],
 ['a deleted project can be put back with its history, and leaves the other tab',async({open})=>{
  const a=await open(),b=await open();await edit(a,W,{name:'Two'});await a.evaluate(id=>{window.was=OAProjects.get(id);OAProjects.drop(id);return OAProjects.saved();},W);await b.waitForFunction(id=>!OAProjects.get(id),W);
  assert.equal(await edit(b,W,{name:'ghost'}),true);assert.equal((await all(b))[W],undefined);

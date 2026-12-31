@@ -57,6 +57,34 @@
   var lost = false;
   function saved() { return waiting.length ? Promise.all(waiting).then(saved) : Promise.resolve().then(function () { var ok = !lost; lost = false; return ok; }); }
   function older() { return write(KEY, raw); }
+  // Leaving the page stops what the larger storage has not finished. So each change is also written down at once in the older storage, and crossed out when it is stored.
+  // The next visit takes in what is still written there. A project remembers the last changes it took (did), so none is taken twice.
+  var LATE = 'oa-projects-late', count = 0;
+  function jot(e) { e.n = tab + (++count); var x = plain(read(LATE)); x[e.n] = e; write(LATE, x); return e.n; }
+  function cross(ns) { var x = plain(read(LATE)); ns.forEach(function (n) { delete x[n]; }); if (Object.keys(x).length) write(LATE, x); else try { localStorage.removeItem(LATE); } catch (e) { /* nothing was kept */ } }
+  var took = function (x, n) { return Array.isArray(x.did) && x.did.indexOf(n) >= 0; }, taking = function (x, n) { return (Array.isArray(x.did) ? x.did : []).concat(n).slice(-40); };
+  function late() {
+    var x = plain(read(LATE)), ns = Object.keys(x).sort(function (a, b) { return x[a].at - x[b].at; }); if (!ns.length) return Promise.resolve();
+    return tx(function (s) {
+      // One after the other: two changes to the same project must each see the one before.
+      (function next(i) {
+        if (i >= ns.length) return; var n = ns[i], e = plain(x[n]), on = function () { next(i + 1); };
+        if (typeof e.id !== 'string') { on(); return; }
+        if (e.gone) { erase(s, e.id, e.at); on(); return; }
+        s.ask(s.projects.get(e.id), function (was) {
+          var p = e.project && S.clean(e.id, e.project);
+          if (p && !was) { s.ask(s.meta.get('gone ' + e.id), function (gone) { if (!gone) { s.ask(s.projects.put(fresh(p))); log(s, e.id, 'new', []); } on(); }); return; }
+          if (!e.project && was && !took(was, n) && Array.isArray(e.steps)) { s.ask(s.projects.put(Object.assign(S.apply(was, e.steps), { at: Math.max(e.at, was.at), did: taking(was, n) }))); if (e.steps.length) log(s, e.id, 'edit', e.steps); }
+          on();
+        });
+      })(0);
+    }).then(function (ok) { if (ok) cross(ns); });
+  }
+  // Everything stored about a project goes, except that it was deleted. had collects its history.
+  function erase(s, id, at, had) {
+    s.ask(s.projects.delete(id)); s.ask(s.meta.put({ k: 'gone ' + id, at: at }));
+    s.ask(s.changes.index('project').openCursor(IDBKeyRange.only(id)), function (cur) { if (cur) { if (had) had.push(cur.value); cur.delete(); cur.continue(); } });
+  }
   // The name of the last project, for the menu on every other page (control-center.js), which does not open the larger storage.
   function label() {
     var x = list().filter(function (p) { return p.name; }).sort(function (a, b) { return b.at - a.at; })[0], now = x ? JSON.stringify({ name: x.name, at: x.at }) : null;
@@ -92,7 +120,7 @@
       r.onsuccess = function () { end(r.result); }; r.onerror = r.onblocked = function () { end(null); };
     }).then(function (x) {
       if (!x) { var y = plain(read(KEY)); Object.keys(y).slice(0, MOST).forEach(function (id) { var p = S.clean(id, y[id]); if (p) raw[id] = fresh(p); }); label(); return; }
-      db = x; db.onversionchange = function () { db.close(); }; return move().then(function () { return refresh(); });
+      db = x; db.onversionchange = function () { db.close(); }; return move().then(late).then(function () { return refresh(); });
     });
   }
   window.addEventListener('storage', function (ev) {
@@ -109,20 +137,22 @@
     var was = get(id), p = get(id); if (!was) return false; fn(p); p = S.clean(id, p); var steps = S.diff(was, p), before = raw[id]; at = at || Date.now(); if (!steps.length && at <= was.at) return true;
     raw[id] = Object.assign(S.apply(before, steps), { at: at }); if (!db) { if (older()) { label(); return true; } raw[id] = before; return false; }
     // The steps are taken on what is stored, not on this tab's copy, so two tabs do not write over each other.
+    var n = jot({ id: id, at: at, steps: steps });
     keep([id], function (s) {
       s.ask(s.projects.get(id), function (x) {
-        if (!x) return; s.ask(s.projects.put(Object.assign(S.apply(x, steps), { at: at }))); if (!steps.length) return;
+        if (!x || took(x, n)) return; s.ask(s.projects.put(Object.assign(S.apply(x, steps), { at: at, did: taking(x, n) }))); if (!steps.length) return;
         newest(s, id, function (cur) {
           var c = cur && cur.value, one = c && c.what === 'edit' && c.tab === tab && !c.undone && Date.now() - c.at < PAUSE && S.join(c.steps, steps);
           if (one) s.ask(cur.update(Object.assign(c, { at: Date.now(), steps: one }))); else log(s, id, 'edit', steps);
         });
       });
-    });
+    }).then(function () { cross([n]); });
     return true;
   }
   function create(p, changes) {
     raw[p.id] = fresh(p); if (!db) { if (older()) { label(); return true; } delete raw[p.id]; return false; }
-    keep([p.id], function (s) { s.ask(s.projects.put(fresh(p))); s.ask(s.meta.delete('gone ' + p.id)); if (changes) changes.forEach(function (c) { s.ask(s.changes.put(c)); }); else log(s, p.id, 'new', []); }); return true;
+    var n = changes ? '' : jot({ id: p.id, at: p.at, project: p });
+    keep([p.id], function (s) { s.ask(s.projects.put(fresh(p))); s.ask(s.meta.delete('gone ' + p.id)); if (changes) changes.forEach(function (c) { s.ask(s.changes.put(c)); }); else log(s, p.id, 'new', []); }).then(function () { if (n) cross([n]); }); return true;
   }
   function add(name) {
     if (Object.keys(raw).length >= MOST) return ''; var id = 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
@@ -133,8 +163,8 @@
   function drop(id) {
     var before = raw[id]; if (!before) return true; delete raw[id];
     var x = read(KEY); if (db && x && x[id]) { delete x[id]; write(KEY, x); } if (!db) { if (older()) { label(); return true; } raw[id] = before; return false; }
-    var had = dropped[id] = [];
-    keep([id], function (s) { s.ask(s.projects.delete(id)); s.ask(s.meta.put({ k: 'gone ' + id, at: Date.now() })); s.ask(s.changes.index('project').openCursor(IDBKeyRange.only(id)), function (cur) { if (cur) { had.push(cur.value); cur.delete(); cur.continue(); } }); }); return true;
+    var had = dropped[id] = [], at = Date.now(), n = jot({ id: id, at: at, gone: true });
+    keep([id], function (s) { erase(s, id, at, had); }).then(function () { cross([n]); }); return true;
   }
   // The history is read when the project is deleted, so putting it back waits for that.
   function restore(p) { var had = dropped[p.id]; if (!db || !had || !waiting.length) return create(p, had && had.length ? had : null); raw[p.id] = fresh(p); var w = Promise.all(waiting).then(function () { waiting.splice(waiting.indexOf(w), 1); create(p, had.length ? had : null); return true; }); waiting.push(w); return true; }
