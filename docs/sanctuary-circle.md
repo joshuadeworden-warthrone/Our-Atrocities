@@ -2,27 +2,27 @@
 
 The brief of December 30, 2026 has 21 parts. It asks for one round room with the visitor in the middle and four workstations facing them: the altar (0°), the Grimoire (90°), the Ritual Studio (180°) and Divination (270°). Most of what the stations are for already exists. What was missing is the room that holds them together, and a few deep additions. Nothing that works is built a second time.
 
-## What exists, and what each part still needs
+## What was there on December 30, and what became of each part
 
-| Part of the brief | Already here | Still missing |
+| Part of the brief | Already here | Now |
 | --- | --- | --- |
-| 1 Circle | One 3D scene that is never reloaded; altar; a desk beside it | A view all the way round, two more stations, and the side behind the visitor in five of the nine places |
-| 2, 4 Connections, shared context | One saved state (`state.js`), one practice engine (`practice.js`), drafts kept as they are typed, a practice that can be picked up again | Which station someone was at; what is unfinished, told in one place |
-| 3 Compass | Nothing | All of it |
-| 5 Next steps at each station | A practice that starts at the desk is done at the altar, and the desk is there again afterwards | The same for the other stations, always as an offer |
+| 1 Circle | One 3D scene that is never reloaded; altar; a desk beside it | Done in step 1 |
+| 2, 4 Connections, shared context | One saved state (`state.js`), one practice engine (`practice.js`), drafts kept as they are typed, a practice that can be picked up again | Done in steps 1 to 8 |
+| 3 Compass | Nothing | Done in step 1 |
+| 5 Next steps at each station | A practice that starts at the desk is done at the altar, and the desk is there again afterwards | Done in steps 2, 3 and 5 |
 | 6 Living Grimoire | Contents, reading, writing, lessons, books, encyclopedia, drawings, the visitor's own bound book on the desk | Done in step 4, see the end of this file |
 | 7 Bookbinder | Covers, paper, borders, live preview, undo | Done in step 4; chapters' own look is still open |
 | 8 Journal in the Grimoire | Journal, search, tags, dates, export, delete | Done in step 4 |
-| 9 Ritual Studio | Builder with three levels over the same draft, blocks, checks, saved altars | A station of its own; substitutions; a list of what a ceremony needs |
-| 10 Apothecary | 46 objects with histories and sources, the object encyclopedia | Shelves by material, profiles for herbs, woods, oils, salts and incense, collections. Never a stock to run out of |
-| 11 Tray | A tray as an object on the altar, free places, carrying things together | The tray between stations, kits, required and optional things |
+| 9 Ritual Studio | Builder with three levels over the same draft, blocks, checks, saved altars | Done in steps 1 and 2 |
+| 10 Apothecary | 46 objects with histories and sources, the object encyclopedia | Done in step 2; more materials need sources first |
+| 11 Tray | A tray as an object on the altar, free places, carrying things together | Done in step 2 |
 | 12 Altar | Moving, turning, sizes, collisions, grid, undo, materials, saved altars, a list for everything | Done in step 7 |
 | 13 Ceremony Director | Steps, choices, pause, back, skip, silence, closing, journal | Done in step 3, see the end of this file |
 | 14 Divination | Tarot, oracle cards, runes, I Ching, geomancy; readings kept | Done in step 5 |
 | 15 to 17 Familiars | Cat, owl, raven, one at a time, drawn with care | Done in step 6: several kept profiles, a cat of one's own, walking, flying, resting, following |
 | 18 Floor circle | Eight patterns, stone, lines, light, histories (step 7) | Done in step 7 |
-| 19, 20 Front page, orientation | Front page, library outside 3D, first altar step by step | What the circle is, a short tour, reading rooms easier to find |
-| 21 Continuity | Versions, moving old data, file out and in, erasing | "Go on with" for every kind of work |
+| 19, 20 Front page, orientation | Front page, library outside 3D, first altar step by step | Done in step 8 |
+| 21 Continuity | Versions, moving old data, file out and in, erasing | Done in step 8 |
 
 ## Order of work
 
@@ -147,3 +147,24 @@ The single familiar became a collection with animals that walk and fly. How it i
 - **How high a flame burns** (`burn`): low, usual or high. It changes the light the flame gives, too.
 - The file version is 22, but only once someone uses one of these.
 - **Still open:** not tried on a real phone, in Safari or Firefox, on a real graphics card, or with a screen reader.
+
+## Step 8: the front page, being shown around, and "Go on with" (Dec 31 2026)
+
+- **The front page** (`front()` in `build_sanctuary.py`) says what the circle is and how to use it, shows the four stations around a picture of the floor, and offers three ways to begin: learn, practice, make it yours. The pictures are photographs of our own room (`assets/sanctuary/station-*.webp`, `circle.webp`). Take them again after a change to a station.
+- **Two reading rooms** (`build_sanctuary_rooms.py`): `sanctuary-texts.html` and `sanctuary-manuscripts.html`. They need neither the 3D room nor scripts, and keep nothing about the reader. Nothing is written there a second time; the words come from the same data as the room.
+- **Being shown around** (`tour.js`, fetched when needed): five short stops and a question where to begin. The compass moves the words along. It is offered on the front page, in the first question, and under Settings, View. Without 3D each stop shows a picture.
+- **A first line of help** at the Grimoire, the Ritual Studio and Divination. It is gone after "Got it" or once someone comes back to the station (`hints` in the saved data, which older copies leave alone). Settings, View, brings it back.
+- **"Go on with"** (`onward.js`): one list of practices set aside, drafts, readings, the tray, the journal, My Grimoire, lessons, old books, research, the familiar and saved altars. It is read from what is saved anyway. Outside, the page only says that something waits, never what, because others may use the same browser.
+- **Addresses:** `#inside=tour`, `#inside=first`, `#inside=onward`, `#inside=place`, `#inside=familiar`. Whoever follows an address into the Sanctuary is not asked the first question.
+- **Still open:** the same as in step 7, and no one from the traditions has reviewed the texts.
+
+## The whole brief, read again (Dec 31 2026)
+
+All eight steps are built. These points of the brief are not, or not fully:
+
+- **Chapters of My Grimoire** can be ordered and named, but cannot have a look of their own (part 7).
+- **Materials:** cinnamon, juniper, sweetgrass, turquoise and jade wait for sources (part 10).
+- **The pendulum** swings on the board in the panel, not on the one in the room (part 14).
+- **A step that takes a thing away** cannot be repeated or undone (part 13).
+- **Manuscripts:** the reading room holds three printed books and one handwritten page, no whole manuscript yet (part 19). Work on more old books is on hold.
+- **Never tried** on a real phone, in Safari or Firefox, on a real graphics card, or with a screen reader. No one from the traditions has read our texts.
