@@ -12,7 +12,7 @@ export const POSTS = {
   studio: { at: [0, MID + AROUND], side: 2 * quarter, high: 1.08, most: 2.6, views: { ...views, far: 2.4 }, start: { turn: 0, up: 1.24, far: 2.1 } },
   signs: { at: [-AROUND, MID], side: 3 * quarter, high: .8, most: 2.3, views, start: { turn: 0, up: .98, far: 1.5 } }
 };
-export const BETWEEN = { eye: 1.6, start: { up: 1.42 }, views: { turn: Infinity, near: 1, far: 3, low: 1.9, high: 1.45 } };
+export const BETWEEN = { eye: 1.6, start: { up: 1.42 }, views: { turn: Infinity, near: 1, far: 3, low: 1.9, high: .6 } };
 export const NAME = { altar: ['Main altar', 'Altar principal'], desk: ['Grimoire', 'Grimorio'], studio: ['Ritual Studio', 'Estudio de rituales'], signs: ['Divination', 'Adivinación'], middle: ['The middle', 'El centro'] };
 const FOR = { altar: ['Practice, prayer and remembrance', 'Práctica, oración y recuerdo'], desk: ['Read, write and learn', 'Leer, escribir y aprender'], studio: ['Prepare a practice and what it needs', 'Preparar una práctica y lo que necesita'], signs: ['Tarot, runes and other ways of asking', 'Tarot, runas y otras formas de preguntar'], middle: ['Look around you', 'Mira a tu alrededor'] };
 export const named = p => say(...NAME[p]);
@@ -48,7 +48,7 @@ export function compass({ el, icon, state, visit, resume, flat }) {
     paint(at) {
       const wait = waiting(state()), held = tray(state()), lies = held?.things.length ? trayOf(state()) : '', key = JSON.stringify([at, flat(), wait, lies]); if (box.dataset.key === key) return; box.dataset.key = key; box.dataset.at = at; flat() ? but.middle.remove() : but.studio.after(but.middle); if (flat()) this.turn({ altar: 0, desk: 90, studio: 180, signs: 270 }[at] || 0);
       for (const p of order) { const w = wait.find(x => x.post === p), b = but[p]; p === at ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'); b.classList.toggle('is-waiting', !!w); b.setAttribute('aria-label', `${named(p)}: ${say(...FOR[p])}${w ? `. ${say('Waiting there', 'Te espera allí')}: ${[w.text, w.name].filter(Boolean).join(' ')}` : ''}`); }
-      here.textContent = at === 'middle' ? named(faced || 'altar') : named(at); const w = wait.find(x => x.post !== at || x.what === 'aside'); next.replaceChildren(...(w ? [el('button', { type: 'button', 'data-next': w.what, onclick: () => resume(w) }, el('span', {}, say('Go on with', 'Sigue con')), el('b', {}, w.name || w.text))] : []), ...(lies ? [el('button', { type: 'button', class: 's-has-tray', 'data-tray': true, title: lies, onclick: () => resume({ what: 'tray' }) }, el('span', {}, say('Your tray', 'Tu bandeja')), ' ', el('b', {}, lies.replace(/^“.*”: /, '')))] : []));
+      here.textContent = at === 'middle' ? named(faced || 'altar') : named(at); const w = wait.find(x => x.post !== at || x.what === 'aside'); next.replaceChildren(...(w ? [el('button', { type: 'button', 'data-next': w.what, onclick: () => resume(w) }, el('span', {}, say('Go on with', 'Sigue con')), el('b', {}, w.name || w.text)), wait.length > 1 && el('button', { type: 'button', 'data-next': 'all', onclick: () => resume({ what: 'onward' }) }, say('Everything you began', 'Todo lo que empezaste'))].filter(Boolean) : []), ...(lies ? [el('button', { type: 'button', class: 's-has-tray', 'data-tray': true, title: lies, onclick: () => resume({ what: 'tray' }) }, el('span', {}, say('Your tray', 'Tu bandeja')), ' ', el('b', {}, lies.replace(/^“.*”: /, '')))] : []));
     }
   };
 }
