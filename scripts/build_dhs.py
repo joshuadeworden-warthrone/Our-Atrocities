@@ -75,7 +75,7 @@ def build(header, seo, footer, version):
     removals = columns("removals", "Deportations by fiscal year", lambda n: f"{round(n / 1000)}K", ("Deportations", "Deportaciones"))
     mo = d["money"]; most = max(x["v"] for x in mo["points"])
     amount = lambda v: f"${v:g} billion"
-    money = (f'<ul class="dhs-bars">{"".join(f"""<li><p>{es(x["k"], x["es"])}{p.cite(" [" + x["source"] + "]")}</p><div><i style="width:{x["v"] / most * 70:.1f}%"></i><b>{"about " if n == 0 else ""}{amount(x["v"])}</b></div></li>""" for n, x in enumerate(mo["points"]))}</ul>')
+    money = (f'<ul class="dhs-bars">{"".join(f"""<li><p>{es(x["k"], x["es"])}</p><div><i style="width:{x["v"] / most * 70:.1f}%"></i><b>{p.cite(("about " if n == 0 else "") + amount(x["v"]) + " [" + x["source"] + "]")}</b></div></li>""" for n, x in enumerate(mo["points"]))}</ul>')
     money_text = p.cite(mo["t"])
 
     powers = "".join(f'<li><h3>{es(x["q"], x["es"])}</h3><div><h4>{es("The rule", "La norma")}</h4><p>{p.cite(x["law"])}</p></div><div class="is-stop"><h4>{es("What is happening", "Qué ocurre")}</h4><p>{p.cite(x["now"])}</p></div></li>' for x in d["powers"])
