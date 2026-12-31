@@ -1152,7 +1152,8 @@
     if (shiftTimer) { if (shiftTimer.to[0] === to[0] && shiftTimer.to[1] === to[1] && !now) return; cancelAnimationFrame(shiftTimer.id); shiftTimer = 0; }
     if (from[0] === to[0] && from[1] === to[1]) return;
     var put = function (x, y) { globeShift = [x, y]; globe.globeOffset(globeShift); };
-    var settle = function () { shiftTimer = 0; settledMarkers = null; updateAtlasLabels(); scheduleMarkerSeparation(); };
+    // The globe takes its new place a moment later, so an expedition's pins and line are drawn again after that.
+    var settle = function () { shiftTimer = 0; settledMarkers = null; updateAtlasLabels(); scheduleMarkerSeparation(); setTimeout(function () { if (window.OAExpeditions) window.OAExpeditions.moved(); }, 60); };
     if (now || window.OAPrefs && window.OAPrefs.reducedMotion && window.OAPrefs.reducedMotion()) { put(to[0], to[1]); settle(); return; }
     var job = shiftTimer = { to: to, id: 0 }, start = performance.now();
     job.id = requestAnimationFrame(function step(t) {
