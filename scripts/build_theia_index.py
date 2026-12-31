@@ -104,6 +104,8 @@ def pages():
     for x in load("control-center.json", {}).get("places") or []:
         if x["id"] not in private:
             put(x["en"], x["href"], "page", x.get("find", ""), x["es"])
+    from build_government import DESCRIPTION, search_index as government
+    put("Who Runs the U.S. Government", "government.html", "page", government(), "Quién dirige el gobierno de Estados Unidos", DESCRIPTION)
     (DATA / "theia-pages.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     return len(out)
 

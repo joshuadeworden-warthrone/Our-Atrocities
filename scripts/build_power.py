@@ -141,6 +141,8 @@ def build(header, seo, version):
     countries = sorted({l["country"] for l in leaders if l["kind"] == "world"})
     there = {party(l) for l in presidents}
     v = f"?v={version}"
+    # The pages that go with this one. Each is offered once it exists.
+    beside = "".join(f'<a class="btn secondary" href="{page}">{es(name, spanish)}</a> ' for page, name, spanish in (("government.html", "Who runs the U.S. government now", "Quién dirige hoy el gobierno de EE. UU."), ("cia.html", "Inside the CIA", "La CIA por dentro")) if (ROOT / page).exists())
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Power and Accountability | Our Atrocities</title><meta name="description" content="Who held power, what they did with it, and what happened to those responsible for documented harm. Every line links to its source.">
 {seo}
 <link rel="icon" href="assets/img/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="assets/img/favicon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png"><link rel="stylesheet" href="assets/css/research.css{v}"><link rel="stylesheet" href="assets/css/now.css{v}"><link rel="stylesheet" href="assets/css/power.css{v}"></head>
@@ -148,7 +150,7 @@ def build(header, seo, version):
 <main class="now-page pow-page" id="main">
 <section class="pow-hero" aria-labelledby="pow-title"><ul class="pow-wall" aria-label="People on this page">{wall}</ul>
 <div class="now-intro"><h1 id="pow-title" data-es="Poder y rendición de cuentas">Power and Accountability</h1><p class="now-lede" data-es="Quién tuvo el poder, qué hizo con él y si alguien respondió por ello.">Who held power, what they did with it, and whether anyone answered for it.</p>
-<p class="now-note">{es("The people who lived with those decisions come first, on", "Las personas que vivieron con esas decisiones van primero, en")} <a href="people/index.html">Human Cost</a>.</p></div></section>
+<p class="now-note">{es("The people who lived with those decisions come first, on", "Las personas que vivieron con esas decisiones van primero, en")} <a href="people/index.html">Human Cost</a>.</p><p class="link-row pow-beside" style="margin-top:18px">{beside}</p></div></section>
 <section class="pow-ends" aria-labelledby="ends-h"><header><h2 id="ends-h" data-es="Qué pasó con los responsables">What happened to those responsible</h2><p>{es(f"In {unconvicted} of these {len(records)} records, no one listed was convicted.", f"En {unconvicted} de estos {len(records)} registros no hubo condenas entre las personas citadas.")}</p></header>
 <ol>{"".join(ends)}</ol>
 <p class="now-note">{es(f"Each mark is one person, group, company or government named in the {len(records)} records where we have traced the outcome so far. Open a row to see who they are.", f"Cada marca es una persona, un grupo, una empresa o un gobierno citado en los {len(records)} registros cuyo resultado hemos seguido hasta ahora. Abra una fila para ver quiénes son.")}</p></section>
