@@ -16,7 +16,7 @@ The evidence standard applies (`docs/evidence-standard.md`): the source tiers of
 - When two sources disagree, say so and cite both.
 - Record a person's own harmful words or acts as plainly as their achievements.
 - `status` stays `review` while `review_notes` lists a point that needs a stronger source. The page shows those notes to the reader. The build stops if a published biography still has one.
-- A portrait needs the licence basis of section 9. There are none yet.
+- A portrait needs the licence basis of section 9: an entry in `data/portraits.json` under the person's id, and our copy in `assets/portraits/`.
 
 ## Adding a person
 

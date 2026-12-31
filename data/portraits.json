@@ -712,5 +712,29 @@
     "link": "https://commons.wikimedia.org/wiki/File:President_Richard_Nixon_and_Mao_Zedong.jpg",
     "license": "Public domain",
     "license_url": ""
+  },
+  "nikola-tesla": {
+    "src": "assets/portraits/nikola-tesla.jpg",
+    "alt": "Photograph of Nikola Tesla, about 1890",
+    "credit": "Napoleon Sarony, about 1890; George Grantham Bain Collection, Library of Congress (cropped)",
+    "link": "https://www.loc.gov/pictures/item/2014684845/",
+    "license": "No known restrictions on publication",
+    "license_url": "https://www.loc.gov/rr/print/res/274_bain.html"
+  },
+  "albert-einstein": {
+    "src": "assets/portraits/albert-einstein.jpg",
+    "alt": "Photograph of Albert Einstein, 1947",
+    "credit": "Orren Jack Turner, 1947; Library of Congress (cropped)",
+    "link": "https://www.loc.gov/item/2004671908/",
+    "license": "No known restrictions on publication",
+    "license_url": ""
+  },
+  "thomas-edison": {
+    "src": "assets/portraits/thomas-edison.jpg",
+    "alt": "Photograph of Thomas Edison in a hat and overcoat, 1911",
+    "credit": "Harris & Ewing, 1911; Library of Congress (cropped)",
+    "link": "https://www.loc.gov/item/2016863443/",
+    "license": "No known restrictions on publication",
+    "license_url": "https://www.loc.gov/rr/print/res/140_harr.html"
   }
 }

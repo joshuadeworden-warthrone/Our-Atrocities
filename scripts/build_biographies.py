@@ -50,8 +50,15 @@ def load():
             if i not in ids: say(f"{i} has no biography")
         for x in p.get("links", []):
             if not (ROOT / x["href"]).exists(): say(f'{x["href"]} does not exist')
+    faces = read("portraits.json")
+    bad += [f"{i}: its portrait has no {k}" for i in ids if i in faces for k in ("src", "alt", "credit", "link", "license") if not faces[i].get(k)]
     if bad: raise SystemExit("data/biographies.json:\n  " + "\n  ".join(bad))
     return folk, records, profiles
+
+
+def licence(m):
+    words = m["license"][0].lower() + m["license"][1:]
+    return f'<a href="{e_(m["link"])}" target="_blank" rel="noopener">{e_(m["credit"])}</a>, ' + (f'<a href="{e_(m["license_url"])}" target="_blank" rel="noopener">{e_(words)}</a>' if m.get("license_url") else e_(words))
 
 
 def head(ctx, title, desc, path, kind):
@@ -94,10 +101,12 @@ def page(ctx, p, folk, records, profiles):
     body = "".join(f'<section class="pf-part" id="{s}" aria-labelledby="{s}-h"><h2 id="{s}-h">{es(e_(t), sp)}</h2>{h}</section>' for s, t, sp, h in parts)
     note, changed = p.get("content_warning"), max(c["date"] for c in p["changelog"])
     warn = f'<div class="pf-note"><p>{es("This story describes violence and loss.", "Esta historia describe violencia y pérdida.")}</p><button type="button" class="btn primary" id="ack">{es("Continue reading", "Seguir leyendo")}</button></div>' if note else ""
+    m = read("portraits.json").get(p["id"])
+    face = f'<figure class="pf-portrait"><img src="{e_(m["src"])}" alt="{e_(m["alt"])}" fetchpriority="high"><figcaption>{licence(m)}</figcaption></figure>' if m else ""
     return head(ctx, p["name"], ctx["describe"](p["summary"]), here, "article") + f'''<main class="container" id="main">
 <nav class="pf-crumbs" aria-label="Breadcrumb"><a id="pf-back" href="biographies/index.html">← <span data-es="Biografías">Biographies</span></a></nav>
 <article id="profile" class="{"is-noted" if note else ""}" data-person="{e_(p["id"])}">{"<script>window.OAProfileNote&&OAProfileNote()</script>" if note else ""}
-<header class="pf-head no-face"><div><h1>{e_(p["name"])}</h1><p class="pf-life">{e_(p["life"])}</p><p class="pf-role">{e_(p["role"])}</p>
+<header class="pf-head{"" if m else " no-face"}">{face}<div><h1>{e_(p["name"])}</h1><p class="pf-life">{e_(p["life"])}</p><p class="pf-role">{e_(p["role"])}</p>
 <div class="pf-go"><button type="button" class="btn" data-cite-title="{e_(p["name"])}" data-cite-path="{here}" data-cite-date="{e_(changed)}">{es("Cite this page", "Citar esta página")}</button></div></div></header>
 {warn}
 <div class="pf-body"><nav class="pf-menu" aria-label="On this page"><ol>{menu}</ol></nav><div class="pf-text">{state}<p class="pf-summary">{e_(p["summary"])}</p>{body}
@@ -107,7 +116,9 @@ def page(ctx, p, folk, records, profiles):
 
 def home(ctx, folk):
     desc = "People who changed the world: what they made, what it cost them and others, and which famous stories about them are true."
-    rows = "".join(f'<li><a href="biographies/{p["id"]}.html"><span class="bio-name">{e_(p["name"])}</span><span class="bio-years">{e_(p["life"])}</span><span class="bio-line">{e_(p["role"])}</span></a></li>' for p in folk)
+    faces = read("portraits.json")
+    pic = lambda p: f'<img src="{e_(faces[p["id"]]["src"])}" alt="" width="88" height="112">' if p["id"] in faces else ""
+    rows = "".join(f'<li><a href="biographies/{p["id"]}.html">{pic(p)}<span class="bio-name">{e_(p["name"])}</span><span class="bio-years">{e_(p["life"])}</span><span class="bio-line">{e_(p["role"])}</span></a></li>' for p in folk)
     return head(ctx, "Biographies", desc, "biographies/index.html", "website") + f'''<main class="container" id="main"><header class="wall-head"><h1 data-es="Biografías">Biographies</h1>
 <p>{es("People who changed the world. Each page tells what they made, what it cost them and others, and which famous stories about them are true.", "Personas que cambiaron el mundo. Cada página cuenta lo que crearon, lo que les costó a ellas y a otros, y qué historias famosas son ciertas.")}</p></header>
 <ul class="bio-list">{rows}</ul>

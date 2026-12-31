@@ -4,12 +4,14 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {chromium} from 'playwright';
 const base=process.env.OA_BASE||'http://127.0.0.1:8765/',root=new URL('../',import.meta.url);
+const portraits=JSON.parse(readFileSync(new URL('data/portraits.json',root)));
 const people=JSON.parse(readFileSync(new URL('data/biographies.json',root))).people;
 for(const p of people){
  const html=readFileSync(new URL(`biographies/${p.id}.html`,root),'utf8');
  for(const s of p.sources)assert(html.includes(`id="source-${s.id}"`),`${p.id}: source ${s.id} is listed`);
  assert(!/\[s\d+\]|\*\*|undefined|>None</.test(html),`${p.id}: no raw markers`);
  assert(!/wikipedia/i.test(html),`${p.id}: Wikipedia is not cited`);
+ assert.equal(html.includes('pf-portrait'),!!portraits[p.id],`${p.id}: a portrait only where we have a real one`);
  assert.equal(html.includes('pf-review'),p.status==='review',`${p.id}: says when it is under review`);
 }
 const browser=await chromium.launch({args:['--no-sandbox']});
