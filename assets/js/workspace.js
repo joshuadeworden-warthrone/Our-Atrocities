@@ -5,7 +5,7 @@
 (function () {
   'use strict';
   window.OAWorkspace = { create: function (c) {
-    var R = window.OAResearch, C = window.OACite, P = window.OAProjects, A = window.OAClassroom, esc = R.esc, tr = R.tr, root = c.root, W = c.data || {};
+    var R = window.OAResearch, C = window.OACite, P = window.OAProjects, A = window.OAClassroom, V = window.OADesk, esc = R.esc, tr = R.tr, root = c.root, W = c.data || {};
     var $ = function (id) { return document.getElementById(id); };
     var list = function (x) { return Array.isArray(x) ? x : []; };
     var es = function (o, k) { return tr(o[k], o[k + '_es'] || o[k]); };
@@ -93,13 +93,30 @@
       st.querySelector('button').addEventListener('click', function () { P.restore(p); openProject(p.id); c.msg(tr('Put back.', 'Restaurado.')); }); $('w-projects').querySelector('[data-w="name"]').focus({ preventScroll: true });
     }
 
-    /* ---------- Unfinished work ---------- */
+    /* ---------- A returning visitor's work ---------- */
+    // Newest first: what was open last, then the documents, the questions with no answer yet, the projects and what was saved last. A part with nothing in it is not shown.
+    var asks = function (p) { return p.conclusions && p.conclusions.length ? '' : p.questions && p.questions.length ? p.questions[p.questions.length - 1].text : p.about || ''; };
+    var nameOf = function (p) { return p.name || tr('Untitled project', 'Proyecto sin nombre'); };
+    function back() { return !!(Object.keys(work()).length || V.papers().length); }
+    function entry(y) { return '<a href="' + esc(y.href) + '"' + (y.board ? ' data-w-board="' + esc(y.board) + '"' : '') + (y.project ? ' data-w-open="' + esc(y.project) + '"' : '') + '>'; }
     function again() {
-      var x = A.recent().slice(0, 3);
-      $('w-again').hidden = !x.length;
-      $('w-again').innerHTML = x.length ? '<h2>' + tr('Pick up where you left off', 'Continúe donde lo dejó') + '</h2><ul>' + x.map(function (y) {
-        return '<li><a href="' + esc(y.href) + '"' + (y.board ? ' data-w-board="' + esc(y.board) + '"' : '') + '><span>' + esc(y.kind) + '</span><b>' + esc(y.title) + '</b><small>' + esc(y.line) + '</small></a></li>';
-      }).join('') + '</ul>' : '';
+      var own = P.list().sort(function (a, b) { return b.at - a.at; }), entries = own.map(function (p) { return { kind: tr('Project', 'Proyecto'), title: nameOf(p), line: asks(p) || many(p.items.length, tr('thing in it', 'elemento'), tr('things in it', 'elementos')), asks: asks(p), href: 'workspace.html#research', project: p.id, at: p.at }; });
+      var x = A.recent().concat(entries).sort(function (a, b) { return b.at - a.at; }), go = x.slice(0, 3), saved = R.ids('record').reverse().map(function (id) { return byId[id]; }).filter(Boolean).slice(0, 3);
+      var part = function (id, title, rows, more) { return rows.length ? '<section data-part="' + id + '"><h3>' + title + '</h3><ul>' + rows.map(function (r) { return '<li>' + r[0] + '<b>' + esc(r[1]) + '</b>' + (r[2] ? '<small>' + esc(r[2]) + '</small>' : '') + '</a></li>'; }).join('') + '</ul>' + (more || '') + '</section>' : ''; };
+      var seen = V.papers().map(function (d) { return papers.find(function (p) { return p.id === d.id; }); }).filter(Boolean).slice(0, 3);
+      var parts = part('documents', tr('Recent documents', 'Documentos recientes'), seen.map(function (d) { return ['<a href="documents/' + esc(d.id) + '.html">', tr(d.title.en, d.title.es), tr(d.date.en, d.date.es)]; })) +
+        part('questions', tr('Unresolved questions', 'Preguntas sin resolver'), x.filter(function (y) { return y.asks && go.indexOf(y) < 0; }).slice(0, 4).map(function (y) { return [entry(y), y.asks, y.project ? y.title : y.kind]; })) +
+        part('projects', tr('Projects', 'Proyectos'), entries.slice(0, 4).map(function (y) { return [entry(y), y.title, '']; })) +
+        part('saved', tr('Saved evidence', 'Evidencia guardada'), saved.map(function (e) { return ['<a href="' + R.recordURL(e.id) + '">', e.title, when(e)]; }), '<button type="button" class="room-link" data-w="shelf">' + tr('See everything I saved', 'Ver todo lo guardado') + '</button>');
+      $('w-again').hidden = !back(); if (!back()) { $('w-again').innerHTML = ''; return; }
+      $('w-again').innerHTML = '<header><h2>' + (go.length ? tr('Continue my investigation', 'Continuar mi investigación') : tr('Welcome back', 'Le damos la bienvenida de nuevo')) + '</h2><button type="button" class="room-link" data-w="new" aria-controls="w-ways" aria-expanded="' + !$('w-ways').hidden + '">' + tr('Start something new', 'Empezar algo nuevo') + '</button></header>' +
+        (go.length ? '<ul class="w-go">' + go.map(function (y) { return '<li>' + entry(y) + '<span>' + esc(y.kind) + '</span><b>' + esc(y.title) + '</b><small>' + esc(y.line) + '</small></a></li>'; }).join('') + '</ul>' : '') + (parts ? '<div class="w-parts">' + parts + '</div>' : '');
+    }
+    // The three ways in. A new visitor sees them first; a returning one finds them behind "Start something new".
+    function ways() {
+      var say = function (t, s) { return '<b>' + t + '</b><small>' + s + '</small>'; };
+      $('w-ways').innerHTML = '<h2>' + tr('Where would you like to begin?', '¿Por dónde quiere empezar?') + '</h2><ul><li><button type="button" data-w="ask">' + say(tr('Investigate a question', 'Investigar una pregunta'), tr('Pick a question and weigh four records against each other.', 'Elija una pregunta y compare cuatro registros.')) + '</button></li><li><a href="academy.html">' +
+        say(tr('Learn how to do research', 'Aprender a investigar'), tr('Short lessons, each with real evidence.', 'Lecciones breves, cada una con evidencia real.')) + '</a></li><li><a href="index.html">' + say(tr('Explore historical evidence', 'Explorar la evidencia histórica'), tr('Every record in the archive, with its sources.', 'Todos los registros del archivo, con sus fuentes.')) + '</a></li></ul>';
     }
 
     /* ---------- Questions ---------- */
@@ -256,7 +273,7 @@
       preview(); safety();
       $('desk-import').addEventListener('change', function () { c.importFile(this.files[0]); });
     }
-    function saveCopy() { R.download(JSON.stringify({ version: P.backup, saved: { record: R.ids('record'), collection: R.ids('collection'), source: R.ids('source') }, people: P.people(), projects: P.all(), investigations: OAWebSave.list(), notes: R.notes(), classroom: A.backup() }, null, 2), 'our-atrocities-workspace.json', 'application/json'); P.backedUp(work()); if (here()) safety(); c.msg(tr('Backup file saved.', 'Copia guardada.')); }
+    function saveCopy() { R.download(JSON.stringify({ version: P.backup, saved: { record: R.ids('record'), collection: R.ids('collection'), source: R.ids('source') }, people: P.people(), projects: P.all(), investigations: OAWebSave.list(), notes: R.notes(), classroom: A.backup(), preferences: V.out() }, null, 2), 'our-atrocities-workspace.json', 'application/json'); P.backedUp(work()); if (here()) safety(); c.msg(tr('Backup file saved.', 'Copia guardada.')); }
 
     /* ---------- What a backup would miss ---------- */
     // Everything the reader made here, one entry for each thing.
@@ -330,13 +347,19 @@
     function render() {
       $('desk-title').textContent = tr('Research Workspace', 'Espacio de investigación'); document.title = $('desk-title').textContent + ' | Our Atrocities';
       $('desk-lead').textContent = tr('Find the evidence. Question it. Build your own case.', 'Encuentre la evidencia. Cuestiónela. Arme su propio caso.');
-      root.innerHTML = '<section class="w-again" id="w-again"></section><section class="w-remind" id="w-remind" hidden aria-label="' + tr('Backup', 'Copia de seguridad') + '"></section><section class="w-questions" id="w-questions"></section><section class="w-academy" id="w-academy" hidden></section><section class="w-academy w-laboratory" id="w-laboratory" hidden></section><section class="w-shelf"><header><h2>' + tr('Your shelf', 'Su estante') + '</h2></header><div id="w-projects"></div><div class="w-bar" id="w-shelf-bar"></div><div id="desk-items"></div><p class="w-paper" id="w-paper"></p></section><section class="w-read" id="w-read"></section><section class="w-academy w-documents" id="w-documents" hidden></section><div class="w-carry" id="w-carry"></div><nav class="w-next" aria-label="' + tr('More help with research', 'Más ayuda para investigar') + '">' +
+      var old = back();
+      if (old) document.documentElement.dataset.deskVisit = 'back'; else delete document.documentElement.dataset.deskVisit;
+      root.innerHTML = '<section class="w-again" id="w-again"></section><section class="w-ways" id="w-ways"' + (old ? ' hidden' : '') + '></section><section class="w-remind" id="w-remind" hidden aria-label="' + tr('Backup', 'Copia de seguridad') + '"></section><section class="w-questions" id="w-questions"></section><section class="w-academy" id="w-academy" hidden></section><section class="w-academy w-laboratory" id="w-laboratory" hidden></section><section class="w-shelf"><header><h2>' + tr('Your shelf', 'Su estante') + '</h2></header><div id="w-projects"></div><div class="w-bar" id="w-shelf-bar"></div><div id="desk-items"></div><p class="w-paper" id="w-paper"></p></section><section class="w-read" id="w-read"></section><section class="w-academy w-documents" id="w-documents" hidden></section><div class="w-carry" id="w-carry"></div><nav class="w-next" aria-label="' + tr('More help with research', 'Más ayuda para investigar') + '">' +
         [['research.html', tr('Where to look next', 'Dónde seguir buscando'), tr('Archives, courts and collections outside this site', 'Archivos, tribunales y colecciones fuera de este sitio')], ['methodology.html', tr('How we grade sources', 'Cómo valoramos las fuentes'), tr('What counts as first-hand, and what does not', 'Qué cuenta como primera mano y qué no')], ['glossary.html', tr('Words you will meet', 'Palabras que encontrará'), tr('Research and legal terms in plain language', 'Términos de investigación y derecho en lenguaje claro')]].map(function (x) { return '<a href="' + x[0] + '"><b>' + x[1] + '</b><span>' + x[2] + '</span></a>'; }).join('') + '</nav>';
       if (/^#investigations/.test(location.hash)) tab = 'investigations'; // the link the Historical Web gives after saving
-      again(); questions(); academy(); laboratory(); projects(); shelf(); reading(); documents(); carry();
+      ways(); again(); questions(); academy(); laboratory(); projects(); shelf(); reading(); documents(); carry();
       if (tab === 'investigations') root.querySelector('.w-shelf').scrollIntoView();
     }
+    function show(el, focus) { el.scrollIntoView({ block: 'start' }); if (focus) focus.focus({ preventScroll: true }); }
     var DO = {
+      'new': function () { var w = $('w-ways'), b = root.querySelector('[data-w="new"]'); w.hidden = !w.hidden; b.setAttribute('aria-expanded', String(!w.hidden)); },
+      ask: function () { var on = V.desk().hide.indexOf('questions') < 0 && $('w-questions').querySelector('[data-w-q]'); if (on) show($('w-questions'), on); else show($('desk-ask'), $('ask-q')); },
+      shelf: function () { openProject(''); show(root.querySelector('.w-shelf'), $('w-shelf-bar').querySelector('button')); },
       name: function () { naming = true; projects(); $('w-new-name').focus(); },
       unname: function () { naming = false; projects(); $('w-projects').querySelector('[data-w="name"]').focus(); },
       'drop-project': dropProject,
@@ -352,6 +375,7 @@
       if ((b = ev.target.closest('[data-desk-tab]'))) { tab = b.dataset.deskTab; limit = 12; shelf(); $('w-shelf-bar').querySelector('[data-desk-tab="' + tab + '"]').focus(); }
       else if ((b = ev.target.closest('[data-desk-action]'))) carryOut(b.dataset.deskAction);
       else if ((b = ev.target.closest('[data-w-drop]'))) dropped(b.dataset.wDrop, b.dataset.id);
+      else if ((b = ev.target.closest('[data-w-open]'))) { ev.preventDefault(); openProject(b.dataset.wOpen); show(root.querySelector('.w-shelf'), $('w-project')); }
       else if ((b = ev.target.closest('[data-w-board]'))) { ev.preventDefault(); A.openBoard(b.dataset.wBoard); }
       else if ((b = ev.target.closest('[data-w-q]'))) showQuestion(+b.dataset.wQ);
       else if ((b = ev.target.closest('[data-w-ask]'))) { var q = W.questions[+b.dataset.wAsk]; A.ask(es(q, 'q'), q.records.filter(function (id) { return byId[id]; })); }
@@ -372,6 +396,12 @@
       else if (t.id === 'w-sort') { sort = t.value; items(); }
       else if (t.id === 'workspace-format') { if (STYLES.indexOf(t.value) >= 0) R.write('oa-cite-style', t.value); preview(); }
       else if (t.dataset.wSide) { var i = +t.dataset.wSide, was = sides[i], other = sides.indexOf(t.value); if (t.value) { if (other >= 0 && was) sides[other] = was; if (other < 0 || was) sides[i] = t.value; } else sides.splice(i, 1); items(); root.querySelector('[data-w-side="' + i + '"]').focus(); }
+    });
+    V.apply();
+    V.listen({
+      go: function (room) { location.hash = room; },
+      project: function () { var on = function () { DO.name(); $('w-projects').scrollIntoView({ block: 'center' }); }; if (here()) on(); else { window.addEventListener('hashchange', function () { setTimeout(on); }, { once: true }); location.hash = 'research'; } },
+      changed: function () { if (here()) again(); }, failed: function () { c.msg(tr('This browser could not save the change.', 'Este navegador no pudo guardar el cambio.')); }
     });
     // The notice that the site is moving (scripts/build_pages.py) stands above every room.
     var copy = document.querySelector('[data-save-copy]'); if (copy) copy.addEventListener('click', saveCopy);
