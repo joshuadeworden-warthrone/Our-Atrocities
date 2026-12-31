@@ -122,6 +122,9 @@ async function phone() {
   // 2D stands on the same records.
   await press(page, '[data-view=map]'); assert.match(await page.innerText('#oa-atlas-status-text'), new RegExp('^' + n + ' '));
   await page.evaluate(() => OurAtrocities.openPlace('Germany')); await there(page, '.place-tabs'); assert.ok(await wide()); await shot(page, 'phone-country');
+  // The panel of the timeline: its title, its eras and its buttons, before and after a period is chosen.
+  await press(page, '#story .close'); await press(page, '#discover-period'); await there(page, '#timeline .shelf-h'); const inSpanish = async () => assert.doesNotMatch(await page.evaluate(() => { const t = document.querySelector('#timeline'); return t.querySelector('.shelf-h').textContent + t.querySelector('.t-head').textContent + t.querySelector('#t-eras').innerHTML; }), /Choose|All years|Next|BCE|Ancient|Medieval|World wars|Cold War|Since|The 1800s|modern/, 'the timeline is in Spanish');
+  await inSpanish(); await press(page, '#t-eras button[data-i="0"]'); await page.waitForTimeout(400); await inSpanish(); assert.match(await page.innerText('#t-from-label'), /a\. C\.$/);
   console.log('ok   phone, in Spanish'); await page.context().close();
 }
 // A long list has the whole panel: the bar steps aside on the way down and comes back on the way up. A record gives the place in the list back.
