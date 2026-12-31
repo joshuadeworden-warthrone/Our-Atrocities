@@ -558,3 +558,17 @@ Rules:
 `scripts/check_claim_evidence.py` checks all of this and runs on every pull request. After changing a file, run it and `python3 scripts/build_pages.py`. If a record's source is removed or renumbered, the checker names the main claim that cites it.
 
 **Rolling it out.** Published records with Tier 1 sources first, a few at a time, each batch its own pull request.
+
+## 24. Who Runs the U.S. Government (Dec 31 2026)
+
+`government.html` is written by `scripts/build_government.py` from `data/government.json`. It says who holds each office now, who answers to whom, and what each branch can do to stop another.
+
+- **Every statement has English, Spanish and a source.** The build stops if one is missing, if a source is never cited, if there are not 15 departments and nine justices, or if the line of succession names someone else than the department does.
+- **`as_of` is a promise.** It is the day every name was last checked against an opened source. Change it only after opening them again. Check after an election, a new Congress, a resignation or a confirmation.
+- **An official page first, then the news.** Official pages can lag behind a change, and an encyclopedia can lag for weeks. Where a post changed in the last months, a dated report must agree.
+- **Say "acting" when someone is acting,** and say when a post is empty. Someone who is nominated or expected is not yet in office.
+- **Being listed is not an accusation.** A department links to a record only when that record names the department or a part of it as responsible.
+- **Courts and disputes:** give the date and the vote, and what each side said where both were found. Say what a ruling left open. No predictions, and no praise or blame for a party.
+- The change of Congress on January 3, 2027 has its own table (`change`). Once it has happened, move the new names into `tops`, `line` and `congress`, and take the table away.
+- The CIA has a page of its own; this page names its director and links there.
+- Test: `node scripts/test_government.mjs`.
