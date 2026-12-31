@@ -14,7 +14,10 @@ const run=async(name,seed,fn)=>{const c=await browser.newContext({viewport:{widt
  const open=async h=>{const p=await c.newPage();await p.goto(base+'workspace.html'+(h?'#'+h:''));await p.waitForSelector('.rooms');return p;};
  try{const p=await open();await p.evaluate(s=>{for(const k in s)localStorage[k]=JSON.stringify(s[k]);},seed);await p.reload();await p.waitForSelector('#desk-import',{state:'attached'});await fn(p,open);assert.deepEqual(errors,[]);console.log('Passed '+name);}catch(e){e.message=name+': '+e.message;throw e;}finally{await c.close();}};
 // Read from the tab that wrote: the other one may hear of it a moment later.
-const read=(p,k)=>p.evaluate(k=>JSON.parse(localStorage.getItem(k)),k);
+// The projects are in the browser's larger storage (test_projects.mjs); everything else is in the older one.
+const read=(p,k)=>k==='oa-projects'?p.evaluate(()=>OAProjects.saved().then(()=>JSON.parse(OAProjects.dump()))):p.evaluate(k=>JSON.parse(localStorage.getItem(k)),k);
+// A browser that has never been here: both kinds of storage are empty.
+const empty=p=>p.evaluate(()=>{localStorage.clear();return new Promise(done=>{const r=indexedDB.deleteDatabase('oa-research');r.onsuccess=r.onerror=done;});});
 const bring=async(p,f)=>{await p.setInputFiles('#desk-import',f);await p.waitForFunction(()=>/backup/i.test(document.querySelector('#desk-status').textContent));return p.textContent('#desk-status');};
 // A real assignment link, made the way the teacher's page makes one.
 const link=p=>p.evaluate(()=>OAClassroom.encode({t:'Class work',n:'',d:'',r:['holocaust'],s:[],q:['What happened?','Who knew?'],b:0,k:0,c:''}));
@@ -48,7 +51,7 @@ const tests=[
   await p.click('#undo-import');assert.equal((await read(p,'oa-projects')).paaaa.name,'Old name');assert.equal(await read(p,'oa-saved-people'),null);
  }],
  ['a backup saved here opens whole in an empty browser',{'oa-projects':{paaaa:{name:'Mine',items:['record:holocaust'],at:1000}},'oa-saved-people':[{id:'anne-frank',name:'Anne Frank',status:'published'}],'oa-saved-records':['holocaust']},async p=>{
-  const [d]=await Promise.all([p.waitForEvent('download'),p.click('.w-backup [data-desk-action="backup"]')]),buffer=readFileSync(await d.path());await p.evaluate(()=>localStorage.clear());await p.reload();await p.waitForSelector('#desk-import',{state:'attached'});
+  const [d]=await Promise.all([p.waitForEvent('download'),p.click('.w-backup [data-desk-action="backup"]')]),buffer=readFileSync(await d.path());await empty(p);await p.reload();await p.waitForSelector('#desk-import',{state:'attached'});
   await bring(p,{name:'b.json',mimeType:'application/json',buffer});assert.equal((await read(p,'oa-projects')).paaaa.name,'Mine');assert.equal((await read(p,'oa-saved-people'))[0].name,'Anne Frank');assert.match(await p.textContent('#w-since'),/Nothing has changed since/,'the file is this browser’s backup');
  }],
  ['a file that is not a backup changes nothing',{'oa-boards':{aaaa:board('aaaa','kept',1000)}},async p=>{
@@ -94,7 +97,7 @@ const draft={v:1,t:'Unsent',n:'',d:'',r:['holocaust'],s:[],q:['Who knew?'],b:0,k
 tests.push(['the moving notice saves everything, in every room, and the file opens elsewhere',{'oa-boards':{aaaa:board('aaaa','my claim',1000)},'oa-saved-records':['holocaust'],'oa-research-notes':{'record:holocaust':'my note'},'oa-teach-draft':draft},async p=>{
   const c=p.context();await moving(c,'workspace.html');const save=async h=>{await p.goto('about:blank');await p.goto(base+'workspace.html#'+h);await p.waitForSelector('.rooms');const [d]=await Promise.all([p.waitForEvent('download'),p.click('[data-save-copy]')]);assert.match(await p.textContent('#desk-status'),/saved/);return readFileSync(await d.path());};
   const buffer=await save('board');assert.deepEqual(JSON.parse(buffer),JSON.parse(await save('research')));assert.match(await p.textContent('.moving-note'),/moving to ouratrocities\.example/);
-  await p.evaluate(()=>localStorage.clear());await p.reload();await p.waitForSelector('#desk-import',{state:'attached'});await bring(p,{name:'b.json',mimeType:'application/json',buffer});
+  await empty(p);await p.reload();await p.waitForSelector('#desk-import',{state:'attached'});await bring(p,{name:'b.json',mimeType:'application/json',buffer});
   assert.equal((await read(p,'oa-boards')).aaaa.claim,'my claim');assert.deepEqual(await read(p,'oa-saved-records'),['holocaust']);assert.equal((await read(p,'oa-research-notes'))['record:holocaust'],'my note');assert.equal((await read(p,'oa-teach-draft')).t,'Unsent');
   await p.click('#undo-import');assert.equal(await read(p,'oa-teach-draft'),null);
   await p.evaluate(()=>localStorage.setItem('oa-teach-draft',JSON.stringify({t:'Mine',r:[],q:[]})));await bring(p,{name:'b.json',mimeType:'application/json',buffer});assert.equal((await read(p,'oa-teach-draft')).t,'Mine','a draft already here stays');
