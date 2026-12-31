@@ -1,5 +1,5 @@
 // The Sanctuary's doors and controls. The page is plain HTML until the visitor enters; the 3D part is fetched only when it is needed.
-import { store, clean, newId, TYPES, STUFF, PLACES, OPEN, SOUNDS, WEATHER, HOURS, TINTS, FROMS, moodOf, MOST_SAVED, MOST_SPOTS, BIGGEST, MOST, freeSpot, late } from './state.js';
+import { store, clean, newId, TYPES, STUFF, PLACES, OPEN, SOUNDS, WEATHER, HOURS, TINTS, FROMS, moodOf, MOST_SAVED, MOST_SPOTS, BIGGEST, MOST, freeSpot, late, present } from './state.js';
 import * as sound from './sound.js';
 import { t, speak, controls, lang, EN, learn as spanish, local } from './words.js';
 import { practices } from './practice.js';
@@ -9,7 +9,6 @@ import { flame } from './flame.js';
 import { journal } from './journal.js';
 import { calendar } from './calendar.js';
 import { altar } from './altar.js';
-import { almanac } from './almanac.js';
 import { library } from './library.js';
 import { sheet, jumps, rows, PHONE } from './sheet.js';
 import { SIGN, INNER, RING } from './symbols.js';
@@ -71,7 +70,7 @@ addEventListener('storage', e => { if (e.key === 'oa-sanctuary' || e.key === nul
 function change(o, how) { room?.sync(o, how); save(); if (how !== 'text') draw(); }
 const relay = () => { room?.setSurface(S.surface); room?.setCloth(S.cloth); room?.setThings(S.things); chosen = null; room?.choose(null); save(); };
 // Some things open another part of the Sanctuary. During a practice they do not, so that nobody is taken out of it.
-const LEADS = { cards: () => { cards.tarot(); to('cards'); }, oracle: () => { cards.see('oracle'); to('cards'); }, runes: () => { cards.see('runes'); to('cards'); }, iching: () => { cards.see('iching'); to('cards'); }, pendulum: () => { cards.see('pendulum'); to('cards'); }, scrying: () => { cards.see('scrying'); to('cards'); }, key: () => { cards.see('pendulum'); to('cards'); }, texts: () => { cards.see('iching', 'all'); to('cards'); }, study: () => { bench.study(); to('altar'); }, write: () => book.write({ kind: 'reflection' }), sky: o => almanac(o.type, { el, btn, iconBtn, dialog: $('#s-learn'), about: () => learn(about(o)), calendar: () => to('calendar') }) };
+const LEADS = { cards: () => { cards.tarot(); to('cards'); }, oracle: () => { cards.see('oracle'); to('cards'); }, runes: () => { cards.see('runes'); to('cards'); }, iching: () => { cards.see('iching'); to('cards'); }, pendulum: () => { cards.see('pendulum'); to('cards'); }, scrying: () => { cards.see('scrying'); to('cards'); }, key: () => { cards.see('pendulum'); to('cards'); }, texts: () => { cards.see('iching', 'all'); to('cards'); }, study: () => { bench.study(); to('altar'); }, write: () => book.write({ kind: 'reflection' }), sky: o => late('almanac').then(m => m.almanac(o.type, { el, btn, iconBtn, dialog: $('#s-learn'), about: () => learn(about(o)), calendar: () => to('calendar') })).catch(() => toast(t('This did not load. Check your connection and try again.'))) };
 function to(name) { panel = null; open(name); }
 const MOVES = ['ring', 'trace', 'sweep', 'grind'];  // What a thing does by itself, with a sound or a line of light, and is then as it was
 function act(o) {
@@ -114,7 +113,7 @@ function apart() {
   const open = split ?? Object.values(S.loud).some(v => v < 1), one = (k, name) => range(name, S.loud[k], v => { S.loud[k] = v; sound.shares(S.loud); save(); }, 'loud-' + k), things = open && one('things', say('Bells and other things', 'Campanas y otros objetos'));
   if (things) things.addEventListener('change', () => { sound.level(S.volume, S.mute); sound.bell(); });  // A level that nobody hears cannot be set
   return el('div', { class: 's-apart' }, btn(say('Set each kind by itself', 'Ajustar cada tipo por separado'), () => { split = !open; draw(); }, { class: 's-link s-more', 'aria-expanded': String(open), 'data-more': 'loud' }),
-    open && el('div', { class: 's-mix', role: 'group', 'aria-label': say('Each kind by itself', 'Cada tipo por separado') }, one('place', say('The place around you', 'El lugar que te rodea')), things, S.familiar.voice && S.familiar.kind !== 'none' && one('familiar', say('Your familiar', 'Tu animal'))));
+    open && el('div', { class: 's-mix', role: 'group', 'aria-label': say('Each kind by itself', 'Cada tipo por separado') }, one('place', say('The place around you', 'El lugar que te rodea')), things, present(S)?.voice && one('familiar', say('Your familiar', 'Tu animal'))));
 }
 const range = (label, value, input, name) => el('label', { class: 's-range' }, label, el('input', { type: 'range', name, min: 0, max: 100, step: 5, value: Math.round(value * 100), oninput: e => input(e.target.value / 100) }));
 
@@ -289,8 +288,8 @@ async function daily() {
 }
 async function session() { if (!await daily() || !inside || S.session || hall.on() || start?.on() || day.on()) return; $('.s-toast', app).replaceChildren(); bench.reset(); panel = null; asked = null; chosen = null; room?.choose(null); day.begin(); }
 // The familiar beside the altar (company.js)
-let pets; const petted = async () => { try { return pets ??= (await late('company')).company({ el, btn, choice, state: () => S, save, draw, toast, live, room: () => room }); } catch (e) { toast(t('This did not load. Check your connection and try again.')); } };
-PANELS.familiar = ['A familiar', () => pets ? pets.panel() : (petted().then(p => p && panel === 'familiar' && draw()), [el('p', { class: 's-hint' }, say('One moment', 'Un momento'))])];
+let pets; const petted = async () => { try { return pets ??= (await late('company')).company({ el, btn, choice, go: () => !['altar', 'middle'].includes(post) && visit('middle'), state: () => S, save, draw, toast, live, room: () => room }); } catch (e) { toast(t('This did not load. Check your connection and try again.')); } };
+PANELS.familiar = [say('My Familiars', 'Mis animales'), () => pets ? pets.panel() : (petted().then(p => p && panel === 'familiar' && draw()), [el('p', { class: 's-hint' }, say('One moment', 'Un momento'))])];
 // The Apothecary and the tray (apothecary.js), fetched when someone first opens either, or prepares a practice
 let cabinet = null, cabinetFails = false; const stocked = async () => { try { return cabinet ??= (await late('apothecary')).apothecary({ el, btn, icon, iconBtn, choice, DATA, app, state: () => S, save, draw, toast, live, learn, called, about, bench, ritual, room: () => room, panel: () => panel, raise: () => tray.raise(), unpick: () => { chosen = null; room?.choose(null); }, tome: ref => grimoire(ref, true), open: n => { if (n === 'practice' && post !== 'altar' && S.flat) stands('altar'); to(n); } }); } catch (e) { cabinetFails = true; toast(t('This did not load. Check your connection and try again.')); } };
 const stock = (name, part) => () => cabinet ? cabinet[part]() : (cabinetFails || stocked().then(() => panel === name && draw()), [el('p', { class: 's-hint' }, t(cabinetFails ? 'This did not load. Check your connection and try again.' : 'Opening')), cabinetFails && btn(t('Try again'), () => { cabinetFails = false; draw(); })]);
@@ -359,14 +358,14 @@ const saving = !!navigator.connection?.saveData, modest = saving || (navigator.d
 // The files of the room name each other one after another. Asking for all of them at once saves a phone several trips.
 function ahead() { for (const u of ahead.done ? [] : DATA.room) document.head.append(el('link', { rel: 'modulepreload', href: u })); ahead.done = true; }
 // Before anyone enters, the page shows our own first altar. The visitor's altar, with any names on it, appears only inside.
-function dress(r, mine) { const s = mine ? S : clean(null); r.setLight(s.light); r.setHour(s.hour); r.setMood(s); r.setSurface(s.surface); r.setCloth(s.cloth); r.setThings(s.things); r.keep(mine && s.familiar); if (mine && hall.on()) hall.paint(true); return r.setPlace(mine ? where() : s.place, s.weather); }
+function dress(r, mine) { const s = mine ? S : clean(null); r.setLight(s.light); r.setHour(s.hour); r.setMood(s); r.setSurface(s.surface); r.setCloth(s.cloth); r.setThings(s.things); r.keep(mine ? present(s) : null); if (mine && hall.on()) hall.paint(true); return r.setPlace(mine ? where() : s.place, s.weather); }
 let opening, gone; function openRoom() {
   if (room || S.flat) return Promise.resolve(!!room);
   return opening ??= (async () => {
     stage.classList.add('is-loading'); ahead();
     try {
       const { Room } = await late('scene'), c = $('#s-canvas'), r = new Room(c, { still: still(), quality: S.quality, assets: 'assets/sanctuary/', small: saving || Math.min(innerWidth, innerHeight) < 600, modest });
-      r.events.addEventListener('missing', () => inside && toast(t('Some things did not load. Check your connection and open the altar again.'))); r.events.addEventListener('lost', () => { stage.classList.remove('is-live'); clearTimeout(gone); if (!document.hidden) gone = setTimeout(fail, 8000); }); r.events.addEventListener('back', () => { clearTimeout(gone); if (room === r && !S.flat) stage.classList.add('is-live'); }); await document.fonts?.load('600 40px "Source Serif 4"').catch(() => {}); const mine = inside; await dress(r, mine); room = r; if (hall.on()) hall.paint(true); if (mine !== inside || inside && r.at.name !== where()) await dress(r, inside);
+      r.events.addEventListener('missing', () => inside && toast(t('Some things did not load. Check your connection and open the altar again.'))); r.events.addEventListener('lost', () => { stage.classList.remove('is-live'); clearTimeout(gone); if (!document.hidden) gone = setTimeout(fail, 8000); }); r.events.addEventListener('back', () => { clearTimeout(gone); if (room === r && !S.flat) stage.classList.add('is-live'); }); await document.fonts?.load('600 40px "Source Serif 4"').catch(() => {}); const mine = inside; await dress(r, mine); room = r; r.hushed = () => !!S.session || !!start?.on(); if (hall.on()) hall.paint(true); if (mine !== inside || inside && r.at.name !== where()) await dress(r, inside);
       if (S.flat && inside) return true; stage.classList.add('is-live'); root.dataset.sanctuary = 'live'; if (inside ? !cards.on() && !ritual.sit.covers() : seen) r.start(); if (chosen) r.choose(chosen); bench.lines(); bench.tidy(); aside(); stand(!ritual.card() && !hall.on()); if (!saving && inside) furnish(); return true;
     } catch (e) { console.warn('The 3D room could not open:', e.message); fail(); return false; } finally { stage.classList.remove('is-loading'); opening = null; }
   })();
@@ -463,8 +462,8 @@ canvas.addEventListener('pointermove', e => {
 const down = h => { const o = find(h.id); room?.hold(null); if (chosen) room?.choose(chosen); app.classList.remove('is-moving'); bench.keep(h.was); save(); draw(); if (o && !bench.building()) toast(`${called(o)}: ${spot(o)}`, () => bench.back(h.was)); };  // What was carried stands
 const lift = e => { hands.delete(e.pointerId); if (!hold || !inside) return; const h = hold; if (h.pinch) { if (!hands.size) hold = null; return; } hold = null; canvas.style.cursor = ''; if (h.moved) { if (h.was) down(h); return; } if (e.type === 'pointercancel') return;
   if (hall.on()) { if (!hall.busy() && !app.classList.contains('is-quiet')) hall.touch(h.light); return; }
-  if (app.classList.contains('is-quiet') && post !== 'altar') return; const over = post === 'altar' ? h.id : h.desk; if (over?.startsWith?.('go:')) { if (!hush() && !bench.building()) return visit(over.slice(3)); if (post !== 'altar') return; h.id = null; } if (post !== 'altar') { if (h.desk) equip().then(() => desk.touch(h.desk), () => {}); return; }
-  const o = h.id && find(h.id); if (o && bench.building() && (e.shiftKey || bench.several())) return bench.toggle(o.id); if (h.id === 'familiar') return petted().then(p => p?.touch(hush() ? null : () => to('familiar'))); if (!o) return choose(null); if (hush() || chosen === o.id) { act(o); ritual.touched(o); } else choose(o.id); };
+  if (app.classList.contains('is-quiet') && post !== 'altar') return; const over = post === 'altar' ? h.id : h.desk; if (over?.startsWith?.('go:')) { if (!hush() && !bench.building()) return visit(over.slice(3)); if (post !== 'altar') return; h.id = null; } const petting = () => petted().then(p => p?.touch(hush() ? null : () => to('familiar'))); if (post !== 'altar') { if (h.desk === 'familiar') return petting(); if (h.desk) equip().then(() => desk.touch(h.desk), () => {}); return; }
+  const o = h.id && find(h.id); if (o && bench.building() && (e.shiftKey || bench.several())) return bench.toggle(o.id); if (h.id === 'familiar') return petting(); if (!o) return choose(null); if (hush() || chosen === o.id) { act(o); ritual.touched(o); } else choose(o.id); };
 canvas.addEventListener('pointerup', lift); canvas.addEventListener('pointercancel', lift);
 canvas.addEventListener('wheel', e => { if (!inside || !room) return; e.preventDefault(); room.aim({ far: room.look.far * Math.exp(Math.sign(e.deltaY) * Math.min(80, Math.abs(e.deltaY)) * .0014) }); }, { passive: false });
 canvas.addEventListener('keydown', e => {

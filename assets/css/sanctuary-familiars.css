@@ -1,0 +1,24 @@
+/* My Familiars (company.js): the collection, and the picture of one of them to turn around */
+#s-app .f-all{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}
+.f-all li{position:relative;display:grid;gap:4px;align-content:start;min-width:0}
+.f-all label{position:relative;display:grid;gap:8px;min-width:0}
+.f-all img{display:block;width:100%;aspect-ratio:1.6;object-fit:cover;border-radius:6px;background:radial-gradient(ellipse at 50% 78%,#5a4030,#1c120d 72%);box-shadow:0 0 0 1px #ffffff24}
+.f-all input,.f-none input{position:absolute;z-index:1;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.f-all input:checked~img{box-shadow:0 0 0 2px var(--gold)}.f-all input:hover:not(:checked)~img{box-shadow:0 0 0 1px #ffffff80}
+.f-all input:focus-visible~img,.f-none input:focus-visible+span{outline:2px solid var(--oa-focus);outline-offset:3px}
+.f-all b{display:block;font:500 18px/1.3 var(--serif);color:var(--pale);overflow-wrap:anywhere}.f-all .is-here b{color:#f0d6a6}
+.f-all .s-tells{display:block;font-size:14px;line-height:1.4;color:var(--dim)}.f-all .is-here .s-tells{color:var(--gold)}
+#s-app .f-all button{justify-self:start;min-height:44px;padding:0;border:0;background:none;color:var(--gold);font:600 14px/1.3 var(--sans);text-decoration:underline;text-underline-offset:3px}
+.f-none{position:relative;display:block;margin-top:14px}.f-none span{display:flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid #ffffff2e;border-radius:5px;background:#ffffff0a}.f-none input:checked+span{border-color:var(--gold);background:#d1ae7526;color:#f0d6a6}
+#s-app .f-new button{position:relative;display:grid;gap:9px;padding:0;border:0;background:none;color:inherit;text-align:left;font:inherit}#s-app .f-new button:hover img{box-shadow:0 0 0 1px var(--gold)}#s-app .f-new button:focus-visible{outline:2px solid var(--oa-focus);outline-offset:4px;border-radius:5px}
+#s-app .f-back,#s-app .f-away{justify-self:start;min-height:44px}
+.f-mirror{position:relative;border-radius:8px;overflow:hidden;background:radial-gradient(ellipse at 50% 80%,#6a4b38,#22160f 74%);box-shadow:0 0 0 1px #ffffff24}
+.f-mirror img{display:block;width:100%;aspect-ratio:1.25;object-fit:cover}
+.f-view{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}.f-view:active{cursor:grabbing}.f-view.is-drawn:not(.is-missing)+img{visibility:hidden}.f-view.is-missing{display:none}
+.f-dot{flex:none;width:18px;height:18px;border-radius:50%;box-shadow:0 0 0 1px #ffffff5c}
+#s-app .f-slide{grid-template-columns:minmax(0,1fr);gap:0}#s-app .f-slide small{display:flex;justify-content:space-between;font:400 13px/1.3 var(--sans);color:var(--dim)}
+.f-more{border-top:1px solid #ffffff24}.f-more+.f-more{margin-top:-1px}.f-more:last-of-type{border-bottom:1px solid #ffffff24}.f-more summary{display:flex;align-items:center;min-height:50px;font:500 19px/1.3 var(--serif);color:var(--pale);cursor:pointer}.f-more summary:focus-visible{outline:2px solid var(--oa-focus);outline-offset:2px}
+.f-more[open]{padding-bottom:18px}.f-more[open]>*+*{margin-top:16px}.f-more .s-choice legend,.f-more .s-range{font:600 14px/1.4 var(--sans)!important}.f-more summary::after{content:"";margin-left:auto;width:9px;height:9px;border:solid var(--gold);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-3px,-3px)}.f-more[open] summary::after{transform:rotate(225deg) translate(-3px,-3px)}.f-more summary::-webkit-details-marker{display:none}
+.f-colors span{padding:0 12px 0 10px}
+@media(forced-colors:active){.f-all input:checked~img,.f-none input:checked+span{outline:3px solid Highlight}.f-dot{forced-color-adjust:none}}
+#s-app .s-panel>.f-call+h3,#s-app .s-panel>div+h3{margin-top:22px}

@@ -19,7 +19,7 @@ The brief of December 30, 2026 has 21 parts. It asks for one round room with the
 | 12 Altar | Moving, turning, sizes, collisions, grid, undo, materials, saved altars, a list for everything | Snapping to each other, finer light |
 | 13 Ceremony Director | Steps, choices, pause, back, skip, silence, closing, journal | Done in step 3, see the end of this file |
 | 14 Divination | Tarot, oracle cards, runes, I Ching, geomancy; readings kept | Done in step 5 |
-| 15 to 17 Familiars | Cat, owl, raven, one at a time, drawn with care | Several kept profiles, more cats, walking, resting and following |
+| 15 to 17 Familiars | Cat, owl, raven, one at a time, drawn with care | Done in step 6: several kept profiles, a cat of one's own, walking, flying, resting, following |
 | 18 Floor circle | Nothing | All of it, each pattern with its history, none that mixes sacred signs |
 | 19, 20 Front page, orientation | Front page, library outside 3D, first altar step by step | What the circle is, a short tour, reading rooms easier to find |
 | 21 Continuity | Versions, moving old data, file out and in, erasing | "Go on with" for every kind of work |
@@ -117,3 +117,13 @@ The ways of asking kept their engines (`tarot.js`, `oracles.js`, `signs.js`, `de
 - **Dark mirrors and still water** (`scrying`, drawn by `asking.js`, fetched when opened) has no chance in it and shows no pictures: only the light of two candles wavers. Its page says why people see things in the dark. What came to mind can be kept or taken to the journal like any other reading. The file version is 20.
 - **The pendulum in your own hand** (`hang()` in `asking.js`) follows the equations of a weight on a 25 cm thread. The hand moves far less than the pointer, so a wide swing comes from a small rhythm. It gives no answers and says so. It can be pushed with buttons or the arrow keys.
 - **Still open:** the weight swings on the board in the panel, not on the one in the room. No reader from any of these traditions has seen the pages. Not tried on a real phone, in Safari or Firefox, or with a screen reader.
+
+## Step 6: My Familiars (Dec 31 2026)
+
+The single familiar became a collection with animals that walk and fly. How it is built, the rules and what is still open: [familiars.md](familiars.md). Test parts `familiar` and `roam`.
+
+- **Up to twelve,** each kept with its own name, look, way (Calm, Natural, Playful) and resting place. One is there at a time, or nobody. The familiar someone already had becomes the first, unchanged.
+- **A cat of one's own:** nine colors, a second color, tabby stripes, spots, patches or dark points, white in four amounts, three lengths of fur, two eyes of different color, nose, ears, muzzle, cheeks, body, tail and size. Eleven coats are ready to begin with. Every measure stays within what a cat can look like.
+- **They walk on measured floor.** `floor.js` holds the free floor of all nine places. After the model of a place changes, `scripts/measure_sanctuary_floor.mjs` must run again.
+- **A practice comes first.** The animal goes home when one begins.
+- **The page limit:** the calendar's `almanac.js` is now fetched when it is needed, which made the room for this.

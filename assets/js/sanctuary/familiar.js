@@ -1,14 +1,14 @@
 // The three familiars as pictures: a cat, an owl and a raven that keep someone company beside the altar. Fetched only when a visitor has chosen one.
 // Their shapes are ours (scripts/make_familiars.py). Fur is tens of thousands of single hairs over a thin undercoat, plumage is more than a thousand single feathers, and both are drawn by the graphics card.
-// They stand behind the altar and never on it, so they are never in the way of what someone lays down. They need nothing: no food, no visits, no care, and they never leave by themselves.
+// They are never on the altar, so they are never in the way of what someone lays down. They need nothing: no food, no visits, no care, and they always come home. What they do with their time is in roam.js.
 import * as T from 'three';
-import { M, mat, worn } from './things.js';
+import { M, mat, worn, drop } from './things.js';
 import { shade } from './effects.js';
+import { live } from './roam.js';
 
 const KIND = { cat: 0, owl: 1, raven: 2 }, SHELLS = { low: 0, balanced: 2, high: 4 }, HAIRS = { low: 7000, balanced: 20000, high: 50000 }, box = (w, h, d, m, x = 0, y = 0, z = 0) => { const b = new T.Mesh(new T.BoxGeometry(w, h, d).translate(x, y, z), m); b.castShadow = b.receiveShadow = true; return b; };
-// Coats and plumages, as they occur in nature: two main colors, the color of the marks, how strong the marks are, how much is white, the eye.
+// Plumages, as they occur in nature: two main colors, the color of the marks, how strong the marks are, how much is white, the eye.
 export const COATS = {
-  cat: { black: [0x0f1013, 0x17181c, 0x050506, .0, 0, 0xc79a2c], tabby: [0x7b6d5b, 0xa39680, 0x1f1a15, 1, 0, 0x8fa046], ginger: [0xa85a22, 0xd08f4e, 0x7a3510, .8, .0, 0xc98d2e], tuxedo: [0x0f1012, 0x17171a, 0x050506, .0, 1, 0x93a653] },
   owl: { brown: [0x7a5230, 0xc7a67c, 0x2a190d, 1, 0, 0x140a05], gray: [0x77726a, 0xc2bdb2, 0x25211d, 1, 0, 0x140a05], white: [0xd9d5cb, 0xefece4, 0x4a443c, .4, 1, 0xd9a21c] },
   raven: { black: [0x0d0e12, 0x15171c, 0x040405, 0, 0, 0x3c2616], brown: [0x2c1f16, 0x3a2a1d, 0x0e0906, 0, 0, 0x2a1a10], white: [0xcfc9bd, 0xe4dfd4, 0xa59d8f, 0, 1, 0x7c93a6] }
 };
@@ -29,34 +29,67 @@ const NOISE = `float h3(vec3 p){p=fract(p*.3183+vec3(.71,.113,.419));p*=17.;retu
 float n3(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z);}
 `;
 // Everything moves by the same rule: the head turns about its neck, the tail stirs toward its tip, the chest rises and falls.
-const POSE = `uniform vec3 uPivot,uHead;uniform vec4 uMove;
+// uShape: how large the ears are, how long the muzzle, how full the cheeks, how sturdy the body; 0 is the shape of the model. uTail: how much of the tail there is, how far the body bends to the side.
+// A standing cat has legs (uWalk): each bends at three joints, all about the same direction, so one angle says how a place on it has turned. JOINT holds height and depth of the joints, as in scripts/make_familiars.py.
+export const JOINT = { front: [[.165, .070], [.112, .058], [.045, .073]], hind: [[.168, -.128], [.1, -.1], [.052, -.16]] };
+const at2 = ([y, z]) => `vec2(${y.toFixed(4)},${z.toFixed(4)})`;
+const POSE = `
+#ifndef FACED
+#define FACED
+uniform vec3 uFace;uniform mat3 uTurn;
+#endif
+uniform vec3 uPivot,uHead;uniform vec4 uMove,uShape;uniform vec2 uTail;uniform float uWalk;uniform vec3 uLeg[4];
 mat3 about(float h){h=min(1.,h*1.1);float a=uHead.x*h,b=uHead.y*h,c=uHead.z*h,ca=cos(a),sa=sin(a),cb=cos(b),sb=sin(b),cc=cos(c),sc=sin(c);return mat3(ca,0.,-sa,0.,1.,0.,sa,0.,ca)*mat3(1.,0.,0.,0.,cb,sb,0.,-sb,cb)*mat3(cc,sc,0.,-sc,cc,0.,0.,0.,1.);}
-vec3 pose(vec3 p,vec3 n,float h,float t){p+=n*uMove.x*.0022*smoothstep(.03,.09,p.y)*(1.-h);p=about(h)*(p-uPivot)+uPivot+vec3(0.,-uMove.z*.018*h,0.);float k=t*t;return p+vec3(uMove.y*.012,abs(uMove.y)*.012+max(uMove.y,0.)*.010,uMove.y*.016)*k;}
+vec2 bent(vec2 p,vec2 j,float a){vec2 d=p-j;float c=cos(a),s=sin(a);return j+vec2(c*d.x-s*d.y,s*d.x+c*d.y);}
+vec3 joints(vec3 p,float t,out vec3 a){ // How much each joint takes this place along
+  bool f=p.z>-.03;a=uLeg[(f?0:2)+(p.x>0.?1:0)];float on=uWalk*max(step(t,.02),step(-.2,p.z)*step(p.y,.16))*smoothstep(.003,.016,abs(p.x))*(f?max(smoothstep(.0,.035,p.z),smoothstep(.12,.1,p.y))*(1.-smoothstep(.1,.13,p.z)*step(.1,p.y)):max(smoothstep(-.045,-.08,p.z),smoothstep(.12,.1,p.y)));
+  return on*(f?vec3(smoothstep(.178,.125,p.y),smoothstep(.126,.098,p.y),smoothstep(.055,.036,p.y)):vec3(smoothstep(.195,.125,p.y),smoothstep(.114,.086,p.y),smoothstep(.062,.044,p.y)));}
+vec3 facing(vec3 n,vec3 p,float t){if(uWalk<.5)return n;vec3 a,w=joints(p,t,a);n.yz=bent(n.yz,vec2(0.),dot(a,w));return n;}
+vec3 shaped(vec3 p,vec3 n,float h,float t){
+  vec3 q=(p-uFace)*uTurn,d=vec3(0.);float s=q.x<0.?-1.:1.,ear=smoothstep(.026,.038,q.y)*smoothstep(.008,.016,abs(q.x));if(length(q)<.1&&t<.01){
+    d+=(q-vec3(s*.0275,.024,-.004))*uShape.x*ear;d.z+=uShape.y*.007*smoothstep(.030,.050,q.z)*smoothstep(.012,-.004,q.y);d.x+=s*uShape.z*.007*smoothstep(.004,-.012,q.y)*smoothstep(.010,.024,abs(q.x))*smoothstep(-.045,-.028,q.y);}
+  p+=uTurn*d;p+=n*uShape.w*.009*(1.-h)*smoothstep(.03,.1,p.y)*step(t,.02);if(t>.02)p-=n*.017*smoothstep(uTail.x-.10,uTail.x,t);return p;}
+vec3 pose(vec3 p,vec3 n,float h,float t){
+  if(uWalk>.5){bool f=p.z>-.03;vec3 a,w=joints(p,t,a);p.yz=bent(p.yz,f?${at2(JOINT.front[2])}:${at2(JOINT.hind[2])},a.z*w.z);p.yz=bent(p.yz,f?${at2(JOINT.front[1])}:${at2(JOINT.hind[1])},a.y*w.y);p.yz=bent(p.yz,f?${at2(JOINT.front[0])}:${at2(JOINT.hind[0])},a.x*w.x);}
+  p+=n*uMove.x*.0022*smoothstep(.03,.09,p.y)*(1.-h);p=about(h)*(p-uPivot)+uPivot+vec3(0.,-uMove.z*.018*h,0.);float k=t*t;
+  p+=uWalk>.5?vec3(uMove.y*.09*k-sin(t*5.)*.02*uTail.y,(uMove.w*.17+abs(uMove.y)*.02)*k,uMove.w*.06*k):vec3(uMove.y*.012,abs(uMove.y)*.012+max(uMove.y,0.)*.010,uMove.y*.016)*k;p.x+=uTail.y*p.z*p.z*2.2*uWalk;return p;}
 `;
-const COAT = `uniform vec3 uA,uB,uC;uniform vec4 uCoat;uniform mat3 uTurn;uniform vec3 uFace;
-vec3 coat(vec3 p,float tail){ // uCoat: marks, white, which animal, curled up
-  vec3 q=(p-uFace)*uTurn;float head=1.-smoothstep(.05,.062,length(q*vec3(1.,1.1,1.)));float n=n3(p*62.),f=n3(p*21.+3.);
-  float along=uCoat.w>.5?atan(p.x,-p.z)*.105+length(p.xz)*.22:p.y*.92-p.z*.55-abs(p.x)*.32;float s=sin(along*232.+f*4.6+n*1.4);float bars=smoothstep(.12,.62,s);
+// uCoat: how strong the marks are, how much is white (0 to 3), which animal, how it lies (0 sitting, 1 curled up, 2 standing). uKind: the pattern of the marks (0 stripes, 1 spots, 2 patches of a second color, 3 dark points).
+const COAT = `
+#ifndef FACED
+#define FACED
+uniform vec3 uFace;uniform mat3 uTurn;
+#endif
+uniform vec3 uA,uB,uC,uD,uE;uniform vec4 uCoat;uniform float uKind,uLie;
+vec3 coat(vec3 p,float tail){
+  bool curl=uLie>.5&&uLie<1.5,up=uLie>1.5;vec3 q=(p-uFace)*uTurn;float head=1.-smoothstep(.05,.062,length(q*vec3(1.,1.1,1.)));float n=n3(p*62.),f=n3(p*21.+3.);
+  float along=curl?atan(p.x,-p.z)*.105+length(p.xz)*.22:up?mix(p.z*.86+p.y*.10,p.y*.9,smoothstep(.125,.1,p.y)):p.y*.92-p.z*.55-abs(p.x)*.32;float s=sin(along*(up?168.:232.)+f*4.6+n*1.4);float bars=smoothstep(.12,.62,s);
+  if(uKind>.5&&uKind<1.5)bars=smoothstep(.50,.62,n3(p*vec3(46.,46.,40.)+9.));
   bars=mix(bars,smoothstep(.1,.55,sin(tail*46.+n)),step(.03,tail));
   float brow=smoothstep(.2,.7,sin(abs(q.x)*620.+q.y*60.-.6))*smoothstep(.012,.02,q.y)*smoothstep(.04,.012,abs(q.x)),cheek=smoothstep(.25,.7,sin(q.y*430.+abs(q.x)*200.))*smoothstep(.023,.03,abs(q.x))*smoothstep(.02,.004,q.y);bars=mix(bars,max(brow,cheek),head);
-  float belly=uCoat.w>.5?0.:smoothstep(.02,.055,p.z)*smoothstep(.035,.012,abs(p.x))*smoothstep(.09,.16,p.y)*(1.-head);float muzzle=smoothstep(.026,.015,length((q-vec3(0.,-.02,.043))*vec3(1.,1.,.8)));
-  vec3 c=mix(uA,uB,clamp(f*.7+max(belly,muzzle)*.6*uCoat.x,0.,1.));c=mix(c,uC,bars*uCoat.x*(1.-belly*.8)*(1.-muzzle)*.86);
-  float bib=max(max(belly,smoothstep(.0,.012,.024+n*.012-length((q-vec3(0.,-.026,.04))*vec3(.9,.8,.7)))),max(smoothstep(.052,.040,p.y+n*.012)*smoothstep(.03,.045,uCoat.w>.5?0.:p.z)*step(tail,.02),uCoat.w>.5?smoothstep(.026,.02,p.y)*step(tail,.02):0.));
-  float blaze=smoothstep(.006,.002,abs(q.x)-.002+max(q.y,0.)*.12)*smoothstep(.03,.0,q.y)*head*step(.02,q.z);c=mix(c,vec3(.78,.75,.70),uCoat.y*clamp(bib+blaze,0.,1.));
-  return c;}
+  float belly=curl?0.:up?smoothstep(.142,.128,p.y)*smoothstep(.09,.112,p.y)*smoothstep(.046,.032,abs(p.x)+max(0.,-p.z-.06)*.6)*(1.-head)*step(tail,.02):smoothstep(.02,.055,p.z)*smoothstep(.035,.012,abs(p.x))*smoothstep(.09,.16,p.y)*(1.-head);float muzzle=smoothstep(.026,.015,length((q-vec3(0.,-.02,.043))*vec3(1.,1.,.8)));
+  float breast=up?smoothstep(.105,.13,p.z)*smoothstep(.255,.225,p.y)*(1.-head)*step(.1,p.y):belly;vec3 c=mix(uA,uB,clamp(f*.7+max(belly,muzzle)*.6*uCoat.x,0.,1.));if(uKind<1.5)c=mix(c,uC,bars*uCoat.x*(1.-belly*.8)*(1.-muzzle)*.86);
+  if(uKind>1.5&&uKind<2.5){float big=mix(n3(p*vec3(15.,17.,13.)+vec3(5.3,1.7,8.1)),n3(p*vec3(34.,30.,30.)+vec3(2.,1.,7.)),mix(.35,.8,head))+.2*(n-.5);c=mix(c,uD*(.82+.4*f),smoothstep(.47,.55,big));}
+  if(uKind>2.5){float ear=smoothstep(.026,.042,q.y)*head,mask=smoothstep(.040,.018,length((q-vec3(0.,-.008,.038))*vec3(1.,.9,.6)))*head,foot=curl?smoothstep(.03,.018,p.y)*.8:smoothstep(up?.085:.05,.02,p.y);c=mix(uB*(.86+.22*f),uD*(.8+.3*f),clamp(max(max(ear,mask),max(foot*(1.-step(.02,tail)),smoothstep(.02,.16,tail))),0.,1.)*.94);}
+  float w=uCoat.y,feet=curl?smoothstep(.026,.02,p.y)*step(tail,.02):smoothstep(up?(w>1.5?.062:.032):.052,up?(w>1.5?.050:.022):.040,p.y+n*.012)*(up?1.:smoothstep(.03,.045,p.z))*step(tail,.02);
+  float chin=smoothstep(.0,.012,.024+n*.012-length((q-vec3(0.,-.026,.04))*vec3(.9,.8,.7))),blaze=smoothstep(.006,.002,abs(q.x)-.002+max(q.y,0.)*.12)*smoothstep(.03,.0,q.y)*head*step(.02,q.z);
+  float white=step(.5,w)*feet;white=max(white,step(1.5,w)*max(max(belly,breast),max(chin,blaze)));
+  if(w>2.5){float low=curl?p.y*2.1:up?p.y:p.y*.95+.02-p.z*.5;white=max(white,smoothstep(.02,-.02,low-.135-(n3(p*13.+4.)-.5)*.17)*(1.-head)*step(tail,.06));}
+  return mix(c,uE*(.92+.12*f),clamp(white,0.,1.));}
 `;
 const HEADS = `attribute vec4 aKind;attribute vec4 aWay;attribute vec4 aOpen;varying vec3 vRest;varying vec4 vKind;varying float vOpen,vBare;
 `;
+const FADE = 'float dith=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))));if(uShow>0.?dith>uShow:dith<=-uShow)discard;';  // One body gives way to another point by point, when a cat sits down or curls up: uShow is how much of this one there is, below 0 the points that the other one leaves
 const soft = m => { m.alphaToCoverage = true; return Object.assign(m, { blending: T.CustomBlending, blendSrc: T.OneFactor, blendDst: T.ZeroFactor, blendSrcAlpha: T.ZeroFactor, blendDstAlpha: T.OneFactor }); };  // Soft edges, while the picture itself stays solid, so that the page never shines through the fur
 function skin(own, kind, shells) {  // The body itself, or with shells the fur over it
   const m = new T.MeshStandardMaterial({ roughness: kind ? .8 : .78, metalness: 0, envMapIntensity: .8 }); if (shells) soft(m);
   m.onBeforeCompile = s => { Object.assign(s.uniforms, own);
-    s.vertexShader = HEADS + (shells ? 'attribute float aShell;varying float vShell;' : '') + POSE + s.vertexShader.replace('#include <beginnormal_vertex>', `vec3 objectNormal=about(aKind.x)*normal;`)
-      .replace('#include <begin_vertex>', `vRest=position;vKind=aKind;vOpen=aOpen.x;vBare=aWay.w;vec3 at=position;${shells ? 'vShell=aShell;float len=aKind.w*.0062;at+=(normal*(aShell*.86)+aWay.xyz*aShell*aShell*.9)*len;objectNormal=objectNormal;' : ''}vec3 transformed=pose(at,normal,aKind.x,aKind.y);`);
-    s.fragmentShader = `varying vec3 vRest;varying vec4 vKind;varying float vOpen,vBare;${shells ? 'varying float vShell;' : ''}` + NOISE + COAT + s.fragmentShader.replace('#include <color_fragment>', `float a=smoothstep(.44,.56,vKind.z),b=smoothstep(.44,.56,vBare);vec3 c=coat(vRest,vKind.y);
+    s.vertexShader = HEADS + 'uniform float uFur;' + (shells ? 'attribute float aShell;varying float vShell;' : '') + POSE + s.vertexShader.replace('#include <beginnormal_vertex>', `vec3 objectNormal=about(aKind.x)*facing(normal,position,aKind.y);`)
+      .replace('#include <begin_vertex>', `vRest=position;vKind=aKind;vOpen=aOpen.x;vBare=aWay.w;vec3 at=position;${shells ? 'vShell=aShell;float len=aKind.w*.0062*uFur;at+=(normal*(aShell*.86)+aWay.xyz*aShell*aShell*.9)*len;objectNormal=objectNormal;' : ''}${kind ? '' : 'at=shaped(at,normal,aKind.x,aKind.y);'}vec3 transformed=pose(at,normal,aKind.x,aKind.y);`);
+    s.fragmentShader = `uniform float uShow;uniform vec3 uNose;varying vec3 vRest;varying vec4 vKind;varying float vOpen,vBare;${shells ? 'varying float vShell;' : ''}` + NOISE + COAT + s.fragmentShader.replace('#include <color_fragment>', `${FADE}float a=smoothstep(.44,.56,vKind.z),b=smoothstep(.44,.56,vBare);vec3 c=coat(vRest,vKind.y);
       ${shells ? `if(vKind.w<.06)discard;float strand=h3(floor(vRest*880.)),thin=n3(vRest*300.);float keep=(strand*.72+thin*.42)-vShell*(.92);if(keep<.0)discard;c*=mix(.42,1.16,vShell)*.96;diffuseColor.a=smoothstep(0.,.12,keep);`
     : kind ? `c=mix(uA,uB,.45)*.6;${kind === 1 ? 'c=mix(c,uB*.9,step(.25,vRest.y)*step(.03,vRest.z));' : ''}vec3 horn=uCoat.y>.5&&uCoat.z>1.5?vec3(.40,.29,.24):${kind === 1 ? 'vec3(.46,.38,.22)' : 'vec3(.016,.015,.017)'};horn*=.8+.4*n3(vRest*vec3(180.,500.,180.));vec3 claw=${kind === 1 ? 'mix(c,vec3(.05,.042,.036),smoothstep(.004,-.004,vRest.y))' : 'horn'};c=mix(mix(c,claw,b),horn,a);`
-      : `c*=.62+.3*n3(vRest*420.);c=mix(c,mix(vec3(.36,.17,.13),c,uCoat.x>.0||uCoat.y>.5?.25:.72),b);c=mix(c,uCoat.y>.5||uCoat.x>.0?vec3(.40,.17,.14):vec3(.035,.026,.024),a);`}
+      : `c*=.62+.3*n3(vRest*420.);c=mix(c,mix(vec3(.36,.17,.13),c,dot(uA,vec3(.33))<.02&&uCoat.y<.5?.72:.25),b);c=mix(c,uNose,a);`}
       diffuseColor.rgb=c*mix(.34,1.,vOpen);`).replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>\n${shells ? '' : `roughnessFactor=mix(roughnessFactor,${kind === 2 ? '.34' : '.42'},max(a,${kind ? 'b' : '0.'}));`}`); };
   m.customProgramCacheKey = () => `familiar-${kind}-${+!!shells}`; return m;
 }
@@ -82,23 +115,23 @@ function hairs(d, own, count, asleep) {
   g.setAttribute('position', new T.Float32BufferAttribute(p, 3)); g.setAttribute('normal', new T.Float32BufferAttribute(p.map((_, i) => +(i % 3 === 2)), 3)); g.setIndex(t); g.instanceCount = count; const put = (n, a, size, norm) => g.setAttribute(n, new T.InstancedBufferAttribute(a, size, norm)); put('iAt', at, 3); put('iOut', out, 4, true); put('iWay', way, 4, true); put('iHair', of, 4);
   const m = new T.MeshStandardMaterial({ roughness: .62, metalness: 0, side: T.DoubleSide, envMapIntensity: .7 }), thick = { value: new T.Vector2(.0005, .001) };
   m.onBeforeCompile = s => { Object.assign(s.uniforms, own, { uThick: thick });
-    s.vertexShader = `attribute vec3 iAt;attribute vec4 iOut,iWay,iHair;uniform vec2 uThick;uniform vec3 uEye;varying vec3 vCoat,vLie;varying vec3 vHair;` + NOISE + COAT + POSE + s.vertexShader.replace('#include <beginnormal_vertex>', `
-      float u=position.x,v=position.y,head=max(0.,iOut.w*2.),L=iHair.x*(iHair.w>1.5?1.-smoothstep(.02,.2,uEye.x):1.),chance=fract(iHair.w);vec3 n=normalize(iOut.xyz),d=normalize(iWay.xyz+vec3(1e-4)),side=cross(n,d);
+    s.vertexShader = `attribute vec3 iAt;attribute vec4 iOut,iWay,iHair;uniform vec2 uThick;uniform float uFur;uniform vec3 uEye;varying vec3 vCoat,vLie;varying vec3 vHair;` + NOISE + COAT + POSE + s.vertexShader.replace('#include <beginnormal_vertex>', `
+      float u=position.x,v=position.y,head=max(0.,iOut.w*2.),tl=step(.02,iHair.y),big=max(0.,uFur-1.),L=iHair.x*(iHair.w>1.5?1.-smoothstep(.02,.2,uEye.x):1.)*mix(uFur,min(uFur,1.+big*.35),head)*(1.+tl*big*.9)*step(iHair.y,uTail.x-.01),chance=fract(iHair.w);vec3 n=normalize(iOut.xyz),d=normalize(iWay.xyz+vec3(1e-4)),side=cross(n,d);
       float lock=n3(iAt*vec3(150.,95.,150.)),part=n3(iAt*vec3(150.,95.,150.)+31.),wild=step(.93,chance);  // Neighbors share a lock and so lean the same way; a few hairs go their own
       vec3 lean=side*((lock-.5)*.95+(iHair.z-.5)*.34+(chance-.5)*wild*.8)+n*((part-.5)*.30+wild*.16);float rise=.46+.12*chance;
-      vec3 at=iAt+n*.0007+(d*(.35*v+.65*v*v*(1.6-.6*v))+n*(rise*v-.30*v*v)+lean*v*v+vec3(0.,-.10,0.)*v*v)*L;vec3 dir=normalize(d*(.35+2.08*v-1.17*v*v)+n*(rise-.60*v)+lean*2.*v);
-      vHair=vec3(v,iHair.z,max(0.,iWay.w*2.));vCoat=coat(iAt,iHair.y);vec3 objectNormal=about(head)*normalize(n+side*(chance-.5)*.7-dir*dot(n,dir)*.8);vec3 lay=about(head)*dir;`)
+      vec3 at=shaped(iAt,n,head,iHair.y)+n*.0007+(d*(.35*v+.65*v*v*(1.6-.6*v))+n*(rise*v-.30*v*v)+lean*v*v+vec3(0.,-.10-.34*min(big,1.)*(1.-head),0.)*v*v)*L;vec3 dir=normalize(d*(.35+2.08*v-1.17*v*v)+n*(rise-.60*v)+lean*2.*v);
+      vHair=vec3(v,iHair.z,max(0.,iWay.w*2.));vCoat=coat(iAt,iHair.y);vec3 objectNormal=about(head)*facing(normalize(n+side*(chance-.5)*.7-dir*dot(n,dir)*.8),iAt,iHair.y);vec3 lay=about(head)*facing(dir,iAt,iHair.y);`)
       .replace('#include <begin_vertex>', `vec3 transformed=pose(at,n,head,iHair.y);`)
       .replace('#include <project_vertex>', `#include <project_vertex>\nvLie=normalize((modelViewMatrix*vec4(lay,0.)).xyz);float wide=clamp(-mvPosition.z*uThick.y,uThick.x,.0018)*(1.-.45*step(L,.008));vec2 across=vec2(-vLie.y,vLie.x);mvPosition.xy+=across/max(length(across),.05)*u*.5*wide*(1.-.75*v*v);gl_Position=projectionMatrix*mvPosition;`);
-    s.fragmentShader = `varying vec3 vCoat,vLie,vHair;uniform vec3 uA,uB,uC;uniform vec4 uCoat;\n` + s.fragmentShader.replace('#include <lights_physical_pars_fragment>', `#include <lights_physical_pars_fragment>
+    s.fragmentShader = `varying vec3 vCoat,vLie,vHair;uniform vec3 uB,uC;uniform vec4 uCoat;uniform float uKind,uShow;\n` + s.fragmentShader.replace('#include <lights_physical_pars_fragment>', `#include <lights_physical_pars_fragment>
       // Light runs along a hair and not across it, which is what makes a coat gleam in bands
       void RE_Direct_Hair(const in IncidentLight l,const in vec3 gp,const in vec3 gn,const in vec3 gv,const in vec3 gc,const in PhysicalMaterial m,inout ReflectedLight r){
         vec3 t=normalize(vLie),h=normalize(l.direction+gv);float nl=dot(gn,l.direction),lit=clamp((nl+.3)/1.3,0.,1.),tl=dot(t,l.direction),a=dot(normalize(t+gn*(-.10+.16*(vHair.y-.5))),h),b=dot(normalize(t+gn*(.14+.2*(vHair.y-.5))),h);
         r.directDiffuse+=l.color*lit*mix(1.,sqrt(max(0.,1.-tl*tl)),.55)*BRDF_Lambert(m.diffuseColor);
         float one=pow(max(0.,1.-a*a),70.),two=pow(max(0.,1.-b*b),16.);r.directSpecular+=l.color*smoothstep(-.1,.45,nl)*vHair.z*smoothstep(.1,.6,vHair.x)*(one*.055*(.4+1.2*vHair.y)+two*(m.diffuseColor*.22+.006));}
       #undef RE_Direct
-      #define RE_Direct RE_Direct_Hair`).replace('#include <color_fragment>', `float v=vHair.x;vec3 c=vCoat*(.74+.52*vHair.y);
-      c*=mix(.30,1.12,smoothstep(0.,.75,v));c=mix(c,mix(uB*1.25,uC,smoothstep(.80,.92,v)),uCoat.x*.42*smoothstep(.5,.62,v)*step(.35,vHair.y));diffuseColor.rgb=c*mix(.30,1.,vHair.z);`); };
+      #define RE_Direct RE_Direct_Hair`).replace('#include <color_fragment>', `${FADE}float v=vHair.x;vec3 c=vCoat*(.74+.52*vHair.y);
+      c*=mix(.30,1.12,smoothstep(0.,.75,v));c=mix(c,mix(uB*1.25,uC,smoothstep(.80,.92,v)),step(uKind,1.5)*uCoat.x*.42*smoothstep(.5,.62,v)*step(.35,vHair.y)*step(uCoat.y,.5));diffuseColor.rgb=c*mix(.30,1.,vHair.z);`); };
   m.customProgramCacheKey = () => 'hairs'; const mesh = new T.Mesh(g, m), size = new T.Vector2(); mesh.frustumCulled = false; mesh.receiveShadow = true;
   mesh.onBeforeRender = (r, _, cam) => { r.getDrawingBufferSize(size); thick.value.set(Math.min(.0012, .11 / Math.sqrt(count)), 2.1 / (cam.projectionMatrix.elements[5] * size.y)); };  // Fewer hairs are thicker hairs. And never much thinner than one point of the screen, or a coat would glitter
   return mesh;
@@ -107,10 +140,10 @@ function hairs(d, own, count, asleep) {
 function plumage(own, kind) {
   const m = soft(new T.MeshStandardMaterial({ roughness: kind === 2 ? .40 : .86, metalness: 0, side: T.DoubleSide, envMapIntensity: kind === 2 ? 1.5 : .8 }));
   m.onBeforeCompile = s => { Object.assign(s.uniforms, own);
-    s.vertexShader = `attribute vec3 iAt;attribute vec4 iOut,iWay,iSize;varying vec3 vF;varying vec3 vRest;varying vec4 vS;varying float vRnd;` + NOISE + POSE + s.vertexShader.replace('#include <beginnormal_vertex>', `
+    s.vertexShader = `attribute vec3 iAt;attribute vec4 iOut,iWay,iSize;varying vec3 vF;varying vec3 vRest;varying vec4 vS;varying float vRnd;uniform float uWing;` + NOISE + POSE + s.vertexShader.replace('#include <beginnormal_vertex>', `
       float u=position.x,v=position.y,kd=iSize.z,rnd=h3(iAt*917.);vec3 n=normalize(iOut.xyz),d=normalize(iWay.xyz),side=normalize(cross(n,d));float longish=step(1.5,kd)*step(kd,3.5);
       float wide=kd>3.5&&kd<4.5?sin(min(1.,v*1.2+.1)*2.6)*(1.-v*.8):mix(pow(max(0.,1.-pow(abs(v*1.62-.62),2.6)),.5),sqrt(min(1.,v*7.+.08))*pow(max(0.,1.-pow(v,9.)),.5),longish);
-      float up=uMove.w*(kd<.5||kd>3.5?1.:.12);d=normalize(d+n*(.07+up*.55+(rnd-.5)*.10*(1.-longish)));vec3 at=iAt+d*iSize.x*v+side*iSize.y*.5*u*wide+n*(.0009+.0016*sin(v*2.6)*(1.-longish)-.10*iSize.y*u*u+.0007*rnd)-n*.0016*(1.-v);
+      float up=uMove.w*(kd<.5||kd>3.5?1.:.12),fold=1.-uWing*(step(1.5,kd)*step(kd,2.5)+step(4.5,kd));d=normalize(d+n*(.07+up*.55+(rnd-.5)*.10*(1.-longish)));vec3 at=iAt+d*iSize.x*fold*v+side*iSize.y*.5*fold*u*wide+n*(.0009+.0016*sin(v*2.6)*(1.-longish)-.10*iSize.y*u*u+.0007*rnd)-n*.0016*(1.-v);
       vF=vec3(u*wide,v,u);vS=iSize;vRnd=rnd;vRest=iAt+d*iSize.x*v;vec3 objectNormal=about(iSize.w)*normalize(n+side*u*.34-d*.10);`).replace('#include <begin_vertex>', `vec3 transformed=pose(at,n,iSize.w,0.);`);
     s.fragmentShader = `varying vec3 vF;varying vec3 vRest;varying vec4 vS;varying float vRnd;uniform vec3 uA,uB,uC;uniform vec4 uCoat;` + NOISE + s.fragmentShader.replace('#include <color_fragment>', `float kd=floor(vS.z+.5),lng=step(1.5,kd)*step(kd,3.5),x=abs(vF.x),y=vF.y;float ph=y*vS.x*2600.-x*vS.y*2300.,barb=.5+.5*sin(ph)*(1.-smoothstep(1.,3.,fwidth(ph)));vec3 c;
       float at=y*26.-abs(vF.z)*7.,one=h3(vec3(floor(at),sign(vF.z)*3.,vRnd*61.)),two=h3(vec3(floor(at)+1.,sign(vF.z)*3.,vRnd*61.)),cut=mix(one,two,smoothstep(.35,.65,fract(at))),loose=mix(.62,.10,lng);  // The edge is a fringe: each barb ends where it likes
@@ -134,11 +167,11 @@ function fuller(d, times) {
 }
 function feather() { const g = new T.InstancedBufferGeometry(), p = [], t = [], U = [-1, -.5, 0, .5, 1], R = 6; for (let j = 0; j <= R; j++) for (const u of U) p.push(u, j / R, 0); for (let j = 0; j < R; j++) for (let i = 0; i < 4; i++) { const a = j * 5 + i; t.push(a, a + 5, a + 1, a + 1, a + 5, a + 6); } g.setAttribute('position', new T.Float32BufferAttribute(p, 3)); g.setAttribute('normal', new T.Float32BufferAttribute(p.map((_, i) => +(i % 3 === 2)), 3)); g.setIndex(t); return g; }
 
-const EYE = { v: 'varying vec3 vE;\n', f: `varying vec3 vE;uniform vec3 uIris,uLid;uniform vec3 uEye;` };  // uEye: how far the lids are open, how wide the pupil is, which animal
+const EYE = { v: 'varying vec3 vE;\n', f: `varying vec3 vE;uniform vec3 uIris,uLid;uniform vec3 uEye;uniform float uShow;` };  // uEye: how far the lids are open, how wide the pupil is, which animal
 function eye(own, kind, r) {
   const m = new T.MeshPhysicalMaterial({ roughness: .06, clearcoat: 1, clearcoatRoughness: .03, envMapIntensity: 1.6 });
   m.onBeforeCompile = s => { Object.assign(s.uniforms, own); s.vertexShader = EYE.v + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvE=normalize(position);');
-    s.fragmentShader = EYE.f + NOISE + s.fragmentShader.replace('#include <color_fragment>', `vec2 e=vE.xy/max(.25,1.);float r=length(e);float spoke=n3(vec3(atan(e.y,e.x)*9.,r*7.,1.));${kind === 0 ? 'float pu=length(e/vec2(mix(.10,.56,uEye.y),.62));float ir=.93;' : `float pu=r/${kind === 1 ? '.60' : '.52'};float ir=${kind === 1 ? '.95' : '.8'};`}
+    s.fragmentShader = EYE.f + NOISE + s.fragmentShader.replace('#include <color_fragment>', `${FADE}vec2 e=vE.xy/max(.25,1.);float r=length(e);float spoke=n3(vec3(atan(e.y,e.x)*9.,r*7.,1.));${kind === 0 ? 'float pu=length(e/vec2(mix(.10,.56,uEye.y),.62));float ir=.93;' : `float pu=r/${kind === 1 ? '.60' : '.52'};float ir=${kind === 1 ? '.95' : '.8'};`}
       vec3 c=mix(uIris*1.25,uIris*.55,smoothstep(.3,ir,r))*(.7+.6*spoke);c=mix(vec3(.004),c,smoothstep(.92,1.06,pu));c=mix(c,vec3(.008,.006,.005),smoothstep(ir-.08,ir,r));
       float up=mix(-.40,.74,uEye.x)-vE.x*vE.x*.42${kind === 0 ? '-vE.x*.0' : ''},lo=mix(-.42,-.84,uEye.x)+vE.x*vE.x*mix(-.42,.40,uEye.x);float lid=max(smoothstep(-.02,.02,vE.y-up),smoothstep(-.02,.02,lo-vE.y));float line=max(smoothstep(.13,.02,abs(vE.y-up)),smoothstep(.11,.02,abs(vE.y-lo)));
       c=mix(c,mix(uLid,vec3(.006,.005,.005),line*.92),max(lid,line*.8));float wet=1.-lid;diffuseColor.rgb=c;`).replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor=mix(.85,roughnessFactor,wet);').replace('#include <clearcoat_normal_fragment_begin>', '#include <clearcoat_normal_fragment_begin>').replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\nmaterial.clearcoat*=wet;'); };
@@ -165,35 +198,83 @@ function seat(kind) {
   const s = shade(.36); s.position.y = -HIGH[kind] + .002; g.add(s); return g;
 }
 
-const lerp = (a, b, k) => a + (b - a) * k, roll = (a, b) => a + Math.random() * (b - a);
-export async function familiar({ kind, coat, rest = false, level = 'balanced' }) {
-  const asleep = rest && kind === 'cat', d = await open(asleep ? 'rest' : kind), k = KIND[kind], c = COATS[kind][coat] || Object.values(COATS[kind])[0], v3 = a => new T.Vector3(...a), g = new T.Group();
-  const own = { uPivot: { value: k ? v3(d.h.pivot) : v3(d.h.pivot).add(new T.Vector3(0, -.035, -.02)) }, uFace: { value: v3(d.h.pivot) }, uTurn: { value: new T.Matrix3().set(...d.h.turn) }, uHead: { value: new T.Vector3() }, uMove: { value: new T.Vector4() }, uA: { value: new T.Color(c[0]) }, uB: { value: new T.Color(c[1]) }, uC: { value: new T.Color(c[2]) }, uCoat: { value: new T.Vector4(c[3], c[4], k, +asleep) }, uIris: { value: new T.Color(c[5]) }, uLid: { value: new T.Color(k === 1 ? c[1] : c[0]).multiplyScalar(k === 1 ? .5 : k ? .8 : .5) }, uEye: { value: new T.Vector3(rest ? 0 : .8, .75, k) } };
+const lerp = (a, b, k) => a + (b - a) * k, roll = (a, b) => a + Math.random() * (b - a), v3 = a => new T.Vector3(...a);
+
+// A cat of one's own: what is chosen (state.js, `look`) as the colors and measures that the shaders know
+const tone = (hex, f) => new T.Color(hex).multiplyScalar(f), WHITE = 0xc9c2b4, NOSE = { black: 0x0a0808, brick: 0x54302a, pink: 0xb06a62 }, IRIS = { gold: 0xc79a2c, amber: 0xc46a1c, copper: 0xa8622a, green: 0x7fa046, hazel: 0x9a8a3c, blue: 0x5a8fc4, aqua: 0x6fb5a8 };
+export const FUR = { black: 0x101114, gray: 0x4c5058, silver: 0x9a9a96, ash: 0x7b6d5b, brown: 0x5a4434, chocolate: 0x3a2016, ginger: 0xa85a22, cream: 0xc9a577, white: 0xc9c2b4 };
+const PATTERN = { plain: [0, 0], tabby: [0, 1], spots: [1, 1], patches: [2, 0], points: [3, 0] }, WHITES = { none: 0, paws: 1, front: 2, lots: 3 }, LONG = { short: .72, medium: 1.05, long: 1.75 };
+export function dressed(own, kind, k) {  // Puts a look on an animal that is there already, so that a choice shows at once
+  if (kind !== 'cat') { const c = COATS[kind][k.coat] || Object.values(COATS[kind])[0]; own.uA.value.set(c[0]); own.uB.value.set(c[1]); own.uC.value.set(c[2]); own.uCoat.value.x = c[3]; own.uCoat.value.y = c[4]; own.uIris.value.set(IRIS[k.eye] ?? c[5]); own.uIris2.value.copy(own.uIris.value); own.uLid.value.set(kind === 'owl' ? c[1] : c[0]).multiplyScalar(kind === 'owl' ? .5 : .8); return; }
+  const a = FUR[k.fur] ?? FUR.black, dark = k.fur === 'black', [at, marks] = PATTERN[k.marks] || PATTERN.plain, light = k.fur === 'white' || k.fur === 'cream' || k.fur === 'silver';
+  own.uA.value.copy(tone(a, marks ? 1.05 : 1)); own.uB.value.copy(tone(a, dark ? 1.45 : marks ? 1.75 : light ? 1.08 : 1.35)); own.uC.value.copy(marks ? tone(a, light ? .30 : .16) : tone(a, .42)); own.uD.value.set(FUR[k.second] ?? FUR.ginger); own.uE.value.set(WHITE); own.uKind.value = at;
+  own.uCoat.value.x = marks ? (dark ? .4 : 1) : 0; own.uCoat.value.y = WHITES[k.white] || 0; own.uFur.value = LONG[k.long] || 1; own.uIris.value.set(IRIS[k.eye] ?? IRIS.gold); own.uIris2.value.set(IRIS[k.other] ?? IRIS[k.eye] ?? IRIS.gold); own.uNose.value.set(NOSE[k.nose] ?? NOSE.black); own.uLid.value.copy(tone(a, .5));
+  const n = v => (Number(v) || 0) / 2; own.uShape.value.set(n(k.ears) * .34, n(k.muzzle), n(k.cheeks), n(k.build)); own.uTail.value.x = 1.04 + Math.min(0, n(k.tail)) * .42;
+}
+
+// One body: the skin, the fur or the feathers, and a head of its own for the eyes. A cat has three (standing, sitting, asleep), which share their colors.
+async function figure(kind, name, shared, level) {
+  const d = await open(name), k = KIND[kind], g = new T.Group(), up = name === 'walk', curl = name === 'rest';
+  const own = { ...shared, uPivot: { value: k ? v3(d.h.pivot) : v3(d.h.pivot).add(up ? new T.Vector3(0, -.03, -.035) : new T.Vector3(0, -.035, -.02)) }, uFace: { value: v3(d.h.pivot) }, uTurn: { value: new T.Matrix3().set(...d.h.turn) }, uHead: { value: new T.Vector3() }, uMove: { value: new T.Vector4() }, uWalk: { value: +up }, uLie: { value: up ? 2 : +curl }, uLeg: { value: [0, 1, 2, 3].map(() => new T.Vector3()) }, uShow: { value: 1 }, uTail: { value: new T.Vector2(1.04, 0) } };
   const geo = (into = new T.BufferGeometry()) => { into.setAttribute('position', new T.BufferAttribute(d.p, 3)); into.setAttribute('normal', new T.BufferAttribute(d.n, 4, true)); into.setAttribute('aOpen', new T.BufferAttribute(d.o, 4, true)); into.setAttribute('aKind', new T.BufferAttribute(d.k, 4, true)); into.setAttribute('aWay', new T.BufferAttribute(d.w, 4, true)); into.setIndex(new T.BufferAttribute(d.t, 1)); return into; };
   const body = new T.Mesh(geo(), skin(own, k)); body.castShadow = body.receiveShadow = true; g.add(body);
   if (!k && SHELLS[level]) { const n = SHELLS[level], s = geo(new T.InstancedBufferGeometry()); s.instanceCount = n; s.setAttribute('aShell', new T.InstancedBufferAttribute(Float32Array.from({ length: n }, (_, i) => (i + 1) / n), 1)); const fur = new T.Mesh(s, skin(own, k, true)); fur.frustumCulled = false; fur.receiveShadow = true; g.add(fur); }
-  if (!k) g.add(hairs(d, own, HAIRS[level] || HAIRS.balanced, asleep));
+  if (!k) g.add(hairs(d, own, HAIRS[level] || HAIRS.balanced, curl));
   if (k) { const s = feather(); const F = fuller(d, { low: 1, balanced: 2, high: 3 }[level] || 2); s.instanceCount = F.n; const put = (n, a, size, norm) => s.setAttribute(n, new T.InstancedBufferAttribute(a, size, norm)); put('iAt', F.fp, 3); put('iOut', F.fn, 4, true); put('iWay', F.fd, 4, true); put('iSize', F.fs, 4); const f = new T.Mesh(s, plumage(own, k)); f.frustumCulled = false; f.receiveShadow = true; g.add(f); }
   // The eyes and whiskers hang on a head of their own, that turns by the same rule
   const neck = new T.Group(), face = new T.Group(); neck.position.copy(own.uPivot.value); neck.rotation.order = 'YXZ'; neck.add(face); g.add(neck);
   if (k) face.position.copy(neck.position).negate(); else { face.position.copy(own.uFace.value).sub(neck.position); face.quaternion.setFromRotationMatrix(new T.Matrix4().setFromMatrix3(own.uTurn.value)); }
-  const [ex, ey, ez, er] = d.h.eyes; for (const s of [-1, 1]) { const e = eye(own, k, er * (k === 2 ? 1.14 : 1)); e.position.set(s * ex, ey, ez); e.rotation.y = s * [.34, .2, 1.18][k]; e.rotation.x = k ? 0 : -.08; if (!k) e.rotation.z = s * .2; face.add(e); } if (!k) face.add(whiskers());
-  g.add(seat(kind)); const U = own, look = { x: 0, y: 0, z: 0 }, go = { x: 0, y: 0, z: 0 }; let next = 1, blink = roll(2, 5), shut = 0, tail = 0, flick = roll(2, 6), fluff = 0, shake = roll(18, 40), open_ = rest ? 0 : .8, called = 0;
-  const set = () => { U.uHead.value.set(look.x, look.y, look.z); neck.rotation.set(look.y, look.x, look.z); };
-  // toward: a place in the room that they may look at, such as the visitor or what is being moved. Most of the time they look where they please.
-  const aside = (a, v) => { if (k < 2 || !v) return a; const p = g.worldToLocal(v.clone()).sub(own.uPivot.value), b = Math.atan2(p.x, p.z), d = a - b; return Math.abs(d) < .62 ? b + (Math.abs(d) > .01 ? Math.sign(d) : b > 0 ? -1 : 1) * .72 : a; };  // A raven's eyes are at the sides: it never turns its bill straight at what it looks at
-  const turnTo = (v, most) => { const p = g.worldToLocal(v.clone()).sub(own.uPivot.value); const a = aside(Math.atan2(p.x, p.z), v), u = Math.atan2(p.y - .05, Math.hypot(p.x, p.z)); go.x = T.MathUtils.clamp(a, -most, most); go.y = T.MathUtils.clamp(-u, -.4, .35); };
-  return Object.assign(g, { userData: { kind, body,
-    place(f, eye, narrow) { const s = f.side === 'left' ? -1 : 1; g.position.set(s * (narrow ? .87 : .98), HIGH[kind], [-.62, -.6, -.58][k]); g.rotation.y = -s * [.42, .3, .85][k]; g.updateMatrixWorld(true); rest = f.rest; if (!rest) { open_ = .8; U.uEye.value.x = .8; U.uMove.value.set(0, 0, 0, 0); } else { U.uEye.value.x = 0; go.x = go.y = go.z = 0; Object.assign(look, go); set(); } this.still(eye); },
-    step(dt, t, { eye: at, thing, dark = .7 }) {
-      const u = U.uMove.value; U.uEye.value.y = lerp(U.uEye.value.y, dark, 1 - Math.exp(-dt * 1.5)); u.x = Math.sin(t * (k === 0 ? (rest ? 1.5 : 2.1) : 1.7)) * (rest ? 1.25 : .8);
-      if (rest) { neck.position.y = own.uPivot.value.y - .018 * u.z; if (k) { u.w = lerp(u.w, .35, 1 - Math.exp(-dt)); u.z = lerp(u.z, 1, 1 - Math.exp(-dt)); } if ((flick -= dt) < 0) { flick = roll(9, 26); tail = 1; } tail *= Math.exp(-dt * 1.6); u.y = Math.sin(t * 5) * tail * .3; U.uEye.value.x = lerp(U.uEye.value.x, called > 0 ? .45 : 0, 1 - Math.exp(-dt * 3)); called -= dt; return; }
-      if ((next -= dt) < 0) { const r = Math.random(), most = [.95, 1.9, 1.15][k]; next = [roll(5, 15), roll(4, 13), roll(1.6, 7)][k]; go.z = 0; if (thing && r < .4) turnTo(thing, most); else if (r < .68) turnTo(at, most); else { go.x = T.MathUtils.clamp(aside(roll(-most, most) * .75, at), -most, most); go.y = roll(-.14, .2); } if (k && Math.random() < .3) go.z = roll(-.42, .42) * (k === 2 ? 1 : .7); }
-      const f = 1 - Math.exp(-dt * [2.6, 7, 15][k]); for (const a of ['x', 'y', 'z']) look[a] = lerp(look[a], go[a], f); set();  // A cat turns slowly; birds turn at once and then hold still
-      if ((blink -= dt) < 0) { blink = roll(3, 11); shut = [1.1, .42, .16][k]; } shut -= dt; open_ = lerp(open_, shut > 0 ? 0 : .8, 1 - Math.exp(-dt * [7, 16, 40][k])); U.uEye.value.x = open_;
-      if (!k) { if ((flick -= dt) < 0) { flick = roll(4, 15); tail = roll(.5, 1); } tail *= Math.exp(-dt * .5); u.y = lerp(u.y, Math.sin(t * 2.1) * tail, 1 - Math.exp(-dt * 5)); }
-      else { if ((shake -= dt) < 0) { shake = roll(25, 70); fluff = 1; } fluff *= Math.exp(-dt * 1.1); u.w = lerp(u.w, fluff > .05 ? fluff * (.8 + .2 * Math.sin(t * 38)) : 0, 1 - Math.exp(-dt * 9)); }
-    },
-    greet(at) { called = 4; if (rest) { tail = 1; flick = 6; return; } turnTo(at, [.95, 1.9, 1.15][k]); go.z = k === 2 ? .3 : 0; next = 5; blink = k ? 1.2 : .9; if (k) { fluff = .8; shake = 40; } },  // When someone touches it: it looks up. That is all.
-    still(at) { if (!rest) { U.uMove.value.z = 0; turnTo(at, .5); Object.assign(look, go); set(); } else if (k) { U.uMove.value.w = .35; U.uMove.value.z = 1; } neck.position.y = own.uPivot.value.y - .018 * U.uMove.value.z; } } });
+  const [ex, ey, ez, er] = d.h.eyes; for (const s of [-1, 1]) { const e = eye(s < 0 ? own : { ...own, uIris: own.uIris2 }, k, er * (k === 2 ? 1.14 : 1)); e.position.set(s * ex, ey, ez); e.rotation.y = s * [.34, .2, 1.18][k]; e.rotation.x = k ? 0 : -.08; if (!k) e.rotation.z = s * .2; face.add(e); } if (!k) face.add(whiskers());
+  return { g, own, neck, body, name, look: (x, y, z) => { own.uHead.value.set(x, y, z); neck.rotation.set(y, x, z); }, sink(z) { neck.position.y = own.uPivot.value.y - .018 * z; } };
+}
+
+// The standing body on its four legs. Feet are put where the ground is, and the joints follow (two bones and a paw that keeps its own slant).
+export const FEET = { front: [0, .080], hind: [0, -.143] }, HIP = .17, ang = (y, z) => Math.atan2(z, y), turned = (y, z, a) => [Math.cos(a) * y - Math.sin(a) * z, Math.sin(a) * y + Math.cos(a) * z];
+const BONE = Object.fromEntries(Object.entries(JOINT).map(([k, [a, b, c]]) => { const u = [b[0] - a[0], b[1] - a[1]], l = [c[0] - b[0], c[1] - b[1]], at = [c[0] - a[0], c[1] - a[1]]; return [k, { a, c, L1: Math.hypot(...u), L2: Math.hypot(...l), A1: ang(...u), A2: ang(...l), side: Math.sign(u[0] * l[1] - u[1] * l[0]), paw: [FEET[k][0] - c[0], FEET[k][1] - c[1]], at }]; }));
+// feet: for each leg [height over the ground, depth, slant of the paw]. high: how much the body is raised, pitch: nose down is more than 0.
+export function stand(f, { high = 0, pitch = 0, feet }) {
+  f.g.rotation.x = pitch; const p = turned(HIP, 0, pitch); f.g.position.set(0, HIP + high - p[0], -p[1]);
+  feet.forEach(([y, z, slant = 0], i) => {
+    const b = BONE[i < 2 ? 'front' : 'hind'], [ty, tz] = turned(y - (HIP + high), z, -pitch), g = slant - pitch, paw = turned(...b.paw, g), want = [ty + HIP - paw[0] - b.a[0], tz - paw[1] - b.a[1]], D = Math.min(Math.hypot(...want), (b.L1 + b.L2) * .998), dir = ang(...want), c = T.MathUtils.clamp((b.L1 ** 2 + D * D - b.L2 ** 2) / (2 * b.L1 * D), -1, 1), t1 = dir - b.side * Math.acos(c);
+    const k = [Math.cos(t1) * b.L1, Math.sin(t1) * b.L1], end = [Math.cos(dir) * D, Math.sin(dir) * D], t2 = ang(end[0] - k[0], end[1] - k[1]), wrap = a => Math.atan2(Math.sin(a), Math.cos(a)), a1 = wrap(t1 - b.A1), a2 = wrap(t2 - b.A2 - a1); f.own.uLeg.value[i].set(a1, a2, wrap(g - a1 - a2));
+  });
+}
+const OFF = [.25, .75, 0, .5], smooth = x => x * x * (3 - 2 * x);  // A walking cat moves the hind foot of one side, then the front foot of the same side, then the other side
+export function step(f, phase, speed, more = {}) {
+  const run = T.MathUtils.smoothstep(speed, .55, .95), duty = lerp(.64, .48, run), beat = .95 + speed * 1.45, S = Math.min(.23, speed * duty / beat), lift = Math.min(1, speed * 5) * lerp(.032, .045, run);
+  stand(f, { ...more, high: (more.high || 0) + Math.sin(phase * 4 * Math.PI) * .003 * Math.min(1, speed * 4), feet: OFF.map((o, i) => { const off = lerp(o, [0, .5, .5, 0][i], run), u = ((phase + off) % 1 + 1) % 1, z = FEET[i < 2 ? 'front' : 'hind'][1]; if (u < duty) return [0, z + S * (.5 - u / duty), 0]; const k = (u - duty) / (1 - duty); return [Math.sin(k * Math.PI) * lift, z + S * (smooth(k) - .5), Math.sin(k * Math.PI) * (i < 2 ? 1.0 : .7) * Math.min(1, speed * 5)]; }) }); return beat;
+}
+export const POSTURE = {  // Still postures of the standing body
+  stand: { feet: [[0, .08], [0, .08], [0, -.143], [0, -.143]] },
+  lie: { high: -.1, tail: -.5, feet: [[.004, .165], [.004, .152], [0, -.062], [0, -.062]] },
+  sit: { high: -.045, tail: 1.3, pitch: -.72, feet: [[0, .055], [0, .062], [0, -.03], [0, -.03]] },
+  stretch: { high: -.03, pitch: .36, feet: [[0, .2, .0], [0, .185, .0], [0, -.15], [0, -.14]] }
+};
+
+
+// Open wings, for the birds. Each is an arm in two parts with its feathers in a fan, laid out flat and moved by the shoulder and the wrist. On a perch they are put away and the folded feathers of the model are seen.
+const SPAN = { owl: { at: [.045, .222, -.012], slant: 0, arm: .125, hand: .1, long: [.115, .15], wide: .036, n: [9, 10], top: .98 }, raven: { at: [.04, .222, -.01], slant: .72, arm: .13, hand: .12, long: [.125, .19], wide: .032, n: [9, 10], top: .34 } };
+function wings(kind, shared, g) {
+  const w = SPAN[kind], none = v => ({ value: v }), own = { ...shared, uPivot: none(new T.Vector3()), uHead: none(new T.Vector3()), uMove: none(new T.Vector4()), uFace: none(new T.Vector3()), uTurn: none(new T.Matrix3()), uWalk: none(0), uLeg: none([0, 1, 2, 3].map(() => new T.Vector3())), uTail: none(new T.Vector2(1, 0)), uWing: none(0) }, look = plumage(own, KIND[kind]), arms = [];
+  const fan = (s, list) => { const f = feather(), N = list.length, a = { iAt: new Float32Array(N * 3), iOut: new Int8Array(N * 4), iWay: new Int8Array(N * 4), iSize: new Float32Array(N * 4) }; list.forEach(([x, y, z, way, L, W, under], i) => { a.iAt.set([s * x, y, z], i * 3); a.iOut.set([0, 0, under ? 127 : -127, 0], i * 4); a.iWay.set([s * Math.sin(way) * 127, -Math.cos(way) * 127, 0, 0], i * 4); a.iSize.set([L, W, 2, 0], i * 4); });
+    for (const [n, v, size, norm] of [['iAt', a.iAt, 3], ['iOut', a.iOut, 4, true], ['iWay', a.iWay, 4, true], ['iSize', a.iSize, 4]]) f.setAttribute(n, new T.InstancedBufferAttribute(v, size, norm)); f.instanceCount = N; const m = new T.Mesh(f, look); m.frustumCulled = false; return m; };
+  const all = new T.Group(); all.rotation.x = w.slant; all.position.set(0, w.at[1], w.at[2]); g.add(all);
+  for (const s of [-1, 1]) {
+    const arm = new T.Group(), hand = new T.Group(), [a, b] = w.n, one = [], two = []; arm.position.x = s * w.at[0]; hand.position.x = s * w.arm; arm.add(hand); all.add(arm);
+    for (let i = 0; i < a; i++) { const u = i / (a - 1); one.push([u * w.arm, 0, .001 * (i % 2), .05 + u * .22, w.long[0] * (.92 + .12 * u), w.wide]); } for (let i = 0; i < b; i++) { const u = i / (b - 1); two.push([u * w.hand, u * .012, .001 * (i % 2), .28 + 1.12 * u ** 1.15, w.long[1] * (.82 + .3 * Math.sin(u * 2.2) - .16 * u * u), w.wide * (1 - .3 * u)]); }
+    for (const [L, y, n] of [[.6, .006, 9], [.4, .012, 10], [.24, .016, 12]]) for (const under of [0, 1]) for (let i = 0; i < n; i++) { const u = i / (n - 1), z = under ? .003 : -.003 - .002 * (1 - L); one.push([u * w.arm * 1.04, y, z, .05 + u * .2, w.long[0] * L, w.wide * (.8 + L * .3), under]); two.push([u * w.hand * .95, y * (1 - .3 * u) + u * .01, z, .24 + .95 * u, w.long[1] * L * (.72 - .2 * u), w.wide * (.72 + L * .25), under]); }
+    arm.add(fan(s, one)); hand.add(fan(s, two)); arms.push([s, arm, hand]);
+  }
+  all.visible = false;
+  return { top: w.top, beat(a, b, brake) { all.rotation.x = w.slant - brake * .35; for (const [s, arm, hand] of arms) { arm.rotation.set(0, s * a, s * .12); hand.rotation.set(0, s * b, -s * .1 * brake); } }, open(v) { all.visible = v > .02; shared.uWing.value = v > .02 ? 1 : 0; for (const [s, arm, hand] of arms) { arm.scale.set(.25 + .75 * v, 1, 1); arm.rotation.z = s * lerp(-1.25, .12, v); hand.rotation.z = s * lerp(-1.1, 0, v); } } };
+}
+
+// The familiar as a whole. The group stands at the middle of the room; in it are the animal, what it rests on, and its shade.
+export async function familiar({ kind, level = 'balanced', look = {}, rest = false, bodies = kind === 'cat' ? [rest ? 'rest' : 'cat'] : [kind] }) {
+  const u = v => ({ value: v }), c = () => u(new T.Color()), shared = { uA: c(), uB: c(), uC: c(), uD: c(), uE: c(), uIris: c(), uIris2: c(), uLid: c(), uNose: c(), uCoat: u(new T.Vector4(0, 0, KIND[kind], 0)), uKind: u(0), uFur: u(1), uShape: u(new T.Vector4()), uTail: u(new T.Vector2(1.04, 0)), uEye: u(new T.Vector3(.8, .75, KIND[kind])), uWing: u(0) };
+  const room = new T.Group(), g = new T.Group(), figures = {}, coming = {}; room.add(g); let gone = false, dress = look, own = null, spare = [];
+  const load = n => coming[n] ??= figure(kind, n, shared, level).then(f => { if (gone) return drop(f.g); f.g.visible = !Object.keys(figures).length; if (kind !== 'cat') f.wings = wings(kind, shared, f.g); figures[n] = f; dressed(shared, kind, dress); g.add(f.g); }).catch(e => { delete coming[n]; if (!Object.keys(figures).length) throw e; });
+  for (const n of bodies) await load(n); dressed(shared, kind, look); g.scale.setScalar(1 + (look.size || 0) * .05);
+  const life = live({ kind, g, room, figures, shared, load, seats(h) { own?.removeFromParent(); own && drop(own); own = seat(kind); own.position.set(h.x, h.top, h.z); own.rotation.y = h.yaw; room.add(own); }, others(list) { for (const o of spare) { o.removeFromParent(); drop(o); } spare = list.map(p => { const o = seat(kind); o.position.set(p.x, p.top, p.z); o.rotation.y = p.yaw; room.add(o); return o; }); } });
+  return Object.assign(room, { userData: { kind, figures, shared, life, animal: g, load, get body() { return life.body; }, place: life.place, step: life.step, greet: life.greet, call: life.call, dress(k) { dress = k; dressed(shared, kind, k); g.scale.setScalar(1 + (k.size || 0) * .05); }, leave() { gone = true; life.drop(); } } });
 }
