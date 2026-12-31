@@ -1,0 +1,905 @@
+{
+  "_note": "The Biographies section. Rules and the shape of an entry: docs/biographies.md. scripts/build_biographies.py checks this file and writes biographies/.",
+  "people": [
+    {
+      "id": "nikola-tesla",
+      "name": "Nikola Tesla",
+      "life": "1856 – January 7, 1943",
+      "sort": 1,
+      "role": "Inventor of the alternating current motor, whose papers the U.S. government seized when he died",
+      "summary": "Tesla’s motor helped carry electric power across the world. He gave up the royalties, lost his laboratory to fire and died in debt in a New York hotel room. The government then took his papers. Some of what happened to them is still not known.",
+      "status": "review",
+      "last_checked": "2026-12-31",
+      "content_warning": false,
+      "changelog": [
+        {
+          "date": "2026-12-31",
+          "change": "Written from the sources listed."
+        }
+      ],
+      "sections": [
+        {
+          "id": "life",
+          "title": "Early life",
+          "es": "Primeros años",
+          "text": [
+            "Tesla was born in 1856 in Smiljan, in today’s Croatia. [s7] His parents were of Serbian origin. His father, Milutin, was an Orthodox priest. His mother, Djuka, built tools for the house and farm, including a mechanical eggbeater. [s19]",
+            "He worked for Edison’s company in France in 1882 and in New York in 1884, where he redesigned Edison’s direct current generators. [s7] He left after about six months. [s10]"
+          ]
+        },
+        {
+          "id": "work",
+          "title": "What he made",
+          "es": "Lo que creó",
+          "text": [
+            "**The alternating current motor.** In 1888 Westinghouse acquired his patents for motors that run on alternating current. [s12] The price was $60,000 in cash and stock, plus $2.50 for each horsepower sold. [s11] The Italian physicist Galileo Ferraris had lectured on a similar motor in March 1888, a month before Tesla’s own lecture. [s12]",
+            "**Light for the 1893 World’s Fair.** Westinghouse won the contract to light the fair in Chicago, where President Cleveland switched on about 100,000 lamps. [s11]",
+            "**A boat steered by radio.** Tesla showed it on an indoor pond at Madison Square Garden in 1898. His patent, No. 613,809, describes the first wireless remote control. [s13]",
+            "**High-voltage and wireless work.** He held about 300 patents. His later experiments in Colorado and New York produced no profitable device in his lifetime. [s7]"
+          ]
+        },
+        {
+          "id": "cost",
+          "title": "What it cost him",
+          "es": "Lo que le costó",
+          "text": [
+            "When Westinghouse ran short of money, Tesla gave up his royalties. [s14] He accepted a single payment for the patents instead. [s10]",
+            "In 1895 fire destroyed his Manhattan laboratory, with his notes and prototypes. [s10]",
+            "J. P. Morgan gave $150,000 for a wireless tower at Wardenclyffe, on Long Island. The project was abandoned in 1905. [s21] The tower came down in 1917. The Tesla Science Center, which keeps the site, says a court ordered it sold for scrap to pay his hotel debts. [s16] The American Physical Society says it was destroyed on the government’s orders. [s15]",
+            "In his last years he moved between hotels and left unpaid bills. Westinghouse paid his rent toward the end. He fed and cared for the pigeons in a nearby park. [s10]"
+          ]
+        },
+        {
+          "id": "death",
+          "title": "His death",
+          "es": "Su muerte",
+          "text": [
+            "Tesla died alone of coronary thrombosis, a blocked heart artery, on January 7, 1943, in room 3327 of the New Yorker Hotel. [s7] A maid found him. He was 86. [s6]",
+            "None of the sources we read gives evidence that he was killed. The open questions are about his papers. Tesla had said he could build a particle-beam weapon, and the country was at war. [s6]"
+          ]
+        },
+        {
+          "id": "papers",
+          "title": "The missing papers",
+          "es": "Los papeles perdidos",
+          "text": [
+            "His nephew, Sava Kosanović, said the room had been disturbed before he arrived, and that technical papers and a black notebook were gone. [s5] An FBI report says a safe company opened Tesla’s safe on the night he died. [s2]",
+            "Two days after the death the Office of Alien Property seized everything. Tesla was a U.S. citizen, so the office probably had no right to. [s6]",
+            "John G. Trump, an engineer at MIT, reviewed the papers for the government. He called Tesla’s late work “speculative, philosophical and promotional”. [s18] A box said to hold a dangerous prototype contained a Wheatstone bridge, a common device for measuring electrical resistance. [s6]",
+            "Copies of the papers on the beam weapon went to an air base in Ohio for tests called Project Nick. PBS reports that those copies then disappeared. [s5]",
+            "The estate reached the port of Rijeka in September 1951 in 60 packages, suitcases, trunks and barrels, and went on to Belgrade. [s4]"
+          ]
+        }
+      ],
+      "claims": [
+        {
+          "claim": "Tesla was murdered",
+          "label": "unproven",
+          "text": "We found no evidence of it. The recorded cause is a blocked heart artery. [s7]"
+        },
+        {
+          "claim": "The FBI seized his papers",
+          "label": "disproven",
+          "text": "The Office of Alien Property took them. [s4] [s6] An FBI memo of 1953 says the Bureau left the matter to that office. [s1]"
+        },
+        {
+          "claim": "Twenty trunks vanished",
+          "label": "unproven",
+          "text": "The FBI counted about 80 trunks and 60 reached Belgrade. Biographer Marc Seifer says the contents may have been repacked, or the government may have kept some. [s18] Another FBI report counts about 75 cases and trunks. [s2] Nobody has shown which count is right."
+        },
+        {
+          "claim": "Some papers are still missing",
+          "label": "contested",
+          "text": "The notebook rests on his nephew’s word. The loss of the Ohio copies rests on one source, PBS. [s5]"
+        },
+        {
+          "claim": "The “death ray” worked",
+          "label": "unproven",
+          "text": "Tesla never offered much proof, and the physicist who reviewed his papers dismissed it. [s6]"
+        },
+        {
+          "claim": "The Supreme Court ruled that Tesla invented radio",
+          "label": "disproven",
+          "text": "In 1943 the Court struck down most of a Marconi patent on tuning. It found that Tesla and others had described parts of it first, and said that Marconi’s reputation for the first successful radio transmission was not at issue. [s3] [s8]"
+        },
+        {
+          "claim": "Edison cheated him of $50,000",
+          "label": "unproven",
+          "text": "Tesla said he was promised the money and then told it was a joke. [s9] [s10] We found only his side of the story."
+        }
+      ],
+      "remembrance": [
+        "His ashes are in the Nikola Tesla Museum in Belgrade. [s20] It also keeps more than 160,000 original documents. [s4] UNESCO added his archive to its Memory of the World Register in 2003. [s20]",
+        "Tesla also argued for eugenics. In a 1937 magazine article he wrote that “the year 2100 will see eugenics universally established” and approved of sterilizing people he called unfit. [s17] Laws like those he praised were used on real people. Their record is linked below."
+      ],
+      "records": [
+        "eugenic-forced-sterilization"
+      ],
+      "people": [
+        "carrie-buck"
+      ],
+      "related": [
+        "thomas-edison"
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 1,
+          "title": "FBI file on Nikola Tesla: memo of May 5, 1953",
+          "publisher": "Federal Bureau of Investigation, copy at Tesla Universe",
+          "url": "https://teslauniverse.com/nikola-tesla/documents/nikola-tesla-fbi-files/22",
+          "archived_url": "",
+          "checked": "2026-12-31",
+          "link_status": "opened and read; claims checked 2026-12-31",
+          "reliability": "The FBI’s own account of what it did, so not an independent check."
+        },
+        {
+          "id": "s2",
+          "tier": 1,
+          "title": "FBI file on Nikola Tesla: New York office report on his effects",
+          "publisher": "Federal Bureau of Investigation, copy at Tesla Universe",
+          "url": "https://teslauniverse.com/nikola-tesla/documents/nikola-tesla-fbi-files/173",
+          "archived_url": "",
+          "checked": "2026-12-31",
+          "link_status": "opened and read; claims checked 2026-12-31",
+          "reliability": "Undated page of the file, read as machine-made text."
+        },
+        {
+          "id": "s3",
+          "tier": 1,
+          "title": "Marconi Wireless Telegraph Co. v. United States, 320 U.S. 1 (1943)",
+          "publisher": "U.S. Supreme Court, via Cornell Legal Information Institute",
+          "url": "https://www.law.cornell.edu/supremecourt/text/320/1",
+          "archived_url": "",
+          "checked": "2026-12-31",
+          "link_status": "opened and read; claims checked 2026-12-31"
+        },
+        {
+          "id": "s4",
+          "tier": 2,
+          "title": "History of the museum",
+          "publisher": "Nikola Tesla Museum, Belgrade",
+          "url": "https://tesla-museum.org/en/about/history/",
+          "archived_url": "",
+          "checked": "2026-12-31",
+          "link_status": "opened and read; claims checked 2026-12-31",
+          "reliability": "The museum holds the estate it describes."
+        },
+        {
+          "id": "s5",
+          "tier": 3,
+          "title": "The Missing Papers (Tesla: Master of Lightning)",
+          "publisher": "PBS",
+          "url": "https://www.pbs.org/tesla/ll/ll_mispapers.html",
+          "archived_url": "",
+          "checked": "2026-12-31",
+          "link_status": "opened and read; claims checked 2026-12-31",
+          "reliability": "Companion site to a PBS documentary. It names no source for each fact, so nothing important should rest on it alone."
+        },
+        {
+          "id": "s6",
+          "tier": 2,
+          "title": "The Undying Appeal of Nikola Tesla’s “Death Ray”, by Sam Kean",
+          "publisher": "Science History Institute",
+          "url": "https://www.sciencehistory.org/stories/magazine/the-undying-appeal-of-nikola-teslas-death-ray/",
+          "archived_url": "",
+          "checked": "2026-12-31",
+          "link_status": "opened and read; claims checked 2026-12-31"
+        },
+        {
+          "id": "s7",
+          "tier": 2,
+          "title": "Nikola Tesla (1856–1943)",
+          "publisher": "Physics Today, American Institute of Physics",
+          "url": "https://physicstoday.aip.org/news/nikola-tesla-1856-1943",
+          "archived_url": "",
+          "checked": "2026-12-31",
+          "link_status": "opened and read; claims checked 2026-12-31"
+        },
+        {
+          "id": "s8",
+          "tier": 2,
+          "title": "Misreading the Supreme Court: A Puzzling Chapter in the History of Radio, by A. David Wunsch",
+          "publisher": "Mercurians, Society for the History of Technology",
+          "url": "https://www.mercurians.org/1998_fall/misreading.htm",
+          "archived_url": "",
+          "checked": "2026-12-31",
+          "link_status": "opened and read; claims checked 2026-12-31"
+        },
+        {
+          "id": "s9",
+          "tier": 3,
+          "title": "Coming to America (Tesla: Master of Lightning)",
+          "publisher": "PBS",
+          "url": "https://www.pbs.org/tesla/ll/ll_america.html",
+          "archived_url": "",
+          "checked": "2026-12-31",
+          "link_status": "opened and read; claims checked 2026-12-31",
+          "reliability": "Companion site to a PBS documentary. It names no source for each fact, so nothing important should rest on it alone."
+        },
+        {
+          "id": "s10",
+          "tier": 2,
+          "title": "The Extraordinary Life of Nikola Tesla, by Richard Gunderman",
+          "publisher": "Smithsonian Magazine",
+          "url": "https://www.smithsonianmag.com/innovation/extraordinary-life-nikola-tesla-180967758/",
+          "archived_url": "",
+          "checked": "2026-12-31",
+          "link_status": "opened and read; claims checked 2026-12-31"
+        },
+        {
+          "id": "s11",
+          "tier": 3,
+          "title": "War of the Currents (Tesla: Master of Lightning)",
+          "publisher": "PBS",
+          "url": "https://www.pbs.org/tesla/ll/ll_warcur.html",
+          "archived_url": "",
+          "checked": "2026-12-31",
+          "link_status": "opened and read; claims checked 2026-12-31",
+          "reliability": "Companion site to a PBS documentary. It names no source for each fact, so nothing important should rest on it alone."
+        },
+        {
+          "id": "s12",
+          "tier": 2,
+          "title": "May 1888: Tesla Files His Patents for the Electric Motor, by Vaclav Smil",
+          "publisher": "IEEE Spectrum",
+          "url": "https://spectrum.ieee.org/at-work/innovation/may-1888-tesla-files-his-patents-for-electric-motor",
+          "archived_url": "",
+          "checked": "2026-12-31",
+          "link_status": "opened and read; claims checked 2026-12-31"
+        },
+        {
+          "id": "s13",
+          "tier": 3,
+          "title": "Race of Robots (Tesla: Master of Lightning)",
+          "publisher": "PBS",
+          "url": "https://www.pbs.org/tesla/ll/ll_robots.html",
+          "archived_url": "",
+          "checked": "2026-12-31",
+          "link_status": "opened and read; claims checked 2026-12-31",
+          "reliability": "Companion site to a PBS documentary. It names no source for each fact, so nothing important should rest on it alone."
+        },
+        {
+          "id": "s14",
+          "tier": 2,
+          "title": "Nikola Tesla and the Tower That Became His “Million Dollar Folly”, by Gilbert King",
+          "publisher": "Smithsonian Magazine",
+          "url": "https://www.smithsonianmag.com/history/nikola-tesla-tower-that-became-million-dollar-folly-11074324/",
+          "archived_url": "",
+          "checked": "2026-12-31",
+          "link_status": "opened and read; claims checked 2026-12-31"
+        },
+        {
+          "id": "s15",
+          "tier": 2,
+          "title": "Wardenclyffe",
+          "publisher": "American Physical Society, Historic Sites",
+          "url": "https://aps.org/funding-recognition/historic-sites/wardenclyffe",
+          "archived_url": "",
+          "checked": "2026-12-31",
+          "link_status": "opened and read; claims checked 2026-12-31"
+        },
+        {
+          "id": "s16",
+          "tier": 3,
+          "title": "Tower Dismantled",
+          "publisher": "Tesla Science Center at Wardenclyffe",
+          "url": "https://teslasciencecenter.org/pivotalmoments/tower-dismantled/",
+          "archived_url": "",
+          "checked": "2026-12-31",
+          "link_status": "opened and read; claims checked 2026-12-31",
+          "reliability": "The group that owns and preserves the site."
+        },
+        {
+          "id": "s17",
+          "tier": 1,
+          "title": "A Machine to End War, by Nikola Tesla as told to George Sylvester Viereck (Liberty, February 1937)",
+          "publisher": "Liberty magazine, copy at PBS",
+          "url": "https://www.pbs.org/tesla/res/res_art11.html",
+          "archived_url": "",
+          "checked": "2026-12-31",
+          "link_status": "opened and read; claims checked 2026-12-31",
+          "reliability": "Tesla’s own published words, written down by an interviewer."
+        },
+        {
+          "id": "s18",
+          "tier": 3,
+          "title": "The Mystery of Nikola Tesla’s Missing Files, by Sarah Pruitt",
+          "publisher": "History.com",
+          "url": "https://www.history.com/articles/nikola-tesla-files-declassified-fbi",
+          "archived_url": "",
+          "checked": "2026-12-31",
+          "link_status": "opened and read; claims checked 2026-12-31"
+        },
+        {
+          "id": "s19",
+          "tier": 3,
+          "title": "Tesla’s Early Years (Tesla: Master of Lightning)",
+          "publisher": "PBS",
+          "url": "https://www.pbs.org/tesla/ll/ll_early.html",
+          "archived_url": "",
+          "checked": "2026-12-31",
+          "link_status": "opened and read; claims checked 2026-12-31",
+          "reliability": "Companion site to a PBS documentary. It names no source for each fact, so nothing important should rest on it alone."
+        },
+        {
+          "id": "s20",
+          "tier": 2,
+          "title": "Nikola Tesla Museum: organizational profile",
+          "publisher": "Nikola Tesla Museum, Belgrade",
+          "url": "https://tesla-museum.org/wp-content/uploads/2024/01/ntm_organizational-profile.pdf",
+          "archived_url": "",
+          "checked": "2026-12-31",
+          "link_status": "opened and read; claims checked 2026-12-31"
+        },
+        {
+          "id": "s21",
+          "tier": 3,
+          "title": "Tower of Dreams (Tesla: Master of Lightning)",
+          "publisher": "PBS",
+          "url": "https://www.pbs.org/tesla/ll/ll_todre.html",
+          "archived_url": "",
+          "checked": "2026-12-31",
+          "link_status": "opened and read; claims checked 2026-12-31",
+          "reliability": "Companion site to a PBS documentary. It names no source for each fact, so nothing important should rest on it alone."
+        }
+      ],
+      "review_notes": [
+        "The missing notebook, the disturbed room and the lost Ohio copies rest on the PBS documentary site alone.",
+        "The $60,000 price and the $2.50 royalty: Smithsonian gives the total, PBS alone gives the terms.",
+        "Who ordered the Wardenclyffe tower destroyed: two sources disagree. A court record would settle it.",
+        "The cause of death rests on Physics Today. The medical examiner’s record has not been seen."
+      ]
+    },
+    {
+      "id": "albert-einstein",
+      "name": "Albert Einstein",
+      "life": "March 14, 1879 – April 18, 1955",
+      "sort": 2,
+      "role": "Physicist who changed how we understand space and time, and a refugee from Nazi Germany",
+      "summary": "Einstein changed our picture of space, time and energy. The Nazis drove him from his country, and German soldiers killed his cousin’s family. He signed the letter that warned Roosevelt about an atomic bomb, and spent his last years arguing against such weapons.",
+      "status": "review",
+      "last_checked": "2026-12-31",
+      "content_warning": true,
+      "changelog": [
+        {
+          "date": "2026-12-31",
+          "change": "Written from the sources listed."
+        }
+      ],
+      "sections": [
+        {
+          "id": "work",
+          "title": "What he gave science",
+          "es": "Lo que dio a la ciencia",
+          "text": [
+            "Einstein was born in Ulm, Germany, on March 14, 1879. [s8]",
+            "**1905.** In one year he published papers showing that light comes in packets, that the jitter of tiny particles in a liquid is evidence for atoms, that the speed of light is the same for every observer, and that mass and energy are two forms of one thing: E = mc². [s7]",
+            "**1915.** He completed general relativity, his theory of gravity. In May 1919 British expeditions photographed starlight bending around the Sun during an eclipse, as he had predicted. [s5]",
+            "**The Nobel Prize.** He received the 1921 prize in 1922, “for his services to Theoretical Physics, and especially for his discovery of the law of the photoelectric effect”. [s8]"
+          ]
+        },
+        {
+          "id": "exile",
+          "title": "Exile",
+          "es": "Exilio",
+          "text": [
+            "Nazi physicists attacked relativity as “Jewish-Communist physics”. Einstein left Germany in 1932 and never returned. In March 1933 he gave up his German citizenship. The state took the property he had left behind. [s6]",
+            "He reached the United States in October 1933, worked at the Institute for Advanced Study in Princeton and became a citizen in 1940. [s6]",
+            "In July 1933 a committee formed at his request to help Germans suffering under Hitler. It later became part of the International Rescue Committee. He and his wife Elsa filed visa applications for other German Jews and vouched for them. [s9]"
+          ]
+        },
+        {
+          "id": "robert",
+          "title": "The family of his cousin Robert",
+          "es": "La familia de su primo Robert",
+          "text": [
+            "Albert’s cousin Robert Einstein lived with his family at the villa Il Focardo, near Rignano sull’Arno in Tuscany. On August 3, 1944, while Robert was in hiding, German soldiers shot his wife and two daughters with a machine gun and set the house on fire. [s12] [s13]",
+            "They were **Cesarina Mazzetti**, 58, **Luce Einstein**, 27, and **Anna Maria Einstein**, 18. [s12]",
+            "A notice left by the German command accused the family of spying. [s12] Robert denied that they had helped the Allies. [s13] He took his own life on July 13, 1945. [s12]",
+            "The U.S. Fifth Army investigated and named no one. [s12] Historian Carlo Gentile believes the killers came from the 104th Regiment of the 15th Panzergrenadier Division, not the SS. German prosecutors closed the case in February 2014 for lack of evidence. No one has been tried. [s13]"
+          ]
+        },
+        {
+          "id": "bomb",
+          "title": "The bomb",
+          "es": "La bomba",
+          "text": [
+            "On August 2, 1939, Einstein signed a letter warning President Roosevelt that a uranium bomb was possible and that Germany might build one. [s1] [s3] The physicist Leo Szilard wrote it from a draft Einstein had dictated. [s2] Alexander Sachs brought it to Roosevelt on October 11. “This requires action,” Roosevelt said. [s1]",
+            "Einstein never worked on the Manhattan Project. He was refused a security clearance in 1940 because of his pacifist beliefs. [s2] He did not support using the bomb. [s4]",
+            "Eleven scientists, Einstein among them, signed a manifesto published on July 9, 1955, after his death. It asked: “Shall we put an end to the human race: or shall mankind renounce war?” [s15]"
+          ]
+        },
+        {
+          "id": "racism",
+          "title": "Racism, and his own words",
+          "es": "El racismo y sus propias palabras",
+          "text": [
+            "When a Princeton inn refused the singer Marian Anderson a room, Einstein invited her to stay at his home. [s11] On May 3, 1946, he accepted an honorary degree from Lincoln University, a Black university in Pennsylvania. He said there that segregation “is not a disease of colored people. It is a disease of white people.” Most of the white press ignored it. [s10]",
+            "His private diaries from 1922 and 1923 say something else. He called people in China “industrious, filthy, obtuse”. The editor of the diaries, Ze’ev Rosenkranz, calls such passages a clear hallmark of racism, and rejects the excuse that everyone thought so at the time. [s16]"
+          ]
+        },
+        {
+          "id": "family",
+          "title": "Family",
+          "es": "Familia",
+          "text": [
+            "His daughter Lieserl was born in 1902, before he married her mother, Mileva Marić. She may have died as a baby or been given up for adoption. The public did not know of her until 1987. His son Eduard was diagnosed with schizophrenia and spent most of his adult life in institutions. [s17]"
+          ]
+        }
+      ],
+      "claims": [
+        {
+          "claim": "Einstein built the atomic bomb",
+          "label": "disproven",
+          "text": "He signed a letter that helped start U.S. research. He was refused a clearance and never worked on the project. [s2] [s4]"
+        },
+        {
+          "claim": "He won the Nobel Prize for relativity",
+          "label": "disproven",
+          "text": "The citation names the photoelectric effect. [s8]"
+        },
+        {
+          "claim": "Robert’s family was killed because of Albert",
+          "label": "unproven",
+          "text": "No motive has been established. The notice spoke of spying. The Italian research record says a racial motive has been suggested but is doubted. [s12] In 2007 a German investigation office suggested racial hatred as a motive for some suspects, but no court has tested it. [s12]"
+        }
+      ],
+      "remembrance": [
+        "Einstein died in Princeton on April 18, 1955. [s8] The pathologist Thomas Harvey removed and kept his brain without permission, and his son Hans Albert agreed only afterward. Einstein had asked to be cremated and for his ashes to be scattered in secret. [s14]"
+      ],
+      "records": [
+        "hiroshima-nagasaki",
+        "holocaust",
+        "ms-st-louis-refugees",
+        "racial-terror-lynching",
+        "limited-test-ban-treaty"
+      ],
+      "people": [],
+      "related": [],
+      "links": [
+        {
+          "href": "expeditions/the-road-to-the-bomb.html",
+          "en": "Historical Expedition: The Road to the Bomb",
+          "es": "Expedición histórica: El camino a la bomba"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 1,
+          "title": "Found in the Archives: Einstein’s letter to Roosevelt",
+          "publisher": "Franklin D. Roosevelt Presidential Library, National Archives",
+          "url": "https://fdr.blogs.archives.gov/2011/10/13/found-in-the-archives-15/",
+          "archived_url": "",
+          "checked": "2026-12-31",
+          "link_status": "opened and read; claims checked 2026-12-31",
+          "reliability": "The library holds the letter."
+        },
+        {
+          "id": "s2",
+          "tier": 2,
+          "title": "Einstein-Szilard Letter",
+          "publisher": "Atomic Heritage Foundation, National Museum of Nuclear Science & History",
+          "url": "https://ahf.nuclearmuseum.org/ahf/history/einstein-szilard-letter/",
+          "archived_url": "",
+          "checked": "2026-12-31",
+          "link_status": "opened and read; claims checked 2026-12-31"
+        },
+        {
+          "id": "s3",
+          "tier": 2,
+          "title": "Einstein Feared a Nazi Atom Bomb—But Immigrants Made Sure the U.S. Got There First, by Trevor Lipscombe",
+          "publisher": "TIME",
+          "url": "https://time.com/5641891/einstein-szilard-letter/",
+          "archived_url": "",
+          "checked": "2026-12-31",
+          "link_status": "opened and read; claims checked 2026-12-31"
+        },
+        {
+          "id": "s4",
+          "tier": 2,
+          "title": "Manhattan Project Pioneers: Albert Einstein",
+          "publisher": "U.S. National Park Service",
+          "url": "https://www.nps.gov/people/manhattan-project-pioneers-albert-einstein.htm",
+          "archived_url": "",
+          "checked": "2026-12-31",
+          "link_status": "opened and read; claims checked 2026-12-31"
+        },
+        {
+          "id": "s5",
+          "tier": 2,
+          "title": "Albert Einstein: Image and Impact",
+          "publisher": "American Institute of Physics, Center for History of Physics",
+          "url": "https://history.aip.org/exhibits/einstein/einstein.pdf",
+          "archived_url": "",
+          "checked": "2026-12-31",
+          "link_status": "opened and read; claims checked 2026-12-31"
+        },
+        {
+          "id": "s6",
+          "tier": 2,
+          "title": "Albert Einstein: Public Concerns II",
+          "publisher": "American Institute of Physics, Center for History of Physics",
+          "url": "https://history.aip.org/exhibits/einstein/public2_text.htm",
+          "archived_url": "",
+          "checked": "2026-12-31",
+          "link_status": "opened and read; claims checked 2026-12-31"
+        },
+        {
+          "id": "s7",
+          "tier": 2,
+          "title": "The 1905 Papers: Annus Mirabilis of Albert Einstein",
+          "publisher": "Library of Congress",
+          "url": "https://guides.loc.gov/einstein-annus-mirabilis/1905-papers",
+          "archived_url": "",
+          "checked": "2026-12-31",
+          "link_status": "opened and read; claims checked 2026-12-31"
+        },
+        {
+          "id": "s8",
+          "tier": 1,
+          "title": "Albert Einstein: Facts",
+          "publisher": "The Nobel Prize",
+          "url": "https://www.nobelprize.org/prizes/physics/1921/einstein/facts",
+          "archived_url": "",
+          "checked": "2026-12-31",
+          "link_status": "opened and read; claims checked 2026-12-31",
+          "reliability": "The body that made the award."
+        },
+        {
+          "id": "s9",
+          "tier": 3,
+          "title": "Albert Einstein’s legacy as a refugee",
+          "publisher": "International Rescue Committee",
+          "url": "https://www.rescue.org/article/albert-einsteins-legacy-refugee",
+          "archived_url": "",
+          "checked": "2026-12-31",
+          "link_status": "opened and read; claims checked 2026-12-31",
+          "reliability": "The organization’s account of its own beginnings."
+        },
+        {
+          "id": "s10",
+          "tier": 2,
+          "title": "Einstein on Race and Racism, excerpt, by Fred Jerome and Rodger Taylor",
+          "publisher": "Logos Journal, from Rutgers University Press, 2005",
+          "url": "https://logosjournal.com/?p=668",
+          "archived_url": "",
+          "checked": "2026-12-31",
+          "link_status": "opened and read; claims checked 2026-12-31"
+        },
+        {
+          "id": "s11",
+          "tier": 2,
+          "title": "Albert Einstein, Civil Rights activist, by Ken Gewertz",
+          "publisher": "Harvard Gazette",
+          "url": "https://news.harvard.edu/gazette/story/2007/04/albert-einstein-civil-rights-activist",
+          "archived_url": "",
+          "checked": "2026-12-31",
+          "link_status": "opened and read; claims checked 2026-12-31"
+        },
+        {
+          "id": "s12",
+          "tier": 2,
+          "title": "Troghi, Rignano sull’Arno, 03.08.1944, by Francesco Fusi (in Italian)",
+          "publisher": "Atlas of Nazi and Fascist Massacres in Italy",
+          "url": "https://straginazifasciste.it/wp-content/uploads/schede/TROGHI%20RIGNANO%20SULL%20ARNO%2003.08.1944.pdf",
+          "archived_url": "",
+          "checked": "2026-12-31",
+          "link_status": "opened and read; claims checked 2026-12-31",
+          "reliability": "A research record that lists its own archives and books."
+        },
+        {
+          "id": "s13",
+          "tier": 2,
+          "title": "The unpunished killing of the Einsteins in Florence (in Italian)",
+          "publisher": "Il Fatto Quotidiano, April 30, 2015",
+          "url": "https://www.ilfattoquotidiano.it/2015/04/30/25-aprile-la-strage-impunita-degli-einstein-a-firenze-lo-storico-gentile-so-chi-sparo/1620862/",
+          "archived_url": "",
+          "checked": "2026-12-31",
+          "link_status": "opened and read; claims checked 2026-12-31"
+        },
+        {
+          "id": "s14",
+          "tier": 2,
+          "title": "The Long, Strange Journey of Einstein’s Brain",
+          "publisher": "NPR",
+          "url": "https://www.npr.org/2005/04/18/4602913/the-long-strange-journey-of-einsteins-brain",
+          "archived_url": "",
+          "checked": "2026-12-31",
+          "link_status": "opened and read; claims checked 2026-12-31"
+        },
+        {
+          "id": "s15",
+          "tier": 1,
+          "title": "Statement: The Russell-Einstein Manifesto, July 9, 1955",
+          "publisher": "Pugwash Conferences on Science and World Affairs",
+          "url": "https://pugwash.org/1955/07/09/statement-manifesto/",
+          "archived_url": "",
+          "checked": "2026-12-31",
+          "link_status": "opened and read; claims checked 2026-12-31"
+        },
+        {
+          "id": "s16",
+          "tier": 2,
+          "title": "Einstein’s Travel Diaries Reveal His Deeply Troubling Views on Race, by Brigit Katz",
+          "publisher": "Smithsonian Magazine",
+          "url": "https://www.smithsonianmag.com/smart-news/einsteins-travel-diaries-reveal-his-deeply-troubling-views-race-180969387/",
+          "archived_url": "",
+          "checked": "2026-12-31",
+          "link_status": "opened and read; claims checked 2026-12-31"
+        },
+        {
+          "id": "s17",
+          "tier": 2,
+          "title": "Facts about Albert Einstein that may surprise you",
+          "publisher": "National Geographic",
+          "url": "https://www.nationalgeographic.com/science/article/einstein-facts-science-genius",
+          "archived_url": "",
+          "checked": "2026-12-31",
+          "link_status": "opened and read; claims checked 2026-12-31"
+        }
+      ],
+      "review_notes": [
+        "The help he gave to refugees rests on the International Rescue Committee’s account of itself.",
+        "The invitation to Marian Anderson rests on the memory of a Princeton resident, reported by the Harvard Gazette.",
+        "What is said about Lieserl and Eduard rests on National Geographic alone.",
+        "Carlo Gentile’s finding about the regiment is a historian’s view that prosecutors could not confirm."
+      ]
+    },
+    {
+      "id": "thomas-edison",
+      "name": "Thomas Edison",
+      "life": "February 11, 1847 – October 18, 1931",
+      "sort": 3,
+      "role": "Inventor who turned invention into an industry, with the help of people whose names are less known",
+      "summary": "Edison and his teams made recorded sound, practical electric light and early film. His assistant Clarence Dally died from the X-rays he tested. In the fight over electric current, animals were killed at Edison’s laboratory and the electric chair was born.",
+      "status": "review",
+      "last_checked": "2026-12-31",
+      "content_warning": true,
+      "changelog": [
+        {
+          "date": "2026-12-31",
+          "change": "Written from the sources listed."
+        }
+      ],
+      "sections": [
+        {
+          "id": "life",
+          "title": "Early life",
+          "es": "Primeros años",
+          "text": [
+            "Edison was born in Milan, Ohio, on February 11, 1847. [s7] He was the last of seven children. [s2] He had only a few months of school, and his mother taught him at home. He was very hard of hearing. [s6]"
+          ]
+        },
+        {
+          "id": "work",
+          "title": "What he and his teams made",
+          "es": "Lo que crearon él y sus equipos",
+          "text": [
+            "**The phonograph, 1877.** He called it his “baby” and worked on it for 52 years. [s6]",
+            "**A practical electric light, 1879.** He also built the system to power it. His Pearl Street station opened in lower Manhattan in September 1882. [s7]",
+            "**Motion pictures, 1891.** William Dickson worked on the camera with him from 1888 to 1893. [s2] [s7] The Edison Papers at Rutgers calls this the clearest case of a shared invention for which Edison alone got the credit. [s2]",
+            "**The alkaline battery.** It took about ten years and became his most profitable product. [s7]",
+            "**The research laboratory.** He opened one at Menlo Park in 1876 and a larger one at West Orange in 1887. [s2] He received 1,093 U.S. patents. [s2]"
+          ]
+        },
+        {
+          "id": "dally",
+          "title": "Clarence Dally",
+          "es": "Clarence Dally",
+          "text": [
+            "Dally tested X-ray tubes for Edison, often by holding his own hand in the beam. By 1900 he had sores on his hands and face, and his hair was falling out. Surgeons removed his left arm in 1902 and his right arm in 1903. He died of cancer in 1904, aged 39. [s8]",
+            "Edison kept him on the payroll when he could no longer work, and gave up his own X-ray research. “Don’t talk to me about X-rays,” he said. “I am afraid of them.” [s8]"
+          ]
+        },
+        {
+          "id": "latimer",
+          "title": "Lewis Latimer",
+          "es": "Lewis Latimer",
+          "text": [
+            "Latimer’s parents, George and Rebecca, escaped slavery in Virginia in 1842. He left school at nine to support his family. In 1882 he patented a better way to make the carbon filaments inside light bulbs. Edison’s company then hired him as a patent investigator and expert witness. He was the only Black man in the first class of the Edison Pioneers. [s9]"
+          ]
+        },
+        {
+          "id": "currents",
+          "title": "The war of the currents",
+          "es": "La guerra de las corrientes",
+          "text": [
+            "Edison sold direct current. Westinghouse, using Tesla’s motor, sold alternating current. Edison believed alternating current did more harm to the body and that high-voltage wires did not belong in the streets. The Edison Papers says his motives were mixed, and some were plainly self-serving. [s3]",
+            "In 1888 dogs, calves and a horse were electrocuted at his laboratory to show the danger. [s10] The tests were among the reasons New York replaced hanging with electrocution. [s3]",
+            "**Matilda Ziegler**, known as Tillie, was killed in Buffalo on March 29, 1889. Her grave in Forest Lawn Cemetery has no marker. [s14] William Kemmler, who lived with her, was convicted of her murder in May 1889. [s1] [s12]",
+            "The Supreme Court let his sentence stand in May 1890. [s1] On August 6 he became the first person executed in the electric chair. [s12] The current was stopped after 17 seconds, but he was still alive, and it had to be turned on again. [s10] [s12]"
+          ]
+        }
+      ],
+      "claims": [
+        {
+          "claim": "Edison invented the light bulb",
+          "label": "disproven",
+          "text": "Others had worked on electric light for at least fifty years. His was the first bulb that burned long enough to be practical. [s6] Joseph Swan showed his own lamps in Newcastle, England, in January 1879. Their British companies merged in 1883. [s13]"
+        },
+        {
+          "claim": "Edison secretly paid for the electric chair to use alternating current",
+          "label": "contested",
+          "text": "Smithsonian Magazine says he was paying Harold Brown, who built it, behind the scenes. [s10] Historian Thomas P. Hughes records that Edison had his assistant help Brown’s experiments, and that Edison denied close involvement. [s11] The Edison Papers says his lighting companies, though not Edison himself, helped obtain the Westinghouse generator. [s3]"
+        },
+        {
+          "claim": "Edison electrocuted Topsy the elephant to discredit alternating current",
+          "label": "disproven",
+          "text": "Officials of Luna Park at Coney Island killed her on January 4, 1903. Edison had nothing to do with the decision. A crew from his film company recorded it. [s4]"
+        },
+        {
+          "claim": "A blow to the ears made him deaf",
+          "label": "disproven",
+          "text": "The National Park Service calls it a movie invention. Hearing loss ran in his family, and illness played a part. [s6]"
+        },
+        {
+          "claim": "Edison was antisemitic",
+          "label": "contested",
+          "text": "He repeated stereotypes about Jews, and he also hired Jewish staff and supported Jewish rights. The Edison Papers finds no simple answer. [s5]"
+        }
+      ],
+      "remembrance": [
+        "Edison died on October 18, 1931. [s7] The names of Clarence Dally, Lewis Latimer, William Dickson and Matilda Ziegler belong beside his."
+      ],
+      "records": [
+        "us-human-radiation-experiments"
+      ],
+      "people": [],
+      "related": [
+        "nikola-tesla"
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 1,
+          "title": "In re Kemmler, 136 U.S. 436 (1890)",
+          "publisher": "U.S. Supreme Court, via Cornell Legal Information Institute",
+          "url": "https://www.law.cornell.edu/supremecourt/text/136/436",
+          "archived_url": "",
+          "checked": "2026-12-31",
+          "link_status": "opened and read; claims checked 2026-12-31",
+          "reliability": "The Court spells her name Zeigler."
+        },
+        {
+          "id": "s2",
+          "tier": 2,
+          "title": "Edison Biography",
+          "publisher": "Thomas A. Edison Papers, Rutgers University",
+          "url": "https://edison.rutgers.edu/life-of-edison/biography",
+          "archived_url": "",
+          "checked": "2026-12-31",
+          "link_status": "opened and read; claims checked 2026-12-31"
+        },
+        {
+          "id": "s3",
+          "tier": 2,
+          "title": "The Current Wars",
+          "publisher": "Thomas A. Edison Papers, Rutgers University",
+          "url": "https://edison.rutgers.edu/life-of-edison/essaying-edison/essay/the-current-wars",
+          "archived_url": "",
+          "checked": "2026-12-31",
+          "link_status": "opened and read; claims checked 2026-12-31"
+        },
+        {
+          "id": "s4",
+          "tier": 2,
+          "title": "Myth Buster: Topsy the Elephant",
+          "publisher": "Thomas A. Edison Papers, Rutgers University",
+          "url": "https://edison.rutgers.edu/life-of-edison/essaying-edison/essay/myth-buster-topsy-the-elephant",
+          "archived_url": "",
+          "checked": "2026-12-31",
+          "link_status": "opened and read; claims checked 2026-12-31"
+        },
+        {
+          "id": "s5",
+          "tier": 2,
+          "title": "Was Thomas Edison Anti-Semitic?",
+          "publisher": "Thomas A. Edison Papers, Rutgers University",
+          "url": "https://edison.rutgers.edu/life-of-edison/essaying-edison/essay/was-thomas-edison-anti-semitic",
+          "archived_url": "",
+          "checked": "2026-12-31",
+          "link_status": "opened and read; claims checked 2026-12-31"
+        },
+        {
+          "id": "s6",
+          "tier": 2,
+          "title": "Frequently Asked Questions",
+          "publisher": "Thomas Edison National Historical Park, U.S. National Park Service",
+          "url": "https://www.nps.gov/edis/faqs.htm",
+          "archived_url": "",
+          "checked": "2026-12-31",
+          "link_status": "opened and read; claims checked 2026-12-31"
+        },
+        {
+          "id": "s7",
+          "tier": 2,
+          "title": "Edison Biography",
+          "publisher": "Thomas Edison National Historical Park, U.S. National Park Service",
+          "url": "https://home.nps.gov/edis/learn/historyculture/edison-biography.htm",
+          "archived_url": "",
+          "checked": "2026-12-31",
+          "link_status": "opened and read; claims checked 2026-12-31"
+        },
+        {
+          "id": "s8",
+          "tier": 2,
+          "title": "Clarence Dally: The Man Who Gave Thomas Edison X-Ray Vision, by Gilbert King",
+          "publisher": "Smithsonian Magazine",
+          "url": "https://www.smithsonianmag.com/history/clarence-dally-the-man-who-gave-thomas-edison-x-ray-vision-123713565/",
+          "archived_url": "",
+          "checked": "2026-12-31",
+          "link_status": "opened and read; claims checked 2026-12-31"
+        },
+        {
+          "id": "s9",
+          "tier": 2,
+          "title": "Bringing light for all, by Bill Lincicome",
+          "publisher": "U.S. Patent and Trademark Office",
+          "url": "https://www.uspto.gov/learning-and-resources/journeys-innovation/historical-stories/bringing-light-all",
+          "archived_url": "",
+          "checked": "2026-12-31",
+          "link_status": "opened and read; claims checked 2026-12-31"
+        },
+        {
+          "id": "s10",
+          "tier": 2,
+          "title": "Edison vs. Westinghouse: A Shocking Rivalry, by Gilbert King",
+          "publisher": "Smithsonian Magazine",
+          "url": "https://www.smithsonianmag.com/history/edison-vs-westinghouse-a-shocking-rivalry-102146036/",
+          "archived_url": "",
+          "checked": "2026-12-31",
+          "link_status": "opened and read; claims checked 2026-12-31"
+        },
+        {
+          "id": "s11",
+          "tier": 2,
+          "title": "Harold P. Brown and the Executioner’s Current, by Thomas P. Hughes (1958)",
+          "publisher": "Business History Review",
+          "url": "https://www.cambridge.org/core/journals/business-history-review/article/abs/harold-p-brown-and-the-executioners-current-an-incident-in-the-acdc-controversy/D34A5F4333D89FF403C51693F5514980",
+          "archived_url": "",
+          "checked": "2026-12-31",
+          "link_status": "partly read 2026-12-31: the abstract page and its footnotes only"
+        },
+        {
+          "id": "s12",
+          "tier": 2,
+          "title": "Aug. 6, 1890: First execution by electric chair, by Allen Pusey",
+          "publisher": "ABA Journal",
+          "url": "https://abajournal.com/magazine/article/1890-execution-electric-chair",
+          "archived_url": "",
+          "checked": "2026-12-31",
+          "link_status": "opened and read; claims checked 2026-12-31"
+        },
+        {
+          "id": "s13",
+          "tier": 2,
+          "title": "Archives Biographies: Joseph Swan",
+          "publisher": "Institution of Engineering and Technology Archives",
+          "url": "https://www.theiet.org/membership/library-archives/the-iet-archives/biographies/joseph-swan/",
+          "archived_url": "",
+          "checked": "2026-12-31",
+          "link_status": "opened and read; claims checked 2026-12-31"
+        },
+        {
+          "id": "s14",
+          "tier": 3,
+          "title": "Tillie Ziegler, from History of Women in Forest Lawn Cemetery, by Patrick Kavanagh",
+          "publisher": "Buffalo as an Architectural Museum",
+          "url": "https://www.buffaloah.com/a/forestL/zieg/index.html",
+          "archived_url": "",
+          "checked": "2026-12-31",
+          "link_status": "opened and read; claims checked 2026-12-31",
+          "reliability": "A local history page that names no further sources."
+        }
+      ],
+      "review_notes": [
+        "Clarence Dally’s story rests on one Smithsonian article.",
+        "Matilda Ziegler’s unmarked grave and place of death rest on a local history page.",
+        "Edison’s payments to Harold Brown: only Smithsonian says so. The letters between them are in the Edison Papers and have not been read.",
+        "Lewis Latimer’s story rests on one article by the U.S. Patent and Trademark Office."
+      ]
+    }
+  ]
+}

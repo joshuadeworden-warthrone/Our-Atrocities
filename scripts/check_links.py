@@ -19,7 +19,7 @@ Run locally:  python3 scripts/check_links.py          everything
 import json, pathlib, sys, urllib.request, urllib.error, urllib.parse, collections, concurrent.futures as cf, datetime, time
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-FILES = ["events.json", "expansion.json", "good.json", "people.json"]
+FILES = ["events.json", "expansion.json", "good.json", "people.json", "biographies.json"]
 # Pages that keep their sources in a shape of their own.
 MORE = ["belief.json", "borders/notes.json", "classroom.json", "corrections.json", "current-patches.json", "gaza-timeline.json", "glossary.json", "history.json", "people-tags.json", "progress-front.json",
         "sanctuary.json", "sanctuary-calendar.json", "sanctuary-divination.json", "sanctuary-flame.json", "sanctuary-practices.json", "sanctuary-tarot.json", "serial-killers.json", "sources-front.json"]
