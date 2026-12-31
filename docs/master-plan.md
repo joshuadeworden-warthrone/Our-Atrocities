@@ -1,6 +1,6 @@
 # Our Atrocities: Institutional Development Master Plan
 
-Adopted from Joshua's plan of December 21, 2026. The 15 sections and six phases are his. The "today", "next" and "done when" lines were added from the audit in [master-plan-audit.md](master-plan-audit.md), so that each goal can be checked.
+Adopted from the editor's plan of December 21, 2026. The 15 sections and six phases are his. The "today", "next" and "done when" lines were added from the audit in [master-plan-audit.md](master-plan-audit.md), so that each goal can be checked.
 
 ## 1. Mission and vision
 
@@ -18,7 +18,7 @@ Make Our Atrocities an exceptional, independent digital historical institution t
 2. Preserve working features, historical research, permanent links and the dark-and-gold identity.
 3. Record a baseline commit before each phase, so the site can be restored.
 4. Work on a branch. Never change `main` directly.
-5. One reviewable **draft** pull request for each piece of work. Joshua approves every merge and deployment.
+5. One reviewable **draft** pull request for each piece of work. The editor approves every merge and deployment.
 6. Run the regression tests after every phase. A failing test is fixed, never skipped.
 7. No invented sources, quotes, images, boundaries, coordinates or relationships. A gap is shown as a gap.
 8. Editing a historical record means updating its citations, change log and any Historical Web thread that quotes it.
@@ -37,7 +37,7 @@ Make Our Atrocities an exceptional, independent digital historical institution t
 
 - **Today:** 364 of 451 records have an image with a caption, alt text, credit and source link. Of the 87 without one, 82 are in The Good.
 - **Next:** fill The Good. Add `license`, `creator` and `relation` (contemporary, later, commemorative or contextual) to every image. No event image has a separate licence field yet.
-- **Done when:** every record has a licensed image or a stated reason why none is suitable. Existing images change only when an error is found and Joshua approves the correction.
+- **Done when:** every record has a licensed image or a stated reason why none is suitable. Existing images change only when an error is found and the editor approves the correction.
 
 ## 5. Atlas of Humanity
 
@@ -130,6 +130,6 @@ Make Our Atrocities an exceptional, independent digital historical institution t
 | 5 | Human Cost, Claims Observatory, Accountability | Sections 7 to 9 are done |
 | 6 | Global expansion, education, languages | Sections 11, 12 and 14 are done |
 
-The Historical Web is started ahead of phase 4 because Joshua singled it out. Sections 10 and 13 run through every phase.
+The Historical Web is started ahead of phase 4 because the editor singled it out. Sections 10 and 13 run through every phase.
 
 The final aim is not only a beautiful website. It is a trustworthy, accessible and enduring institution that preserves humanity's historical record for future generations.

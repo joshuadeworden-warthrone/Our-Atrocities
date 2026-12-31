@@ -1,6 +1,6 @@
 # Fact-check: an essay on America
 
-Research note, December 21, 2026. Joshua shared the essay as background and agreed to a fact-check. Claims are paraphrased here; the essay itself is not reproduced. One site entry was corrected as a result (`operation-metro-surge-2026`).
+Research note, December 21, 2026. The editor shared the essay as background and agreed to a fact-check. Claims are paraphrased here; the essay itself is not reproduced. One site entry was corrected as a result (`operation-metro-surge-2026`).
 
 ## Result
 
