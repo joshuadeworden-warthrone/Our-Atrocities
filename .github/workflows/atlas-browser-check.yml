@@ -167,6 +167,7 @@ jobs:
           node scripts/test_workspace.mjs
           node scripts/test_workspace_front.mjs
           node scripts/test_project_room.mjs
+          node scripts/test_project_board.mjs
           node scripts/test_workspace_saves.mjs
           node scripts/test_projects.mjs
       - name: Check Country Histories

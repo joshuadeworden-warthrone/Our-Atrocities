@@ -2,7 +2,7 @@
 
 Phase 1 of the Research Workstation. Every view of a project reads and writes this one shape. The code is `assets/js/project-shape.js` (the shape and what a change is) and `assets/js/projects.js` (where it is kept).
 
-The inside of a project ([project-room.md](project-room.md)) shows these parts. Connections of the kinds `derived`, `references`, `corroborates`, `verify` and `related` wait for the Evidence Board.
+The inside of a project ([project-room.md](project-room.md)) shows these parts. The board ([project-board.md](project-board.md)) connects them.
 
 ## The parts
 
@@ -19,6 +19,8 @@ The inside of a project ([project-room.md](project-room.md)) shows these parts. 
 | `evidence` | `source`, `title`, `author`, `date`, `page`, `words` (exact), `translation`, `link`, `reading` (the researcher's own), `rights`, `at` |
 | `claims` | `text`, `at` |
 | `connections` | `from`, `to`, `kind`, `note`, `at` |
+| `things` | Cards kept for the board: `kind` (`document`, `person`, `institution`, `event`, `location`), `text`, `note`, `at` |
+| `board` | The id of the older evidence board it was made from, if any |
 | `tasks` | `text`, `done`, `at` |
 | `journal` | `text`, `at` |
 | `conclusions` | `text`, `claims` (their ids), `at` |
@@ -36,7 +38,7 @@ The inside of a project ([project-room.md](project-room.md)) shows these parts. 
 - **Two tabs.** A change is stored as steps, taken on what is stored at that moment, so different parts changed in two tabs are both kept.
 - **Leaving at once.** A browser stops an unfinished write when the page closes. So each change, and each deletion, is also written in `oa-projects-late` before it is stored and crossed out after, and the next visit takes in what is left there. `did` on a stored project lists the last changes it took, so none is taken twice.
 - **A browser with no larger storage** keeps projects in the older storage as before, without a history.
-- **Boards, notes and saved records are still in the older storage**, because other pages write to them. The boards move when they become part of a project (phase 4).
+- **Boards, notes and saved records are still in the older storage**, because other pages write to them. "Open as a project" makes a project from a board and leaves the board as it is.
 - `oa-project-last` holds the last project's name, so that the menu on other pages can offer it.
 
 ## The move
@@ -53,7 +55,7 @@ The inside of a project ([project-room.md](project-room.md)) shows these parts. 
 
 ## Backup files
 
-- A file says its `version`. Version 1 is from before the move; version 2 carries every part of a project. The history is not in the file.
+- A file says its `version`. Version 1 is from before the move; version 2 carries every part of a project; version 3 adds the cards of its board. The history is not in the file.
 - Version 1 files open for good. They change only a project's name, words and list.
 - A file with a higher version than the site knows is refused, with the reason, and nothing changes.
 - When a file needs a new part, raise `backup` in `projects.js`, keep the older versions opening, and add a file saved by the site as it is now to `scripts/fixtures/`. Never change the fixtures that are there.
