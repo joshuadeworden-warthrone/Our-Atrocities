@@ -20,6 +20,16 @@ Everything reads and writes the one shape in [project-shape.md](project-shape.md
 
 The board, the timeline and the geographic view are phase 4. They are not shown until they work.
 
+## Kinds of investigation
+
+A new project offers four kinds: a historical event, checking a claim, reading one document, and open-ended. Each shows only the parts it needs and adds four first steps to the tasks, once. It is optional and can be changed under Question.
+
+**A part with work in it is always shown**, whatever the kind. To add a kind, add it to `TEMPLATES` in `project-shape.js` and to `KINDS` in `project-room.js`.
+
+## The panels
+
+On a computer the two side panels resize (drag, or the arrow keys on the line between them) and fold away. The choice is kept in `oa-project-panels`, in this browser only and not in the backup file. A panel never takes more than about a quarter of the width, so the middle is always the widest. Below 1000 pixels there is one column, and a list takes the place of the left panel.
+
 ## What the counts mean
 
 "Where this stands" counts real things and links to them. It is never a score.

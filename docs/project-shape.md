@@ -12,6 +12,7 @@ The inside of a project ([project-room.md](project-room.md)) shows these parts. 
 | `name`, `about` | Its name, and a few words |
 | `items` | Saved things in it: `record:<id>`, `source:<id>`, `person:<id>`, `collection:<id>`, `web:<address>` |
 | `scope` | What the project covers |
+| `template` | What kind of investigation it is: `event`, `claim`, `source` or `open`. It only decides which parts are shown |
 | `questions` | Each wording of the question: `text`, `why` it changed, `at`. The last one is the question now |
 | `hypotheses` | `text`, `why`, `state` (`open`, `supported`, `weakened`, `set-aside`), `at` |
 | `sources` | The inbox: `key`, `state` (`waiting`, `examined`), `note`, `at` |

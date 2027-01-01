@@ -14,6 +14,18 @@
     var FIELDS = [['title', tr('Title of the source', 'Título de la fuente'), 500], ['author', tr('Who said or wrote it', 'Quién lo dijo o escribió'), 300], ['date', tr('Date', 'Fecha'), 120], ['page', tr('Page', 'Página'), 120], ['link', tr('Link', 'Enlace'), 1900], ['rights', tr('Rights', 'Derechos'), 1000]];
     var COULD_NOT = tr('This browser could not save the change.', 'Este navegador no pudo guardar el cambio.'), UNNAMED = tr('Untitled project', 'Proyecto sin nombre');
 
+    // The kinds of investigation: what each is for, the parts it does not need, and four first steps.
+    var KINDS = {
+      event: { name: tr('A historical event', 'Un hecho histórico'), line: tr('What happened, to whom, and who was responsible', 'Qué ocurrió, a quién y quién fue responsable'), without: [], steps: [tr('Write down when and where it happened, and who says so', 'Anotar cuándo y dónde ocurrió, y quién lo dice'), tr('Find accounts from at least two sides', 'Encontrar relatos de al menos dos partes'), tr('Note where the accounts disagree', 'Anotar en qué discrepan los relatos'), tr('Ask whose account is missing', 'Preguntar de quién falta el relato')] },
+      claim: { name: tr('Check a claim', 'Comprobar una afirmación'), line: tr('Something you heard or read, and whether it holds up', 'Algo que oyó o leyó, y si se sostiene'), without: ['ideas', 'journal'], steps: [tr('Write the claim exactly as it was made, and who made it', 'Escribir la afirmación tal como se hizo y quién la hizo'), tr('Find the earliest source for it', 'Encontrar su fuente más antigua'), tr('Look for evidence against it', 'Buscar evidencia en contra'), tr('Say what would settle it, if nothing does yet', 'Decir qué la resolvería, si nada lo hace aún')] },
+      source: { name: tr('Read one document', 'Leer un documento'), line: tr('Who made it, why, and what it can and cannot show', 'Quién lo hizo, por qué, y qué puede mostrar y qué no'), without: ['ideas'], steps: [tr('Find out who made it, when and for whom', 'Averiguar quién lo hizo, cuándo y para quién'), tr('Pick out the words that matter most', 'Elegir las palabras que más importan'), tr('Check what it says against another source', 'Contrastar lo que dice con otra fuente'), tr('Note what it leaves out', 'Anotar lo que omite')] },
+      open: { name: tr('Open-ended', 'Abierta'), line: tr('Every part, in any order', 'Todas las partes, en cualquier orden'), without: [], steps: [] }
+    };
+    var HOLDS = { ideas: 'hypotheses', journal: 'journal' };
+    // A part that the kind does not need is left out, unless it has work in it.
+    function shown(p) { var not = p.template ? KINDS[p.template].without : []; return PARTS.filter(function (x) { return not.indexOf(x[0]) < 0 || list(p[HOLDS[x[0]]]).length; }); }
+    function kind(k) { set(function (p) { p.template = k; if (!list(p.tasks).length) p.tasks = KINDS[k].steps.map(function (t) { return { id: uid(), text: t, at: Date.now() }; }); }); }
+
     /* ---------- What the project says about itself ---------- */
     var question = function (p) { var q = list(p.questions); return q.length ? q[q.length - 1].text : ''; };
     var filled = function (p, l) { return list(p[l]).filter(function (x) { return (x.text || '').trim(); }); };
@@ -26,11 +38,11 @@
     var shaky = function (p, x) { var on = list(x.claims).filter(function (id) { return filled(p, 'claims').some(function (y) { return y.id === id; }); }); return !on.length || on.some(function (id) { return !bears(p, id, 'supports') || bears(p, id, 'contradicts'); }); };
     // Counts of real things, each with the part it is found in. Never a score.
     function counts(p) {
-      var claims = filled(p, 'claims'), done = p.items.filter(function (k) { return examined(p, k); }).length;
+      var on = shown(p).map(function (x) { return x[0]; }), claims = filled(p, 'claims'), done = p.items.filter(function (k) { return examined(p, k); }).length;
       return [['sources', tr('Sources examined', 'Fuentes examinadas'), done, true], ['sources', tr('Sources waiting', 'Fuentes en espera'), p.items.length - done],
         ['claims', tr('Claims with no evidence', 'Afirmaciones sin evidencia'), claims.filter(function (x) { return !tied(p, x.id).length; }).length], ['claims', tr('Claims with conflicting evidence', 'Afirmaciones con evidencia en conflicto'), claims.filter(function (x) { return bears(p, x.id, 'supports') && bears(p, x.id, 'contradicts'); }).length],
         ['ideas', tr('Possible answers still open', 'Respuestas posibles abiertas'), filled(p, 'hypotheses').filter(function (x) { return !x.state || x.state === 'open'; }).length], ['evidence', tr('Evidence with details missing', 'Evidencia con datos que faltan'), list(p.evidence).filter(function (e) { return gaps(e).length; }).length],
-        ['conclusions', tr('Conclusions to check', 'Conclusiones por comprobar'), filled(p, 'conclusions').filter(function (x) { return shaky(p, x); }).length], ['tasks', tr('Tasks left', 'Tareas pendientes'), filled(p, 'tasks').filter(function (x) { return !x.done; }).length]];
+        ['conclusions', tr('Conclusions to check', 'Conclusiones por comprobar'), filled(p, 'conclusions').filter(function (x) { return shaky(p, x); }).length], ['tasks', tr('Tasks left', 'Tareas pendientes'), filled(p, 'tasks').filter(function (x) { return !x.done; }).length]].filter(function (x) { return on.indexOf(x[0]) >= 0; });
     }
 
     /* ---------- Changing it ---------- */
@@ -65,7 +77,9 @@
           '<form class="pr-new" data-pr-ask><label class="pr-field"><span>' + (last ? tr('Change the question', 'Cambiar la pregunta') : tr('What are you trying to find out?', '¿Qué quiere averiguar?')) + '</span><textarea name="text" rows="2" required maxlength="5000">' + esc(last ? last.text : p.about) + '</textarea></label>' +
           (last ? '<label class="pr-field"><span>' + tr('Why does it change?', '¿Por qué cambia?') + '</span><input name="why" maxlength="5000" placeholder="' + tr('Too wide, or the evidence pointed elsewhere', 'Demasiado amplia, o la evidencia apuntaba a otro lugar') + '"></label>' : '') + '<button class="btn primary">' + (last ? tr('Save the new wording', 'Guardar la nueva redacción') : tr('Save the question', 'Guardar la pregunta')) + '</button></form>' +
           (q.length > 1 ? '<section class="pr-was"><h3>' + tr('How the question changed', 'Cómo cambió la pregunta') + '</h3><ol>' + q.slice().reverse().map(function (x, i) { return '<li><small>' + day(x.at) + (i ? '' : ' · ' + tr('now', 'ahora')) + '</small><p>' + lines(x.text) + '</p>' + (x.why ? '<p class="pr-why">' + tr('Why', 'Por qué') + ': ' + lines(x.why) + '</p>' : '') + '</li>'; }).join('') + '</ol></section>' : '') +
-          area('scope', tr('What it covers, and what it leaves out', 'Qué abarca y qué deja fuera'), p.scope, 3, 5000, tr('Years, places and people', 'Años, lugares y personas')) + '<label class="pr-field"><span>' + tr('Name of the project', 'Nombre del proyecto') + '</span><input data-pr-f="name" maxlength="120" value="' + esc(p.name) + '"></label>';
+          area('scope', tr('What it covers, and what it leaves out', 'Qué abarca y qué deja fuera'), p.scope, 3, 5000, tr('Years, places and people', 'Años, lugares y personas')) + '<label class="pr-field"><span>' + tr('Name of the project', 'Nombre del proyecto') + '</span><input data-pr-f="name" maxlength="120" value="' + esc(p.name) + '"></label>' +
+          (p.template ? '<label class="pr-field"><span>' + tr('Kind of investigation', 'Tipo de investigación') + '</span>' + choose('data-pr-kind', Object.keys(KINDS).map(function (k) { return [k, KINDS[k].name]; }), p.template) + '</label>' :
+          '<section class="pr-kinds"><h3>' + tr('What kind of investigation is this?', '¿Qué tipo de investigación es?') + '</h3><p class="pr-meta">' + tr('Optional. Each kind shows only the parts it needs and suggests first steps. You can change it later.', 'Opcional. Cada tipo muestra solo las partes que necesita y sugiere primeros pasos. Puede cambiarlo después.') + '</p><div>' + Object.keys(KINDS).map(function (k) { return '<button type="button" data-pr="kind" data-kind="' + k + '"><b>' + KINDS[k].name + '</b><small>' + KINDS[k].line + '</small></button>'; }).join('') + '</div></section>');
       },
       ideas: function (p) {
         return fresh('hypotheses', tr('A possible answer', 'Una respuesta posible'), tr('Write more than one, including one you doubt', 'Escriba más de una, incluida alguna de la que dude'), tr('Add it', 'Añadirla'), 5000) + (list(p.hypotheses).map(function (x) {
@@ -136,7 +150,7 @@
     }
 
     /* ---------- Earlier versions ---------- */
-    var NAMES = { name: tr('name', 'nombre'), about: tr('description', 'descripción'), scope: tr('what it covers', 'qué abarca'), items: tr('sources', 'fuentes'), sources: tr('sources', 'fuentes'), questions: tr('question', 'pregunta'), hypotheses: tr('possible answers', 'respuestas posibles'), evidence: tr('evidence', 'evidencia'), claims: tr('claims', 'afirmaciones'), connections: tr('links between evidence and claims', 'enlaces entre evidencia y afirmaciones'), conclusions: tr('conclusions', 'conclusiones'), tasks: tr('tasks', 'tareas'), journal: tr('journal', 'diario') };
+    var NAMES = { name: tr('name', 'nombre'), about: tr('description', 'descripción'), scope: tr('what it covers', 'qué abarca'), template: tr('kind of investigation', 'tipo de investigación'), items: tr('sources', 'fuentes'), sources: tr('sources', 'fuentes'), questions: tr('question', 'pregunta'), hypotheses: tr('possible answers', 'respuestas posibles'), evidence: tr('evidence', 'evidencia'), claims: tr('claims', 'afirmaciones'), connections: tr('links between evidence and claims', 'enlaces entre evidencia y afirmaciones'), conclusions: tr('conclusions', 'conclusiones'), tasks: tr('tasks', 'tareas'), journal: tr('journal', 'diario') };
     var WHAT = { 'new': tr('Project started', 'Proyecto iniciado'), moved: tr('Project from before versions were kept', 'Proyecto anterior a las versiones'), edit: tr('Changed', 'Cambio en'), undo: tr('Undone', 'Deshecho'), redo: tr('Done again', 'Rehecho') };
     function past() {
       var id = pid; P.history(id).then(function (h) {
@@ -173,27 +187,51 @@
     var href = function (x) { return 'workspace.html#project/' + pid + '/' + x; };
     function around() {
       var p = now(), n = p && of(p); if (!p || !$('pr-parts')) return;
-      $('pr-parts').innerHTML = PARTS.map(function (x) { return '<li><a href="' + href(x[0]) + '" data-pr-part="' + x[0] + '"' + (x[0] === part ? ' aria-current="page"' : '') + '>' + x[1] + (n[x[0]] ? ' <span>' + n[x[0]] + '</span>' : '') + '</a></li>'; }).join('');
+      var on = shown(p); $('pr-part').innerHTML = on.map(function (x) { return '<option value="' + x[0] + '">' + x[1] + '</option>'; }).join(''); $('pr-part').value = part;
+      $('pr-parts').innerHTML = on.map(function (x) { return '<li><a href="' + href(x[0]) + '" data-pr-part="' + x[0] + '"' + (x[0] === part ? ' aria-current="page"' : '') + '>' + x[1] + (n[x[0]] ? ' <span>' + n[x[0]] + '</span>' : '') + '</a></li>'; }).join('');
       $('pr-stands').innerHTML = counts(p).map(function (x) { return '<li' + (x[2] ? '' : ' class="is-zero"') + '><a href="' + href(x[0]) + '" data-pr-part="' + x[0] + '"><span>' + x[1] + '</span> <b>' + x[2] + '</b></a></li>'; }).join('');
       $('desk-title').textContent = p.name || UNNAMED; $('desk-lead').textContent = question(p) || p.about || tr('Start with the question you want to answer.', 'Empiece por la pregunta que quiere responder.'); document.title = $('desk-title').textContent + ' | Our Atrocities';
     }
     // focus: what to focus after drawing, found inside the open part.
     function draw(focus) {
-      var p = now(); if (!p) { location.hash = 'research'; return; } var name = PARTS.find(function (x) { return x[0] === part; })[1];
-      $('pr-main').innerHTML = '<h2 tabindex="-1">' + name + '</h2>' + VIEW[part](p); $('pr-part').value = part; around(); if (part === 'history') past();
+      var p = now(); if (!p) { location.hash = 'research'; return; } if (!shown(p).some(function (x) { return x[0] === part; })) part = 'question'; var name = PARTS.find(function (x) { return x[0] === part; })[1];
+      $('pr-main').innerHTML = '<h2 tabindex="-1">' + name + '</h2>' + VIEW[part](p); around(); if (part === 'history') past();
       var el = focus && $('pr-main').querySelector(focus); if (el) el.focus({ preventScroll: true });
     }
     function open(x, quiet) { part = x; draw('h2'); if (!quiet) history.pushState(null, '', '#project/' + pid + '/' + x); var box = $('pr-main'); if (box.getBoundingClientRect().top < 0 || box.getBoundingClientRect().top > innerHeight / 2) box.scrollIntoView({ block: 'start' }); }
+    /* ---------- The side panels ---------- */
+    // {left, right: how wide, in pixels; off: which are folded away}. project-room.css keeps the middle the widest whatever is asked for.
+    var PANELS = 'oa-project-panels', WIDE = { left: [150, 190, 340], right: [180, 230, 380] };
+    function panels() { var x = R.read(PANELS, {}), out = { off: [] }; if (!x || typeof x !== 'object') x = {}; Object.keys(WIDE).forEach(function (s) { var w = WIDE[s], n = +x[s] || w[1]; out[s] = Math.max(w[0], Math.min(w[2], Math.round(n))); if (Array.isArray(x.off) && x.off.indexOf(s) >= 0) out.off.push(s); }); return out; }
+    function arrange(x) {
+      var el = root.querySelector('.pr'); if (x) R.write(PANELS, x); x = panels(); if (!el) return;
+      Object.keys(WIDE).forEach(function (s) {
+        var on = x.off.indexOf(s) < 0, g = el.querySelector('[data-pr-grip=' + s + ']'), b = el.querySelector('[data-pr=fold][data-side=' + s + ']'); el.style.setProperty('--' + s, x[s] + 'px'); el.dataset[s] = on ? 'on' : 'off'; g.setAttribute('aria-valuenow', x[s]);
+        b.setAttribute('aria-expanded', String(on)); b.textContent = s === 'left' ? on ? tr('Hide the list', 'Ocultar la lista') : tr('Show the list', 'Mostrar la lista') : on ? tr('Hide this panel', 'Ocultar este panel') : tr('Show where this stands', 'Mostrar en qué punto está');
+      });
+    }
+    function wider(s, n) { var x = panels(); x[s] = n; arrange(x); }
+    var grip = function (s) { return '<div class="pr-grip" data-pr-grip="' + s + '" role="separator" tabindex="0" aria-orientation="vertical" aria-valuemin="' + WIDE[s][0] + '" aria-valuemax="' + WIDE[s][2] + '" aria-label="' + (s === 'left' ? tr('Width of the list of parts', 'Ancho de la lista de partes') : tr('Width of the panel on the right', 'Ancho del panel derecho')) + '"></div>'; };
+    var fold = function (s) { return '<button type="button" class="pr-fold" data-pr="fold" data-side="' + s + '"></button>'; };
+    root.addEventListener('pointerdown', function (ev) {
+      var g = ev.target.closest('[data-pr-grip]'); if (!g || ev.button) return; ev.preventDefault(); g.focus({ preventScroll: true }); g.setPointerCapture(ev.pointerId); var s = g.dataset.prGrip, from = ev.clientX, was = panels()[s];
+      var move = function (e) { wider(s, was + (s === 'left' ? 1 : -1) * (e.clientX - from)); }, end = function () { g.removeEventListener('pointermove', move); }; g.addEventListener('pointermove', move); g.addEventListener('lostpointercapture', end, { once: true });
+    });
+    root.addEventListener('keydown', function (ev) {
+      var g = ev.target.closest('[data-pr-grip]'); if (!g) return; var s = g.dataset.prGrip, now = panels()[s], w = WIDE[s], n = { ArrowLeft: now + (s === 'left' ? -10 : 10), ArrowRight: now + (s === 'left' ? 10 : -10), Home: w[0], End: w[2] }[ev.key]; if (n == null) return; ev.preventDefault(); wider(s, n);
+    });
     function view(id, x) {
       if (id !== pid) from = ''; pid = id; part = PARTS.some(function (y) { return y[0] === x; }) ? x : 'question'; if (!now()) { location.replace('#research'); return; }
-      root.innerHTML = '<div class="pr"><nav class="pr-nav" aria-label="' + tr('Parts of the project', 'Partes del proyecto') + '"><a href="workspace.html#research">← ' + tr('My research', 'Mi investigación') + '</a><ul id="pr-parts"></ul><label class="pr-field pr-jump"><span>' + tr('Part of the project', 'Parte del proyecto') + '</span>' + choose('id="pr-part"', PARTS, part) + '</label></nav><section class="pr-main" id="pr-main"></section><aside class="pr-side"><details' + (matchMedia('(max-width:1000px)').matches ? '' : ' open') + '><summary>' + tr('Where this stands', 'En qué punto está') + '</summary><ul id="pr-stands"></ul></details><div class="pr-do">' + btn('undo', tr('Undo', 'Deshacer')) + btn('redo', tr('Redo', 'Rehacer')) + '</div></aside></div>'; draw();
+      root.innerHTML = '<div class="pr"><nav class="pr-nav" aria-label="' + tr('Parts of the project', 'Partes del proyecto') + '"><a href="workspace.html#research">← ' + tr('My research', 'Mi investigación') + '</a><ul id="pr-parts"></ul>' + fold('left') + '<label class="pr-field pr-jump"><span>' + tr('Part of the project', 'Parte del proyecto') + '</span>' + choose('id="pr-part"', PARTS, part) + '</label></nav>' + grip('left') + '<section class="pr-main" id="pr-main"></section>' + grip('right') + '<aside class="pr-side"><details' + (matchMedia('(max-width:1000px)').matches ? '' : ' open') + '><summary>' + tr('Where this stands', 'En qué punto está') + '</summary><ul id="pr-stands"></ul></details><div class="pr-do">' + btn('undo', tr('Undo', 'Deshacer')) + btn('redo', tr('Redo', 'Rehacer')) + '</div>' + fold('right') + '</aside></div>'; arrange(); draw();
       if (part === 'evidence' && from) choice(from);
     }
     var on = function () { return A.shown() === 'project'; };
     root.addEventListener('click', function (ev) {
       if (!on()) return; var a = ev.target.closest('[data-pr-part]'), b = ev.target.closest('[data-pr]'), d = b && b.dataset;
       if (a && !ev.ctrlKey && !ev.metaKey && !ev.shiftKey) { ev.preventDefault(); open(a.dataset.prPart); return; } if (!b) return;
-      if (d.pr === 'go') open(d.to); else if (d.pr === 'drop') drop(d.l, d.id); else if (d.pr === 'undo' || d.pr === 'redo') walk(d.pr);
+      if (d.pr === 'kind') { kind(d.kind); draw('[data-pr-kind]'); c.msg(KINDS[d.kind].steps.length ? tr('First steps are in Tasks.', 'Los primeros pasos están en Tareas.') : ''); }
+      else if (d.pr === 'fold') { var pan = panels(); pan.off = pan.off.indexOf(d.side) < 0 ? pan.off.concat(d.side) : pan.off.filter(function (s) { return s !== d.side; }); arrange(pan); }
+      else if (d.pr === 'go') open(d.to); else if (d.pr === 'drop') drop(d.l, d.id); else if (d.pr === 'undo' || d.pr === 'redo') walk(d.pr);
       else if (d.pr === 'out') { set(function (p) { p.items = p.items.filter(function (k) { return k !== d.key; }); p.sources = list(p.sources).filter(function (s) { return s.key !== d.key; }); }); draw('h2'); c.msg(tr('Taken out of this project. It is still on your shelf.', 'Fuera de este proyecto. Sigue en su estante.')); }
       else if (d.pr === 'take') { var id = c.recordOf(d.key); open('evidence'); choice(id); }
       else if (d.pr === 'find') { if (R.ids('record').indexOf(d.id) < 0) c.save(d.id); P.put(pid, 'record:' + d.id, true); var q = $('pr-find').value; draw(); $('pr-find').value = q; hits(q.trim()); $('pr-find').focus({ preventScroll: true }); c.msg(tr('Added to the project and to your shelf.', 'Añadido al proyecto y a su estante.')); }
@@ -215,7 +253,7 @@
     });
     root.addEventListener('change', function (ev) {
       if (!on()) return; var t = ev.target, d = t.dataset;
-      if (t.id === 'pr-part') open(t.value); else if (t.id === 'pr-from') { if (t.value) choice(t.value); else { from = ''; draw('#pr-from'); } }
+      if (t.id === 'pr-part') open(t.value); else if ('prKind' in d) { kind(t.value); draw('[data-pr-kind]'); } else if (t.id === 'pr-from') { if (t.value) choice(t.value); else { from = ''; draw('#pr-from'); } }
       else if (d.prF && t.tagName === 'SELECT') { typed(t); if (/^connections/.test(d.prF)) draw('[data-pr-f="' + d.prF + '"]'); }
       else if (d.prSeen) { source(d.prSeen, { state: t.checked ? 'examined' : 'waiting' }); draw('[data-pr-seen="' + CSS.escape(d.prSeen) + '"]'); }
       else if (d.prIn) { P.put(pid, d.prIn, true); draw('h2'); }

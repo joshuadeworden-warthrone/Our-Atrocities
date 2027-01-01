@@ -57,7 +57,7 @@ const jobs=[
  }],
  ['the counts are true, each leads to its part, and saved words are never markup',{},SAVED,async p=>{
   await open(p,'#project/p1abc');await full(p);await open(p,'#project/p1abc/claims');assert.deepEqual(await stands(p),[1,1,1,1,1,1,1,1]);await p.click('#pr-stands a >> nth=5');assert.equal(await p.textContent('.pr-main h2'),'Evidence');
-  for(const x of ['question','evidence','claims'])  {await part(p,x);assert.equal(await p.locator('.pr-main :is(u,b,blockquote i,q i)').count(),0,x);}await open(p,'#print/project/p1abc');assert.equal(await p.locator('#paper :is(u,h1 b)').count(),0);assert.match(await p.innerText('#paper'),/No evidence is linked to this claim yet/);
+  for(const x of ['question','evidence','claims'])  {await part(p,x);assert.equal(await p.locator('.pr-main :is(u,b:not(.pr-kinds b),blockquote i,q i)').count(),0,x);}await open(p,'#print/project/p1abc');assert.equal(await p.locator('#paper :is(u,h1 b)').count(),0);assert.match(await p.innerText('#paper'),/No evidence is linked to this claim yet/);
  }],
  ['the address opens a part, Back returns, and an unknown project goes to the shelf',{},SAVED,async p=>{
   await open(p,'#project/p1abc/tasks');assert.equal(await p.textContent('.pr-main h2'),'Tasks');assert.equal(await p.getAttribute('.rooms [aria-current]','href'),'workspace.html#research');await part(p,'journal');await p.goBack();await p.waitForFunction(()=>document.querySelector('.pr-main h2').textContent==='Tasks');
@@ -68,6 +68,21 @@ const jobs=[
   assert.equal(await p.inputValue('[data-pr-f=scope]'),'Europe');const x=await get(p);assert.equal(x.scope,'Europe');assert.equal(x.name,'Named there');
  }],
  ['a room that could not be fetched leaves the visitor at the shelf',{},SAVED,async p=>{await p.route('**/project-room.js*',r=>r.abort());await p.goto(base+'workspace.html#project/p1abc');await p.waitForSelector('#w-shelf-bar button');assert.match(await p.textContent('#desk-status'),/could not be loaded/);}],
+ ['a kind of investigation shows only the parts it needs, and never hides work',{},SAVED,async p=>{
+  const parts=()=>p.$$eval('#pr-parts a',x=>x.map(y=>y.dataset.prPart));await open(p,'#project/p1abc');assert.equal((await parts()).length,10);assert.equal(await p.locator('[data-pr=kind]').count(),4);await shot(p,'kinds');
+  await p.click('[data-pr=kind][data-kind=claim]');assert.deepEqual(await parts(),['question','sources','evidence','claims','conclusions','tasks','report','history']);let x=await get(p);assert.equal(x.template,'claim');assert.equal(x.tasks.length,4);assert.equal(await p.locator('#pr-stands li').count(),7,'a part that is not shown is not counted');
+  await p.selectOption('[data-pr-kind]','source');x=await get(p);assert.equal(x.template,'source');assert.equal(x.tasks.length,4,'the steps are given once');assert((await parts()).includes('journal'));
+  await p.evaluate(()=>{OAProjects.change('p1abc',y=>{y.hypotheses=[{id:'h111',text:'Mine'}];});return OAProjects.saved();});await open(p,'#project/p1abc');assert((await parts()).includes('ideas'),'a part with work in it stays');
+  await p.selectOption('[data-pr-kind]','open');assert.equal((await parts()).length,10);await open(p,'#project/p1abc/ideas');assert.equal(await p.textContent('.pr-main h2'),'Possible answers');
+ }],
+ ['the side panels resize, fold away and are remembered, and the middle stays the widest',{},SAVED,async p=>{
+  const w=()=>p.$$eval('.pr-nav,.pr-main,.pr-side',x=>x.map(y=>Math.round(y.getBoundingClientRect().width)));await open(p,'#project/p1abc');const a=await w(),g=await p.locator('[data-pr-grip=left]').boundingBox();
+  await p.mouse.move(g.x+g.width/2,g.y+60);await p.mouse.down();await p.mouse.move(g.x+g.width/2+50,g.y+60,{steps:4});await p.mouse.up();const b=await w();assert(Math.abs(b[0]-a[0]-50)<4,JSON.stringify([a,b]));
+  await p.focus('[data-pr-grip=right]');await p.keyboard.press('ArrowLeft');await p.keyboard.press('ArrowLeft');const c=await w();assert(c[2]>b[2]+15);await open(p,'#project/p1abc');assert.deepEqual(await w(),c,'remembered');
+  for(const side of ['left','right']){await p.focus(`[data-pr-grip=${side}]`);await p.keyboard.press(side==='left'?'End':'End');}for(const s of [1001,1200,1920]){await p.setViewportSize({width:s,height:900});const x=await w();assert(x[1]>x[0]&&x[1]>x[2],s+': '+x);assert(await wide(p)<=0);}
+  await p.setViewportSize({width:1440,height:900});await p.click('[data-pr=fold][data-side=left]');assert(await p.locator('#pr-parts').isHidden());assert(await p.locator('#pr-part').isVisible());await p.click('[data-pr=fold][data-side=right]');assert(await p.locator('#pr-stands').isHidden());await shot(p,'folded');
+  await open(p,'#project/p1abc');assert(await p.locator('#pr-parts').isHidden());await p.click('[data-pr=fold][data-side=left]');await p.click('[data-pr=fold][data-side=right]');assert(await p.locator('#pr-parts').isVisible());assert(await p.locator('#pr-stands').isVisible());
+ }],
  ['Spanish, a keyboard, and every width',{},{...SAVED,'oa-research-language':'es'},async p=>{
   await open(p,'#project/p1abc');await full(p);for(const x of ['question','ideas','sources','evidence','claims','conclusions','tasks','journal','report','history']){
    await open(p,'#project/p1abc/'+x);const t=await p.innerText('.pr');assert(!/\b(Question|Claims?|Evidence|Undo|Remove|Sources|waiting|Report)\b/.test(t),x+': '+t.slice(0,300));for(const w of [320,390,768,1001,1920]){await p.setViewportSize({width:w,height:800});assert(await wide(p)<=0,x+' at '+w);}

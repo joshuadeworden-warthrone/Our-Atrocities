@@ -14,6 +14,8 @@
   var key = function (x) { return typeof x === 'string' && x.length < 1700 && KEY.test(x) ? x : undefined; };
   var link = function (x) { return typeof x === 'string' && x.length < 2000 && /^https?:\/\/[^\s<>"]+$/i.test(x) ? x : undefined; };
   var LINKS = ['supports', 'contradicts', 'qualifies', 'context', 'derived', 'references', 'corroborates', 'verify', 'related'];
+  // What kind of investigation it is. It decides which parts project-room.js shows.
+  var TEMPLATES = ['event', 'claim', 'source', 'open'];
   // The parts that are lists of rows. Every row has an id of its own, given once and never used again.
   var LISTS = {
     questions: { text: text(5000), why: text(5000), at: time },
@@ -37,7 +39,7 @@
   function clean(pid, x) {
     if (!/^[a-z0-9]{4,30}$/.test(pid) || !x || typeof x !== 'object') return null;
     var out = { id: pid, name: text(120)(x.name) || '', about: text(5000)(x.about) || '', items: (Array.isArray(x.items) ? x.items : []).filter(function (k, i, l) { return key(k) && l.indexOf(k) === i; }).slice(0, 1000), at: +x.at || 0 };
-    var scope = text(5000)(x.scope); if (scope) out.scope = scope;
+    var scope = text(5000)(x.scope), template = one(TEMPLATES)(x.template); if (scope) out.scope = scope; if (template) out.template = template;
     Object.keys(LISTS).forEach(function (l) {
       var seen = {}, rows = (Array.isArray(x[l]) ? x[l] : []).map(function (r) { return row(r, LISTS[l]); }).filter(function (r) { return r && !seen[r.id] && (seen[r.id] = 1); }).slice(0, ROWS);
       if (rows.length) out[l] = rows;
@@ -62,7 +64,7 @@
   function apply(p, steps) { p = copy(p); steps.forEach(function (s) { step(p, s); }); return p; }
   function diff(a, b) {
     var out = [], now = copy(a);
-    ['name', 'about', 'scope'].forEach(function (f) { if (a[f] !== b[f]) out.push({ f: f, was: a[f], now: b[f] }); });
+    ['name', 'about', 'scope', 'template'].forEach(function (f) { if (a[f] !== b[f]) out.push({ f: f, was: a[f], now: b[f] }); });
     ['items'].concat(Object.keys(LISTS)).forEach(function (l) {
       var x = a[l] || [], y = b[l] || [], find = function (rows, n) { return rows.find(function (r) { return nameOf(r) === n; }); }, add = function (s) { out.push(s); step(now, s); }, order = function (rows) { return (rows || []).map(nameOf); };
       x.slice().reverse().forEach(function (r) { if (find(y, nameOf(r)) === undefined) add({ l: l, was: r, i: x.indexOf(r) }); });
