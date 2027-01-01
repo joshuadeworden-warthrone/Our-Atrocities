@@ -1,0 +1,26 @@
+{
+ "_note": "Written by scripts/check_files.py. Do not edit by hand.",
+ "checked": "2027-01-01",
+ "files": 6178,
+ "count": {
+  "webp": 2919,
+  "html": 916,
+  "jpg": 775,
+  "json": 758,
+  "js": 220,
+  "mp3": 194,
+  "css": 87,
+  "py": 84,
+  "mjs": 80,
+  "png": 45,
+  "md": 44,
+  "woff2": 12,
+  "pptx": 10,
+  "bin": 9,
+  "yml": 8,
+  "svg": 8,
+  "txt": 7,
+  "ico": 1,
+  "xml": 1
+ }
+}

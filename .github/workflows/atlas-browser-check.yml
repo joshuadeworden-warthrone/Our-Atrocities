@@ -173,6 +173,7 @@ jobs:
           node scripts/test_project_theia.mjs
           node scripts/test_portfolio.mjs
           node scripts/test_missions.mjs
+          node scripts/test_standards.mjs
           node scripts/test_workspace_saves.mjs
           node scripts/test_projects.mjs
       - name: Check Country Histories
