@@ -9118,6 +9118,10 @@
       {
         "date": "2026-12-31",
         "change": "The death total now says beside the number what it counts: Afghan civilians only."
+      },
+      {
+        "date": "2027-01-01",
+        "change": "Killed total shown as 'at least 46,000', as the source says 'more than 46,000'."
       }
     ],
     "related": [],
@@ -9182,7 +9186,7 @@
     "scale": {
       "killed": {
         "low": 46000,
-        "high": 46000,
+        "high": null,
         "note": "'More than 46,000' Afghan civilians killed by all sides, 2001-2021 (Neta Crawford, Costs of War project, 2021).",
         "covers": "Afghan civilians only"
       },
@@ -10710,6 +10714,10 @@
       {
         "date": "2026-12-31",
         "change": "The death total now says beside the number what it counts: verified civilians only."
+      },
+      {
+        "date": "2027-01-01",
+        "change": "Killed total shown as 'at least 15,172', as the source says 'at least 15,172'."
       }
     ],
     "id": "russia-ukraine-war",
@@ -10766,7 +10774,7 @@
     "scale": {
       "killed": {
         "low": 15172,
-        "high": 15172,
+        "high": null,
         "note": "Verified civilian deaths, 'at least 15,172', with 41,378 injured, February 24, 2022 to about February 2026 (UN Human Rights Monitoring Mission in Ukraine, as summarized on ReliefWeb).",
         "covers": "verified civilians only"
       },
@@ -11081,6 +11089,10 @@
       {
         "date": "2026-12-31",
         "change": "The death total now says beside the number what it counts: American prisoners on British prison ships only."
+      },
+      {
+        "date": "2027-01-01",
+        "change": "Killed total shown as 'at least 11,500', as the source says 'more than 11,500'."
       }
     ],
     "id": "american-revolutionary-war",
@@ -11121,7 +11133,7 @@
     "scale": {
       "killed": {
         "low": 11500,
-        "high": 11500,
+        "high": null,
         "note": "'More than 11,500' American prisoners died on British prison ships (National Park Service). Separately, 4,435 American battle deaths (U.S. Veterans Affairs).",
         "covers": "American prisoners on British prison ships only"
       },
