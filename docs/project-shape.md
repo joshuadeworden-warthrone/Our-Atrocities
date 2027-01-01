@@ -2,7 +2,7 @@
 
 Phase 1 of the Research Workstation. Every view of a project reads and writes this one shape. The code is `assets/js/project-shape.js` (the shape and what a change is) and `assets/js/projects.js` (where it is kept).
 
-Visitors see today only a project's name, its few words and its list. The other parts are ready for the next phases, and nothing on the site shows them yet.
+The inside of a project ([project-room.md](project-room.md)) shows these parts. Connections of the kinds `derived`, `references`, `corroborates`, `verify` and `related` wait for the Evidence Board.
 
 ## The parts
 
