@@ -224,7 +224,7 @@
   }
   function later(days) { var x = plain(read(LAST)); x.quiet = Date.now() + days * 864e5; return write(LAST, x); }
 
-  window.OAProjects = { ready: start(), backup: 3, keys: [PEOPLE], people: people, hasPerson: hasPerson, addPerson: addPerson, dropPerson: dropPerson, writePeople: function (x) { return write(PEOPLE, x); },
+  window.OAProjects = { ready: start(), backup: 4, keys: [PEOPLE], people: people, hasPerson: hasPerson, addPerson: addPerson, dropPerson: dropPerson, writePeople: function (x) { return write(PEOPLE, x); },
     all: all, list: list, get: get, add: add, change: change, put: put, drop: drop, restore: restore, merge: merge, dump: dump, load: load, saved: saved, listen: function (f) { listeners.push(f); },
     history: history, version: version, undo: function (id) { return walk(id, 'undo'); }, redo: function (id) { return walk(id, 'redo'); }, backedUp: backedUp, since: since, later: later };
 })();

@@ -13,6 +13,7 @@
   var ids = function (x) { return Array.isArray(x) ? x.filter(id).slice(0, 500) : undefined; };
   var key = function (x) { return typeof x === 'string' && x.length < 1700 && KEY.test(x) ? x : undefined; };
   var link = function (x) { return typeof x === 'string' && x.length < 2000 && /^https?:\/\/[^\s<>"]+$/i.test(x) ? x : undefined; };
+  var far = function (x) { return typeof x === 'number' && Math.abs(x) < 1e6 ? Math.round(x) : undefined; };
   var LINKS = ['supports', 'contradicts', 'qualifies', 'context', 'derived', 'references', 'corroborates', 'verify', 'related'];
   // What kind of investigation it is. It decides which parts project-room.js shows.
   var TEMPLATES = ['event', 'claim', 'source', 'open'];
@@ -25,6 +26,8 @@
     claims: { text: text(5000), at: time },
     connections: { from: id, to: id, kind: one(LINKS), note: text(5000), at: time },
     things: { kind: one(['document', 'person', 'institution', 'event', 'location']), text: text(500), note: text(5000), at: time },
+    groups: { text: text(200) },
+    places: { card: function (x) { return id(x) || key(x); }, x: far, y: far, group: id },
     tasks: { text: text(2000), done: yes, at: time },
     journal: { text: text(20000), at: time },
     conclusions: { text: text(10000), claims: ids, at: time }
