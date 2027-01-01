@@ -19,7 +19,7 @@ Everything reads and writes the one shape in [project-shape.md](project-shape.md
 | Report | Opens `#print/project/<id>`, the page that is printed or copied |
 | Earlier versions | Reads the project as it was, and brings a version back. That is a change too, so Undo returns |
 
-The timeline and the geographic view come later in phase 4. They are not shown until they work.
+The timeline and the map are ways to see the board ([project-board.md](project-board.md)).
 
 ## Kinds of investigation
 

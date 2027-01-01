@@ -25,7 +25,7 @@
     evidence: { source: key, title: text(500), author: text(300), date: text(120), page: text(120), words: text(20000), translation: text(20000), link: link, reading: text(10000), rights: text(1000), at: time },
     claims: { text: text(5000), at: time },
     connections: { from: id, to: id, kind: one(LINKS), note: text(5000), at: time },
-    things: { kind: one(['document', 'person', 'institution', 'event', 'location']), text: text(500), note: text(5000), at: time },
+    things: { kind: one(['document', 'person', 'institution', 'event', 'location']), text: text(500), date: text(120), note: text(5000), at: time },
     groups: { text: text(200) },
     places: { card: function (x) { return id(x) || key(x); }, x: far, y: far, group: id },
     tasks: { text: text(2000), done: yes, at: time },
