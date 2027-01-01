@@ -1,5 +1,5 @@
 // The Historical Literacy Academy: both pages fit every width in both languages, a lesson can be worked through from the case to the end,
-// a wrong answer never opens the next step, nothing is stored for longer than the visit or sent, and the lesson reads whole without scripts.
+// a wrong answer never opens the next step, only that a lesson was finished outlives the visit, and the visitor can turn that off, and the lesson reads whole without scripts.
 // Run: python3 -m http.server 8765 (repo root), then node scripts/test_academy.mjs
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -38,12 +38,12 @@ try{
     // The place is kept through a reload (changing the language reloads), and Start again forgets every answer.
     await page.reload();assert(await page.locator('#end').isVisible(),'a reload keeps the place');
     await page.click('#aca-again');assert(await page.locator('#scene').isVisible());assert.equal(await page.locator('.aca-opt[aria-pressed=true]').count(),0);
-    assert.equal(await page.evaluate(()=>Object.keys(localStorage).filter(k=>/academy/.test(k)).length),0,'nothing is stored beyond the visit');
+    const kept=await page.evaluate(()=>({keys:Object.keys(localStorage),it:JSON.parse(localStorage['oa-learned'])}));assert.deepEqual(kept.keys.filter(k=>/academy|learned/.test(k)),['oa-learned']);assert.deepEqual(Object.entries(kept.it.done).map(([k,v])=>[k,Object.keys(v)]),[['academy:'+path.slice(8,-5),['first','at']]],'only the lesson and its dates are kept, never an answer');
    }
   }
   if(lang==='es'){assert.equal(await page.locator('main [data-es]').evaluateAll(a=>a.filter(e=>e.textContent!==e.dataset.es).length),0,path+' is all in Spanish');
    if(path!=='academy.html')assert(await page.locator('.aca-orig').first().evaluate(e=>!e.hidden),'a translated quotation shows its English original');}
-  const dead=await page.evaluate(async()=>{const own=[...new Set([...document.querySelectorAll('main a[href],main img')].map(e=>e.href||e.src).filter(u=>u.startsWith(location.origin)))];const bad=[];for(const u of own){const r=await fetch(u);if(!r.ok){bad.push(u);continue;}const id=new URL(u).hash.slice(1);if(id&&!/workspace\.html$/.test(new URL(u).pathname)&&!id.includes('=')&&!new DOMParser().parseFromString(await r.text(),'text/html').getElementById(id))bad.push(u);}return bad;});
+  const dead=await page.evaluate(async()=>{const own=[...new Set([...document.querySelectorAll('main a[href],main img')].map(e=>e.href||e.src).filter(u=>u.startsWith(location.origin)))];const bad=[];for(const u of own){const r=await fetch(u);if(!r.ok){bad.push(u);continue;}const id=new URL(u).hash.slice(1);if(id&&!/workspace\.html$/.test(new URL(u).pathname)&&!id.includes('=')&&!(d=>d.getElementById(id)||/sky-lessons/.test(u)&&d.getElementById('case-'+id))(new DOMParser().parseFromString(await r.text(),'text/html')))bad.push(u);}return bad;});
   assert.deepEqual(dead,[],path+': every link, place and picture on this site opens');
   const heads=await page.locator('main :is(h1,h2,h3)').evaluateAll(a=>a.map(e=>+e.tagName[1]));assert.equal(heads.filter(n=>n===1).length,1,path+' has one h1');assert.ok(!/\{q:/.test(await page.content()),path+' has no unfilled quotation');
   assert(heads.every((n,i)=>!i||n<=heads[i-1]+1),path+': no heading level is skipped');
@@ -53,6 +53,12 @@ try{
  const page=await browser.newPage();await page.goto(base+'academy.html');
  assert.equal(await page.locator('.aca-card a.btn').count(),open.length);assert.equal(await page.locator('.aca-wait').count(),course.lessons.length-open.length,'a lesson that is not written says so');
  await page.close();
+ // The switch: off keeps nothing new and what was there stays; the list can be deleted, and brought back.
+ {const c=await browser.newContext({reducedMotion:'reduce'}),p=await c.newPage(),id=open[0].id,end=async()=>{await p.goto(`${base}academy/${id}.html`);if(await p.locator('#aca-again').isVisible())await p.click('#aca-again');await p.click('#aca-begin');for(let i=+await p.locator('main').getAttribute('data-steps');i--;){await solve(p);await p.click('#aca-next');}},kept=()=>p.evaluate(()=>OALearned.all());
+  await p.goto(base+'academy.html');assert.equal(await p.locator('.aca-done').count(),0);await p.uncheck('[data-learned=switch]');await end();assert.deepEqual(await kept(),{done:{},off:true});assert.equal(await p.textContent('#aca-kept'),'');
+  await p.check('[data-learned=switch]');assert.match(await p.textContent('#aca-kept'),/in your portfolio/);assert(Object.keys((await kept()).done).length,'turning it on at the end keeps this lesson');
+  await p.goto(base+'academy.html');assert.equal(await p.locator('.aca-done').count(),1);assert.match(await p.textContent('#historical'),/1 of 5 finished in this browser/);await p.click('[data-learned=forget]');assert.equal(await p.locator('.aca-done').count(),0);assert.deepEqual((await kept()).done,{});await p.click('[data-learned=undo]');assert.equal(await p.locator('.aca-done').count(),1);
+  assert.deepEqual(await p.locator('.aca-field').allTextContents(),course.disciplines.map(d=>d.title.en));assert.equal(await p.locator('#cosmic a').count(),6);await c.close();}
  // Without scripts the whole lesson can be read, with the best answers marked.
  const plain=await browser.newContext({javaScriptEnabled:false}),p=await plain.newPage();
  for(const m of open){await p.goto(`${base}academy/${m.id}.html`);const n=await p.locator('.aca-step').count();

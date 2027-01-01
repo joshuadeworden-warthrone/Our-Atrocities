@@ -115,10 +115,11 @@
     ['research', tr('My research', 'Mi investigación'), function () { return R.ids('record').length + R.ids('source').length + R.ids('collection').length; }],
     ['cases', tr('Investigate', 'Investigar'), function () { return Object.keys(D.cases).length; }],
     ['board', tr('Evidence board', 'Tablero de evidencias'), function () { return list(current().cards).length; }],
-    ['assignments', tr('Assignments', 'Tareas'), function () { return Object.keys(map(KEY.work)).length; }]
+    ['assignments', tr('Assignments', 'Tareas'), function () { return Object.keys(map(KEY.work)).length; }],
+    ['portfolio', tr('Portfolio', 'Portafolio'), function () { return 0; }]
   ];
   // What each number counts, for a reader who cannot see where it sits.
-  var COUNTS = { research: tr('saved', 'guardados'), cases: tr('cases', 'casos'), board: tr('cards', 'tarjetas'), assignments: tr('assignments', 'tareas') };
+  var COUNTS = { research: tr('saved', 'guardados'), cases: tr('cases', 'casos'), board: tr('cards', 'tarjetas'), assignments: tr('assignments', 'tareas'), portfolio: '' };
   function rooms(on) {
     return '<nav class="rooms" aria-label="' + tr('Workspace sections', 'Secciones del espacio') + '">' + ROOMS.map(function (r) { return '<a href="workspace.html#' + r[0] + '"' + (r[0] === on ? ' aria-current="page"' : '') + '><b>' + r[1] + '</b><span' + (r[2]() ? '' : ' hidden') + '>' + r[2]() + '<span class="oa-sr"> ' + COUNTS[r[0]] + '</span></span></a>'; }).join('') + '</nav>';
   }
@@ -128,7 +129,7 @@
   var shown = '';
   // Teacher pages and student pages have their own addresses. A link to the wrong one moves over, so old links keep working.
   var TEACH = document.body.classList.contains('teachers'), T;
-  var FOR_STUDENTS = ['research', 'project', 'cases', 'board', 'assignments', 'assignment'], STUDENT_PAPER = ['case', 'outline', 'work', 'research', 'project'];
+  var FOR_STUDENTS = ['research', 'project', 'cases', 'board', 'assignments', 'assignment', 'portfolio'], STUDENT_PAPER = ['case', 'outline', 'work', 'research', 'project'];
   function elsewhere(first, p) {
     var student = first === 'print' ? STUDENT_PAPER.indexOf(p[1]) >= 0 : FOR_STUDENTS.indexOf(first) >= 0;
     if (TEACH ? !student : first !== 'teach' && (first !== 'print' || student)) return false;
@@ -157,11 +158,12 @@
       if (ev && !jumped) { window.scrollTo(0, 0); if (first !== 'print') { $('desk-title').tabIndex = -1; $('desk-title').focus({ preventScroll: true }); } }
       return;
     }
-    var room = first === 'assignment' ? 'assignments' : first === 'project' && ctx.room() ? 'project' : ROOMS.some(function (r) { return r[0] === first; }) ? first : first === 'print' ? '' : 'research';
+    var room = first === 'assignment' ? 'assignments' : first === 'project' && ctx.room() ? 'project' : first === 'portfolio' && !ctx.portfolio() ? 'research' : ROOMS.some(function (r) { return r[0] === first; }) ? first : first === 'print' ? '' : 'research';
     document.documentElement.dataset.deskRoom = room || 'print'; slot.innerHTML = room ? rooms(room === 'project' ? 'research' : room) : ''; root.className = room ? 'room-' + room : 'room-paper'; shown = room || 'print';
     if (first === 'print') paper(p.slice(1));
     else if (room === 'board') { var add = /&add=([^&]+)/.exec(h); boardView(add && add[1]); }
     else if (room === 'project') ctx.room().view(p[1], p[2]);
+    else if (room === 'portfolio') ctx.portfolio().view();
     else if (room === 'cases') p[1] ? K.view(p[1]) : K.list();
     else if (first === 'assignment') openAssignment(location.hash.slice('#assignment='.length));
     else if (room === 'assignments') assignmentList();
@@ -312,7 +314,7 @@
     root.innerHTML = '<section class="panel"><form id="paste-link" class="paste-link"><label>' + tr('Paste an assignment link', 'Pegue el enlace de una tarea') + '<input id="paste-url" type="text" autocomplete="off" placeholder="https://…#assignment=…"></label><button class="btn primary">' + tr('Open', 'Abrir') + '</button></form></section>' +
       '<section class="panel" id="desk-items">' + (ids.map(function (id) { var w = all[id], a = decode(String(w.code || '')); if (!a) return ''; var n = a.q.filter(function (q, i) { return ((w.answers || {})[i] || '').trim(); }).length;
         return '<article class="desk-item"><div><h3><a href="workspace.html#assignment=' + esc(w.code) + '">' + esc(a.t || tr('Assignment', 'Tarea')) + '</a></h3><p class="small">' + (a.d ? esc(tr('Due: ', 'Entrega: ') + a.d) + ' · ' : '') + n + ' ' + tr('of', 'de') + ' ' + a.q.length + ' ' + tr('answered', 'respondidas') + '</p></div><button type="button" class="btn" data-room="drop-work" data-id="' + esc(id) + '">' + tr('Remove', 'Quitar') + '</button></article>'; }).join('') || '<p class="empty">' + tr('No assignments on this device yet.', 'Aún no hay tareas en este dispositivo.') + '</p>') + '</section>' +
-      '<section class="panel room-clear"><h2>' + tr('Using a shared computer?', '¿Usa una computadora compartida?') + '</h2><p>' + tr('Print or copy your work, then clear it so the next person cannot read it. This removes your assignments, cases and evidence boards. Saved records and notes stay.', 'Imprima o copie su trabajo y luego bórrelo para que nadie más lo lea. Se eliminan sus tareas, casos y tableros. Los registros y notas guardados permanecen.') + '</p><button type="button" class="btn" data-room="clear">' + tr('Clear my school work', 'Borrar mi trabajo escolar') + '</button></section>';
+      '<section class="panel room-clear"><h2>' + tr('Using a shared computer?', '¿Usa una computadora compartida?') + '</h2><p>' + tr('Print or copy your work, then clear it so the next person cannot read it. This removes your assignments, cases and evidence boards. Saved records and notes stay. Finished lessons can be deleted in your portfolio.', 'Imprima o copie su trabajo y luego bórrelo para que nadie más lo lea. Se eliminan sus tareas, casos y tableros. Los registros y notas guardados permanecen. Las lecciones terminadas se borran en su portafolio.') + '</p><button type="button" class="btn" data-room="clear">' + tr('Clear my school work', 'Borrar mi trabajo escolar') + '</button></section>';
     $('paste-link').addEventListener('submit', function (ev) { ev.preventDefault(); var m = /#assignment=([A-Za-z0-9_-]+)/.exec($('paste-url').value); if (m && decode(m[1])) location.hash = 'assignment=' + m[1]; else say(tr('That does not look like a full assignment link.', 'Ese no parece un enlace completo de tarea.')); });
   }
 
@@ -626,11 +628,12 @@
 
   /* ---------- For the front of the workspace ---------- */
   // Unfinished work, newest first: boards with something on them, cases that are open, assignments with an answer missing.
-  function recent() {
+  // Begun and not finished, for the front page. whole: the finished ones too, for the portfolio.
+  function recent(whole) {
     var out = [], b = boards(), w = map(KEY.work), k = K.all();
     Object.keys(b).forEach(function (id) { var x = b[id], n = list(x.cards).length; if (n || x.question || x.claim) out.push({ kind: tr('Evidence board', 'Tablero de evidencias'), title: x.question || tr('Untitled board', 'Tablero sin título'), asks: x.claim ? '' : x.question || '', line: n ? n + ' ' + (n === 1 ? tr('piece of evidence', 'evidencia') : tr('pieces of evidence', 'evidencias')) + (x.claim ? '' : tr('. No claim yet', '. Aún sin afirmación')) : tr('No evidence on it yet', 'Aún sin evidencias'), href: 'workspace.html#board', board: id, at: x.at || 0 }); });
-    Object.keys(k).forEach(function (id) { if (!K.has(id) || k[id].done) return; out.push({ kind: tr('Case', 'Caso'), title: D.cases[id].title, line: D.cases[id].question, href: 'workspace.html#cases/' + id, at: k[id].at || 0 }); });
-    Object.keys(w).forEach(function (id) { var a = decode(String(w[id].code || '')); if (!a) return; var n = a.q.filter(function (q, i) { return ((w[id].answers || {})[i] || '').trim(); }).length; if (a.q.length && n === a.q.length) return; out.push({ kind: tr('Assignment', 'Tarea'), title: a.t || tr('Assignment', 'Tarea'), line: (a.q.length ? n + ' ' + tr('of', 'de') + ' ' + a.q.length + ' ' + tr('answered', 'respondidas') : '') + (a.d ? (a.q.length ? '. ' : '') + tr('Due: ', 'Entrega: ') + a.d : ''), href: 'workspace.html#assignment=' + w[id].code, at: w[id].at || 0 }); });
+    Object.keys(k).forEach(function (id) { if (!K.has(id) || k[id].done && !whole) return; out.push({ done: !!k[id].done, kind: tr('Case', 'Caso'), title: D.cases[id].title, line: D.cases[id].question, href: 'workspace.html#cases/' + id, at: k[id].at || 0 }); });
+    Object.keys(w).forEach(function (id) { var a = decode(String(w[id].code || '')); if (!a) return; var n = a.q.filter(function (q, i) { return ((w[id].answers || {})[i] || '').trim(); }).length; var all = a.q.length > 0 && n === a.q.length; if (all && !whole) return; out.push({ done: all, kind: tr('Assignment', 'Tarea'), title: a.t || tr('Assignment', 'Tarea'), line: (a.q.length ? n + ' ' + tr('of', 'de') + ' ' + a.q.length + ' ' + tr('answered', 'respondidas') : '') + (a.d ? (a.q.length ? '. ' : '') + tr('Due: ', 'Entrega: ') + a.d : ''), href: 'workspace.html#assignment=' + w[id].code, at: w[id].at || 0 }); });
     return out.sort(function (x, y) { return y.at - x.at; });
   }
   function ask(question, records) { var all = boards(), id = Object.keys(all).find(function (x) { return all[x].question === question; }); if (id) show(id); else newBoard(question, records); picked = ''; go('board'); }
@@ -692,5 +695,5 @@
     K.listen(root); listen(); route();
     window.addEventListener('storage', function (ev) { var wait = c.whole && c.whole(needs('')); if (wait) wait.then(function () { sync(ev.key); }); else sync(ev.key); }); window.addEventListener('pageshow', function (ev) { if (ev.persisted) sync(); });
   }
-  window.OAClassroom = { start: start, needs: needs, shown: function () { return shown; }, backup: backup, restore: restore, keys: function () { return [KEY.boards, KEY.work, KEY.kept, KEY.draft, KEY.active, K.key]; }, sentences: sentences, passages: passages, encode: encode, recent: recent, board: function (id) { return boards()[id]; }, ask: ask, find: find, refreshRooms: refreshRooms, openBoard: function (id) { if (boards()[id]) show(id); picked = ''; go('board'); } };
+  window.OAClassroom = { start: start, needs: needs, shown: function () { return shown; }, backup: backup, restore: restore, keys: function () { return [KEY.boards, KEY.work, KEY.kept, KEY.draft, KEY.active, K.key]; }, sentences: sentences, passages: passages, head: head, encode: encode, recent: recent, board: function (id) { return boards()[id]; }, ask: ask, find: find, refreshRooms: refreshRooms, openBoard: function (id) { if (boards()[id]) show(id); picked = ''; go('board'); } };
 })();

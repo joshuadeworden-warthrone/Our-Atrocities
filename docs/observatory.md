@@ -101,6 +101,7 @@ A voice has: `kind` (`practice`, a living tradition; `belief`; `text`, words of 
 
 Each lesson in `data/observatory/lessons.json` has a place, a moment, steps, something to try outside, links onward and sources. Everything stands in the page as HTML, so it can be read without a script.
 
+- A finished lesson is remembered by `assets/js/sky-learned.js`, which watches for the case that `sky-lessons.js` marks as done (docs/academy.md). It stands outside `assets/js/observatory/`, because every change in that folder puts a new stamp on all of the Observatory's pages and on the Sanctuary's.
 - A step has a `goal`: pick a star or a body (`pick`), bring a measured number into a range (`what` with `is`/`by`, `min` or `max`), move the slider by an amount (`slid`), or answer a question (`ask`, the number of the right option). `lessons.js` decides when a step is done and needs no page.
 - `slide` is the slider: minutes, days, `starday` (the time in which the stars come round once, so that they stand still while a planet moves) or latitude. `solve` is where "Show me" takes it.
 - Hours are mean solar time at the place.

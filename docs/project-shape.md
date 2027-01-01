@@ -57,7 +57,7 @@ The inside of a project ([project-room.md](project-room.md)) shows these parts. 
 
 ## Backup files
 
-- A file says its `version`. Version 1 is from before the move; version 2 carries every part of a project; version 3 adds the cards of its board; version 4 adds where they lie; version 5 adds their dates. The history is not in the file.
+- A file says its `version`. Version 1 is from before the move; version 2 carries every part of a project; version 3 adds the cards of its board; version 4 adds where they lie; version 5 adds their dates; version 6 adds the finished lessons (`learned`). The history is not in the file.
 - Version 1 files open for good. They change only a project's name, words and list.
 - A file with a higher version than the site knows is refused, with the reason, and nothing changes.
 - When a file needs a new part, raise `backup` in `projects.js`, keep the older versions opening, and add a file saved by the site as it is now to `scripts/fixtures/`. Never change the fixtures that are there.

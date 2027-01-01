@@ -98,7 +98,7 @@
     // Newest first: what was open last, then the documents, the questions with no answer yet, the projects and what was saved last. A part with nothing in it is not shown.
     var asks = function (p) { return p.conclusions && p.conclusions.length ? '' : p.questions && p.questions.length ? p.questions[p.questions.length - 1].text : p.about || ''; };
     var nameOf = function (p) { return p.name || tr('Untitled project', 'Proyecto sin nombre'); };
-    function back() { return !!(Object.keys(work()).length || V.papers().length); }
+    function back() { return !!(Object.keys(work()).some(function (k) { return !/^learned /.test(k); }) || V.papers().length); }
     function entry(y) { return '<a href="' + esc(y.href) + '"' + (y.board ? ' data-w-board="' + esc(y.board) + '"' : '') + (y.project ? ' data-w-open="' + esc(y.project) + '"' : '') + '>'; }
     function again() {
       var own = P.list().sort(function (a, b) { return b.at - a.at; }), entries = own.map(function (p) { return { kind: tr('Project', 'Proyecto'), title: nameOf(p), line: asks(p) || many(p.items.length, tr('thing in it', 'elemento'), tr('things in it', 'elementos')), asks: asks(p), href: 'workspace.html#project/' + p.id, project: p.id, at: p.at }; });
@@ -219,7 +219,7 @@
       if (!lessons) { fetch('data/academy.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { if (d && d.lessons) { lessons = d.lessons; if ($('w-academy')) academy(); } }, function () {}); return; }
       var open = lessons.filter(function (l) { return l.state === 'open'; }), rest = lessons.length - open.length; if (!open.length) return;
       $('w-academy').innerHTML = '<header><h2>' + tr('Historical Literacy Academy', 'Academia de Alfabetización Histórica') + '</h2><p>' + tr('Short lessons in how to question a source. Each one uses real evidence from one record.', 'Lecciones breves sobre cómo cuestionar una fuente. Cada una usa evidencia real de un registro.') + '</p></header><ol class="w-lessons">' + open.map(function (l) {
-        return '<li><a href="academy/' + esc(l.id) + '.html"><i aria-hidden="true">' + (lessons.indexOf(l) + 1) + '</i><span>' + tr('Lesson ', 'Lección ') + (lessons.indexOf(l) + 1) + ' · ' + esc(tr(l.skill.en, l.skill.es)) + (l.minutes ? ' · ' + l.minutes + ' min' : '') + '</span><b>' + esc(tr(l.title.en, l.title.es)) + '</b><small>' + esc(tr(l.learn.en, l.learn.es)) + '</small><em>' + tr('Start the lesson', 'Empezar la lección') + '</em></a></li>';
+        return '<li><a href="academy/' + esc(l.id) + '.html"><i aria-hidden="true">' + (lessons.indexOf(l) + 1) + '</i><span>' + tr('Lesson ', 'Lección ') + (lessons.indexOf(l) + 1) + ' · ' + esc(tr(l.skill.en, l.skill.es)) + (l.minutes ? ' · ' + l.minutes + ' min' : '') + '</span><b>' + esc(tr(l.title.en, l.title.es)) + '</b><small>' + esc(tr(l.learn.en, l.learn.es)) + '</small><em>' + (OALearned.get('academy:' + l.id) ? tr('Finished. Do it again', 'Terminada. Hacerla otra vez') : tr('Start the lesson', 'Empezar la lección')) + '</em></a></li>';
       }).join('') + '</ol><p class="w-lessons-all"><a href="academy.html">' + tr('See all ' + lessons.length + ' lessons', 'Ver las ' + lessons.length + ' lecciones') + '</a>' + (rest ? '<span>' + tr(rest + ' more are being written.', 'Otras ' + rest + ' se están escribiendo.') + '</span>' : '') + '</p>';
       $('w-academy').hidden = false;
     }
@@ -270,11 +270,11 @@
     function carry() {
       var style = R.read('oa-cite-style', 'mla'), names = C.styles.concat([['plain', tr('With dates checked', 'Con fechas de revisión')], ['bibtex', 'BibTeX'], ['ris', 'RIS (Zotero, EndNote)']]); if (!names.some(function (s) { return s[0] === style; })) style = 'mla';
       $('w-carry').innerHTML = '<section class="w-cite"><header><h2>' + tr('Your citations, written for you', 'Sus citas, ya escritas') + '</h2><label><span class="oa-sr">' + tr('Citation style', 'Estilo de cita') + '</span><select id="workspace-format">' + names.map(function (s) { return '<option value="' + s[0] + '"' + (s[0] === style ? ' selected' : '') + '>' + s[1] + '</option>'; }).join('') + '</select></label></header><div id="w-cites" class="w-cites" tabindex="0" role="region" aria-label="' + tr('Citations', 'Citas') + '"></div><div class="desk-actions" id="w-cite-do"><button type="button" class="btn primary" data-desk-action="copy">' + tr('Copy them all', 'Copiar todas') + '</button><button type="button" class="btn" data-desk-action="download">' + tr('Download', 'Descargar') + '</button></div></section>' +
-        '<section class="w-backup"><h2>' + tr('Keep your work safe', 'Proteja su trabajo') + '</h2><p>' + tr('Everything here is stored in this browser and nowhere else. We cannot see it, and we cannot bring it back if the browser is cleared.', 'Todo se guarda en este navegador y en ningún otro lugar. No podemos verlo ni recuperarlo si se borran los datos del navegador.') + '</p><p id="w-since" class="w-since"></p><p>' + tr('A backup file holds your records, people, projects, notes, boards, cases and assignments. Open it on another computer to carry on there.', 'Una copia guarda sus registros, personas, proyectos, notas, tableros, casos y tareas. Ábrala en otra computadora para continuar allí.') + '</p><div class="desk-actions"><button type="button" class="btn primary" data-desk-action="backup">' + tr('Save a backup file', 'Guardar una copia') + '</button><label class="btn desk-file">' + tr('Open a backup file', 'Abrir una copia') + '<input type="file" id="desk-import" accept="application/json,.json"></label></div><p>' + tr('On a shared computer, save a backup and then', 'En una computadora compartida, guarde una copia y luego') + ' <a href="workspace.html#assignments">' + tr('clear your school work', 'borre su trabajo escolar') + '</a>.</p></section>';
+        '<section class="w-backup"><h2>' + tr('Keep your work safe', 'Proteja su trabajo') + '</h2><p>' + tr('Everything here is stored in this browser and nowhere else. We cannot see it, and we cannot bring it back if the browser is cleared.', 'Todo se guarda en este navegador y en ningún otro lugar. No podemos verlo ni recuperarlo si se borran los datos del navegador.') + '</p><p id="w-since" class="w-since"></p><p>' + tr('A backup file holds your records, people, projects, notes, boards, cases, assignments and finished lessons. Open it on another computer to carry on there.', 'Una copia guarda sus registros, personas, proyectos, notas, tableros, casos, tareas y lecciones terminadas. Ábrala en otra computadora para continuar allí.') + '</p><div class="desk-actions"><button type="button" class="btn primary" data-desk-action="backup">' + tr('Save a backup file', 'Guardar una copia') + '</button><label class="btn desk-file">' + tr('Open a backup file', 'Abrir una copia') + '<input type="file" id="desk-import" accept="application/json,.json"></label></div><p>' + tr('On a shared computer, save a backup and then', 'En una computadora compartida, guarde una copia y luego') + ' <a href="workspace.html#assignments">' + tr('clear your school work', 'borre su trabajo escolar') + '</a>.</p></section>';
       preview(); safety();
       $('desk-import').addEventListener('change', function () { c.importFile(this.files[0]); });
     }
-    function saveCopy() { R.download(JSON.stringify({ version: P.backup, saved: { record: R.ids('record'), collection: R.ids('collection'), source: R.ids('source') }, people: P.people(), projects: P.all(), investigations: OAWebSave.list(), notes: R.notes(), classroom: A.backup(), preferences: V.out() }, null, 2), 'our-atrocities-workspace.json', 'application/json'); P.backedUp(work()); if (here()) safety(); c.msg(tr('Backup file saved.', 'Copia guardada.')); }
+    function saveCopy() { R.download(JSON.stringify({ version: P.backup, saved: { record: R.ids('record'), collection: R.ids('collection'), source: R.ids('source') }, people: P.people(), projects: P.all(), investigations: OAWebSave.list(), notes: R.notes(), classroom: A.backup(), learned: OALearned.all(), preferences: V.out() }, null, 2), 'our-atrocities-workspace.json', 'application/json'); P.backedUp(work()); if (here()) safety(); c.msg(tr('Backup file saved.', 'Copia guardada.')); }
 
     /* ---------- What a backup would miss ---------- */
     // Everything the reader made here, one entry for each thing.
@@ -282,7 +282,7 @@
       var out = {}, n = R.notes(), b = A.backup(), all = P.all(), each = function (kind, x, used) { Object.keys(x || {}).forEach(function (id) { if (!used || used(x[id])) out[kind + ' ' + id] = x[id]; }); };
       ['record', 'source', 'collection'].forEach(function (k) { R.ids(k).forEach(function (id) { out[k + ' ' + id] = 1; }); });
       P.people().forEach(function (x) { out['person ' + x.id] = 1; }); OAWebSave.list().forEach(function (x) { out['web ' + x.href] = 1; });
-      each('note', n); each('project', all); each('work', b.work); each('case', b.cases); each('lesson', b.kept);
+      each('note', n); each('project', all); each('work', b.work); each('case', b.cases); each('lesson', b.kept); each('learned', OALearned.all().done);
       each('board', b.boards, function (x) { return x.question || x.claim || list(x.cards).length; });
       return out;
     }
@@ -350,7 +350,16 @@
     function add(tag, o, on) { return new Promise(function (done, fail) { var el = document.createElement(tag); el.onload = done; el.onerror = function () { el.remove(); fail(); }; Object.assign(el, o); on.appendChild(el); }); }
     function at(x) { return OWN.replace('js/workspace.js', x); }
     // Answers null when there is nothing to wait for. p: the parts of the address.
+    var folio = null;
+    function portfolio() { return folio; }
+    function fetchFolio() {
+      if (folio || tried) { tried = false; return null; }
+      return Promise.all([add('link', { rel: 'stylesheet', href: at('css/portfolio.css') }, document.head), add('script', { src: at('js/portfolio.js') }, document.body)]).then(function () {
+        folio = folio || OAPortfolio.create({ R: R, P: P, A: A, root: root, work: work, backup: saveCopy, documents: function () { return V.papers().map(function (d) { var x = papers.find(function (p) { return p.id === d.id; }); return x && { at: d.at, title: tr(x.title.en, x.title.es), href: 'documents/' + x.id + '.html' }; }).filter(Boolean); } });
+      }).catch(function () { tried = true; c.msg(tr('The portfolio could not be loaded. Check your connection and refresh the page.', 'No se pudo cargar el portafolio. Revise su conexión y actualice la página.')); });
+    }
     function fetchRoom(p) {
+      if (p[0] === 'portfolio') return fetchFolio();
       if (inside || tried || (p[0] === 'print' ? p[1] : p[0]) !== 'project') { tried = false; return null; }
       return Promise.all([add('link', { rel: 'stylesheet', href: at('css/project-room.css') }, document.head), add('script', { src: at('js/project-room.js') }, document.body)]).then(function () {
         inside = inside || OAProjectRoom.create({ R: R, C: C, P: P, A: A, root: root, msg: c.msg, whole: c.whole, fetchBoard: function () { return window.OAProjectBoard ? Promise.resolve() : add('script', { src: at('js/project-board.js') }, document.body); }, fetchCanvas: function () { return window.OAProjectCanvas ? Promise.resolve() : add('script', { src: at('js/project-canvas.js') }, document.body); }, fetchViews: function () { return window.OAProjectViews ? Promise.resolve() : add('script', { src: at('js/project-views.js') }, document.body); }, fetchTheia: function () { return Promise.all([window.OAProjectTheia ? 0 : add('script', { src: at('js/project-theia.js') }, document.body), window.Theia.research ? 0 : add('script', { src: at('js/theia-research.js') }, document.body)]); },
@@ -463,6 +472,6 @@
       document.dispatchEvent(new CustomEvent('oa-workspace-change', { detail: { kind: 'person', id: p.id, on: on } }));
     });
     if (q.value.trim()) hits(q.value.trim());
-    return { render: render, paper: paper, work: work, room: room, fetchRoom: fetchRoom };
+    return { render: render, paper: paper, work: work, room: room, portfolio: portfolio, fetchRoom: fetchRoom };
   } };
 })();
