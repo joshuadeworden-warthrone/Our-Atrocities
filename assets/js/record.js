@@ -4,6 +4,9 @@
 (function () {
   'use strict';
   var root = document.documentElement; root.classList.add('js');
+  // The width of a scrollbar that takes room (Windows, Linux), so a full-width picture ends at the scrollbar, not under it.
+  var gutter = function () { root.style.setProperty('--sbw', Math.max(0, innerWidth - root.clientWidth) + 'px'); };
+  document.addEventListener('DOMContentLoaded', gutter); addEventListener('load', gutter); addEventListener('resize', gutter);
   var KEY = 'oa-vault-return', READ = 'oa-notes-read';
   var store = { get: function (k) { try { return JSON.parse(sessionStorage.getItem(k)); } catch (e) { return null; } }, set: function (k, v) { try { sessionStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
   var id = decodeURIComponent(location.pathname.split('/').pop().replace(/\.html$/, ''));
