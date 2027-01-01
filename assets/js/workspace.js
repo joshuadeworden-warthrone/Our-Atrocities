@@ -256,7 +256,7 @@
       preview(); safety();
       $('desk-import').addEventListener('change', function () { c.importFile(this.files[0]); });
     }
-    function saveCopy() { R.download(JSON.stringify({ version: 1, saved: { record: R.ids('record'), collection: R.ids('collection'), source: R.ids('source') }, people: P.people(), projects: P.all(), investigations: OAWebSave.list(), notes: R.notes(), classroom: A.backup() }, null, 2), 'our-atrocities-workspace.json', 'application/json'); P.backedUp(work()); if (here()) safety(); c.msg(tr('Backup file saved.', 'Copia guardada.')); }
+    function saveCopy() { R.download(JSON.stringify({ version: P.backup, saved: { record: R.ids('record'), collection: R.ids('collection'), source: R.ids('source') }, people: P.people(), projects: P.all(), investigations: OAWebSave.list(), notes: R.notes(), classroom: A.backup() }, null, 2), 'our-atrocities-workspace.json', 'application/json'); P.backedUp(work()); if (here()) safety(); c.msg(tr('Backup file saved.', 'Copia guardada.')); }
 
     /* ---------- What a backup would miss ---------- */
     // Everything the reader made here, one entry for each thing.
@@ -382,7 +382,9 @@
       if (d.on && navigator.storage && navigator.storage.persist && !/Firefox/.test(navigator.userAgent)) navigator.storage.persist().catch(function () {});
       changed();
     });
-    // Another tab may have changed the projects or the people.
+    // A project that could not be stored goes back to what is stored, and another tab may have changed one.
+    P.listen(function (x) { if (x.failed) c.msg(tr('This browser could not save the change.', 'Este navegador no pudo guardar el cambio.')); if (here() && $('w-projects') && (x.failed || !$('w-projects').contains(document.activeElement))) { projects(); shelf(); } });
+    // Another tab may have changed the people.
     window.addEventListener('storage', function (ev) { if (here() && (!ev.key || P.keys.indexOf(ev.key) >= 0) && !$('w-projects').contains(document.activeElement)) { projects(); shelf(); } });
 
     /* ---------- The opening is written in workspace.html, so it is there before the records are ---------- */
