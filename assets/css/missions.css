@@ -41,3 +41,12 @@
 .ms-next{border-top:1px solid var(--rule)}.ms-next p+p{margin-top:12px}.ms-next .learned{margin-top:26px}.ms-cite{color:var(--muted);font-size:14px;max-width:46rem}
 @media(max-width:900px){.aca .ms-two,.ms-brief,.ms-desk,.ms-pair,.aca .ms-cards{grid-template-columns:minmax(0,1fr)}.ms-work{position:static}.ms-desk{gap:0}.ms-desk section{padding-block:24px}}
 @media(max-width:560px){.ms-facts>div,.ms-brief .ms-facts>div{grid-template-columns:minmax(0,1fr)}.ms-real{padding-left:18px}}
+
+/* Prepare a contribution: missions/prepare.html */
+.pr-pick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:clamp(30px,4vw,54px) 0;padding:0;border:0}.pr-pick legend{margin-bottom:14px;font:500 clamp(25px,2.4vw,34px)/1.2 var(--serif)}
+.pr-pick label{display:flex;gap:11px;align-items:flex-start;padding:16px 16px 18px;border:1px solid #4a4236;border-radius:8px;cursor:pointer;line-height:1.5;color:#d1c9bd}.pr-pick label:has(:checked){border-color:#d9b36c;background:#1d1a15}.pr-pick input{flex:none;width:19px;height:19px;margin:3px 0 0;accent-color:#d9b36c}.pr-pick b{display:block;color:var(--text);font:500 20px/1.3 var(--serif)}
+.pr .pr-form{padding-block:0}.pr .ms-desk{padding-top:34px}.pr .ms-field>label{display:block;font-weight:600}.pr .ms-field small{display:block;margin-top:2px;color:#bab1a3;font-size:14px;line-height:1.5}.pr .ms-field :is(textarea,input,select){margin-top:7px}.pr-name{margin-top:28px;padding-top:22px;border-top:1px solid var(--rule)}
+.ms-field select{display:block;width:100%;min-height:50px;padding:10px 12px;border:1px solid #6d6455;border-radius:6px;background:#0f0d0b;color:var(--text);font:400 16px/1.4 var(--sans)}
+.pr h3{margin:0 0 8px;font:500 21px/1.3 var(--serif)}.pr-open{margin-bottom:20px!important}.pr-open button{display:block;width:100%;padding:8px 0;border:0;border-top:1px solid var(--rule);background:none;color:#eaa9a4;font:400 15px/1.5 var(--sans);text-align:left;cursor:pointer}.pr-open button:hover{color:#ffd3cf;text-decoration:underline}.pr-open .is-clear{color:#a9cbb5}
+.pr-clear{margin-top:10px;padding:8px 0;border:0;background:none;color:#dcbf8c;font:600 14px var(--sans);text-decoration:underline;text-underline-offset:4px;cursor:pointer}.pr .pr-two{padding:0;margin:0 0 22px}.pr-warn{max-width:46rem}
+@media(max-width:900px){.pr-pick{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.pr-pick{grid-template-columns:minmax(0,1fr)}}

@@ -138,5 +138,451 @@
    "account": {"en": "Needs an account, for people aged 13 or older, or with a parent’s permission. Anyone can see what you post, and others may reuse it for noncommercial purposes unless you choose otherwise.", "es": "Requiere una cuenta, para mayores de 13 años o con permiso de sus padres. Cualquiera puede ver lo que publicas, y otros pueden reutilizarlo con fines no comerciales salvo que elijas otra cosa."},
    "pages": ["https://www.inaturalist.org/terms", "https://help.inaturalist.org/en/support/solutions/articles/151000170805"]
   }
- ]
+ ],
+ "prepare": {
+  "kinds": [
+   {
+    "id": "correction",
+    "title": {
+     "en": "A correction",
+     "es": "Una corrección"
+    },
+    "line": {
+     "en": "A record says something wrong, and a source shows it.",
+     "es": "Un registro dice algo equivocado, y una fuente lo demuestra."
+    },
+    "fields": [
+     {
+      "id": "item",
+      "label": {
+       "en": "Which page?",
+       "es": "¿Qué página?"
+      },
+      "hint": {
+       "en": "Its title or its link.",
+       "es": "Su título o su enlace."
+      },
+      "need": true,
+      "page": true
+     },
+     {
+      "id": "now",
+      "label": {
+       "en": "What does it say now?",
+       "es": "¿Qué dice ahora?"
+      },
+      "hint": {
+       "en": "Copy the words exactly.",
+       "es": "Copia las palabras exactas."
+      },
+      "rows": 3,
+      "need": true
+     },
+     {
+      "id": "should",
+      "label": {
+       "en": "What should it say?",
+       "es": "¿Qué debería decir?"
+      },
+      "rows": 3,
+      "need": true
+     },
+     {
+      "id": "source",
+      "label": {
+       "en": "Which source shows it?",
+       "es": "¿Qué fuente lo demuestra?"
+      },
+      "hint": {
+       "en": "Author, title, date and page.",
+       "es": "Autor, título, fecha y página."
+      },
+      "rows": 2,
+      "need": true
+     },
+     {
+      "id": "link",
+      "label": {
+       "en": "Link to it",
+       "es": "Enlace"
+      },
+      "hint": {
+       "en": "Begin with https://. Leave it empty if it is not online.",
+       "es": "Empieza con https://. Déjalo vacío si no está en internet."
+      },
+      "link": true
+     },
+     {
+      "id": "words",
+      "label": {
+       "en": "What does the source say, word for word?",
+       "es": "¿Qué dice la fuente, palabra por palabra?"
+      },
+      "rows": 4,
+      "need": true
+     }
+    ]
+   },
+   {
+    "id": "source",
+    "title": {
+     "en": "A source",
+     "es": "Una fuente"
+    },
+    "line": {
+     "en": "You found a document or a study that a record should use.",
+     "es": "Encontraste un documento o un estudio que un registro debería usar."
+    },
+    "fields": [
+     {
+      "id": "item",
+      "label": {
+       "en": "Which page does it belong to?",
+       "es": "¿A qué página corresponde?"
+      },
+      "hint": {
+       "en": "Its title or its link.",
+       "es": "Su título o su enlace."
+      },
+      "need": true,
+      "page": true
+     },
+     {
+      "id": "source",
+      "label": {
+       "en": "What is the source?",
+       "es": "¿Cuál es la fuente?"
+      },
+      "hint": {
+       "en": "Author, title, publisher and date.",
+       "es": "Autor, título, editorial y fecha."
+      },
+      "rows": 2,
+      "need": true
+     },
+     {
+      "id": "link",
+      "label": {
+       "en": "Link to it",
+       "es": "Enlace"
+      },
+      "hint": {
+       "en": "Begin with https://. Leave it empty if it is not online.",
+       "es": "Empieza con https://. Déjalo vacío si no está en internet."
+      },
+      "link": true
+     },
+     {
+      "id": "sort",
+      "label": {
+       "en": "What kind of source is it?",
+       "es": "¿Qué tipo de fuente es?"
+      },
+      "choices": [
+       {
+        "en": "A record made at the time, or an official inquiry",
+        "es": "Un documento de la época o una investigación oficial"
+       },
+       {
+        "en": "A study or book by someone who examined the evidence",
+        "es": "Un estudio o libro de alguien que examinó las pruebas"
+       },
+       {
+        "en": "News reporting",
+        "es": "Información periodística"
+       },
+       {
+        "en": "Something else",
+        "es": "Otra cosa"
+       }
+      ],
+      "need": true
+     },
+     {
+      "id": "words",
+      "label": {
+       "en": "What does it say, word for word?",
+       "es": "¿Qué dice, palabra por palabra?"
+      },
+      "hint": {
+       "en": "The passage that matters, with its page number.",
+       "es": "El pasaje que importa, con su número de página."
+      },
+      "rows": 5,
+      "need": true
+     },
+     {
+      "id": "shows",
+      "label": {
+       "en": "What does it show, and what does it not show?",
+       "es": "¿Qué demuestra y qué no demuestra?"
+      },
+      "hint": {
+       "en": "A real document proves that someone said something, not that it was true.",
+       "es": "Un documento auténtico prueba que alguien dijo algo, no que fuera verdad."
+      },
+      "rows": 3,
+      "need": true
+     }
+    ]
+   },
+   {
+    "id": "transcription",
+    "title": {
+     "en": "A transcription",
+     "es": "Una transcripción"
+    },
+    "line": {
+     "en": "You typed out a letter, a page or a label, word for word.",
+     "es": "Copiaste una carta, una página o una etiqueta, palabra por palabra."
+    },
+    "fields": [
+     {
+      "id": "item",
+      "label": {
+       "en": "What did you copy?",
+       "es": "¿Qué copiaste?"
+      },
+      "hint": {
+       "en": "Who wrote it, to whom, and when.",
+       "es": "Quién lo escribió, a quién y cuándo."
+      },
+      "need": true
+     },
+     {
+      "id": "where",
+      "label": {
+       "en": "Where is the original kept?",
+       "es": "¿Dónde se guarda el original?"
+      },
+      "hint": {
+       "en": "The library or archive, and its catalog number.",
+       "es": "La biblioteca o el archivo, y su número de catálogo."
+      },
+      "need": true
+     },
+     {
+      "id": "link",
+      "label": {
+       "en": "Link to it",
+       "es": "Enlace"
+      },
+      "hint": {
+       "en": "Begin with https://. Leave it empty if it is not online.",
+       "es": "Empieza con https://. Déjalo vacío si no está en internet."
+      },
+      "link": true
+     },
+     {
+      "id": "lang",
+      "label": {
+       "en": "In what language is it?",
+       "es": "¿En qué idioma está?"
+      },
+      "need": true
+     },
+     {
+      "id": "words",
+      "label": {
+       "en": "Your copy",
+       "es": "Tu copia"
+      },
+      "hint": {
+       "en": "Keep the spelling and the line breaks. Write [illegible] where you cannot read a word.",
+       "es": "Conserva la ortografía y los cambios de línea. Escribe [illegible] donde no puedas leer una palabra."
+      },
+      "rows": 14,
+      "need": true
+     },
+     {
+      "id": "doubt",
+      "label": {
+       "en": "What are you unsure of?",
+       "es": "¿De qué no tienes certeza?"
+      },
+      "hint": {
+       "en": "Name the words. If nothing is unclear, say so.",
+       "es": "Di qué palabras. Si nada es dudoso, dilo."
+      },
+      "rows": 3,
+      "need": true
+     },
+     {
+      "id": "rights",
+      "label": {
+       "en": "May these words be copied?",
+       "es": "¿Se pueden copiar estas palabras?"
+      },
+      "hint": {
+       "en": "The page of the library or archive that keeps the original usually says.",
+       "es": "Suele decirlo la página de la biblioteca o el archivo que guarda el original."
+      },
+      "choices": [
+       {
+        "en": "Yes, the keeper says so, or it is in the public domain",
+        "es": "Sí, lo dice quien guarda el original, o es de dominio público"
+       },
+       {
+        "en": "I wrote to the keeper and have permission",
+        "es": "Escribí a quien lo guarda y tengo permiso"
+       },
+       {
+        "en": "I do not know",
+        "es": "No lo sé"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "translation",
+    "title": {
+     "en": "A translation",
+     "es": "Una traducción"
+    },
+    "line": {
+     "en": "You put a passage into another language.",
+     "es": "Pasaste un texto a otro idioma."
+    },
+    "fields": [
+     {
+      "id": "item",
+      "label": {
+       "en": "What did you translate?",
+       "es": "¿Qué tradujiste?"
+      },
+      "hint": {
+       "en": "Who wrote it, and when.",
+       "es": "Quién lo escribió y cuándo."
+      },
+      "need": true
+     },
+     {
+      "id": "where",
+      "label": {
+       "en": "Where is the original kept?",
+       "es": "¿Dónde se guarda el original?"
+      },
+      "hint": {
+       "en": "The library or archive, and its catalog number.",
+       "es": "La biblioteca o el archivo, y su número de catálogo."
+      },
+      "need": true
+     },
+     {
+      "id": "link",
+      "label": {
+       "en": "Link to it",
+       "es": "Enlace"
+      },
+      "hint": {
+       "en": "Begin with https://. Leave it empty if it is not online.",
+       "es": "Empieza con https://. Déjalo vacío si no está en internet."
+      },
+      "link": true
+     },
+     {
+      "id": "langs",
+      "label": {
+       "en": "From which language, into which?",
+       "es": "¿De qué idioma a cuál?"
+      },
+      "need": true
+     },
+     {
+      "id": "words",
+      "label": {
+       "en": "The original words",
+       "es": "Las palabras originales"
+      },
+      "rows": 7,
+      "need": true
+     },
+     {
+      "id": "into",
+      "label": {
+       "en": "Your translation",
+       "es": "Tu traducción"
+      },
+      "rows": 7,
+      "need": true
+     },
+     {
+      "id": "how",
+      "label": {
+       "en": "How was it made?",
+       "es": "¿Cómo se hizo?"
+      },
+      "choices": [
+       {
+        "en": "By me, without a translation program",
+        "es": "La hice yo, sin programa de traducción"
+       },
+       {
+        "en": "With a program, and I checked every line",
+        "es": "Con un programa, y revisé cada línea"
+       },
+       {
+        "en": "With a program, and I cannot check it",
+        "es": "Con un programa, y no puedo revisarla"
+       }
+      ],
+      "need": true
+     },
+     {
+      "id": "doubt",
+      "label": {
+       "en": "What are you unsure of?",
+       "es": "¿De qué no tienes certeza?"
+      },
+      "hint": {
+       "en": "Name the words. If nothing is unclear, say so.",
+       "es": "Di qué palabras. Si nada es dudoso, dilo."
+      },
+      "rows": 3,
+      "need": true
+     },
+     {
+      "id": "rights",
+      "label": {
+       "en": "May these words be copied?",
+       "es": "¿Se pueden copiar estas palabras?"
+      },
+      "hint": {
+       "en": "The page of the library or archive that keeps the original usually says.",
+       "es": "Suele decirlo la página de la biblioteca o el archivo que guarda el original."
+      },
+      "choices": [
+       {
+        "en": "Yes, the keeper says so, or it is in the public domain",
+        "es": "Sí, lo dice quien guarda el original, o es de dominio público"
+       },
+       {
+        "en": "I wrote to the keeper and have permission",
+        "es": "Escribí a quien lo guarda y tengo permiso"
+       },
+       {
+        "en": "I do not know",
+        "es": "No lo sé"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "checks": [
+   {
+    "en": "I opened the source or the original myself.",
+    "es": "Abrí personalmente la fuente o el original."
+   },
+   {
+    "en": "Every word I copied is exactly as it stands there.",
+    "es": "Cada palabra que copié está exactamente como aparece allí."
+   },
+   {
+    "en": "Nothing here is private, and nothing could harm a living person.",
+    "es": "Aquí no hay nada privado ni nada que pueda dañar a una persona viva."
+   }
+  ]
+ }
 }

@@ -57,6 +57,10 @@ def load():
         for x in d[group]:
             if not re.fullmatch(r"\d{4}-\d\d-\d\d", x.get("checked", "")) or not x.get("pages"): stop(f'{x["id"]} needs the day it was checked and the pages that were read')
             if not all(u.startswith("https://") for u in [x["url"]] + x["pages"]): stop(f'{x["id"]} has a link that is not https')
+    for k in d["prepare"]["kinds"]:
+        ids = [f["id"] for f in k["fields"]]
+        if len(set(ids)) != len(ids) or "item" not in ids: stop(f'{k["id"]}: two questions share a name, or none says what it is about')
+    if any(m["id"] == "prepare" for m in d["practice"]): stop("missions/prepare.html is the page for real work")
     return d
 
 
@@ -67,8 +71,8 @@ def head(ctx, title, desc, path, root):
             f'<body><!-- Written by scripts/build_missions.py. Edit that file or data/missions.json, not this one. --><a class="skip" href="#main">Skip to content</a>{ctx["header"](root)}\n')
 
 
-def tail(ctx, root):
-    return FOOT.format(r=root) + "".join(f'<script defer src="{root}assets/js/{n}.js?v={ctx["version"]}"></script>' for n in ("research-tools", "learned", "missions", "shared-navigation")) + "</body></html>\n"
+def tail(ctx, root, scripts=("learned", "missions")):
+    return FOOT.format(r=root) + "".join(f'<script defer src="{root}assets/js/{n}.js?v={ctx["version"]}"></script>' for n in ("research-tools", *scripts, "shared-navigation")) + "</body></html>\n"
 
 
 def facts(rows): return '<dl class="ms-facts">' + "".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in rows) + "</dl>"
@@ -128,6 +132,39 @@ def practice_page(ctx, m):
 ''' + tail(ctx, root)
 
 
+def question(k, f):
+    """One line of the form for a real contribution. data-need: it is listed as open while it is empty."""
+    name = f'{k["id"]}-{f["id"]}'; hint = f'<small id="{name}-hint">{two(f["hint"])}</small>' if "hint" in f else ""; told = f' aria-describedby="{name}-hint"' if hint else ""
+    data = f' id="{name}" data-f="{f["id"]}"' + "".join(f" data-{x}" for x in ("need", "link", "page") if f.get(x)) + told
+    if "choices" in f: box = f'<select{data}><option value="" data-es="Elige una">Choose one</option>{"".join(f"""<option value="{n}" data-es="{e_(c["es"])}">{e_(c["en"])}</option>""" for n, c in enumerate(f["choices"]))}</select>'
+    elif "rows" in f: box = f'<textarea{data} rows="{f["rows"]}" autocomplete="off"></textarea>'
+    else: box = f'<input{data} type="text" autocomplete="off">'
+    return f'<div class="ms-field"><label for="{name}" data-es="{e_(f["label"]["es"])}">{e_(f["label"]["en"])}</label>{hint}{box}</div>'
+
+
+def prepare_page(ctx, d):
+    """The page that prepares a real correction, source, transcription or translation as a file. The visitor sends it; this site does not."""
+    root = "../"; P = d["prepare"]
+    picks = "".join(f'<label><input type="radio" name="kind" value="{k["id"]}"{" checked" if n == 0 else ""}> <span>{tag("b", k["title"])}{two(k["line"])}</span></label>' for n, k in enumerate(P["kinds"]))
+    forms = "".join(f'<section class="pr-form" data-kind="{k["id"]}" aria-labelledby="{k["id"]}-h"><h2 id="{k["id"]}-h" data-es="{e_(k["title"]["es"])}">{e_(k["title"]["en"])}</h2>{"".join(question(k, f) for f in k["fields"])}</section>' for k in P["kinds"])
+    checks = "".join(f'<label><input type="checkbox" data-check="{n}"> {two(c)}</label>' for n, c in enumerate(P["checks"]))
+    return head(ctx, "Prepare a contribution", "Prepare a correction, a source, a transcription or a translation, check it, and save it as a file that you send yourself.", "missions/prepare.html", root) + f'''<main class="aca ms pr" id="main">
+<header class="ms-top"><p class="aca-crumb"><a href="{root}missions.html" data-es="Misiones de conservación">Preservation Missions</a></p><p class="ms-kind">{es("Real work, sent by you", "Trabajo real, que envías tú")}</p>
+<h1 data-es="Prepara una contribución">Prepare a contribution</h1><p class="aca-lead" data-es="Escríbela, revísala y guárdala como archivo. Después la envías tú.">Write it, check it, and save it as a file. Then you send it.</p>
+<p class="ms-not">{es("This page sends nothing. What you write stays in this tab until you close it, so save the file to keep it.", "Esta página no envía nada. Lo que escribes queda en esta pestaña hasta que la cierres, así que guarda el archivo para conservarlo.")}</p></header>
+<form id="pr-form" novalidate><fieldset class="pr-pick"><legend>{es("What are you preparing?", "¿Qué vas a preparar?")}</legend>{picks}</fieldset>
+<div class="ms-desk"><div>{forms}<div class="ms-field pr-name"><label for="pr-name" data-es="Nombre para el crédito (opcional)">Name to credit (optional)</label><small id="pr-name-hint">{es("Leave it empty to stay unnamed. The file holds nothing about you that you do not type.", "Déjalo vacío para no dar tu nombre. El archivo no contiene nada sobre ti que no escribas.")}</small><input id="pr-name" type="text" autocomplete="off" aria-describedby="pr-name-hint"></div></div>
+<aside class="ms-work"><h2 data-es="Antes de enviarla">Before you send it</h2><fieldset class="ms-checks"><legend>{es("Check it yourself", "Revísalo tú")}</legend>{checks}</fieldset>
+<h3 data-es="Lo que queda abierto">Still open</h3><ul class="pr-open" id="pr-open"></ul>
+<p class="ms-do"><button type="submit" class="btn primary" data-es="Guardar el archivo">Save the file</button><button type="button" class="btn secondary" id="pr-copy" data-es="Copiar el texto">Copy the text</button></p><p class="ms-say" id="pr-say" role="status"></p><p><button type="button" class="pr-clear" id="pr-clear" data-es="Empezar de nuevo">Start again</button></p></aside></div></form>
+<section class="ms-next" aria-labelledby="send-h"><h2 id="send-h" data-es="Cómo enviarla">How to send it</h2><div class="aca ms-two pr-two">
+<div class="is-real"><h3 data-es="A este archivo">To this archive</h3><p>{es("Copy the text, then paste it into the ", "Copia el texto y pégalo en el ")}<a id="pr-report" href="{root}report.html">{es("report form", "formulario de avisos")}</a>{es(". It needs no account. It holds 5,000 characters. A longer text can go on ", ". No hace falta una cuenta. Admite 5000 caracteres. Un texto más largo puede ir en ")}<a href="https://github.com/joshuadeworden-warthrone/Our-Atrocities/issues/new?template=report-error.yml"{OUT}>GitHub</a>{es(", which is public and needs an account.", ", que es público y requiere una cuenta.")}</p><p>{es("We check it against the sources. Sending it does not mean it will be published.", "La comprobamos con las fuentes. Enviarla no significa que se vaya a publicar.")}</p></div>
+<div class="is-real"><h3 data-es="A otro archivo">To another archive</h3><p>{es("A copy of a paper helps most where the paper is kept. Ask its keeper, or work on its own site. ", "La copia de un documento es más útil donde se guarda el documento. Pregunta a quien lo guarda o trabaja en su propio sitio. ")}<a href="{root}missions.html#real">{es("See real projects", "Ver proyectos reales")}</a>.</p></div></div>
+<p class="pr-warn">{es("Do you have inside knowledge? Do not put it here. Details that only an insider would know can identify you, even without your name. ", "¿Tienes información interna? No la pongas aquí. Los detalles que solo conoce alguien de dentro pueden identificarte, aunque no des tu nombre. ")}<a href="{root}about.html#speak-up">{es("Read this first", "Lee esto primero")}</a>.</p></section>
+<noscript><p>Saving the file needs JavaScript. Without it, use the questions above as a list and write your answers in any program.</p></noscript></main>
+''' + tail(ctx, root, ("prepare",))
+
+
 def home(ctx, d):
     def card(m):
         p = m["_pages"][0]
@@ -144,18 +181,20 @@ def home(ctx, d):
 <p class="aca-small">{es("What you finish is listed in your ", "Lo que terminas aparece en tu ")}<a href="workspace.html#portfolio" data-es="portafolio">portfolio</a>{es(" as practice. It is not a certificate, and it is not a contribution.", " como práctica. No es un certificado ni una contribución.")}</p></section>
 <section aria-labelledby="real-h" id="real"><h2 id="real-h" data-es="Ayuda a un archivo de verdad">Help a real archive</h2><p class="aca-small">{es("Each link leaves this site. Rules change, so read the project’s own page before you begin.", "Cada enlace sale de este sitio. Las reglas cambian, así que lee la página del proyecto antes de empezar.")}</p><ul class="ms-list">{"".join(project(x) for x in d["history"])}</ul>
 <p>{es("Would you rather watch the sky or the living world? ", "¿Prefieres observar el cielo o la naturaleza? ")}<a href="observatory.html#real-science">{es("Real science projects are in the Observatory", "Los proyectos reales de ciencia están en el Observatorio")}</a>.</p></section>
-<section aria-labelledby="us-h"><h2 id="us-h" data-es="Ayuda a este archivo">Help this archive</h2><p>{es("Did you find a mistake in one of our records? ", "¿Encontraste un error en uno de nuestros registros? ")}<a href="report.html">{es("Report it", "Avísanos")}</a>{es(". Corrections are listed on the ", ". Las correcciones figuran en la ")}<a href="corrections.html">{es("corrections page", "página de correcciones")}</a>.</p></section></main>
+<section aria-labelledby="us-h"><h2 id="us-h" data-es="Ayuda a este archivo">Help this archive</h2><p>{es("Did you find a mistake in one of our records? ", "¿Encontraste un error en uno de nuestros registros? ")}<a href="report.html">{es("Report it", "Avísanos")}</a>{es(". Corrections are listed on the ", ". Las correcciones figuran en la ")}<a href="corrections.html">{es("corrections page", "página de correcciones")}</a>.</p>
+<p>{es("Do you have a source, a transcription or a translation? ", "¿Tienes una fuente, una transcripción o una traducción? ")}<a href="missions/prepare.html">{es("Prepare it as a file", "Prepárala como archivo")}</a>{es(" that you can check and then send yourself.", " que puedes revisar y después enviar tú.")}</p></section></main>
 ''' + tail(ctx, "")
 
 
 def write(ctx):
     d = load(); (ROOT / "missions").mkdir(exist_ok=True)
     for m in d["practice"]: (ROOT / "missions" / f'{m["id"]}.html').write_text(practice_page(ctx, m), encoding="utf-8")
+    (ROOT / "missions/prepare.html").write_text(prepare_page(ctx, d), encoding="utf-8")
     (ROOT / "missions.html").write_text(home(ctx, d), encoding="utf-8")
     return paths()
 
 
-def paths(): return ["missions.html"] + [f'missions/{m["id"]}.html' for m in read("missions.json")["practice"]]
+def paths(): return ["missions.html", "missions/prepare.html"] + [f'missions/{m["id"]}.html' for m in read("missions.json")["practice"]]
 
 
 if __name__ == "__main__":
