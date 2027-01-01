@@ -45,8 +45,9 @@ html:has(.workspace){overflow-x:clip}
 .w-do .btn{padding:6px 12px;min-height:34px;font-size:13px}
 
 /* Rooms: one line of tabs under the opening, each with what is in it. */
-.workspace .rooms{display:flex;gap:0;margin:0 0 10px;border-bottom:1px solid var(--rule)}
-.workspace .rooms a{display:flex;align-items:center;gap:9px;padding:17px 20px 15px;border:0;border-bottom:2px solid #0000;border-radius:0;background:none;white-space:nowrap}
+.workspace .rooms{display:flex;gap:0;overflow-x:auto;scrollbar-width:none;margin:0 0 10px;border-bottom:1px solid var(--rule)}
+.workspace .rooms a{flex:none;display:flex;align-items:center;gap:9px;padding:17px 20px 15px;border:0;border-bottom:2px solid #0000;border-radius:0;background:none;white-space:nowrap}
+.workspace .rooms a:focus-visible{outline-offset:-3px}
 .workspace .rooms a:first-child{padding-left:0}
 .workspace .rooms a b{font:600 15px/1.4 var(--sans)}
 .workspace .rooms a>span{display:inline-block;min-width:22px;padding:1px 6px;border-radius:11px;background:#292621;color:#d1c9bd;font-size:12px;line-height:20px;text-align:center;font-variant-numeric:tabular-nums}
@@ -64,13 +65,26 @@ html:has(.workspace){overflow-x:clip}
 .room-research>section>header p{margin:0;color:var(--soft);font-size:15px}
 .room-research figcaption{margin-top:9px;font-size:12px;line-height:1.5;color:#bab1a3}.room-research figcaption a{color:inherit}
 .room-research>section{scroll-margin-top:60px}
-.w-again:not([hidden]){padding:34px 0 8px}
-.w-again h2{font-size:clamp(23px,2vw,29px);margin-bottom:16px}
-.w-again ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:0;padding:0;list-style:none}
-.w-again li{margin:0}
-.w-again a{display:grid;align-content:start;gap:3px;height:100%;padding:17px 20px 18px;border:1px solid #8c7650;border-radius:10px;background:#1a1813;color:var(--text);text-decoration:none}
-.w-again a:hover{background:#242017}
-.w-again span{font-size:13px;color:var(--gold-text)}.w-again b{font:500 20px/1.28 var(--serif)}.w-again small{font-size:14px;color:var(--soft)}
+.w-again:not([hidden]){padding:26px 0 10px}
+.w-again header{align-items:center}.room-research>.w-again>header{margin-bottom:14px}
+.w-again h2,.w-ways h2{font-size:clamp(23px,2vw,29px)}
+.w-again ul{margin:0;padding:0;list-style:none}.w-again li{margin:0}
+.w-go{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.w-go a{display:grid;align-content:start;gap:3px;height:100%;box-sizing:border-box;padding:17px 20px 18px;border:1px solid var(--rule);border-radius:10px;background:#1a1813;color:var(--text);text-decoration:none}
+.w-go li:first-child a{border-color:#a58b64;background:#211c13}
+.w-go a:hover{background:#2a2418}
+.w-go span{font-size:13px;color:var(--gold-text)}.w-go b{font:500 20px/1.28 var(--serif);overflow-wrap:anywhere}.w-go small{font-size:14px;color:var(--soft);overflow-wrap:anywhere}
+.w-parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:22px 34px;margin-top:26px}
+.w-parts h3{margin:0 0 4px;padding-bottom:8px;border-bottom:1px solid var(--rule);font:600 14px var(--sans);color:var(--gold-text)}
+.w-parts li a{display:block;padding:8px 0;color:var(--text);text-decoration:none}.w-parts li a:hover b{text-decoration:underline;text-decoration-thickness:1px}
+.w-parts b{display:block;font:500 16.5px/1.35 var(--serif);overflow-wrap:anywhere}.w-parts small{display:block;font-size:13px;color:var(--soft);overflow-wrap:anywhere}
+
+/* The three ways in, for a new visitor. */
+.w-ways:not([hidden]){padding:34px 0 8px}.w-ways h2{margin-bottom:16px}
+.w-ways ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0;padding:0;list-style:none}.w-ways li{margin:0}
+.w-ways :is(a,button){display:grid;align-content:start;gap:6px;width:100%;height:100%;box-sizing:border-box;padding:22px 24px 23px;border:1px solid #8c7650;border-radius:10px;background:#1a1813;color:var(--text);text-align:left;text-decoration:none;cursor:pointer}
+.w-ways :is(a,button):hover{background:#2a2418}
+.w-ways b{font:500 23px/1.22 var(--serif);color:var(--gold-text)}.w-ways small{font:400 15px/1.5 var(--sans);color:var(--soft)}
 
 /* Questions: a list on the left, the chosen one open beside it. On a phone it opens in place. */
 .w-questions{padding:54px 0 70px}
@@ -224,6 +238,7 @@ html:has(.workspace){overflow-x:clip}
  .workspace .case-grid .lesson,.workspace .case-grid .lesson:nth-child(-n+3):not(.has-photo),.workspace .case-grid .lesson:not(.has-photo):not(.has-pic){grid-column:1/-1}
  .w-next{grid-template-columns:minmax(0,1fr)}
 }
+@media(max-width:900px){.workspace .rooms a{padding-inline:13px}}
 @media(max-width:700px){
  [data-desk-room=research] .workspace .desk-hero{display:block;min-height:0;padding-top:0;padding-bottom:30px}
  [data-desk-room=research] .workspace .w-photo{position:relative;inset:auto;width:auto;margin:0 calc(0px - var(--in))}
@@ -279,3 +294,40 @@ html:has(.workspace){overflow-x:clip}
 .w-backup .w-since{padding:11px 14px;border-left:3px solid #d9b36c;background:#1a1813}
 @media(max-width:700px){.w-project{grid-template-columns:minmax(0,1fr);padding:16px}.w-pick label:has(select){width:100%}.workspace #desk-content .w-pick select{flex:1;min-width:0}.w-remind .desk-actions{align-items:stretch}.w-remind .btn{flex:1}.ask-hits{max-height:none;overflow:visible}}
 @media(min-width:701px){.w-tabs{flex-wrap:wrap}}
+
+/* Someone who has work here opens to that work: no photo and no introduction. data-desk-visit is set in the head of workspace.html and again by workspace.js. */
+[data-desk-room=research][data-desk-visit=back] .workspace .desk-hero{display:block;min-height:0;padding-block:24px 20px;background:none}
+[data-desk-room=research][data-desk-visit=back] .workspace .desk-hero h1{margin:0;font-size:clamp(28px,3vw,42px);line-height:1.1;letter-spacing:-.025em}
+[data-desk-room=research][data-desk-visit=back] .workspace .desk-ask{margin-top:14px}
+[data-desk-visit=back] .workspace :is(.w-photo,.w-free,.ask-try,#desk-lead),[data-desk-room=research][data-desk-visit=back] .workspace :is(.w-photo,.w-free,.desk-ask>label){display:none}
+[data-desk-visit=back] .ask-hits{top:62px}
+
+/* Preferences (assets/js/workspace-prefs.js) */
+/* Its place is kept until the script shows it, so nothing moves. */
+#desk-prefs{float:right;margin-top:9px}#desk-prefs[hidden]{display:block;visibility:hidden}
+@media(max-width:900px){#desk-prefs{float:none;display:block;margin:0 0 0 auto}}
+[data-desk-hide~=questions] #w-questions,[data-desk-hide~=academy] #w-academy,[data-desk-hide~=laboratory] #w-laboratory,[data-desk-hide~=read] #w-read,[data-desk-hide~=documents] #w-documents{display:none}
+[data-desk-layout=stack] :is(.w-go,.w-parts){grid-template-columns:minmax(0,1fr)}
+[data-desk-spacing=compact] .w-questions{padding:26px 0 30px}[data-desk-spacing=compact] .w-academy{padding-bottom:30px}
+[data-desk-spacing=compact] :is(.w-shelf,.w-read,.w-carry){padding-block:28px 30px}[data-desk-spacing=compact] .room-research>section>header{margin-bottom:14px}
+[data-desk-spacing=compact] .w-go a{padding:11px 15px 12px}[data-desk-spacing=compact] .w-parts{gap:14px 28px;margin-top:16px}[data-desk-spacing=compact] .w-parts li a{padding:4px 0}
+[data-desk-spacing=compact] .room-research .desk-item{grid-template-columns:84px minmax(0,1fr) auto;padding:10px 0}[data-desk-spacing=compact] .room-research .desk-item:not(:has(>.w-thumb)){grid-template-columns:minmax(0,1fr) auto}[data-desk-spacing=compact] .room-research .desk-item h3{font-size:18px}
+[data-desk-spacing=compact] .w-lessons a{padding:16px 18px}[data-desk-spacing=compact] .w-questions [data-w-q]{padding:11px 0}
+.oa-text-large .workspace #desk-content>*>*{zoom:1.12}.oa-text-xl .workspace #desk-content>*>*{zoom:1.25}
+.oa-contrast .workspace{--rule:#9b9285;--soft:#f6f0e4;--gold-text:#ffe2ac;--muted:#f0e9dc}.oa-contrast .workspace :is(.w-go,.w-ways,.w-lessons) a,.oa-contrast .workspace .w-ways button{border-color:#c9b48a}
+.oa-reduce-motion .workspace :is(*,*::before,*::after){animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+.w-prefs{box-sizing:border-box;width:min(820px,94vw);max-height:88vh;overflow:auto;padding:24px 28px 28px;border:1px solid #8c7650;border-radius:12px;background:#191612;color:var(--text)}
+.w-prefs::backdrop{background:#000a}
+.w-prefs header{display:flex;align-items:center;justify-content:space-between;gap:16px}.w-prefs h2{margin:0;font:500 28px/1.2 var(--serif)}
+.w-prefs p{margin:8px 0 18px;font-size:15px;color:var(--soft)}.w-prefs .w-prefs-note{margin:20px 0 14px}
+.w-prefs-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 34px}
+.w-prefs fieldset{min-width:0;margin:0;padding:0;border:0}.w-prefs legend{margin-bottom:4px;padding:0;font:600 15px var(--sans);color:var(--gold-text)}
+.w-prefs label{display:flex;align-items:center;gap:10px;min-height:36px;font-size:15px;cursor:pointer}.w-prefs input{flex:none;width:18px;height:18px;margin:0;accent-color:#d9b36c}
+.w-prefs ul{margin:4px 0 0;padding:0;list-style:none;font-size:14px;color:var(--soft)}.w-prefs li{margin:0;padding:3px 0}
+.w-prefs kbd{display:inline-block;min-width:20px;padding:1px 6px;border:1px solid #665f54;border-radius:5px;background:#0f0e0d;color:var(--text);font:600 13px/20px var(--sans);text-align:center}
+@media(max-width:700px){
+ .w-go,.w-ways ul,.w-prefs-grid{grid-template-columns:minmax(0,1fr)}.w-ways :is(a,button){padding:17px 18px}.w-prefs{padding:18px 16px 22px}
+ [data-desk-room=research][data-desk-visit=back] .workspace .desk-hero{padding-block:16px 12px}
+ .w-again:not([hidden]){padding-top:12px}.w-prefs label{min-height:44px}
+ [data-desk-spacing=compact] .room-research .desk-item{grid-template-columns:64px minmax(0,1fr)}
+}

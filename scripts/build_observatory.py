@@ -8,6 +8,11 @@ from html import escape
 from pathlib import Path
 from build_icons import ICONS
 
+
+def real_science():
+    from build_missions import science  # the projects run by others, from data/missions.json
+    return science()
+
 ROOT = Path(__file__).resolve().parents[1]
 e_ = lambda s: escape(str(s), quote=True)
 es = lambda en, sp: f'<span data-es="{e_(sp)}">{e_(en)}</span>'
@@ -71,7 +76,7 @@ def page(ctx, found):
     from build_network import back
     cards = "".join(f'<li><a href="#moment={m["id"]}" data-moment="{m["id"]}"><span class="ob-year">{years(m)}</span><b>{two(m["title"])}</b><span>{two(m["place"])}</span></a><details><summary>{es("The story and its sources", "La historia y sus fuentes")}</summary><p>{two(m["text"])}</p><p>{two(m["note"])}</p><ul>' + "".join(f'<li><a href="{e_(s["url"])}" rel="noopener" lang="en">{e_(s["title"])}</a>, {e_(s["who"])}. {two(s["for"])}.</li>' for s in m["sources"]) + "</ul>" + (f'<p class="link-row"><a href="{home[0]}">{es(*home[1:])}</a></p>' if (home := back(f"moments:{m['id']}")) else "") + "</details></li>" for m in found)
     shut = f'<button type="button" class="ob-x" data-shut {label("Close", "Cerrar")}>{icon("shut")}</button>'
-    return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>The Celestial Observatory | Our Atrocities</title><link rel="icon" href="assets/img/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="assets/img/favicon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">{ctx["seo"]("The Celestial Observatory", "The real sky over any place, from 3000 BCE to the year 3000, with the stories of the people who watched it.", "observatory.html")}<link rel="stylesheet" href="assets/css/research.css?v={ctx["version"]}"><link rel="stylesheet" href="assets/css/observatory.css?v={css}"><script type="importmap">{files}</script></head>
+    return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>The Celestial Observatory | Our Atrocities</title><link rel="icon" href="assets/img/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="assets/img/favicon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">{ctx["seo"]("The Celestial Observatory", "The real sky over any place, from 3000 BCE to the year 3000, with the stories of the people who watched it.", "observatory.html")}<link rel="stylesheet" href="assets/css/research.css?v={ctx["version"]}"><link rel="stylesheet" href="assets/css/observatory.css?v={css}"><link rel="stylesheet" href="assets/css/missions.css?v={ctx["version"]}"><script type="importmap">{files}</script></head>
 <body class="observatory"><!-- Written by scripts/build_observatory.py. Edit that file, not this one. --><a class="skip" href="#main">Skip to content</a>{ctx["header"]("")}
 <main id="main" class="ob"><section class="ob-stage" id="ob-stage" aria-label="The Living Sky" data-es-label="El Cielo Vivo">
 <div class="ob-view" id="ob-view" tabindex="0" role="application" aria-describedby="ob-help" aria-label="The sky" data-es-label="El cielo"></div>
@@ -113,6 +118,7 @@ def page(ctx, found):
 <p class="mu-row"><a class="ob-go" href="celestial-codex.html">{es("Open the Codex", "Abrir el Códice")}</a></p></div><a href="celestial-codex.html"><img src="assets/img/celestial-codex.webp" width="960" height="540" alt="" loading="lazy"></a></section>
 <section class="ob-journey" id="lessons"><a href="sky-lessons.html"><img src="assets/img/sky-lessons.webp" width="960" height="540" alt="" loading="lazy"></a><div><h2>{es("Sky Lessons", "Lecciones del cielo")}</h2><p>{es("Six short lessons for beginners. Find north from the stars, tell a planet from a star, read the moon, follow the sun for a year, and hold an old eclipse record against the sky.", "Seis lecciones breves para principiantes. Encuentra el norte por las estrellas, distingue un planeta de una estrella, lee la Luna, sigue al Sol durante un año y compara un antiguo registro de eclipse con el cielo.")}</p>
 <p class="mu-row"><a class="ob-go" href="sky-lessons.html">{es("Begin a lesson", "Empezar una lección")}</a></p></div></section>
+{real_science()}
 <section class="ob-journey" id="power"><div><h2>{es("The Sky and Power", "El cielo y el poder")}</h2><p>{es("A philosopher charged in Athens, an observatory torn down in Istanbul, astronomers taken at night in Leningrad, elders arrested in Hawaii. Nine times that a question about the sky met those who rule, and what the evidence says about each.", "Un filósofo acusado en Atenas, un observatorio derribado en Estambul, astrónomos detenidos de noche en Leningrado, ancianos arrestados en Hawái. Nueve veces en que una pregunta sobre el cielo chocó con quienes mandan, y lo que dicen las pruebas de cada una.")}</p>
 <p class="mu-row"><a class="ob-go" href="sky-and-power.html">{es("Read the cases", "Leer los casos")}</a></p></div><a href="sky-and-power.html"><img src="assets/img/sky-and-power.webp" width="960" height="540" alt="" loading="lazy"></a></section>
 {journey()}

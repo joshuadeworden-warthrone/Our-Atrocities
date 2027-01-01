@@ -56,6 +56,6 @@ body.story-open .ask-chip { bottom: 62px; left: calc((100vw - 560px) / 2); }
 /* The timeline is shorter on phones (institution.css). */
 @media (max-width: 650px) { .ask-chip { bottom: 178px; gap: 8px; } .ask-chip .ask-q { max-width: 30vw; } }
 
-/* Gold border on every Theia bar; glow only while selected (Joshua, Dec 18). */
+/* Gold border on every Theia bar; glow only while selected (the editor, Dec 18). */
 .theia-form, .theia-toggle { border-color: #d1ae75; box-shadow: none; }
 .theia-form:focus-within, .theia-toggle:focus-visible { border-color: #f0c85a; box-shadow: 0 0 0 1px #f0c85a55, 0 0 22px 3px rgba(240, 200, 90, .45); }

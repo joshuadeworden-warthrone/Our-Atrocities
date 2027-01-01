@@ -1,0 +1,8 @@
+/* The portfolio (portfolio.js), fetched when it is opened. */
+.pf-lead{margin:22px 0 0;color:var(--soft)}.pf{display:grid;gap:48px;padding:22px 0 40px}.pf>section{min-width:0;padding-top:24px;border-top:1px solid var(--rule)}.pf>section:first-child{padding-top:0;border-top:0}
+.pf h2{margin:0 0 16px;font:500 clamp(25px,2.4vw,32px)/1.2 var(--serif)}.pf h3{margin:0 0 4px;font:500 19px/1.3 var(--serif)}.pf p{margin:0 0 8px;max-width:46rem}.pf a{color:var(--gold-text);text-underline-offset:3px}.pf ul,.pf ol{margin:0;padding:0;list-style:none}.pf li{margin:0;min-width:0;overflow-wrap:anywhere}
+.pf-meta,.pf-none,.pf-fields p,.pf small{color:var(--soft);font-size:14.5px}
+.pf-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:28px 36px}.pf-fields li{padding:9px 0 9px 24px;border-top:1px solid var(--rule);position:relative}.pf-fields small{display:block}.pf-fields li::before{content:"";position:absolute;left:2px;top:16px;width:9px;height:9px;border:1px solid #8d7a5b;border-radius:50%}.pf-fields li.is-done::before{border-color:#a9cbb5;background:#a9cbb5}
+.pf-rows{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px}.pf-rows li{padding:18px 20px 12px;border:1px solid var(--rule);border-radius:10px;background:#171511}
+.pf-days li{padding:5px 0}.pf-days .pf-day{padding:18px 0 4px}.pf-day h3{font:600 15px/1.4 var(--sans);color:var(--gold-text)}.pf-days+.btn{margin-top:16px}.pf-do{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px}
+@media(pointer:coarse){.pf-fields li a,.pf-days a,.pf-meta a{display:inline-block;padding:5px 0}}

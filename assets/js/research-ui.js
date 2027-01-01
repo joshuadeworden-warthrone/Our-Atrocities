@@ -110,6 +110,7 @@ function library(){
  var defaults=page==='now'?'now':page==='progress'?'good':'';
  // The Vault opens on Now. That is a starting point, not a filter: a search, a theme or any other choice looks through every record (settle, below).
  var opening=false,every=false,ownSort=false;
+ var wholeList=false,PHONE_FIRST=8;
  // Every main category can be narrowed by its own tags. Each tag of the first two rests on words quoted from the record.
  var facets=[
   {k:'out',cat:'covert',title:tr('How it came out','Cómo salió a la luz'),any:tr('Any way','Cualquiera'),opts:R?R.cameOut:[],has:cameBy},
@@ -389,6 +390,12 @@ function library(){
   $('library-results').classList.toggle('table-view',layout==='table');
   $('library-results').innerHTML=results.length?layout==='table'?table(results.slice((currentPage-1)*pageSize,currentPage*pageSize),sort,read):results.slice((currentPage-1)*pageSize,currentPage*pageSize).map(function(e){return card(e,read);}).join(''):found.length?'<p class="empty">'+tr('No record here matches. The serial murder cases above do.','Ningún registro coincide. Los casos de asesinos en serie de arriba sí.')+'</p>':belief.length?'<p class="empty">'+tr('No record here matches. The Belief & Power pages above do.','Ningún registro coincide. Las páginas de Creencia y poder de arriba sí.')+'</p>':nothing(read,filters.some(function(k){return !!f[k];}));
   $('library-results').style.visibility='';if(q)searched=true;
+  // On a phone the front page opens with eight records and a button for the rest of them, so the page is not a long scroll.
+  var cards=$('library-results').children,shortList=page==='library'&&opening&&layout!=='table'&&!wholeList&&cards.length>PHONE_FIRST+2;
+  $('library-results').classList.toggle('is-short',shortList);
+  var rest=$('library-more-phone');if(!rest){rest=document.createElement('button');rest.type='button';rest.id='library-more-phone';rest.className='btn library-more-phone';$('library-results').after(rest);
+   rest.addEventListener('click',function(){wholeList=true;rest.hidden=true;var next=$('library-results').children[PHONE_FIRST];$('library-results').classList.remove('is-short');var link=next&&(next.querySelector('h3 a')||next.querySelector('.record-actions a'));if(link)link.focus({preventScroll:true});});}
+  rest.hidden=!shortList;if(shortList)rest.textContent=tr('Show '+(cards.length-PHONE_FIRST)+' more','Mostrar '+(cards.length-PHONE_FIRST)+' más');
   bindRecordImages($('library-results'));
   $('library-page').textContent=tr('Page','Página')+' '+currentPage+' / '+pages;
   $('library-prev').disabled=currentPage===1;$('library-next').disabled=currentPage===pages;

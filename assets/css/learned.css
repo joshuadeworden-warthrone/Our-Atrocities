@@ -1,0 +1,7 @@
+/* The switch for remembering lessons (learned.js): in the Academy, in Sky Lessons and in the portfolio. */
+.learned{display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;margin:22px 0 0;padding:14px 18px;border:1px solid #3f3931;border-radius:8px;background:#14120f;font-size:15px}
+.learned label{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}.learned input{flex:none;width:20px;height:20px;margin:0;accent-color:#d9b36c}
+.learned p{margin:0;flex:1 1 300px;color:#c9c0b3;font-size:14px;line-height:1.5}.learned p:empty{display:none}
+.learned button{min-height:44px;padding:0;border:0;background:none;color:#ecd3a4;font:inherit;font-size:14px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.aca .aca-done{color:#a9cbb5;font-size:14px}.aca .aca-done::before{content:"✓ "}
+.tt-rail .ls-kept{display:block;color:#a9cbb5;font-size:12.5px}.ob-below .learned{margin-bottom:22px}

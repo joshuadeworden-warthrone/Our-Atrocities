@@ -285,7 +285,7 @@ body:has(.library-filter-dialog[open]){overflow:hidden}
 .mission-support .small{font:12px/1.5 var(--sans);color:var(--muted);margin:17px 0 0}
 @media(max-width:900px){.mission-hero{grid-template-columns:minmax(0,1fr) minmax(140px,.45fr);min-height:0}.mission-layout{grid-template-columns:155px minmax(0,1fr);gap:30px}.mission-sidebar{top:80px}.mission-hero h1{font-size:clamp(43px,7vw,72px)}}
 @media(max-width:650px){.mission-hero{display:block;padding:39px 0 32px;min-height:0}.mission-visual{position:absolute;inset:0 0 auto auto;width:150px;opacity:.18;z-index:-1}.mission-hero h1{font-size:clamp(42px,10vw,62px)}.mission-statement{font-size:24px}.mission-intro{font-size:15px}.mission-layout{display:block;padding:22px 0 40px}.mission-sidebar{position:static;border:0;padding:0 0 16px;margin:0 0 26px;border-bottom:1px solid var(--border)}.mission-sidebar nav{display:flex;gap:6px 14px;flex-wrap:wrap}.mission-sidebar h2{width:100%;margin:0 0 4px}.mission-sidebar a{padding:4px 0;font-size:12px}.mission-article>section{scroll-margin-top:82px;padding-bottom:27px;margin-bottom:27px}.mission-article p{font-size:17px}.mission-scope,.mission-resource-grid{grid-template-columns:1fr}.mission-support{padding:18px!important}}
-/* Every Theia search bar has a gold border; it glows only while selected (Joshua, Dec 18). */
+/* Every Theia search bar has a gold border; it glows only while selected (the editor, Dec 18). */
 .theia-field input,.searchbar .theia-field input,.theia-input-wrap input{border:1px solid #d1ae75!important;box-shadow:none!important}
 .theia-field input:focus,.searchbar .theia-field input:focus,.theia-input-wrap input:focus{border-color:#f0c85a!important;outline:none!important;box-shadow:0 0 0 1px #f0c85a55,0 0 22px 3px rgba(240,200,90,.45)!important}
 
@@ -514,3 +514,10 @@ body:has(.library-filter-dialog[open]){overflow:hidden}
 .library-below{margin:22px 0;scroll-margin-top:92px}.library-below:focus{outline:none}.library-below h2 small{font:500 14px var(--sans,inherit);color:var(--muted)}.library-below li span a{font:inherit!important;font-size:inherit!important}.library-below-note{margin:0;font-size:13px;color:var(--muted)}.library-below .btn{margin-top:4px}
 .vault-browsing .vault-home{margin-right:20px}.search-tips{display:none;font-size:14px}.vault-browsing .search-tips{display:inline-block;vertical-align:top;margin:7px 0 0;max-width:100%}.search-tips summary{display:inline-block;padding:5px 0;color:var(--accent);cursor:pointer}.search-tips ul{list-style:none;margin:8px 0;padding:0;display:grid;gap:6px}.search-tips li button{min-height:32px;padding:4px 10px;border:1px solid var(--line);border-radius:6px;background:#181614;color:#f3f0e9;font:inherit;cursor:pointer}.search-tips li button:hover{border-color:var(--accent)}.search-tips li span,.search-tips p{color:#c9c0b3}.search-tips p{margin:0}
 @media(max-width:650px){.vault-browsing .search-tips{margin-top:3px}.vault-browsing .search-tips[open]{display:block}.search-tips li button{min-height:44px}.search-tips summary{padding:11px 0}.theia-more a{display:inline-block;padding:6px 0}}
+
+/* The front page on a phone: eight records, then a button. Wider screens show the whole first page. */
+.library-more-phone{display:none}
+@media(max-width:650px){
+ .result-list.is-short>:nth-child(n+9){display:none}
+ .library-more-phone:not([hidden]){display:block;width:100%;min-height:48px;margin:14px 0}
+}

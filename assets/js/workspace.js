@@ -4,8 +4,9 @@
    The questions, the marked document and the case pictures are in data/workspace.json. Nothing here leaves the browser. */
 (function () {
   'use strict';
+  var OWN = document.currentScript.src;
   window.OAWorkspace = { create: function (c) {
-    var R = window.OAResearch, C = window.OACite, P = window.OAProjects, A = window.OAClassroom, esc = R.esc, tr = R.tr, root = c.root, W = c.data || {};
+    var R = window.OAResearch, C = window.OACite, P = window.OAProjects, A = window.OAClassroom, V = window.OADesk, esc = R.esc, tr = R.tr, root = c.root, W = c.data || {};
     var $ = function (id) { return document.getElementById(id); };
     var list = function (x) { return Array.isArray(x) ? x : []; };
     var es = function (o, k) { return tr(o[k], o[k + '_es'] || o[k]); };
@@ -68,7 +69,7 @@
       if (!x.length && !shelved().length) { el.innerHTML = ''; return; }
       el.innerHTML = '<div class="w-pick">' + (x.length ? '<label>' + tr('Show', 'Mostrar') + ' <select id="w-project"><option value="">' + tr('Everything I saved', 'Todo lo guardado') + '</option>' + x.map(function (y) { return '<option value="' + y.id + '"' + (y.id === opened ? ' selected' : '') + '>' + esc(y.name || tr('Untitled project', 'Proyecto sin nombre')) + '</option>'; }).join('') + '</select></label>' : '<p>' + tr('Working on more than one thing? Keep each in its own project.', '¿Trabaja en más de un tema? Guarde cada uno en su propio proyecto.') + '</p>') +
         (naming ? '<form id="w-new"><label><span class="oa-sr">' + tr('Name of the project', 'Nombre del proyecto') + '</span><input id="w-new-name" maxlength="120" required placeholder="' + tr('Name of the project', 'Nombre del proyecto') + '"></label><button class="btn primary">' + tr('Create', 'Crear') + '</button><button type="button" class="btn" data-w="unname">' + tr('Cancel', 'Cancelar') + '</button></form>' : '<button type="button" class="btn" data-w="name">' + tr('New project', 'Nuevo proyecto') + '</button>') + '</div>' +
-        (p ? '<div class="w-project"><label>' + tr('Name', 'Nombre') + '<input id="w-p-name" maxlength="120" value="' + esc(p.name) + '"></label><label>' + tr('What are you trying to find out?', '¿Qué quiere averiguar?') + '<textarea id="w-p-about" rows="2" maxlength="5000">' + esc(p.about) + '</textarea></label>' + addMany(p) + '<p>' + tr('What you save from the search above goes into this project while it is open.', 'Lo que guarde desde el buscador de arriba entra en este proyecto mientras esté abierto.') + ' <button type="button" class="room-link" data-w="drop-project">' + tr('Delete this project', 'Eliminar este proyecto') + '</button></p></div>' : '');
+        (p ? '<div class="w-project"><p><a class="btn primary" href="workspace.html#project/' + p.id + '">' + tr('Open the project', 'Abrir el proyecto') + '</a> ' + tr('Its question, evidence, claims and report.', 'Su pregunta, evidencia, afirmaciones e informe.') + '</p><label>' + tr('Name', 'Nombre') + '<input id="w-p-name" maxlength="120" value="' + esc(p.name) + '"></label><label>' + tr('What are you trying to find out?', '¿Qué quiere averiguar?') + '<textarea id="w-p-about" rows="2" maxlength="5000">' + esc(p.about) + '</textarea></label>' + addMany(p) + '<p>' + tr('What you save from the search above goes into this project while it is open.', 'Lo que guarde desde el buscador de arriba entra en este proyecto mientras esté abierto.') + ' <button type="button" class="room-link" data-w="drop-project">' + tr('Delete this project', 'Eliminar este proyecto') + '</button></p></div>' : '');
     }
     function addMany(p) {
       var rest = shelved().filter(function (x) { return p.items.indexOf(x[0]) < 0; }); if (!rest.length) return '';
@@ -93,13 +94,30 @@
       st.querySelector('button').addEventListener('click', function () { P.restore(p); openProject(p.id); c.msg(tr('Put back.', 'Restaurado.')); }); $('w-projects').querySelector('[data-w="name"]').focus({ preventScroll: true });
     }
 
-    /* ---------- Unfinished work ---------- */
+    /* ---------- A returning visitor's work ---------- */
+    // Newest first: what was open last, then the documents, the questions with no answer yet, the projects and what was saved last. A part with nothing in it is not shown.
+    var asks = function (p) { return p.conclusions && p.conclusions.length ? '' : p.questions && p.questions.length ? p.questions[p.questions.length - 1].text : p.about || ''; };
+    var nameOf = function (p) { return p.name || tr('Untitled project', 'Proyecto sin nombre'); };
+    function back() { return !!(Object.keys(work()).some(function (k) { return !/^learned /.test(k); }) || V.papers().length); }
+    function entry(y) { return '<a href="' + esc(y.href) + '"' + (y.board ? ' data-w-board="' + esc(y.board) + '"' : '') + (y.project ? ' data-w-open="' + esc(y.project) + '"' : '') + '>'; }
     function again() {
-      var x = A.recent().slice(0, 3);
-      $('w-again').hidden = !x.length;
-      $('w-again').innerHTML = x.length ? '<h2>' + tr('Pick up where you left off', 'Continúe donde lo dejó') + '</h2><ul>' + x.map(function (y) {
-        return '<li><a href="' + esc(y.href) + '"' + (y.board ? ' data-w-board="' + esc(y.board) + '"' : '') + '><span>' + esc(y.kind) + '</span><b>' + esc(y.title) + '</b><small>' + esc(y.line) + '</small></a></li>';
-      }).join('') + '</ul>' : '';
+      var own = P.list().sort(function (a, b) { return b.at - a.at; }), entries = own.map(function (p) { return { kind: tr('Project', 'Proyecto'), title: nameOf(p), line: asks(p) || many(p.items.length, tr('thing in it', 'elemento'), tr('things in it', 'elementos')), asks: asks(p), href: 'workspace.html#project/' + p.id, project: p.id, at: p.at }; });
+      var x = A.recent().concat(entries).sort(function (a, b) { return b.at - a.at; }), go = x.slice(0, 3), saved = R.ids('record').reverse().map(function (id) { return byId[id]; }).filter(Boolean).slice(0, 3);
+      var part = function (id, title, rows, more) { return rows.length ? '<section data-part="' + id + '"><h3>' + title + '</h3><ul>' + rows.map(function (r) { return '<li>' + r[0] + '<b>' + esc(r[1]) + '</b>' + (r[2] ? '<small>' + esc(r[2]) + '</small>' : '') + '</a></li>'; }).join('') + '</ul>' + (more || '') + '</section>' : ''; };
+      var seen = V.papers().map(function (d) { return papers.find(function (p) { return p.id === d.id; }); }).filter(Boolean).slice(0, 3);
+      var parts = part('documents', tr('Recent documents', 'Documentos recientes'), seen.map(function (d) { return ['<a href="documents/' + esc(d.id) + '.html">', tr(d.title.en, d.title.es), tr(d.date.en, d.date.es)]; })) +
+        part('questions', tr('Unresolved questions', 'Preguntas sin resolver'), x.filter(function (y) { return y.asks && go.indexOf(y) < 0; }).slice(0, 4).map(function (y) { return [entry(y), y.asks, y.project ? y.title : y.kind]; })) +
+        part('projects', tr('Projects', 'Proyectos'), entries.slice(0, 4).map(function (y) { return [entry(y), y.title, '']; })) +
+        part('saved', tr('Saved evidence', 'Evidencia guardada'), saved.map(function (e) { return ['<a href="' + R.recordURL(e.id) + '">', e.title, when(e)]; }), '<button type="button" class="room-link" data-w="shelf">' + tr('See everything I saved', 'Ver todo lo guardado') + '</button>');
+      $('w-again').hidden = !back(); if (!back()) { $('w-again').innerHTML = ''; return; }
+      $('w-again').innerHTML = '<header><h2>' + (go.length ? tr('Continue my investigation', 'Continuar mi investigación') : tr('Welcome back', 'Le damos la bienvenida de nuevo')) + '</h2><button type="button" class="room-link" data-w="new" aria-controls="w-ways" aria-expanded="' + !$('w-ways').hidden + '">' + tr('Start something new', 'Empezar algo nuevo') + '</button></header>' +
+        (go.length ? '<ul class="w-go">' + go.map(function (y) { return '<li>' + entry(y) + '<span>' + esc(y.kind) + '</span><b>' + esc(y.title) + '</b><small>' + esc(y.line) + '</small></a></li>'; }).join('') + '</ul>' : '') + (parts ? '<div class="w-parts">' + parts + '</div>' : '');
+    }
+    // The three ways in. A new visitor sees them first; a returning one finds them behind "Start something new".
+    function ways() {
+      var say = function (t, s) { return '<b>' + t + '</b><small>' + s + '</small>'; };
+      $('w-ways').innerHTML = '<h2>' + tr('Where would you like to begin?', '¿Por dónde quiere empezar?') + '</h2><ul><li><button type="button" data-w="ask">' + say(tr('Investigate a question', 'Investigar una pregunta'), tr('Pick a question and weigh four records against each other.', 'Elija una pregunta y compare cuatro registros.')) + '</button></li><li><a href="academy.html">' +
+        say(tr('Learn how to do research', 'Aprender a investigar'), tr('Short lessons, each with real evidence.', 'Lecciones breves, cada una con evidencia real.')) + '</a></li><li><a href="index.html">' + say(tr('Explore historical evidence', 'Explorar la evidencia histórica'), tr('Every record in the archive, with its sources.', 'Todos los registros del archivo, con sus fuentes.')) + '</a></li></ul>';
     }
 
     /* ---------- Questions ---------- */
@@ -201,7 +219,7 @@
       if (!lessons) { fetch('data/academy.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { if (d && d.lessons) { lessons = d.lessons; if ($('w-academy')) academy(); } }, function () {}); return; }
       var open = lessons.filter(function (l) { return l.state === 'open'; }), rest = lessons.length - open.length; if (!open.length) return;
       $('w-academy').innerHTML = '<header><h2>' + tr('Historical Literacy Academy', 'Academia de Alfabetización Histórica') + '</h2><p>' + tr('Short lessons in how to question a source. Each one uses real evidence from one record.', 'Lecciones breves sobre cómo cuestionar una fuente. Cada una usa evidencia real de un registro.') + '</p></header><ol class="w-lessons">' + open.map(function (l) {
-        return '<li><a href="academy/' + esc(l.id) + '.html"><i aria-hidden="true">' + (lessons.indexOf(l) + 1) + '</i><span>' + tr('Lesson ', 'Lección ') + (lessons.indexOf(l) + 1) + ' · ' + esc(tr(l.skill.en, l.skill.es)) + (l.minutes ? ' · ' + l.minutes + ' min' : '') + '</span><b>' + esc(tr(l.title.en, l.title.es)) + '</b><small>' + esc(tr(l.learn.en, l.learn.es)) + '</small><em>' + tr('Start the lesson', 'Empezar la lección') + '</em></a></li>';
+        return '<li><a href="academy/' + esc(l.id) + '.html"><i aria-hidden="true">' + (lessons.indexOf(l) + 1) + '</i><span>' + tr('Lesson ', 'Lección ') + (lessons.indexOf(l) + 1) + ' · ' + esc(tr(l.skill.en, l.skill.es)) + (l.minutes ? ' · ' + l.minutes + ' min' : '') + '</span><b>' + esc(tr(l.title.en, l.title.es)) + '</b><small>' + esc(tr(l.learn.en, l.learn.es)) + '</small><em>' + (OALearned.get('academy:' + l.id) ? tr('Finished. Do it again', 'Terminada. Hacerla otra vez') : tr('Start the lesson', 'Empezar la lección')) + '</em></a></li>';
       }).join('') + '</ol><p class="w-lessons-all"><a href="academy.html">' + tr('See all ' + lessons.length + ' lessons', 'Ver las ' + lessons.length + ' lecciones') + '</a>' + (rest ? '<span>' + tr(rest + ' more are being written.', 'Otras ' + rest + ' se están escribiendo.') + '</span>' : '') + '</p>';
       $('w-academy').hidden = false;
     }
@@ -252,11 +270,11 @@
     function carry() {
       var style = R.read('oa-cite-style', 'mla'), names = C.styles.concat([['plain', tr('With dates checked', 'Con fechas de revisión')], ['bibtex', 'BibTeX'], ['ris', 'RIS (Zotero, EndNote)']]); if (!names.some(function (s) { return s[0] === style; })) style = 'mla';
       $('w-carry').innerHTML = '<section class="w-cite"><header><h2>' + tr('Your citations, written for you', 'Sus citas, ya escritas') + '</h2><label><span class="oa-sr">' + tr('Citation style', 'Estilo de cita') + '</span><select id="workspace-format">' + names.map(function (s) { return '<option value="' + s[0] + '"' + (s[0] === style ? ' selected' : '') + '>' + s[1] + '</option>'; }).join('') + '</select></label></header><div id="w-cites" class="w-cites" tabindex="0" role="region" aria-label="' + tr('Citations', 'Citas') + '"></div><div class="desk-actions" id="w-cite-do"><button type="button" class="btn primary" data-desk-action="copy">' + tr('Copy them all', 'Copiar todas') + '</button><button type="button" class="btn" data-desk-action="download">' + tr('Download', 'Descargar') + '</button></div></section>' +
-        '<section class="w-backup"><h2>' + tr('Keep your work safe', 'Proteja su trabajo') + '</h2><p>' + tr('Everything here is stored in this browser and nowhere else. We cannot see it, and we cannot bring it back if the browser is cleared.', 'Todo se guarda en este navegador y en ningún otro lugar. No podemos verlo ni recuperarlo si se borran los datos del navegador.') + '</p><p id="w-since" class="w-since"></p><p>' + tr('A backup file holds your records, people, projects, notes, boards, cases and assignments. Open it on another computer to carry on there.', 'Una copia guarda sus registros, personas, proyectos, notas, tableros, casos y tareas. Ábrala en otra computadora para continuar allí.') + '</p><div class="desk-actions"><button type="button" class="btn primary" data-desk-action="backup">' + tr('Save a backup file', 'Guardar una copia') + '</button><label class="btn desk-file">' + tr('Open a backup file', 'Abrir una copia') + '<input type="file" id="desk-import" accept="application/json,.json"></label></div><p>' + tr('On a shared computer, save a backup and then', 'En una computadora compartida, guarde una copia y luego') + ' <a href="workspace.html#assignments">' + tr('clear your school work', 'borre su trabajo escolar') + '</a>.</p></section>';
+        '<section class="w-backup"><h2>' + tr('Keep your work safe', 'Proteja su trabajo') + '</h2><p>' + tr('Everything here is stored in this browser and nowhere else. We cannot see it, and we cannot bring it back if the browser is cleared.', 'Todo se guarda en este navegador y en ningún otro lugar. No podemos verlo ni recuperarlo si se borran los datos del navegador.') + '</p><p id="w-since" class="w-since"></p><p>' + tr('A backup file holds your records, people, projects, notes, boards, cases, assignments and finished lessons. Open it on another computer to carry on there.', 'Una copia guarda sus registros, personas, proyectos, notas, tableros, casos, tareas y lecciones terminadas. Ábrala en otra computadora para continuar allí.') + '</p><div class="desk-actions"><button type="button" class="btn primary" data-desk-action="backup">' + tr('Save a backup file', 'Guardar una copia') + '</button><label class="btn desk-file">' + tr('Open a backup file', 'Abrir una copia') + '<input type="file" id="desk-import" accept="application/json,.json"></label></div><p>' + tr('On a shared computer, save a backup and then', 'En una computadora compartida, guarde una copia y luego') + ' <a href="workspace.html#assignments">' + tr('clear your school work', 'borre su trabajo escolar') + '</a>.</p></section>';
       preview(); safety();
       $('desk-import').addEventListener('change', function () { c.importFile(this.files[0]); });
     }
-    function saveCopy() { R.download(JSON.stringify({ version: 1, saved: { record: R.ids('record'), collection: R.ids('collection'), source: R.ids('source') }, people: P.people(), projects: P.all(), investigations: OAWebSave.list(), notes: R.notes(), classroom: A.backup() }, null, 2), 'our-atrocities-workspace.json', 'application/json'); P.backedUp(work()); if (here()) safety(); c.msg(tr('Backup file saved.', 'Copia guardada.')); }
+    function saveCopy() { R.download(JSON.stringify({ version: P.backup, saved: { record: R.ids('record'), collection: R.ids('collection'), source: R.ids('source') }, people: P.people(), projects: P.all(), investigations: OAWebSave.list(), notes: R.notes(), classroom: A.backup(), learned: OALearned.all(), preferences: V.out() }, null, 2), 'our-atrocities-workspace.json', 'application/json'); P.backedUp(work()); if (here()) safety(); c.msg(tr('Backup file saved.', 'Copia guardada.')); }
 
     /* ---------- What a backup would miss ---------- */
     // Everything the reader made here, one entry for each thing.
@@ -264,7 +282,7 @@
       var out = {}, n = R.notes(), b = A.backup(), all = P.all(), each = function (kind, x, used) { Object.keys(x || {}).forEach(function (id) { if (!used || used(x[id])) out[kind + ' ' + id] = x[id]; }); };
       ['record', 'source', 'collection'].forEach(function (k) { R.ids(k).forEach(function (id) { out[k + ' ' + id] = 1; }); });
       P.people().forEach(function (x) { out['person ' + x.id] = 1; }); OAWebSave.list().forEach(function (x) { out['web ' + x.href] = 1; });
-      each('note', n); each('project', all); each('work', b.work); each('case', b.cases); each('lesson', b.kept);
+      each('note', n); each('project', all); each('work', b.work); each('case', b.cases); each('lesson', b.kept); each('learned', OALearned.all().done);
       each('board', b.boards, function (x) { return x.question || x.claim || list(x.cards).length; });
       return out;
     }
@@ -325,18 +343,62 @@
       $('w-shelf-bar').querySelector('[aria-pressed="true"]').focus({ preventScroll: true });
     }
     function changed() { A.refreshRooms(); if (here()) { projects(); shelf(); preview(); } }
+    /* ---------- The inside of a project ---------- */
+    // project-room.js and its styles are fetched the first time a project is opened, so the front of the workspace stays light.
+    var inside = null, tried = false;
+    function room() { return inside; }
+    function add(tag, o, on) { return new Promise(function (done, fail) { var el = document.createElement(tag); el.onload = done; el.onerror = function () { el.remove(); fail(); }; Object.assign(el, o); on.appendChild(el); }); }
+    function at(x) { return OWN.replace('js/workspace.js', x); }
+    // Answers null when there is nothing to wait for. p: the parts of the address.
+    var folio = null;
+    function portfolio() { return folio; }
+    function fetchFolio() {
+      if (folio || tried) { tried = false; return null; }
+      return Promise.all([add('link', { rel: 'stylesheet', href: at('css/portfolio.css') }, document.head), add('script', { src: at('js/portfolio.js') }, document.body)]).then(function () {
+        folio = folio || OAPortfolio.create({ R: R, P: P, A: A, root: root, work: work, backup: saveCopy, documents: function () { return V.papers().map(function (d) { var x = papers.find(function (p) { return p.id === d.id; }); return x && { at: d.at, title: tr(x.title.en, x.title.es), href: 'documents/' + x.id + '.html' }; }).filter(Boolean); } });
+      }).catch(function () { tried = true; c.msg(tr('The portfolio could not be loaded. Check your connection and refresh the page.', 'No se pudo cargar el portafolio. Revise su conexión y actualice la página.')); });
+    }
+    function fetchRoom(p) {
+      if (p[0] === 'portfolio') return fetchFolio();
+      if (inside || tried || (p[0] === 'print' ? p[1] : p[0]) !== 'project') { tried = false; return null; }
+      return Promise.all([add('link', { rel: 'stylesheet', href: at('css/project-room.css') }, document.head), add('script', { src: at('js/project-room.js') }, document.body)]).then(function () {
+        inside = inside || OAProjectRoom.create({ R: R, C: C, P: P, A: A, root: root, msg: c.msg, whole: c.whole, fetchBoard: function () { return window.OAProjectBoard ? Promise.resolve() : add('script', { src: at('js/project-board.js') }, document.body); }, fetchCanvas: function () { return window.OAProjectCanvas ? Promise.resolve() : add('script', { src: at('js/project-canvas.js') }, document.body); }, fetchViews: function () { return window.OAProjectViews ? Promise.resolve() : add('script', { src: at('js/project-views.js') }, document.body); }, fetchTheia: function () { return Promise.all([window.OAProjectTheia ? 0 : add('script', { src: at('js/project-theia.js') }, document.body), window.Theia.research ? 0 : add('script', { src: at('js/theia-research.js') }, document.body)]); },
+          fetchLand: function () { return Promise.all([fetch('assets/vendor/countries-110m.json').then(function (r) { if (!r.ok) throw Error('map'); return r.json(); }), window.topojson ? 0 : add('script', { src: 'assets/vendor/topojson-client.min.js' }, document.body)]).then(function (x) { return topojson.feature(x[0], x[0].objects.countries).features; }); }, shelved: shelved, thing: thing, cite: citeOf, record: function (id) { return byId[id]; }, source: function (id, s) { return (c.sources.get(R.sourceId(id, s)) || {}).source; },
+          recordOf: function (k) { var id = /^(record|source):/.test(k) ? k.split(':')[1] : ''; return byId[id] ? id : ''; }, save: function (id) { R.toggle('record', id); A.refreshRooms(); } });
+      }).catch(function () { tried = true; c.msg(tr('The project could not be loaded. Check your connection and refresh the page.', 'No se pudo cargar el proyecto. Revise su conexión y actualice la página.')); });
+    }
+    // What a key in a project stands for: its title, its page here, its kind and one line about it.
+    function thing(key) {
+      var kind = key.split(':')[0], id = key.slice(kind.length + 1), x;
+      if (kind === 'record') return (x = byId[id]) && { title: x.title, url: R.recordURL(id), kind: tr('Record', 'Registro'), line: when(x) };
+      if (kind === 'source') return (x = c.sources.get(id)) && { title: x.source.title || tr('Untitled source', 'Fuente sin título'), url: R.sourceURL(x.record.id, x.source.id), kind: tr('Source', 'Fuente'), line: x.source.publisher || x.record.title };
+      if (kind === 'person') return (x = P.people().find(function (y) { return y.id === id; })) && { title: x.name, url: personURL(id), kind: tr('Person', 'Persona'), line: x.role };
+      if (kind === 'collection') return (x = c.collections.find(function (y) { return y.id === id; })) && { title: x.title, url: 'collections.html?collection=' + encodeURIComponent(id), kind: tr('Collection', 'Colección'), line: '' };
+      return (x = OAWebSave.list().find(function (y) { return y.href === id; })) && { title: x.title, url: x.href, kind: tr('Investigation', 'Investigación'), line: x.line };
+    }
+    // The same key as an item for cite.js.
+    function citeOf(key) {
+      var id = key.slice(key.indexOf(':') + 1), e = /^record:/.test(key) && byId[id], s = /^source:/.test(key) && (c.sources.get(id) || {}).source, log = e ? list(e.changelog) : [];
+      return e ? { kind: 'page', title: e.title, date: log.length ? log[log.length - 1].date : '', url: C.siteUrl(R.recordURL(id)) } : s ? { kind: 'source', title: s.title, by: s.publisher, url: R.safeURL(s.url) } : null;
+    }
     var clear; new MutationObserver(function () { clearTimeout(clear); if ($('desk-status').textContent) clear = setTimeout(function () { $('desk-status').textContent = ''; }, 10000); }).observe($('desk-status'), { childList: true, characterData: true, subtree: true });
     var here = function () { return A.shown() === 'research'; };
     function render() {
       $('desk-title').textContent = tr('Research Workspace', 'Espacio de investigación'); document.title = $('desk-title').textContent + ' | Our Atrocities';
       $('desk-lead').textContent = tr('Find the evidence. Question it. Build your own case.', 'Encuentre la evidencia. Cuestiónela. Arme su propio caso.');
-      root.innerHTML = '<section class="w-again" id="w-again"></section><section class="w-remind" id="w-remind" hidden aria-label="' + tr('Backup', 'Copia de seguridad') + '"></section><section class="w-questions" id="w-questions"></section><section class="w-academy" id="w-academy" hidden></section><section class="w-academy w-laboratory" id="w-laboratory" hidden></section><section class="w-shelf"><header><h2>' + tr('Your shelf', 'Su estante') + '</h2></header><div id="w-projects"></div><div class="w-bar" id="w-shelf-bar"></div><div id="desk-items"></div><p class="w-paper" id="w-paper"></p></section><section class="w-read" id="w-read"></section><section class="w-academy w-documents" id="w-documents" hidden></section><div class="w-carry" id="w-carry"></div><nav class="w-next" aria-label="' + tr('More help with research', 'Más ayuda para investigar') + '">' +
+      var old = back();
+      if (old) document.documentElement.dataset.deskVisit = 'back'; else delete document.documentElement.dataset.deskVisit;
+      root.innerHTML = '<section class="w-again" id="w-again"></section><section class="w-ways" id="w-ways"' + (old ? ' hidden' : '') + '></section><section class="w-remind" id="w-remind" hidden aria-label="' + tr('Backup', 'Copia de seguridad') + '"></section><section class="w-questions" id="w-questions"></section><section class="w-academy" id="w-academy" hidden></section><section class="w-academy w-laboratory" id="w-laboratory" hidden></section><section class="w-shelf"><header><h2>' + tr('Your shelf', 'Su estante') + '</h2></header><div id="w-projects"></div><div class="w-bar" id="w-shelf-bar"></div><div id="desk-items"></div><p class="w-paper" id="w-paper"></p></section><section class="w-read" id="w-read"></section><section class="w-academy w-documents" id="w-documents" hidden></section><div class="w-carry" id="w-carry"></div><nav class="w-next" aria-label="' + tr('More help with research', 'Más ayuda para investigar') + '">' +
         [['research.html', tr('Where to look next', 'Dónde seguir buscando'), tr('Archives, courts and collections outside this site', 'Archivos, tribunales y colecciones fuera de este sitio')], ['methodology.html', tr('How we grade sources', 'Cómo valoramos las fuentes'), tr('What counts as first-hand, and what does not', 'Qué cuenta como primera mano y qué no')], ['glossary.html', tr('Words you will meet', 'Palabras que encontrará'), tr('Research and legal terms in plain language', 'Términos de investigación y derecho en lenguaje claro')]].map(function (x) { return '<a href="' + x[0] + '"><b>' + x[1] + '</b><span>' + x[2] + '</span></a>'; }).join('') + '</nav>';
       if (/^#investigations/.test(location.hash)) tab = 'investigations'; // the link the Historical Web gives after saving
-      again(); questions(); academy(); laboratory(); projects(); shelf(); reading(); documents(); carry();
+      ways(); again(); questions(); academy(); laboratory(); projects(); shelf(); reading(); documents(); carry();
       if (tab === 'investigations') root.querySelector('.w-shelf').scrollIntoView();
     }
+    function show(el, focus) { el.scrollIntoView({ block: 'start' }); if (focus) focus.focus({ preventScroll: true }); }
     var DO = {
+      'new': function () { var w = $('w-ways'), b = root.querySelector('[data-w="new"]'); w.hidden = !w.hidden; b.setAttribute('aria-expanded', String(!w.hidden)); },
+      ask: function () { var on = V.desk().hide.indexOf('questions') < 0 && $('w-questions').querySelector('[data-w-q]'); if (on) show($('w-questions'), on); else show($('desk-ask'), $('ask-q')); },
+      shelf: function () { openProject(''); show(root.querySelector('.w-shelf'), $('w-shelf-bar').querySelector('button')); },
       name: function () { naming = true; projects(); $('w-new-name').focus(); },
       unname: function () { naming = false; projects(); $('w-projects').querySelector('[data-w="name"]').focus(); },
       'drop-project': dropProject,
@@ -352,6 +414,7 @@
       if ((b = ev.target.closest('[data-desk-tab]'))) { tab = b.dataset.deskTab; limit = 12; shelf(); $('w-shelf-bar').querySelector('[data-desk-tab="' + tab + '"]').focus(); }
       else if ((b = ev.target.closest('[data-desk-action]'))) carryOut(b.dataset.deskAction);
       else if ((b = ev.target.closest('[data-w-drop]'))) dropped(b.dataset.wDrop, b.dataset.id);
+      else if ((b = ev.target.closest('[data-w-open]'))) { openProject(b.dataset.wOpen); }
       else if ((b = ev.target.closest('[data-w-board]'))) { ev.preventDefault(); A.openBoard(b.dataset.wBoard); }
       else if ((b = ev.target.closest('[data-w-q]'))) showQuestion(+b.dataset.wQ);
       else if ((b = ev.target.closest('[data-w-ask]'))) { var q = W.questions[+b.dataset.wAsk]; A.ask(es(q, 'q'), q.records.filter(function (id) { return byId[id]; })); }
@@ -373,6 +436,12 @@
       else if (t.id === 'workspace-format') { if (STYLES.indexOf(t.value) >= 0) R.write('oa-cite-style', t.value); preview(); }
       else if (t.dataset.wSide) { var i = +t.dataset.wSide, was = sides[i], other = sides.indexOf(t.value); if (t.value) { if (other >= 0 && was) sides[other] = was; if (other < 0 || was) sides[i] = t.value; } else sides.splice(i, 1); items(); root.querySelector('[data-w-side="' + i + '"]').focus(); }
     });
+    V.apply();
+    V.listen({
+      go: function (room) { location.hash = room; },
+      project: function () { var on = function () { DO.name(); $('w-projects').scrollIntoView({ block: 'center' }); }; if (here()) on(); else { window.addEventListener('hashchange', function () { setTimeout(on); }, { once: true }); location.hash = 'research'; } },
+      changed: function () { if (here()) again(); }, failed: function () { c.msg(tr('This browser could not save the change.', 'Este navegador no pudo guardar el cambio.')); }
+    });
     // The notice that the site is moving (scripts/build_pages.py) stands above every room.
     var copy = document.querySelector('[data-save-copy]'); if (copy) copy.addEventListener('click', saveCopy);
     // Saving from the search keeps the reader's place: only the shelf, the citations and the counts are drawn again.
@@ -380,9 +449,11 @@
       var d = ev.detail || {}; if (d.on && project()) P.put(opened, d.kind + ':' + d.id, true);
       // Ask the browser not to clear this site when space runs low. Firefox would put up a question, so it is left alone there.
       if (d.on && navigator.storage && navigator.storage.persist && !/Firefox/.test(navigator.userAgent)) navigator.storage.persist().catch(function () {});
-      changed();
+      changed(); var more = d.on && c.whole(A.needs('')); if (more) more.then(changed);
     });
-    // Another tab may have changed the projects or the people.
+    // A project that could not be stored goes back to what is stored, and another tab may have changed one.
+    P.listen(function (x) { if (x.failed) c.msg(tr('This browser could not save the change.', 'Este navegador no pudo guardar el cambio.')); if (here() && $('w-projects') && (x.failed || !$('w-projects').contains(document.activeElement))) { projects(); shelf(); } });
+    // Another tab may have changed the people.
     window.addEventListener('storage', function (ev) { if (here() && (!ev.key || P.keys.indexOf(ev.key) >= 0) && !$('w-projects').contains(document.activeElement)) { projects(); shelf(); } });
 
     /* ---------- The opening is written in workspace.html, so it is there before the records are ---------- */
@@ -401,6 +472,6 @@
       document.dispatchEvent(new CustomEvent('oa-workspace-change', { detail: { kind: 'person', id: p.id, on: on } }));
     });
     if (q.value.trim()) hits(q.value.trim());
-    return { render: render, paper: paper, work: work };
+    return { render: render, paper: paper, work: work, room: room, portfolio: portfolio, fetchRoom: fetchRoom };
   } };
 })();

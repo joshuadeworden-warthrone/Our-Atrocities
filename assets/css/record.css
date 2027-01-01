@@ -204,7 +204,7 @@ html:not(.js) .verify{display:block;position:static;width:auto;height:auto;margi
  .oa-source-links a[href^="http"]::after{content:" (" attr(href) ")";font-size:8.5pt;overflow-wrap:anywhere}
 }
 
-/* A record with a picture opens on it: the photograph fills the width and the title sits over it (Joshua chose this look, Dec 29).
+/* A record with a picture opens on it: the photograph fills the width and the title sits over it (the editor chose this look, Dec 29).
    Until a content note is read the picture stays hidden, so the heading keeps its plain card until then. */
 html.record-page{overflow-x:clip}
 /* --z is the larger-text zoom on .record-main, so the full width stays the screen's width at every text size. */

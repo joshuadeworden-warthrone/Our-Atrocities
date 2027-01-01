@@ -37,6 +37,7 @@
   function src(e, id) { return list(e && e.sources).find(function (s) { return s.id === id; }); }
   // Everything in a record a student can pick up, with the sources that stand beside each sentence.
   function passages(e) {
+    if (e.light) return [];
     var s = e.sections || {}, out = [], ids = function (x) { return x && src(e, x) ? [x] : []; };
     var prose = function (label, t) { sentences(t).forEach(function (x) { out.push({ label: label, kind: 'record', text: bare(x), sources: marks(e, x) }); }); };
     prose(tr('What happened', 'Qué ocurrió'), s.what_happened); prose(tr('Who was affected', 'Quiénes fueron afectados'), s.who_was_affected); prose(tr('What the records show', 'Qué muestran los registros'), s.what_the_records_show);
@@ -114,10 +115,11 @@
     ['research', tr('My research', 'Mi investigación'), function () { return R.ids('record').length + R.ids('source').length + R.ids('collection').length; }],
     ['cases', tr('Investigate', 'Investigar'), function () { return Object.keys(D.cases).length; }],
     ['board', tr('Evidence board', 'Tablero de evidencias'), function () { return list(current().cards).length; }],
-    ['assignments', tr('Assignments', 'Tareas'), function () { return Object.keys(map(KEY.work)).length; }]
+    ['assignments', tr('Assignments', 'Tareas'), function () { return Object.keys(map(KEY.work)).length; }],
+    ['portfolio', tr('Portfolio', 'Portafolio'), function () { return 0; }]
   ];
   // What each number counts, for a reader who cannot see where it sits.
-  var COUNTS = { research: tr('saved', 'guardados'), cases: tr('cases', 'casos'), board: tr('cards', 'tarjetas'), assignments: tr('assignments', 'tareas') };
+  var COUNTS = { research: tr('saved', 'guardados'), cases: tr('cases', 'casos'), board: tr('cards', 'tarjetas'), assignments: tr('assignments', 'tareas'), portfolio: '' };
   function rooms(on) {
     return '<nav class="rooms" aria-label="' + tr('Workspace sections', 'Secciones del espacio') + '">' + ROOMS.map(function (r) { return '<a href="workspace.html#' + r[0] + '"' + (r[0] === on ? ' aria-current="page"' : '') + '><b>' + r[1] + '</b><span' + (r[2]() ? '' : ' hidden') + '>' + r[2]() + '<span class="oa-sr"> ' + COUNTS[r[0]] + '</span></span></a>'; }).join('') + '</nav>';
   }
@@ -127,15 +129,26 @@
   var shown = '';
   // Teacher pages and student pages have their own addresses. A link to the wrong one moves over, so old links keep working.
   var TEACH = document.body.classList.contains('teachers'), T;
-  var FOR_STUDENTS = ['research', 'cases', 'board', 'assignments', 'assignment'], STUDENT_PAPER = ['case', 'outline', 'work', 'research'];
+  var FOR_STUDENTS = ['research', 'project', 'cases', 'board', 'assignments', 'assignment', 'portfolio'], STUDENT_PAPER = ['case', 'outline', 'work', 'research', 'project'];
   function elsewhere(first, p) {
     var student = first === 'print' ? STUDENT_PAPER.indexOf(p[1]) >= 0 : FOR_STUDENTS.indexOf(first) >= 0;
     if (TEACH ? !student : first !== 'teach' && (first !== 'print' || student)) return false;
     location.replace(TEACH ? 'workspace.html' + location.hash : 'teachers.html' + (first === 'print' ? location.hash : p[1] === 'build' ? '#build' : '')); return true;
   }
+  // The records whose whole text a room may use: what is saved, what is on a board, in an assignment or in a case that was begun, and what the address names.
+  function needs(h) {
+    var out = R.ids('record').concat(R.ids('source').map(function (k) { return k.split(':')[0]; })), b = boards(), w = map(KEY.work), k = K.all(), add = /&add=([^&]+)/.exec(h), one = /^assignment=(.+)$/.exec(h), a;
+    Object.keys(b).forEach(function (id) { out = out.concat(list(b[id].records), list(b[id].cards).map(function (c) { return c && c.record; })); });
+    Object.keys(w).map(function (id) { return String(w[id] && w[id].code || ''); }).concat(one ? one[1] : []).forEach(function (c) { if ((a = decode(c))) out = out.concat(a.r); });
+    Object.keys(D.cases).forEach(function (id) { if (k[id] || /^(print\/)?cases?(\/|$)/.test(h)) out.push(D.cases[id].record); }); if (add) out.push(add[1]);
+    // An open project: what is in it, and the records its evidence came from.
+    var open = /^(?:print\/)?project\/([^/]+)/.exec(h), pr = open && window.OAProjects && OAProjects.get(open[1]); if (pr) out = out.concat(pr.items.concat(list(pr.evidence).map(function (x) { return x.source || ''; })).filter(function (x) { return /^(record|source):/.test(x); }).map(function (x) { return x.split(':')[1]; }));
+    return out;
+  }
   function route(ev) {
     var h = decodeURIComponent(location.hash.slice(1)), p = h.split('/'), slot = $('rooms'), first = p[0].split('&')[0].split('=')[0];
     if (elsewhere(first, p)) return;
+    var here = location.hash, wait = ctx.whole && ctx.whole(needs(h)) || ctx.fetchRoom && ctx.fetchRoom(p); if (wait) { wait.then(function () { if (location.hash === here) route(ev); }); return; }
     document.body.classList.remove('is-paper', 'is-case', 'has-cover'); document.querySelectorAll('.case-cover').forEach(function (x) { x.remove(); }); eyebrow();
     if (TEACH) {
       slot.innerHTML = ''; root.className = 'room-teach'; var jumped = false;
@@ -145,10 +158,12 @@
       if (ev && !jumped) { window.scrollTo(0, 0); if (first !== 'print') { $('desk-title').tabIndex = -1; $('desk-title').focus({ preventScroll: true }); } }
       return;
     }
-    var room = first === 'assignment' ? 'assignments' : ROOMS.some(function (r) { return r[0] === first; }) ? first : first === 'print' ? '' : 'research';
-    document.documentElement.dataset.deskRoom = room || 'print'; slot.innerHTML = room ? rooms(room) : ''; root.className = room ? 'room-' + room : 'room-paper'; shown = room || 'print';
+    var room = first === 'assignment' ? 'assignments' : first === 'project' && ctx.room() ? 'project' : first === 'portfolio' && !ctx.portfolio() ? 'research' : ROOMS.some(function (r) { return r[0] === first; }) ? first : first === 'print' ? '' : 'research';
+    document.documentElement.dataset.deskRoom = room || 'print'; slot.innerHTML = room ? rooms(room === 'project' ? 'research' : room) : ''; root.className = room ? 'room-' + room : 'room-paper'; shown = room || 'print';
     if (first === 'print') paper(p.slice(1));
     else if (room === 'board') { var add = /&add=([^&]+)/.exec(h); boardView(add && add[1]); }
+    else if (room === 'project') ctx.room().view(p[1], p[2]);
+    else if (room === 'portfolio') ctx.portfolio().view();
     else if (room === 'cases') p[1] ? K.view(p[1]) : K.list();
     else if (first === 'assignment') openAssignment(location.hash.slice('#assignment='.length));
     else if (room === 'assignments') assignmentList();
@@ -190,7 +205,7 @@
     if (add && byId[add]) { picked = add; query = ''; if (list(b.records).indexOf(add) < 0) { b.records = list(b.records).concat(add); store(b); } history.replaceState(null, '', location.href.split('#')[0] + '#board'); }
     head(tr('Evidence board', 'Tablero de evidencias'), tr('Pick sentences and quotes from the records, sort them, and turn them into an outline with citations.', 'Elija oraciones y citas de los registros, ordénelas y conviértalas en un esquema con citas.'));
     root.innerHTML = '<div class="room-bar">' + (ids.length ? '<label>' + tr('Board', 'Tablero') + ' <select id="board-pick">' + boardNames(b) + '</select></label>' : '<span class="small">' + tr('Your board is saved in this browser as you work.', 'Su tablero se guarda en este navegador mientras trabaja.') + '</span>') +
-      '<div class="desk-actions"><button type="button" class="btn" data-room="new-board">' + tr('New board', 'Nuevo tablero') + '</button>' + (ids.length ? '<button type="button" class="btn" data-room="drop-board">' + tr('Delete this board', 'Eliminar este tablero') + '</button>' : '') + '<a class="btn primary" href="workspace.html#print/outline">' + tr('Make my outline', 'Crear mi esquema') + '</a></div></div>' +
+      '<div class="desk-actions"><button type="button" class="btn" data-room="new-board">' + tr('New board', 'Nuevo tablero') + '</button>' + (ids.length ? '<button type="button" class="btn" data-room="drop-board">' + tr('Delete this board', 'Eliminar este tablero') + '</button>' + (ctx.room ? '<a class="btn" href="workspace.html#project/from/' + b.id + '">' + tr('Open as a project', 'Abrir como proyecto') + '</a>' : '') : '') + '<a class="btn primary" href="workspace.html#print/outline">' + tr('Make my outline', 'Crear mi esquema') + '</a></div></div>' +
       '<section class="panel board-claim"><label>' + tr('My question', 'Mi pregunta') + '<input id="board-question" maxlength="' + LIMIT.line + '" value="' + esc(b.question) + '" placeholder="' + tr('What are you trying to find out?', '¿Qué quiere averiguar?') + '"></label><label>' + tr('My claim', 'Mi afirmación') + '<textarea id="board-claim" rows="2" placeholder="' + tr('Your answer so far. You can change it as the evidence changes.', 'Su respuesta hasta ahora. Puede cambiarla con la evidencia.') + '">' + esc(b.claim) + '</textarea></label></section>' +
       '<div id="board-check"></div><div class="board-grid"><section class="panel board-find" aria-labelledby="find-h"><h2 id="find-h">' + tr('Find evidence', 'Buscar evidencia') + '</h2><div id="finder"></div></section><div class="board-cols" id="board-cols"></div></div>';
     finder(); columns();
@@ -241,10 +256,10 @@
         var h = p.label !== last ? '<h4>' + esc(p.label) + '</h4>' : ''; last = p.label;
         var on = used.indexOf(p.text) >= 0;
         return h + '<div class="find-line' + (on ? ' is-used' : '') + '"><p>' + (p.kind === 'quote' ? '“' + esc(p.text) + '”' : esc(p.text)) + '</p>' + (p.who ? '<small>' + esc(p.who) + '</small>' : '') + '<small>' + (p.sources.length ? p.sources.length + ' ' + (p.sources.length === 1 ? tr('source marked', 'fuente marcada') : tr('sources marked', 'fuentes marcadas')) : tr('No source marked here', 'Sin fuente marcada')) + '</small>' + (on ? '<span class="on-board">' + tr('On your board', 'En su tablero') + '</span>' : addButtons(i)) + '</div>';
-      }).join('') + '</div>' +
-      '<details class="own-words"><summary>' + tr('Add a quote from a source I read', 'Añadir una cita de una fuente que leí') + '</summary><label>' + tr('Source', 'Fuente') + '<select id="own-source">' + list(e.sources).map(function (s) { return '<option value="' + esc(s.id) + '">' + esc(s.title) + '</option>'; }).join('') + '</select></label><p class="small"><a id="own-open" target="_blank" rel="noopener noreferrer">' + tr('Open this source ↗', 'Abrir esta fuente ↗') + '</a></p><label>' + tr('Exact words', 'Palabras exactas') + '<textarea id="own-text" rows="3"></textarea></label><label>' + tr('Page or section', 'Página o sección') + '<input id="own-page" maxlength="80"></label>' + addButtons('own') + '</details>';
+      }).join('') + (e.light ? '<p class="empty">' + tr('This record could not be loaded. Check your connection and refresh the page.', 'No se pudo cargar este registro. Revise su conexión y actualice la página.') + '</p>' : '') + '</div>' + (e.light ? '' :
+      '<details class="own-words"><summary>' + tr('Add a quote from a source I read', 'Añadir una cita de una fuente que leí') + '</summary><label>' + tr('Source', 'Fuente') + '<select id="own-source">' + list(e.sources).map(function (s) { return '<option value="' + esc(s.id) + '">' + esc(s.title) + '</option>'; }).join('') + '</select></label><p class="small"><a id="own-open" target="_blank" rel="noopener noreferrer">' + tr('Open this source ↗', 'Abrir esta fuente ↗') + '</a></p><label>' + tr('Exact words', 'Palabras exactas') + '<textarea id="own-text" rows="3"></textarea></label><label>' + tr('Page or section', 'Página o sección') + '<input id="own-page" maxlength="80"></label>' + addButtons('own') + '</details>');
     el.insertAdjacentHTML('beforeend', noteBox());
-    var pick = $('own-source'), link = function () { var s = src(e, pick.value); $('own-open').href = s ? R.safeURL(s.url) : ''; }; pick.addEventListener('change', link); link();
+    var pick = $('own-source'); if (!pick) return; var link = function () { var s = src(e, pick.value); $('own-open').href = s ? R.safeURL(s.url) : ''; }; pick.addEventListener('change', link); link();
     var sift = function () { var q = lineQ.trim().toLowerCase(); el.querySelectorAll('.find-line').forEach(function (x) { x.hidden = !!q && x.textContent.toLowerCase().indexOf(q) < 0; }); el.querySelectorAll('.find-list h4').forEach(function (x) { var y = x.nextElementSibling, on = false; while (y && y.tagName !== 'H4') { on = on || !y.hidden; y = y.nextElementSibling; } x.hidden = !on; }); };
     $('line-q').addEventListener('input', function () { lineQ = this.value; sift(); }); sift();
   }
@@ -299,7 +314,7 @@
     root.innerHTML = '<section class="panel"><form id="paste-link" class="paste-link"><label>' + tr('Paste an assignment link', 'Pegue el enlace de una tarea') + '<input id="paste-url" type="text" autocomplete="off" placeholder="https://…#assignment=…"></label><button class="btn primary">' + tr('Open', 'Abrir') + '</button></form></section>' +
       '<section class="panel" id="desk-items">' + (ids.map(function (id) { var w = all[id], a = decode(String(w.code || '')); if (!a) return ''; var n = a.q.filter(function (q, i) { return ((w.answers || {})[i] || '').trim(); }).length;
         return '<article class="desk-item"><div><h3><a href="workspace.html#assignment=' + esc(w.code) + '">' + esc(a.t || tr('Assignment', 'Tarea')) + '</a></h3><p class="small">' + (a.d ? esc(tr('Due: ', 'Entrega: ') + a.d) + ' · ' : '') + n + ' ' + tr('of', 'de') + ' ' + a.q.length + ' ' + tr('answered', 'respondidas') + '</p></div><button type="button" class="btn" data-room="drop-work" data-id="' + esc(id) + '">' + tr('Remove', 'Quitar') + '</button></article>'; }).join('') || '<p class="empty">' + tr('No assignments on this device yet.', 'Aún no hay tareas en este dispositivo.') + '</p>') + '</section>' +
-      '<section class="panel room-clear"><h2>' + tr('Using a shared computer?', '¿Usa una computadora compartida?') + '</h2><p>' + tr('Print or copy your work, then clear it so the next person cannot read it. This removes your assignments, cases and evidence boards. Saved records and notes stay.', 'Imprima o copie su trabajo y luego bórrelo para que nadie más lo lea. Se eliminan sus tareas, casos y tableros. Los registros y notas guardados permanecen.') + '</p><button type="button" class="btn" data-room="clear">' + tr('Clear my school work', 'Borrar mi trabajo escolar') + '</button></section>';
+      '<section class="panel room-clear"><h2>' + tr('Using a shared computer?', '¿Usa una computadora compartida?') + '</h2><p>' + tr('Print or copy your work, then clear it so the next person cannot read it. This removes your assignments, cases and evidence boards. Saved records and notes stay. Finished lessons can be deleted in your portfolio.', 'Imprima o copie su trabajo y luego bórrelo para que nadie más lo lea. Se eliminan sus tareas, casos y tableros. Los registros y notas guardados permanecen. Las lecciones terminadas se borran en su portafolio.') + '</p><button type="button" class="btn" data-room="clear">' + tr('Clear my school work', 'Borrar mi trabajo escolar') + '</button></section>';
     $('paste-link').addEventListener('submit', function (ev) { ev.preventDefault(); var m = /#assignment=([A-Za-z0-9_-]+)/.exec($('paste-url').value); if (m && decode(m[1])) location.hash = 'assignment=' + m[1]; else say(tr('That does not look like a full assignment link.', 'Ese no parece un enlace completo de tarea.')); });
   }
 
@@ -533,15 +548,17 @@
     else if (kind === 'case' && K.has(id)) { html = K.report(id); back = 'cases/' + id; }
     else if (kind === 'assignment') { html = assignmentPaper(draft()); back = 'build'; }
     else if (kind === 'research' && ctx.paper) { html = ctx.paper(id || '', style); back = 'research'; cites = true; }
+    else if (kind === 'project' && ctx.room && ctx.room()) { html = ctx.room().paper(id, style); back = 'project/' + id + '/report'; cites = true; }
     else if (kind === 'outline') { html = outline(current(), style); back = 'board'; cites = true; }
     else if (kind === 'work' && (w = map(KEY.work)[id]) && decode(String(w.code))) { html = workPaper(w, decode(w.code), style); back = 'assignment=' + w.code; cites = !!w.board; }
+    else if (TEACH) html = T.paper(kind, id) || '';
     if (!html) { go(TEACH ? 'lessons' : 'research'); return; }
     if (TEACH) T.plain('', '');
-    if (!back && TEACH) back = { guide: 1, quiz: 1, preview: 1, home: 1, standards: 1 }[kind] && own(D.class.guides) ? 'lesson/' + id : kind === 'standards' && !id ? 'standards' : id === D.class.start.case ? 'start' : K.has(id) || id === 'cases' ? 'investigate' : 'handouts';
+    if (!back && TEACH) back = kind === 'opener' ? 'openers' : { guide: 1, quiz: 1, preview: 1, home: 1, standards: 1, support: 1 }[kind] && own(D.class.guides) ? 'lesson/' + id : kind === 'standards' && !id ? 'standards' : id === D.class.start.case ? 'start' : K.has(id) || id === 'cases' ? 'investigate' : 'handouts';
     var title = C.plain((/<h1>(.*?)<\/h1>/.exec(html) || ['', ''])[1]);
     head(title, ''); document.body.classList.add('is-paper');
     root.innerHTML = '<div class="paper-bar"><a class="btn" href="' + (TEACH ? 'teachers' : 'workspace') + '.html#' + back + '">← ' + tr('Back', 'Volver') + '</a><div class="desk-actions">' + (kind === 'standards' || kind === 'guide' ? '<label class="paper-style">' + tr('Grades', 'Grados') + '<select id="paper-band"><option value="9">9, 10</option><option value="11"' + (band() === '11' ? ' selected' : '') + '>11, 12</option></select></label>' : '') + (cites ? '<label class="paper-style">' + tr('Citation style', 'Estilo de cita') + '<select id="paper-style">' + C.styles.map(function (s) { return '<option value="' + s[0] + '"' + (s[0] === style ? ' selected' : '') + '>' + s[1] + '</option>'; }).join('') + '</select></label>' : '') +
-      '<button type="button" class="btn" data-room="copy-paper">' + tr('Copy for a document', 'Copiar para un documento') + '</button><button type="button" class="btn primary" data-room="print">' + tr('Print or save as PDF', 'Imprimir o guardar en PDF') + '</button></div></div><article class="paper" lang="' + (kind === 'research' ? R.lang() : 'en') + '" id="paper">' + html + '<p class="p-site">Our Atrocities · ' + esc(pageUrl('')) + '</p></article>';
+      '<button type="button" class="btn" data-room="copy-paper">' + tr('Copy for a document', 'Copiar para un documento') + '</button><button type="button" class="btn primary" data-room="print">' + tr('Print or save as PDF', 'Imprimir o guardar en PDF') + '</button></div></div><article class="paper" lang="' + (kind === 'research' || kind === 'project' ? R.lang() : TEACH ? T.paperLang(kind) : 'en') + '" id="paper">' + html + '<p class="p-site">Our Atrocities · ' + esc(pageUrl('')) + '</p></article>';
     if ($('paper-band')) $('paper-band').addEventListener('change', function () { R.write('oa-grade-band', this.value); paper(p); });
     if ($('paper-style')) $('paper-style').addEventListener('change', function () { R.write('oa-cite-style', this.value); paper(p); });
     // A phone reads a code easily only while the link is short enough.
@@ -576,6 +593,12 @@
     'kept-drop': function (b) { confirmFirst(b, 'kept' + b.dataset.id, function () { drop(KEY.kept, b.dataset.id); keptBox(); }); },
     'gentler': function (b) { var d = draft(), make = function () { fromLesson(b.dataset.id, gentle(b.dataset.id).map(function (e) { return e.id; })); say(tr('Gentler version ready. It leaves out the records with the hardest topics.', 'Versión más suave lista. Deja fuera los registros más duros.')); }; if (d.r.length || d.q.length || d.n || d.c) confirmFirst(b, 'gentle' + b.dataset.id, make); else make(); if (sure) b.textContent = tr('Replace my draft?', '¿Reemplazar mi borrador?'); },
     'from-case': function (b) { var c = D.cases[b.dataset.id], d = draft(), make = function () { put(clean({ t: c.title, c: b.dataset.id, q: ['Which document changed your mind, or came closest? Explain why.', 'What document would you still want to find? Who might have it?'] })); go('build'); }; if (d.r.length || d.q.length || d.n || d.c) confirmFirst(b, 'case' + b.dataset.id, make); else make(); if (sure) b.textContent = tr('Replace my draft?', '¿Reemplazar mi borrador?'); },
+    'from-unit': function (b) {
+      var r = [].map.call(root.querySelectorAll('[data-unit-record]:checked'), function (x) { return x.dataset.unitRecord; }), d = draft(), u = T.unit(b.dataset.id);
+      if (!r.length) { say(tr('Tick at least one record first.', 'Marque primero al menos un registro.')); return; }
+      var make = function () { put(clean({ t: u.title, r: r, q: [u.question], b: 1 })); go('build'); };
+      if (d.r.length || d.q.length || d.n || d.c) confirmFirst(b, 'unit' + b.dataset.id + r.join(), make); else make(); if (sure) b.textContent = tr('Replace my draft?', '¿Reemplazar mi borrador?');
+    },
     'b-reset': function (b) { confirmFirst(b, 'reset', function () { put(clean({})); buildView(); }); },
     'copy-link': function () { var l = linkOf(draft()); (navigator.clipboard ? navigator.clipboard.writeText(l) : Promise.reject()).then(function () { say(tr('Student link copied.', 'Enlace copiado.')); }, function () { $('b-qr').innerHTML = '<textarea readonly rows="4" aria-label="' + tr('Student link', 'Enlace para estudiantes') + '">' + esc(l) + '</textarea>'; $('b-qr').firstChild.select(); }); },
     'qr': function () { var l = linkOf(draft()); if (l.length > 2300) { $('b-qr').innerHTML = '<p class="small">' + tr('This assignment is too long for a code that phones can read. Share the link instead, or shorten the instructions.', 'La tarea es demasiado larga para un código legible. Comparta el enlace o acorte las instrucciones.') + '</p>'; return; } qr(l).then(function (svg) { $('b-qr').innerHTML = '<div class="qr">' + svg + '</div>'; }, function () { say(tr('The code could not be drawn.', 'No se pudo crear el código.')); }); },
@@ -587,7 +610,7 @@
   function listen() {
     root.addEventListener('click', function (ev) {
       var b = ev.target.closest('[data-room]'); if (b) { DO[b.dataset.room](b); return; }
-      if ((b = ev.target.closest('[data-record]'))) { picked = b.dataset.record; lineQ = ''; finder(); root.querySelector('.find-list').focus({ preventScroll: true }); return; }
+      if ((b = ev.target.closest('[data-record]'))) { var pick = b.dataset.record, on = current().id; Promise.resolve(ctx.whole && ctx.whole([pick])).then(function () { if (shown !== 'board' || current().id !== on) return; picked = pick; lineQ = ''; finder(); root.querySelector('.find-list').focus({ preventScroll: true }); }); return; }
       if ((b = ev.target.closest('[data-pick]'))) { addCard(b.dataset.pick, b.dataset.to); return; }
       if ((b = ev.target.closest('[data-drop-card]'))) { var x = current(), id = b.closest('[data-card]').dataset.card; gone = { board: x.id, at: x.cards.findIndex(function (c) { return c.id === id; }) }; gone.card = x.cards.splice(gone.at, 1)[0]; store(x); columns(); if (picked) finder(); undoLine(); return; }
       if ((b = ev.target.closest('[data-up]'))) { var y = current(), me = b.closest('[data-card]').dataset.card, i = y.cards.findIndex(function (c) { return c.id === me; }), j = i - 1; while (j >= 0 && y.cards[j].col !== y.cards[i].col) j--; if (j < 0) { say(tr('This card is already first.', 'Esta tarjeta ya es la primera.')); return; } y.cards.splice(j, 0, y.cards.splice(i, 1)[0]); store(y); columns(); var up = root.querySelector('[data-card="' + me + '"] [data-up]'); if (up) up.focus(); }
@@ -605,15 +628,16 @@
 
   /* ---------- For the front of the workspace ---------- */
   // Unfinished work, newest first: boards with something on them, cases that are open, assignments with an answer missing.
-  function recent() {
+  // Begun and not finished, for the front page. whole: the finished ones too, for the portfolio.
+  function recent(whole) {
     var out = [], b = boards(), w = map(KEY.work), k = K.all();
-    Object.keys(b).forEach(function (id) { var x = b[id], n = list(x.cards).length; if (n || x.question || x.claim) out.push({ kind: tr('Evidence board', 'Tablero de evidencias'), title: x.question || tr('Untitled board', 'Tablero sin título'), line: n ? n + ' ' + (n === 1 ? tr('piece of evidence', 'evidencia') : tr('pieces of evidence', 'evidencias')) + (x.claim ? '' : tr('. No claim yet', '. Aún sin afirmación')) : tr('No evidence on it yet', 'Aún sin evidencias'), href: 'workspace.html#board', board: id, at: x.at || 0 }); });
-    Object.keys(k).forEach(function (id) { if (!K.has(id) || k[id].done) return; out.push({ kind: tr('Case', 'Caso'), title: D.cases[id].title, line: D.cases[id].question, href: 'workspace.html#cases/' + id, at: k[id].at || 0 }); });
-    Object.keys(w).forEach(function (id) { var a = decode(String(w[id].code || '')); if (!a) return; var n = a.q.filter(function (q, i) { return ((w[id].answers || {})[i] || '').trim(); }).length; if (a.q.length && n === a.q.length) return; out.push({ kind: tr('Assignment', 'Tarea'), title: a.t || tr('Assignment', 'Tarea'), line: (a.q.length ? n + ' ' + tr('of', 'de') + ' ' + a.q.length + ' ' + tr('answered', 'respondidas') : '') + (a.d ? (a.q.length ? '. ' : '') + tr('Due: ', 'Entrega: ') + a.d : ''), href: 'workspace.html#assignment=' + w[id].code, at: w[id].at || 0 }); });
+    Object.keys(b).forEach(function (id) { var x = b[id], n = list(x.cards).length; if (n || x.question || x.claim) out.push({ kind: tr('Evidence board', 'Tablero de evidencias'), title: x.question || tr('Untitled board', 'Tablero sin título'), asks: x.claim ? '' : x.question || '', line: n ? n + ' ' + (n === 1 ? tr('piece of evidence', 'evidencia') : tr('pieces of evidence', 'evidencias')) + (x.claim ? '' : tr('. No claim yet', '. Aún sin afirmación')) : tr('No evidence on it yet', 'Aún sin evidencias'), href: 'workspace.html#board', board: id, at: x.at || 0 }); });
+    Object.keys(k).forEach(function (id) { if (!K.has(id) || k[id].done && !whole) return; out.push({ done: !!k[id].done, kind: tr('Case', 'Caso'), title: D.cases[id].title, line: D.cases[id].question, href: 'workspace.html#cases/' + id, at: k[id].at || 0 }); });
+    Object.keys(w).forEach(function (id) { var a = decode(String(w[id].code || '')); if (!a) return; var n = a.q.filter(function (q, i) { return ((w[id].answers || {})[i] || '').trim(); }).length; var all = a.q.length > 0 && n === a.q.length; if (all && !whole) return; out.push({ done: all, kind: tr('Assignment', 'Tarea'), title: a.t || tr('Assignment', 'Tarea'), line: (a.q.length ? n + ' ' + tr('of', 'de') + ' ' + a.q.length + ' ' + tr('answered', 'respondidas') : '') + (a.d ? (a.q.length ? '. ' : '') + tr('Due: ', 'Entrega: ') + a.d : ''), href: 'workspace.html#assignment=' + w[id].code, at: w[id].at || 0 }); });
     return out.sort(function (x, y) { return y.at - x.at; });
   }
   function ask(question, records) { var all = boards(), id = Object.keys(all).find(function (x) { return all[x].question === question; }); if (id) show(id); else newBoard(question, records); picked = ''; go('board'); }
-  function refreshRooms() { if (!TEACH && shown && shown !== 'print') $('rooms').innerHTML = rooms(shown); }
+  function refreshRooms() { if (!TEACH && shown && shown !== 'print') $('rooms').innerHTML = rooms(shown === 'project' ? 'research' : shown); }
 
   /* ---------- The same page open in two tabs ---------- */
   // Each tab shows what the other one saved, so neither writes old words over new ones. Nothing is written here.
@@ -658,16 +682,18 @@
   }
 
   function start(c) {
+    // The teachers' page waits for its units and openers too. They were asked for when its scripts ran.
+    if (TEACH && c.kit === undefined) { (window.OATeachKit ? window.OATeachKit.ready : Promise.resolve(null)).then(function (k) { c.kit = k; start(c); }); return; }
     ctx = c; root = c.root; c.records.forEach(function (e) { byId[e.id] = e; });
     D.tours = c.tours || {}; D.learning = (c.learning || {}).events || {}; D.class = c.classroom || D.class;
     D.cases = (c.cases || {}).cases || {}; D.media = (c.media || {}).events || {}; D.slides = c.slides || {}; Object.keys(D.cases).forEach(function (id) { if (!byId[D.cases[id].record]) delete D.cases[id]; });
     K = window.OACases.create({ tr: tr, esc: esc, $: $, root: root, list: list, map: map, keep: keep, take: take, write: R.write, say: say, go: go, head: head, src: src, lines: lines, nameRow: nameRow, confirm: confirmFirst, safeURL: R.safeURL, sourceURL: R.sourceURL, cases: function () { return D.cases; }, card: function (id) { var x = c.workspace && c.workspace.cards || {}; return x[id]; }, photo: function (id, i) { return list(D.media[id])[i]; }, record: function (id) { return byId[id]; },
       board: function (question, claim, record, cards) { var b = newBoard(question, [record]); b.claim = claim; b.cards = cards.map(function (x) { return Object.assign({ id: uid(), col: 'for', record: record }, x); }); store(b); picked = record; go('board'); say(tr('Your evidence is on a new board. Sort each card into the right column.', 'Su evidencia está en un tablero nuevo. Ordene cada tarjeta en su columna.')); } });
-    if (TEACH) T = window.OATeachers.create({ tr: tr, esc: esc, $: $, root: root, list: list, data: D, lang: R.lang(), go: go, head: head, safeURL: R.safeURL, records: ctx.records, record: function (id) { return byId[id]; }, recordLink: recordLink,
+    if (TEACH) T = window.OATeachers.create({ kit: c.kit, lines: lines, pageUrl: pageUrl, code: function (x) { return code(x, band()); }, tr: tr, esc: esc, $: $, root: root, list: list, data: D, lang: R.lang(), go: go, head: head, safeURL: R.safeURL, records: ctx.records, record: function (id) { return byId[id]; }, recordLink: recordLink,
       lessonKeys: lessonKeys, coreOf: coreOf, gentle: gentle, mentions: mentions, mentionsOf: mentionsOf, minutes: minutes, grade: grade, chartData: chartData, families: function (fn) { return inFamilies(shownIn(Object.keys(D.class.standards)), fn); },
       papers: { guide: guidePaper, preview: previewPaper, quiz: quizPaper, home: homePaper, standards: lessonStandards, packet: packetPaper, said: saidPaper, source: SHEETS.source, organizer: SHEETS.organizer, letter: letterPaper, casefile: K.file, team: K.team } });
     K.listen(root); listen(); route();
-    window.addEventListener('storage', function (ev) { sync(ev.key); }); window.addEventListener('pageshow', function (ev) { if (ev.persisted) sync(); });
+    window.addEventListener('storage', function (ev) { var wait = c.whole && c.whole(needs('')); if (wait) wait.then(function () { sync(ev.key); }); else sync(ev.key); }); window.addEventListener('pageshow', function (ev) { if (ev.persisted) sync(); });
   }
-  window.OAClassroom = { start: start, shown: function () { return shown; }, backup: backup, restore: restore, keys: function () { return [KEY.boards, KEY.work, KEY.kept, KEY.draft, KEY.active, K.key]; }, sentences: sentences, passages: passages, encode: encode, recent: recent, ask: ask, find: find, refreshRooms: refreshRooms, openBoard: function (id) { if (boards()[id]) show(id); picked = ''; go('board'); } };
+  window.OAClassroom = { start: start, needs: needs, shown: function () { return shown; }, backup: backup, restore: restore, keys: function () { return [KEY.boards, KEY.work, KEY.kept, KEY.draft, KEY.active, K.key]; }, sentences: sentences, passages: passages, head: head, encode: encode, recent: recent, board: function (id) { return boards()[id]; }, ask: ask, find: find, refreshRooms: refreshRooms, openBoard: function (id) { if (boards()[id]) show(id); picked = ''; go('board'); } };
 })();

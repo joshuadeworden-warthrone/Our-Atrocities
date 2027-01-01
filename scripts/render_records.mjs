@@ -119,7 +119,7 @@ function render(e) {
     `<script>window.OARecordBack&&OARecordBack()</script>` +
     `<article id="story" class="story record${note ? ' is-noted' : ''}" data-story="${esc(e.id)}">` +
     (note ? `<script>window.OARecordNote&&OARecordNote()</script>` : '');
-  // A record with a picture opens on it, full width, with the title over it (Joshua chose this look, Dec 29).
+  // A record with a picture opens on it, full width, with the title over it (the editor chose this look, Dec 29).
   h += `<header class="record-head${(media[e.id] || [])[0] ? ' has-photo' : ''}"><div class="record-title"><div class="oa-story-tags">${[e.type.primary, ...(e.type.secondary || [])].map(t => { const i = Story.typeInfo[t] || {label: t, color: '#888'}; return `<span class="tag" style="border-color:${i.color}">${esc(i.label)}</span>`; }).join('')}</div>` +
     `<h1>${esc(e.title)}</h1>` +
     (parent ? `<p class="part-of">Part of <a href="events/${esc(parent.id)}.html">${esc(parent.title)}</a></p>` : '') +

@@ -7,6 +7,7 @@ How it works and how to add a lesson: docs/academy.md. scripts/build_pages.py ru
 """
 import json, re, sys
 from build_now import ROOT, e_, es, read
+from build_lessons import lessons
 
 WEIGH = [("Little", "Poco"), ("Some", "Algo"), ("A lot", "Mucho")]
 KINDS = {"weigh", "choose", "mark"}
@@ -111,13 +112,13 @@ def head(ctx, title, desc, path, root):
     v = f'?v={ctx["version"]}'
     return (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{e_(title)} | Our Atrocities</title><meta name="description" content="{e_(desc)}">\n'
             f'{ctx["seo"](title, desc, path)}\n<link rel="icon" href="{root}assets/img/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="{root}assets/img/favicon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="{root}assets/img/apple-touch-icon.png">'
-            f'<link rel="stylesheet" href="{root}assets/css/research.css{v}"><link rel="stylesheet" href="{root}assets/css/academy.css{v}"><script>document.documentElement.classList.add("aca-js")</script></head>\n'
+            f'<link rel="stylesheet" href="{root}assets/css/research.css{v}"><link rel="stylesheet" href="{root}assets/css/academy.css{v}"><link rel="stylesheet" href="{root}assets/css/learned.css{v}"><script>document.documentElement.classList.add("aca-js")</script></head>\n'
             f'<body><!-- Written by scripts/build_academy.py. Edit that file or data/academy/, not this one. --><a class="skip" href="#main">Skip to content</a>{ctx["header"](root)}\n')
 
 
 def tail(ctx, root):
     v = f'?v={ctx["version"]}'
-    return f'{FOOT.format(r=root)}<script defer src="{root}assets/js/research-tools.js{v}"></script><script defer src="{root}assets/js/academy.js{v}"></script><script defer src="{root}assets/js/shared-navigation.js{v}"></script></body></html>\n'
+    return f'{FOOT.format(r=root)}<script defer src="{root}assets/js/research-tools.js{v}"></script><script defer src="{root}assets/js/learned.js{v}"></script><script defer src="{root}assets/js/academy.js{v}"></script><script defer src="{root}assets/js/shared-navigation.js{v}"></script></body></html>\n'
 
 
 def lesson_page(ctx, c, n, meta, x):
@@ -147,7 +148,7 @@ def lesson_page(ctx, c, n, meta, x):
 <ol class="aca-steps" id="steps">{steps}</ol>
 <div class="aca-row" id="aca-row" hidden><button type="button" class="btn secondary" id="aca-back" data-es="Atrás">Back</button><button type="button" class="btn primary" id="aca-next" data-es="Siguiente">Next</button></div>
 <div class="aca-end" id="end"><section aria-labelledby="learned-h"><h2 id="learned-h" tabindex="-1" data-es="Lo que practicaste">What you practiced</h2>
-<p>{es("Three questions to carry to anything you read:", "Tres preguntas para llevar a todo lo que leas:")}</p><ol class="aca-three">{three}</ol><ul class="aca-learned">{learned}</ul></section>
+<p>{es("Three questions to carry to anything you read:", "Tres preguntas para llevar a todo lo que leas:")}</p><ol class="aca-three">{three}</ol><ul class="aca-learned">{learned}</ul><p class="aca-small" id="aca-kept"></p><div data-learned-box></div></section>
 <section aria-labelledby="doubt-h"><h2 id="doubt-h" data-es="Ahora duda de esta lección">Now doubt this lesson</h2><ul class="aca-doubt">{doubt}</ul></section>
 <section aria-labelledby="next-h"><h2 id="next-h" data-es="Úsalo">Use it</h2><ul class="aca-next">{nxt}</ul></section>
 <section aria-labelledby="src-h"><h2 id="src-h" data-es="Fuentes">Sources</h2><ul class="aca-sources">{srcs}</ul>
@@ -160,7 +161,7 @@ def lesson_page(ctx, c, n, meta, x):
 HOW = [
     ("Real documents", "Documentos reales", "Every passage comes from a record in this archive and is quoted word for word from a source we opened and read.", "Cada pasaje procede de un registro de este archivo y se cita literalmente de una fuente que abrimos y leímos."),
     ("You decide first", "Primero decides tú", "Each step asks for your judgment before it explains. There is no score, and a wrong answer is part of the lesson.", "Cada paso pide tu juicio antes de explicar. No hay puntuación, y una respuesta equivocada es parte de la lección."),
-    ("Nothing is kept", "No se guarda nada", "Your answers last until you close the page. They are neither stored nor sent, and there is no account.", "Tus respuestas duran hasta que cierras la página. No se guardan ni se envían, y no hay cuentas."),
+    ("Your answers are not kept", "Tus respuestas no se guardan", "Answers last until you close the page. This browser remembers only which lessons you finished, and when. You can turn that off. Nothing is sent, and there is no account.", "Las respuestas duran hasta que cierras la página. Este navegador solo recuerda qué lecciones terminaste y cuándo. Puedes desactivarlo. No se envía nada, y no hay cuentas."),
     ("We show our doubts", "Mostramos nuestras dudas", "Every lesson ends by saying what it left out and where it could be wrong.", "Cada lección termina diciendo qué dejó fuera y dónde podría equivocarse."),
 ]
 
@@ -171,9 +172,18 @@ def home(ctx, c, loaded):
         if m["state"] == "open":
             go = f'<a class="btn primary" href="academy/{m["id"]}.html">{es("Start the lesson", "Empezar la lección")}</a><span class="aca-time">{es(f"About {m['minutes']} minutes", f"Unos {m['minutes']} minutos")}</span>'
         else: go = f'<span class="aca-wait">{es("Not written yet", "Aún no está escrita")}</span>'
-        return (f'<li class="aca-card{" is-open" if m["state"] == "open" else ""}" id="{m["id"]}"><span class="aca-n" aria-hidden="true">{n}</span><div><p class="aca-kicker">{es(f"Lesson {n}", f"Lección {n}")} · {two(m["skill"])}</p>'
-                f'<h3 data-es="{e_(m["title"]["es"])}">{e_(m["title"]["en"])}</h3>{tag("p", m["learn"])}<p class="aca-cardgo">{go}</p></div></li>')
-    cards = "".join(card(n, m) for n, m in enumerate(c["lessons"], 1))
+        return (f'<li class="aca-card{" is-open" if m["state"] == "open" else ""}" id="{m["id"]}" data-lesson-key="academy:{m["id"]}"><span class="aca-n" aria-hidden="true">{n}</span><div><p class="aca-kicker">{es(f"Lesson {n}", f"Lección {n}")} · {two(m["skill"])}</p>'
+                f'<h4 data-es="{e_(m["title"]["es"])}">{e_(m["title"]["en"])}</h4>{tag("p", m["learn"])}<p class="aca-cardgo">{go}</p></div></li>')
+    def sky(x): return f'<li><a href="sky-lessons.html#{x["id"]}" data-lesson-key="sky:{x["id"]}">{tag("b", x["title"])}{two(x["learn"])}</a></li>'
+    def part(d):
+        rows = "".join(map(sky, lessons())) if d.get("from") == "sky" else "".join(card(n, m) for n, m in enumerate(c["lessons"], 1) if m["discipline"] == d["id"])
+        if not rows: raise SystemExit(f'data/academy.json: the discipline {d["id"]} has no lesson, so it may not be listed')
+        name = "aca-next" if d.get("from") == "sky" else "aca-cards"; kind = "ul" if d.get("from") == "sky" else "ol"
+        return f'<section class="aca-part-of" id="{d["id"]}" aria-labelledby="{d["id"]}-h"><h3 class="aca-field" id="{d["id"]}-h" data-es="{e_(d["title"]["es"])}">{e_(d["title"]["en"])}</h3><p>{two(d["line"])} <span class="aca-done-n" data-learned-count></span></p><{kind} class="{name}">{rows}</{kind}></section>'
+    fields = [d["id"] for d in c["disciplines"]]
+    for m in c["lessons"]:
+        if m.get("discipline") not in fields: raise SystemExit(f'data/academy.json: {m["id"]} is in no discipline')
+    parts = "".join(map(part, c["disciplines"]))
     how = "".join(f"<div><dt>{es(a, b)}</dt><dd>{es(d, f)}</dd></div>" for a, b, d, f in HOW)
     count = (f"All {total} lessons are open.", f"Las {total} lecciones están abiertas.") if len(open_) == total else \
             (f"{len(open_)} of the {total} lessons is open. The others are planned and not written yet, and their names may change.", f"{len(open_)} de las {total} lecciones está abierta. Las demás están previstas y aún no escritas, y sus nombres pueden cambiar.") if len(open_) == 1 else \
@@ -184,11 +194,12 @@ def home(ctx, c, loaded):
 <p class="aca-lead" data-es="No aprendas solo lo que pasó. Aprende a averiguarlo.">Don’t just learn what happened. Learn how to find out.</p>
 <p class="aca-sub" data-es="Lecciones breves sobre documentos reales de este archivo. Lees, decides y después viene la explicación. Gratis, sin cuenta y sin puntuación.">Short lessons on real documents from this archive. You read, you decide, and then comes the explanation. Free, with no account and no score.</p>
 <p class="aca-go"><a class="btn primary" href="academy/{first["id"]}.html">{es(f"Start with lesson 1: {first['title']['en']}", f"Empieza por la lección 1: {first['title']['es']}")}</a></p></header>
-<section class="aca-course" aria-labelledby="course-h"><h2 id="course-h" data-es="Las lecciones">The lessons</h2><p class="aca-small">{es(*count)}</p><ol class="aca-cards">{cards}</ol></section>
+<section class="aca-course" aria-labelledby="course-h"><h2 id="course-h" data-es="Las lecciones">The lessons</h2><p class="aca-small">{es(*count)}</p>{parts}<div data-learned-box></div><p class="aca-small">{es("What you finish is listed in your ", "Lo que terminas aparece en tu ")}<a href="workspace.html#portfolio" data-es="portafolio">portfolio</a>{es(". It shows what you did. It is not a certificate.", ". Muestra lo que hiciste. No es un certificado.")}</p></section>
 <section class="aca-how" aria-labelledby="how-h"><h2 id="how-h" data-es="Cómo funciona la Academia">How the Academy works</h2><dl>{how}</dl>
-<p>{es("The first four lessons follow the reading skills that historians use, as named in the ", "Las cuatro primeras lecciones siguen las destrezas de lectura que usan los historiadores, tal como las nombra el ")}<a href="{e_(src["url"])}"{OUT} lang="en">{e_(src["title"])}</a>{es(f" of the {src['who']}: sourcing, corroboration, contextualization and close reading. The last four apply them to bias, propaganda, false stories and your own conclusions.", f" del {src['who']}: origen de la fuente, corroboración, contextualización y lectura atenta. Las cuatro últimas las aplican al sesgo, la propaganda, las historias falsas y tus propias conclusiones.")}</p>
+<p>{es("The first four lessons follow the reading skills that historians use, as named in the ", "Las cuatro primeras lecciones siguen las destrezas de lectura que usan los historiadores, tal como las nombra el ")}<a href="{e_(src["url"])}"{OUT} lang="en">{e_(src["title"])}</a>{es(f" of the {src['who']}: sourcing, corroboration, contextualization and close reading. The others apply them to bias, propaganda, false stories and your own conclusions.", f" del {src['who']}: origen de la fuente, corroboración, contextualización y lectura atenta. Las demás las aplican al sesgo, la propaganda, las historias falsas y tus propias conclusiones.")}</p>
 <p>{es("No historian or teacher has reviewed these lessons yet.", "Ningún historiador ni docente ha revisado todavía estas lecciones.")}</p></section>
 <section class="aca-else" aria-labelledby="else-h"><h2 id="else-h" data-es="Más práctica">More practice</h2><ul class="aca-next">
+<li><a href="missions.html"><b data-es="Misiones de conservación">Preservation Missions</b>{es("Practice the work of an archive: copy a letter, catalog a document, describe a picture.", "Practica el trabajo de un archivo: copia una carta, cataloga un documento, describe una imagen.")}</a></li>
 <li><a href="workspace.html#cases"><b data-es="Investiga tú">Be the investigator</b>{es("Cases to solve from the documents, one at a time.", "Casos para resolver con los documentos, uno por uno.")}</a></li>
 <li><a href="index.html?category=claims"><b data-es="Observatorio de afirmaciones">Claims Observatory</b>{es("Theories checked against the evidence, and how each one is rated.", "Teorías contrastadas con las pruebas, y cómo se califica cada una.")}</a></li>
 <li><a href="teachers.html"><b data-es="Enseñar esta historia">Teach This History</b>{es("For teachers: ready lessons, handouts and assignments.", "Para docentes: lecciones listas, hojas de trabajo y tareas.")}</a></li>

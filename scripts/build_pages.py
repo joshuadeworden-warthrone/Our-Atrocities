@@ -300,6 +300,16 @@ def write_academy(base):
     seo = lambda title, desc, path: seo_head(base, title, desc, path, f"{base}assets/og/site.jpg", "website")
     return build_academy.write({"header": lambda root: site_header(root, "academy.html"), "seo": seo, "version": ASSET_V})
 
+def write_missions(base):
+    import build_missions
+    seo = lambda title, desc, path: seo_head(base, title, desc, path, f"{base}assets/og/site.jpg", "website")
+    return build_missions.write({"header": lambda root: site_header(root, "academy.html"), "seo": seo, "version": ASSET_V})
+
+def write_standards(base):
+    import build_standards
+    seo = lambda title, desc, path: seo_head(base, title, desc, path, f"{base}assets/og/site.jpg", "website")
+    return build_standards.write({"header": lambda root: site_header(root, "methodology.html"), "seo": seo, "version": ASSET_V})
+
 def write_places(base):
     import build_places
     from urllib.parse import quote
@@ -422,6 +432,9 @@ def comparisons(record):
     from build_compare import everything
     return "".join(f'<a class="record-go" href="compare/{x["id"]}.html"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg?v={menu.VERSION}#compare"/></svg><span data-es="Comparar los relatos">Compare the accounts</span></a>' for x in everything() if x["record"] == record)
 
+# A draft stays readable here, but search engines are asked not to list it until it is published.
+NOINDEX = '<meta name="robots" content="noindex">'
+
 def record_page(ev, base, desc, body, jsonld):
     """events/<id>.html: one record's reading page in the Evidence Vault. body comes from scripts/render_records.mjs."""
     path, v = f"events/{ev['id']}.html", f"?v={ASSET_V}"
@@ -437,7 +450,7 @@ def record_page(ev, base, desc, body, jsonld):
 <html lang="en" class="oa-institution text-view record-page"><head>
 <base href="../">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{e_(ev["title"])} | Our Atrocities</title><meta name="description" content="{e_(desc)}">
+<title>{e_(ev["title"])} | Our Atrocities</title>{NOINDEX if ev.get("status") == "review" else ""}<meta name="description" content="{e_(desc)}">
 {seo_head(base, ev["title"], desc, path, og_image(base, ev["id"]), "article", jsonld)}
 <link rel="icon" href="assets/img/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="assets/img/favicon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">{css}
 <script src="assets/js/record.js{v}"></script><script src="assets/js/prefs.js{v}"></script>{js}
@@ -778,7 +791,7 @@ def main():
     killers = write_killers(base)
     belief = write_belief(base)
     (OUT / "index.html").write_text(page("All events", "Every documented event on the Our Atrocities map, by era and by U.S. relationship.", index_body(events), "events/index.html"), encoding="utf-8")
-    urls = [base] + [f"{base}events/{e['id']}.html" for e in events] + [f"{base}people/{p['id']}.html" for p in people + leaders] + [f"{base}events/index.html", f"{base}research.html", f"{base}report.html", f"{base}corrections.html", f"{base}gaza-timeline.html", f"{base}about.html", f"{base}start.html", f"{base}support.html", f"{base}guardians.html", f"{base}give-to-humanity.html", f"{base}funding.html", f"{base}places/hiroshima.html", f"{base}places/nagasaki.html", f"{base}expeditions/the-road-to-the-bomb.html", f"{base}atlas.html", f"{base}web.html", f"{base}people/index.html", f"{base}power.html", f"{base}government.html", f"{base}cia.html", f"{base}dhs.html", f"{base}people/names.html", f"{base}transparency.html", f"{base}methodology.html", f"{base}now.html", f"{base}sky-laboratory.html", f"{base}celestial-globe.html", f"{base}progress.html", f"{base}workspace.html", f"{base}teachers.html", f"{base}glossary.html", f"{base}source.html", f"{base}sanctuary.html", f"{base}museum.html", f"{base}observatory.html", f"{base}sky-through-time.html", f"{base}sky-and-power.html", f"{base}sky-lessons.html", f"{base}two-skies.html", f"{base}sacred-sky.html", f"{base}age-of-discovery.html", f"{base}beyond-earth.html", f"{base}celestial-sanctuary.html", f"{base}celestial-codex.html"] + [base + path for path in __import__("build_academy").paths()] + [base + path for path in __import__("build_compare").paths()] + [base + path for path in __import__("build_documents").paths()] + [base + path for path in __import__("build_biographies").paths()] + [f"{base}codex/{p.stem}.html" for p in sorted((ROOT / "codex").glob("*.html"))] + [f"{base}museum/{p.stem}.html" for p in sorted((ROOT / "data/museum").glob("*.json"))] + [f"{base}web/{p.stem}.html" for p in sorted((ROOT / "data/network").glob("*.json"))] + [base + path for path in histories + killers + belief]
+    urls = [base] + [f"{base}events/{e['id']}.html" for e in events if e.get("status") != "review"] + [f"{base}people/{p['id']}.html" for p in people + leaders] + [f"{base}events/index.html", f"{base}research.html", f"{base}report.html", f"{base}corrections.html", f"{base}gaza-timeline.html", f"{base}about.html", f"{base}start.html", f"{base}support.html", f"{base}guardians.html", f"{base}give-to-humanity.html", f"{base}funding.html", f"{base}places/hiroshima.html", f"{base}places/nagasaki.html", f"{base}expeditions/the-road-to-the-bomb.html", f"{base}atlas.html", f"{base}web.html", f"{base}people/index.html", f"{base}power.html", f"{base}government.html", f"{base}cia.html", f"{base}dhs.html", f"{base}people/names.html", f"{base}transparency.html", f"{base}methodology.html", f"{base}now.html", f"{base}sky-laboratory.html", f"{base}celestial-globe.html", f"{base}progress.html", f"{base}workspace.html", f"{base}teachers.html", f"{base}glossary.html", f"{base}source.html", f"{base}sanctuary.html", f"{base}museum.html", f"{base}observatory.html", f"{base}sky-through-time.html", f"{base}sky-and-power.html", f"{base}sky-lessons.html", f"{base}two-skies.html", f"{base}sacred-sky.html", f"{base}age-of-discovery.html", f"{base}beyond-earth.html", f"{base}celestial-sanctuary.html", f"{base}celestial-codex.html"] + [base + path for path in __import__("build_academy").paths()] + [base + path for path in __import__("build_missions").paths()] + [base + path for path in __import__("build_standards").paths()] + [base + path for path in __import__("build_compare").paths()] + [base + path for path in __import__("build_documents").paths()] + [base + path for path in __import__("build_biographies").paths()] + [f"{base}codex/{p.stem}.html" for p in sorted((ROOT / "codex").glob("*.html"))] + [f"{base}museum/{p.stem}.html" for p in sorted((ROOT / "data/museum").glob("*.json"))] + [f"{base}web/{p.stem}.html" for p in sorted((ROOT / "data/network").glob("*.json"))] + [base + path for path in histories + killers + belief]
     (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
         "".join(f"  <url><loc>{e_(u)}</loc></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
     (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {base}sitemap.xml\n", encoding="utf-8")
@@ -806,6 +819,8 @@ def main():
     print(f"Wrote start.html: {write_start(base, events, people)} translated lines")
     print(f"Wrote support.html, guardians.html, give-to-humanity.html and funding.html: {write_mission(base)} pages")
     print(f"Wrote the Historical Literacy Academy: {len(write_academy(base))} pages")
+    print(f"Wrote Preservation Missions: {len(write_missions(base))} pages")
+    print(f"Wrote the public standards: {len(write_standards(base))} page")
     print(f"Wrote compare/: {len(write_compare(base))} evidence comparisons")
     print(f"Wrote the Historical Expeditions: {len(write_expeditions(base))} pages")
     print(f"Wrote the Site Profiles: {len(write_places(base))} pages")

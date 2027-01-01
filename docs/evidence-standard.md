@@ -7,9 +7,9 @@ Draft v0.1, December 2026. This is the rule book every event must meet before it
 An event is included when **all three** are true:
 
 1. **It happened, and the core facts are documented** by at least one Tier 1 or Tier 2 source (see section 2).
-2. **A state, or an organized group, was responsible**, or it is a protest or restriction tied to such an action. Non-state perpetrators (armed groups, militias, religious or political movements, criminal groups such as illegal miners) qualify when Tier 1 or 2 sources document their responsibility (Joshua, Dec 17 2026; this settles earlier questions about ISIS, the RSF and Haximu). Name the group as the responsible party, and note any state that armed, protected or failed to stop it.
+2. **A state, or an organized group, was responsible**, or it is a protest or restriction tied to such an action. Non-state perpetrators (armed groups, militias, religious or political movements, criminal groups such as illegal miners) qualify when Tier 1 or 2 sources document their responsibility (the editor, Dec 17 2026; this settles earlier questions about ISIS, the RSF and Haximu). Name the group as the responsible party, and note any state that armed, protected or failed to stop it.
    **Exception: documented corporate cover-ups.** A company or industry can be the responsible party when a court, government inquiry or the company's own released documents show that it knowingly hid serious harm to the public (for example the tobacco industry hiding the link between smoking and cancer). These appear in Covert & theories with the party named as the company or industry, never as a state.
-   **Private contractors (Joshua, Dec 23 2026).** Harm by a private contractor counts as a state's responsibility when that state hired the contractor and the harm happened while doing the job it was hired for. Name both: the company (and its staff) as one responsible party, and the state with the agency that hired and oversaw it as another. Example: Nisour Square (Blackwater guards on a State Department contract).
+   **Private contractors (the editor, Dec 23 2026).** Harm by a private contractor counts as a state's responsibility when that state hired the contractor and the harm happened while doing the job it was hired for. Name both: the company (and its staff) as one responsible party, and the state with the agency that hired and oversaw it as another. Example: Nisour Square (Blackwater guards on a State Department contract).
 3. **It falls into one of the event types** in section 4.
 
 Scale alone does not qualify an event. Size is recorded and filterable, not a gate.
@@ -120,7 +120,7 @@ The paragraph follows the same rules as the rest of the entry: every claim needs
 - The wall of names (`people/names.html`, a view inside Human Cost; `wall` in the same file) names only people who have died and whose story is on the site. The line says who the person was, from their own story. The order is alphabetical, and there are no counts, votes, candles or visit numbers.
 - Human Cost holds victims, survivors and people who spoke up (`"spoke_up": true` in `data/leaders.json`). Everyone else in that file appears on `power.html`, Power and Accountability.
 
-## 10. Claims archive records (Joshua, Dec 18 2026)
+## 10. Claims archive records (the editor, Dec 18 2026)
 
 The Claims section is a research archive of conspiracy theories, historical allegations, disputed narratives and unexplained phenomena. Every Claims entry carries a `record` object plus the usual fields, so each record contains:
 
@@ -143,7 +143,7 @@ The Claims section is a research archive of conspiracy theories, historical alle
 | Authentic, appropriately licensed imagery where available | `data/media.json` |
 | Date of last editorial review | `record.last_reviewed` |
 
-**The seven questions (Joshua, Dec 24 2026).** Every record is shown as the same seven questions, in this order (`inquiryHtml` in `assets/js/story.js`). `record.inquiry` holds the parts the older fields did not cover.
+**The seven questions (the editor, Dec 24 2026).** Every record is shown as the same seven questions, in this order (`inquiryHtml` in `assets/js/story.js`). `record.inquiry` holds the parts the older fields did not cover.
 
 | Question | Fields |
 |---|---|
@@ -228,7 +228,7 @@ Based on the Government Accountability Project's guides for journalists and publ
 - Never solicit or publish classified material that has not already been officially released or widely published by major outlets.
 - Our GitHub issue forms are public. They must tell readers not to post insider information there, and point them to the Government Accountability Project instead. We do not run a confidential tip line until we have a lawyer, secure channels (Signal or SecureDrop) and a written intake policy.
 
-## 13. Accountability sections (Joshua, Dec 22 2026)
+## 13. Accountability sections (the editor, Dec 22 2026)
 
 Optional `accountability` object on an event. Each part appears only where the records support it; leave out any part that is thin. `scripts/check_accountability.py` checks citations and labels.
 
@@ -247,7 +247,7 @@ Rules:
 - Say "ignored" only when an inquiry found it, or when the record shows the reply.
 - Later honors, promotions and pardons are recorded as plainly as punishments.
 
-## 14. "The bad" or "Criticism and faults" on leaders' pages (Joshua, Dec 22 2026)
+## 14. "The bad" or "Criticism and faults" on leaders' pages (the editor, Dec 22 2026)
 
 Lines in `data/leaders.json` sit in `good`, `bad`, `faults` or `disputed`. One rule decides between `bad` and `faults` for every person, whatever their party, cause or reputation.
 
@@ -268,7 +268,7 @@ How to apply it:
 
 Nothing is left out because it is mild. When a line moves, its references in `data/people-tags.json` move too (`b1` is the second line of The bad, `f0` the first of Criticism and faults).
 
-## 15. "Verify this" (Joshua, Dec 23 2026)
+## 15. "Verify this" (the editor, Dec 23 2026)
 
 Every record page has a "Verify this" button. It lists each statement in the record beside the source given for it. `scripts/verify_panel.mjs` writes it from the data each time the pages are built, so there is nothing extra to fill in.
 
@@ -343,7 +343,7 @@ Cases live in `data/serial-killers.json`, not in `events.json`, because they are
 - **Search:** Theia finds a case by its name or a victim's name (`Theia.cases`). A country only finds cases when the question is about murder.
 - `published` needs a Tier 1 source and nothing left to check. Otherwise the case is under review and `open` tells the reader what is missing. The build stops if this is broken.
 
-## 18. Belief & Power (Joshua, Dec 25 2026)
+## 18. Belief & Power (the editor, Dec 25 2026)
 
 `belief.html` and the profiles in `belief/` are written by `scripts/build_belief.py` from `data/belief.json`. The rule is evidence above allegiance.
 
@@ -366,7 +366,7 @@ Cases live in `data/serial-killers.json`, not in `events.json`, because they are
 - A nonreligious worldview gets the same nine parts. Harm that its leaders or groups did or defended goes in part five with the role `context` or `institution`, because the other roles name religion. What atheist states did is told in part seven.
 - After adding a profile: `python3 scripts/build_photos.py`, `python3 scripts/build_pages.py`, `node scripts/build_og.js --belief`, then `python3 scripts/build_pages.py` again. Test: `node scripts/test_belief.mjs`.
 
-## 19. The Sanctuary (Joshua, Dec 25 2026)
+## 19. The Sanctuary (the editor, Dec 25 2026)
 
 `sanctuary.html` is written by `scripts/build_sanctuary.py` from `data/sanctuary.json`. The room is drawn by `assets/js/sanctuary/` with the copy of three.js that the Atlas already uses.
 
@@ -460,10 +460,10 @@ Cases live in `data/serial-killers.json`, not in `events.json`, because they are
 - **Filters choose, they do not search.** Each tab has a few filters that come from the data (the shelf of a thing, whether a tradition has a practice, whether a sign is cast by chance, only demonstrated, or only described). The only search is Theia, and the box in the library sends the question there. Do not add a second search.
 - **Related entries come from the data** (`related()`): a symbol and its tradition, a tradition and its days and practice, a practice and what it sets out. The few pairs written by hand are in that function.
 - **The list of sources is made, not written.** It holds every source that an entry cites, once, with the entries that cite it. The test compares it with the data.
-- **Review is recorded, never assumed** (`review` in `data/sanctuary.json`). Four steps: written from sources, checked line by line, read by a specialist, read by the community. Every entry shows how far it has come, and the page counts from `review.done`. Add a line there only when that review has happened, with who did it as they agreed to be named, and the day. On Dec 27 2026 the list is empty: no person has checked an entry line by line, and no specialist or community has read one. The wording of the four steps and of what we promise reviewers is a draft by Claude until Joshua confirms it.
+- **Review is recorded, never assumed** (`review` in `data/sanctuary.json`). Four steps: written from sources, checked line by line, read by a specialist, read by the community. Every entry shows how far it has come, and the page counts from `review.done`. Add a line there only when that review has happened, with who did it as they agreed to be named, and the day. On Dec 27 2026 the list is empty: no person has checked an entry line by line, and no specialist or community has read one. The wording of the four steps and of what we promise reviewers is a draft by Claude until the editor confirms it.
 - **What is only in English says so.** On the Spanish page an entry with a text that has no Spanish carries a note, and the review part says that the Spanish is our own and unreviewed.
 
-## 20. The Virtual Museum (Joshua, Dec 27 2026)
+## 20. The Virtual Museum (the editor, Dec 27 2026)
 
 `museum.html` and `museum/<exhibition>.html` are written by `scripts/build_museum.py` from `data/museum/<exhibition>.json`. How the film works, and how to add one, is in [museum.md](museum.md). The rules for what an exhibition may say:
 
@@ -482,7 +482,7 @@ Cases live in `data/serial-killers.json`, not in `events.json`, because they are
 - **What a visitor does stays with the visitor.** Place, bookmarks and settings are in `localStorage` under `oa-museum`, and no search reads them.
 - Test: `node scripts/test_museum.mjs`.
 
-## 21. The Celestial Observatory (Joshua, Dec 27 2026)
+## 21. The Celestial Observatory (the editor, Dec 27 2026)
 
 `observatory.html` is written by `scripts/build_observatory.py`. How the sky is worked out, and how right it is, is in [observatory.md](observatory.md). Its films follow section 20 as well. The rules:
 
@@ -515,13 +515,13 @@ A subject page (`web/galileo.html`) is written by `scripts/build_network.py` fro
 - **The links go both ways.** Each record a subject leans on links back to it. The builders ask `build_network.back()`, so no link is typed by hand.
 - Test: `node scripts/test_network.mjs`.
 
-## 23. A rating for each main claim (Joshua, Dec 28 2026)
+## 23. A rating for each main claim (the editor, Dec 28 2026)
 
 One `evidence_strength` describes a whole record. The main factual claims inside a record also get their own rating, because one claim can be weaker or stronger than the record around it (an established massacre with a contested death toll).
 
 **The five ratings** are the same five keys everywhere: `established`, `well-documented`, `contested`, `unproven`, `disproven`. Their names and meanings, in English and Spanish, live in `data/evidence-ratings.json`, and any builder reads them from there. `CLAIM_LABELS` and `CLAIM_MEANS` in `assets/js/story.js` repeat them for the page; the checker stops if they differ.
 
-| Rating | Meaning (Joshua's words) | What the data must hold |
+| Rating | Meaning (the editor's words) | What the data must hold |
 |---|---|---|
 | Established | Supported by strong and converging evidence. | Passages from two different sources, one of them Tier 1. Nothing listed against. |
 | Well documented | Credible documentation supports the finding. | At least one supporting passage. |
