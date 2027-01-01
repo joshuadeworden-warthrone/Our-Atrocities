@@ -15,6 +15,7 @@ Everything reads and writes the one shape in [project-shape.md](project-shape.md
 | Claims | Links each claim to evidence that supports, contradicts, limits or gives background to it |
 | Conclusions | Says which claims each one rests on |
 | Board | Sees every card of the project and connects them ([project-board.md](project-board.md)) |
+| Ask Theia | Looks things up in the archive and in the project, when the reader allows it ([project-theia.md](project-theia.md)) |
 | Tasks, Journal | Short lists |
 | Report | Opens `#print/project/<id>`, the page that is printed or copied |
 | Earlier versions | Reads the project as it was, and brings a version back. That is a change too, so Undo returns |
