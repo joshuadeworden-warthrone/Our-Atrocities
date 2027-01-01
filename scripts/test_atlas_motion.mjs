@@ -21,6 +21,8 @@ const now = page => page.evaluate(() => document.querySelector('#oam-ladder [ari
 const at = (page, level) => page.waitForFunction(l => document.querySelector('#oam-ladder [aria-current]')?.dataset.level === l, level);
 // On a wide screen the panel stays open after a choice of World, Continent or Country.
 const ladder = async page => { if (await page.getAttribute('#oam-now', 'aria-expanded') !== 'true') await page.click('#oam-now'); };
+// After a change of window size the menu button moves once more, a moment later. A click aimed at its old place misses it, so wait until it has stood still for half a second.
+const settled = page => page.waitForFunction(() => { const r = document.querySelector('#oam-now').getBoundingClientRect(), key = [innerWidth, r.x, r.y, r.width].join(), t = performance.now(), was = window.oamStood; if (!was || was.key !== key) { window.oamStood = { key, t }; return false; } return t - was.t > 500; });
 const shot = (page, name) => shots ? page.screenshot({ path: `${shots}/${name}.jpg`, type: 'jpeg', quality: 85 }) : null;
 const inRange = page => page.evaluate(() => document.querySelector('#oa-atlas-status-text').textContent);
 
@@ -101,7 +103,7 @@ async function second() {
   await page.locator('#oam-knob').focus(); await page.keyboard.press('End'); await page.waitForTimeout(400); await shot(page, 'nagasaki-before'); await page.keyboard.press('Home'); await page.waitForTimeout(400); await shot(page, 'nagasaki-after');
   await page.click('[data-do=look]'); await page.waitForTimeout(700); await shot(page, 'nagasaki-look'); assert.match(await page.innerText('#oam-look'), /Urakami/); await page.keyboard.press('Escape');
   await page.setViewportSize({ width: 390, height: 844 }); await page.evaluate(() => { OAMotion.travel({ place: 'nagasaki' }); }); await page.waitForTimeout(1500); await there('nagasaki'); await shot(page, 'nagasaki-phone');
-  await page.setViewportSize({ width: 1440, height: 900 }); for (const l of ['city', 'region']) { await ladder(page); await page.click(`[data-level=${l}]`); await at(page, l); await page.waitForTimeout(600); await shot(page, 'nagasaki-' + l); }
+  await page.setViewportSize({ width: 1440, height: 900 }); await settled(page); for (const l of ['city', 'region']) { await ladder(page); await page.click(`[data-level=${l}]`); await at(page, l); await page.waitForTimeout(600); await shot(page, 'nagasaki-' + l); }
 }
 // The picture that is copied in strips must be the same picture, the right way up, as the one three.js loads by itself.
 async function textures() {
