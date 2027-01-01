@@ -1,7 +1,7 @@
 /* The Historical Literacy Academy: academy.html and academy/*.html, written by scripts/build_academy.py. Loaded after research.css. */
 .aca{--edge:max(5vw,calc(50% - 620px));--read:46rem;--paper:#14120f;--rule:#3a342b;--right:#8fb89d;--off:#d99a8f;padding-inline:var(--edge);overflow:clip}
 .aca p{margin:0;line-height:1.6;text-wrap:pretty}
-.aca h1,.aca h2,.aca h3{text-wrap:balance}
+.aca h1,.aca h2,.aca h3,.aca h4{text-wrap:balance}
 .aca ol,.aca ul{list-style:none;margin:0;padding:0}
 .aca li{margin:0}
 .aca .aca-kicker{font:600 12px/1.4 var(--sans);letter-spacing:.11em;text-transform:uppercase;color:var(--accent)}
@@ -25,8 +25,8 @@
 .aca-card.is-open{grid-column:1/-1;padding-block:34px}
 .aca-n{font:500 clamp(40px,4vw,62px)/.9 var(--serif);color:#6b6152;font-variant-numeric:tabular-nums;min-width:1.1em}
 .aca-card.is-open .aca-n{color:var(--accent)}
-.aca-card h3{font-size:clamp(22px,2vw,28px);margin:8px 0 8px}
-.aca-card.is-open h3{font-size:clamp(30px,3.4vw,48px);letter-spacing:-.025em}
+.aca-card h4{font-size:clamp(22px,2vw,28px);margin:8px 0 8px}
+.aca-card.is-open h4{font-size:clamp(30px,3.4vw,48px);letter-spacing:-.025em}
 .aca-card div>p:not([class]){color:var(--muted);max-width:34em}
 .aca-card.is-open div>p:not([class]){font-size:18px;color:#dcd4c9}
 .aca .aca-cardgo{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:16px;font-size:14px;color:var(--muted)}
@@ -40,6 +40,9 @@
 .aca-next a{display:block;height:100%;padding:18px 20px;border:1px solid var(--rule);border-radius:8px;background:var(--paper);color:var(--muted);text-decoration:none;font-size:15px;line-height:1.5}
 .aca-next a:hover{border-color:var(--accent);color:var(--text)}
 .aca-next b{display:block;margin-bottom:4px;font:500 20px/1.25 var(--serif);color:var(--text)}
+
+.aca-part-of{padding-top:44px}.aca-part-of>p{max-width:var(--read);color:var(--muted)}.aca-field{font-size:clamp(25px,2.6vw,36px);letter-spacing:-.02em;margin:0 0 8px;color:var(--accent)}.aca-card h4{font-family:var(--serif);font-weight:500;line-height:1.15}
+.aca-done-n{color:#a9cbb5}.aca-next .aca-done{display:block;margin-top:8px}.aca-card>.aca-done{grid-column:2;margin-top:10px}#aca-kept:empty{display:none}
 
 /* A lesson: its head */
 .aca-top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px clamp(28px,5vw,80px);align-items:end;padding-block:clamp(34px,4.5vw,72px) clamp(28px,3vw,48px);border-bottom:1px solid var(--rule)}

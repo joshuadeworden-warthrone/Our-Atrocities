@@ -1,5 +1,5 @@
 /* The Historical Literacy Academy. The pages are written whole by scripts/build_academy.py and can be read without this file.
-   Here: the language, and a lesson led one step at a time. Answers last until the page is closed (sessionStorage); nothing is stored for longer or sent. */
+   Here: the language, and a lesson led one step at a time. Answers last until the page is closed (sessionStorage). That a lesson was finished is remembered by learned.js, unless the visitor turns it off. Nothing is sent. */
 (function () {
   'use strict';
   var R = window.OAResearch, spanish = R.lang() === 'es', $ = function (id) { return document.getElementById(id); };
@@ -13,8 +13,16 @@
     all('.aca-orig,.aca-ours').forEach(function (el) { el.hidden = false; });
   }
 
+  // The front page: which lessons were finished here, and the switch.
+  var L = window.OALearned, box = document.querySelector('[data-learned-box]');
+  function marks() {
+    var seen = L.all().done, n = 0;
+    all('[data-lesson-key]').forEach(function (el) { var x = seen[el.dataset.lessonKey], p = el.querySelector('.aca-done'); if (x) n++; if (p && !x) p.remove(); else if (x && !p) { p = document.createElement('span'); p.className = 'aca-done'; el.appendChild(p); } if (x) p.textContent = tr('Finished ', 'Terminada el ') + L.day(x.at); });
+    all('[data-learned-count]').forEach(function (el) { var of = all('[data-lesson-key]', el.closest('section')), m = of.filter(function (x) { return seen[x.dataset.lessonKey]; }).length; el.textContent = m ? tr(m + ' of ' + of.length + ' finished in this browser.', m + ' de ' + of.length + ' terminadas en este navegador.') : ''; });
+  }
+
   var main = document.querySelector('.aca-lesson');
-  if (!main) return;
+  if (!main) { if (L) { marks(); if (box) L.panel(box, marks); } return; }
   var steps = all('.aca-step'), key = 'oa-academy-' + main.dataset.lesson, dots = all('.aca-dots li');
   var state = { at: -1, picks: {}, done: {} };  // at: -1 the case, 0.. a step, steps.length the end
   try { var kept = JSON.parse(sessionStorage.getItem(key) || 'null'); if (kept && typeof kept.at === 'number' && kept.at <= steps.length) state = { at: kept.at, picks: kept.picks || {}, done: kept.done || {} }; } catch (e) { /* a private window may refuse */ }
@@ -83,7 +91,12 @@
       top.scrollIntoView({ block: 'start' }); to.focus({ preventScroll: true });
     }
   }
-  function go(to) { state.at = Math.max(-1, Math.min(steps.length, to)); keep(); show(true); }
+  // The end is reached only through every step. A reload of the end does not count as finishing again.
+  var mine = 'academy:' + main.dataset.lesson;
+  function folio() { var x = L && L.get(mine), el = $('aca-kept'); if (el) el.textContent = x && state.at >= steps.length ? tr('This lesson is in your portfolio. Finished ', 'Esta lección está en tu portafolio. Terminada el ') + L.day(x.at) + '.' : ''; }
+  function go(to) { var was = state.at; state.at = Math.max(-1, Math.min(steps.length, to)); if (L && state.at === steps.length && was < steps.length) L.finish(mine); keep(); folio(); show(true); }
+  if (L && box) { L.panel(box, function () { if (L.on() && state.at === steps.length && !L.get(mine) && !forgot) L.finish(mine); forgot = false; folio(); }); box.addEventListener('click', function (ev) { if (ev.target.dataset.learned === 'forget') forgot = true; }, true); }
+  var forgot = false; folio();
   $('aca-begin').addEventListener('click', function () { var first = 0; while (first < steps.length - 1 && state.done[first]) first++; go(first); });
   $('aca-next').addEventListener('click', function () { if (state.done[state.at]) go(state.at + 1); });
   $('aca-back').addEventListener('click', function () { go(state.at - 1); });

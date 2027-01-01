@@ -1,5 +1,41 @@
 {
-  "about": "The Historical Literacy Academy: its lessons in order. A lesson marked open has its own file in data/academy/ and its own page in academy/. A planned lesson is only named here, and the page says it is not written yet. scripts/build_academy.py writes the pages and checks every quotation. How it works: docs/academy.md.",
+  "about": "The Historical Literacy Academy: its lessons in order, each in one discipline. A discipline with no lesson is not listed here. A lesson marked open has its own file in data/academy/ and its own page in academy/. A planned lesson is only named here, and the page says it is not written yet. scripts/build_academy.py writes the pages and checks every quotation. How it works: docs/academy.md.",
+  "disciplines": [
+    {
+      "id": "historical",
+      "title": {
+        "en": "Historical Intelligence",
+        "es": "Inteligencia histórica"
+      },
+      "line": {
+        "en": "Judge a source, compare accounts, and read what a document says and leaves out.",
+        "es": "Juzgar una fuente, comparar relatos y leer lo que un documento dice y lo que calla."
+      }
+    },
+    {
+      "id": "media",
+      "title": {
+        "en": "Information and Media Literacy",
+        "es": "Alfabetización informativa y mediática"
+      },
+      "line": {
+        "en": "See how people are persuaded and misled, and decide how sure to be.",
+        "es": "Ver cómo se persuade y se engaña a la gente, y decidir cuánta certeza tener."
+      }
+    },
+    {
+      "id": "cosmic",
+      "title": {
+        "en": "Cosmic Exploration",
+        "es": "Exploración cósmica"
+      },
+      "line": {
+        "en": "Sky Lessons, in the Celestial Observatory. You look, and a computed sky answers.",
+        "es": "Lecciones del cielo, en el Observatorio Celeste. Tú miras y un cielo calculado responde."
+      },
+      "from": "sky"
+    }
+  ],
   "skills_source": {
     "title": "Historical Thinking Chart",
     "who": "Digital Inquiry Group",
@@ -13,6 +49,7 @@
   "lessons": [
     {
       "id": "who-is-speaking",
+      "discipline": "historical",
       "state": "open",
       "minutes": 12,
       "title": {
@@ -30,6 +67,7 @@
     },
     {
       "id": "do-the-accounts-agree",
+      "discipline": "historical",
       "state": "open",
       "title": {
         "en": "Do the accounts agree?",
@@ -47,6 +85,7 @@
     },
     {
       "id": "what-else-was-happening",
+      "discipline": "historical",
       "state": "open",
       "title": {
         "en": "What else was happening?",
@@ -64,6 +103,7 @@
     },
     {
       "id": "read-the-exact-words",
+      "discipline": "historical",
       "state": "open",
       "title": {
         "en": "Read the exact words",
@@ -81,6 +121,7 @@
     },
     {
       "id": "whose-voice-is-missing",
+      "discipline": "historical",
       "state": "open",
       "title": {
         "en": "Whose voice is missing?",
@@ -98,6 +139,7 @@
     },
     {
       "id": "how-propaganda-works",
+      "discipline": "media",
       "state": "open",
       "title": {
         "en": "How propaganda works",
@@ -115,6 +157,7 @@
     },
     {
       "id": "how-hatred-is-taught",
+      "discipline": "media",
       "state": "open",
       "title": {
         "en": "How hatred is taught",
@@ -132,6 +175,7 @@
     },
     {
       "id": "how-a-false-story-spreads",
+      "discipline": "media",
       "state": "open",
       "title": {
         "en": "How a false story spreads",
@@ -149,6 +193,7 @@
     },
     {
       "id": "how-sure-can-we-be",
+      "discipline": "media",
       "state": "open",
       "title": {
         "en": "How sure can we be?",

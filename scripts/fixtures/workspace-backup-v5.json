@@ -1,0 +1,178 @@
+{
+  "version": 5,
+  "saved": {
+    "record": [],
+    "collection": [],
+    "source": []
+  },
+  "people": [],
+  "projects": {
+    "p1abc": {
+      "id": "p1abc",
+      "name": "<b>Medicine</b>",
+      "about": "",
+      "items": [
+        "record:holocaust",
+        "record:my-lai-massacre"
+      ],
+      "at": 1798777382740,
+      "scope": "1932 to 1972",
+      "template": "source",
+      "board": "b1abc",
+      "questions": [
+        {
+          "id": "q111",
+          "text": "Who <i>knew</i>?",
+          "at": 1798761600000
+        }
+      ],
+      "hypotheses": [
+        {
+          "id": "h111",
+          "text": "Nobody asked",
+          "at": 1798761600000
+        }
+      ],
+      "sources": [
+        {
+          "id": "s111",
+          "key": "record:holocaust",
+          "state": "examined",
+          "at": 1798761600000
+        }
+      ],
+      "evidence": [
+        {
+          "id": "e111",
+          "title": "A letter",
+          "words": "We <u>knew</u>.",
+          "at": 1798761600000
+        },
+        {
+          "id": "e222",
+          "title": "A trial",
+          "author": "A witness",
+          "date": "1946",
+          "page": "12",
+          "words": "Nobody told us.",
+          "link": "https://example.org/trial",
+          "at": 1798761600000
+        }
+      ],
+      "claims": [
+        {
+          "id": "c111",
+          "text": "They knew.",
+          "at": 1798761600000
+        },
+        {
+          "id": "c222",
+          "text": "Someone paid.",
+          "at": 1798761600000
+        }
+      ],
+      "connections": [
+        {
+          "id": "k111",
+          "from": "e111",
+          "to": "c111",
+          "kind": "supports",
+          "at": 1798761600000
+        },
+        {
+          "id": "k222",
+          "from": "e222",
+          "to": "c111",
+          "kind": "contradicts",
+          "at": 1798761600000
+        },
+        {
+          "id": "k901",
+          "from": "t111",
+          "to": "c111",
+          "kind": "related",
+          "note": "Same doctors?",
+          "at": 1798772400000
+        }
+      ],
+      "things": [
+        {
+          "id": "t111",
+          "kind": "institution",
+          "text": "Public Health Service",
+          "date": "July 1972",
+          "note": "Ran the study",
+          "at": 1798772400000
+        }
+      ],
+      "groups": [
+        {
+          "id": "g111",
+          "text": "What they knew"
+        }
+      ],
+      "places": [
+        {
+          "id": "s901",
+          "card": "c111",
+          "x": 40,
+          "y": -120,
+          "group": "g111"
+        },
+        {
+          "id": "s902",
+          "card": "record:my-lai-massacre",
+          "x": 300,
+          "y": 80
+        }
+      ],
+      "tasks": [
+        {
+          "id": "t111",
+          "text": "Find the original",
+          "at": 1798761600000
+        }
+      ],
+      "journal": [
+        {
+          "id": "j111",
+          "text": "Day one",
+          "at": 1798761600000
+        }
+      ],
+      "conclusions": [
+        {
+          "id": "d111",
+          "text": "It is not settled.",
+          "claims": [
+            "c111"
+          ],
+          "at": 1798761600000
+        }
+      ]
+    }
+  },
+  "investigations": [],
+  "notes": {},
+  "classroom": {
+    "boards": {},
+    "work": {},
+    "cases": {},
+    "kept": {},
+    "draft": {
+      "v": 1,
+      "t": "",
+      "n": "",
+      "d": "",
+      "r": [],
+      "q": [],
+      "c": "",
+      "k": 0,
+      "s": [],
+      "b": 0
+    }
+  },
+  "preferences": {
+    "documents": []
+  }
+}

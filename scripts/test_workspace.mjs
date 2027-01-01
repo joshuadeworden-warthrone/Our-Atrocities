@@ -58,6 +58,8 @@ try{await Promise.all([
  run('Spanish and every width',{},{'oa-research-language':'es'},async p=>{
   assert.equal(await p.textContent('#desk-title'),'Espacio de investigación');assert.equal(await p.getAttribute('#ask-q','placeholder'),'Un lugar, un año, un nombre');assert.match(await p.textContent('#w-questions'),/¿Por qué no coinciden/);
   for(const w of [320,360,390,700,768,900,1024,1280,1920]){await p.setViewportSize({width:w,height:900});assert(await wide(p)<=0,w+' is too wide');}
+  // Another computer's letters can be wider than these. The row of rooms must scroll inside itself, never push the page.
+  await p.addStyleTag({content:'.rooms a{letter-spacing:.08em}'});for(const w of [701,740,768,820,900]){await p.setViewportSize({width:w,height:900});assert(await wide(p)<=0,w+' is too wide with wider letters');}
  }),
  run('a phone',{viewport:{width:390,height:844},isMobile:true,hasTouch:true},true,async p=>{
   assert(await wide(p)<=0);await p.locator('[data-w-q="1"]').tap();const q=await p.locator('[data-w-q="1"]').boundingBox(),a=await p.locator('#w-q-1').boundingBox();assert(Math.abs(q.y+q.height-a.y)<4,'the answer opens under its question');await p.locator('[data-w="compare"]').tap();assert(await wide(p)<=0);await shot(p,'phone');
