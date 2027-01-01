@@ -1,4 +1,4 @@
-// The first moment of loading must already be the finished design (Joshua, Dec 22: the old header flashed up before the scripts ran).
+// The first moment of loading must already be the finished design (the editor, Dec 22: the old header flashed up before the scripts ran).
 // Scripts are held back, the page is measured, then they are released and it is measured again: nothing in the frame may move or change its words.
 // Run: python3 -m http.server 8765 (repo root), then node scripts/test_first_paint.mjs
 import assert from 'node:assert/strict';

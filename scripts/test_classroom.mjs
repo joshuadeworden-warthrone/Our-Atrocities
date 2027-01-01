@@ -24,7 +24,7 @@ const run=async(name,opts,fn)=>{if(!name.includes(process.env.OA_ONLY||''))retur
  try{await fn(page,c);assert.deepEqual(errors,[]);console.log('Passed '+name);}catch(e){e.message=name+' at '+page.url().slice(0,200)+': '+e.message;throw e;}finally{await c.close();}};
 const shot=async(page,name,full)=>{if(shots)await page.screenshot({path:`${shots}/${name}.png`,fullPage:!!full});};
 // Each address belongs to one page: teachers.html for guides, handouts and the builder, workspace.html for what students do.
-const T='teachers.html#',forTeachers=h=>/^(teach|lesson|build|print\/(?!case\/|outline|work))/.test(h);
+const T='teachers.html#',forTeachers=h=>/^(teach|lesson|unit|build|print\/(?!case\/|outline|work))/.test(h);
 const open=async(page,h)=>{await page.goto(base+(forTeachers(h)?T+h.replace(/^teach$/,''):'workspace.html#'+h));await page.waitForSelector('.rooms,.t-bar,#paper');};
 const laptop={viewport:{width:1440,height:900}},phone={viewport:{width:390,height:844},isMobile:true,hasTouch:true};
 const wide=page=>page.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
@@ -126,6 +126,32 @@ try{
   await page.click('#t-form .btn');await page.waitForFunction(()=>/not sent/.test(document.querySelector('#t-sent').textContent));assert.equal(await page.inputValue('[name=worked]'),'The letter');
   ok=true;await page.click('#t-form .btn');await page.waitForSelector('.t-thanks');assert.equal(sent.length,2);assert.equal(sent[1].may_quote,'No');assert(!('describe_as' in sent[1])&&!('email' in sent[1]));assert.equal(sent[1].worked,'The letter');assert(await wide(page)<=0);
  });
+ await run('units, openers and support sheets hold together, and a unit becomes an assignment',laptop,async(page,c)=>{
+  const kit=json('teaching'),people=Object.fromEntries(json('people').people.map(p=>[p.id,p])),course=json('academy').lessons.filter(l=>l.state==='open').map(l=>l.id);
+  assert.deepEqual(Object.keys(kit.openers).sort(),[...course].sort(),'every open Academy lesson is an opener');
+  for(const o of Object.values(kit.openers)){assert(o.exit.en&&o.exit.es);o.standards.forEach(s=>assert(room.standards[s],s));}
+  for(const u of kit.units){for(const k of ['title','question','when'])assert(u[k].en&&u[k].es,u.id);assert(u.records.length>3&&u.records.length<13,u.id);assert.equal(new Set(u.records).size,u.records.length,u.id);
+   u.records.forEach(r=>assert.equal(byId[r]?.status,'published',u.id+' uses '+r));u.lessons.forEach(k=>assert(room.guides[k],k));u.cases.forEach(k=>assert(cases[k],k));u.openers.forEach(k=>assert(kit.openers[k],k));
+   u.people.forEach(p=>{assert.equal(people[p.id]?.status,'published',p.id);assert.equal(people[p.id].name,p.name);assert(u.records.includes(people[p.id].event),u.id+' '+p.id);});if(u.cover&&u.cover!=='hero')assert(room.guides[u.cover]);}
+  // A hard word is explained only where its lesson's records use it.
+  assert.deepEqual(Object.keys(kit.support).sort(),Object.keys(tours).sort());
+  for(const [k,s] of Object.entries(kit.support)){const text=room.guides[k].core.map(id=>JSON.stringify(byId[id].sections)).join(' ').toLowerCase();for(const w of s.words){assert(kit.words[w]?.means&&kit.words[w].es,w);assert(text.includes(w.toLowerCase()),k+': '+w);}}
+  await page.goto(base+'teachers.html#units');await page.waitForSelector('#units a');assert.equal(await page.locator('#units li').count(),kit.units.length);assert.equal(await page.locator('.t-openers li').count(),course.length);
+  for(const u of kit.units){await open(page,'unit/'+u.id);await page.waitForFunction(x=>document.querySelector('#desk-title').textContent===x,u.title.en);assert.equal(await page.locator('[data-unit-record]').count(),u.records.length,u.id);assert(!/undefined|\.\./.test(await page.textContent('#desk-content')),u.id);}
+  await open(page,'unit/ww2-us');await page.waitForSelector('[data-unit-record]');await page.click('[data-room="from-unit"]');assert.match(await page.textContent('#desk-status'),/at least one/);
+  await page.check('[data-unit-record="japanese-american-incarceration"]');await page.check('[data-unit-record="executive-order-8802"]');await page.click('[data-room="from-unit"]');await page.waitForSelector('#b-title');assert.equal(await page.locator('#b-records li').count(),2);assert.equal(await page.inputValue('#b-title'),'World War II at home and in the Pacific');
+  await open(page,'unit/west');await page.locator('[data-unit-record]').first().check();await page.click('[data-room="from-unit"]');assert.match(await page.textContent('[data-room="from-unit"]'),/Replace my draft/);
+  for(const l of ['en','es']){await page.evaluate(x=>localStorage.setItem('oa-research-language',JSON.stringify(x)),l);
+   for(const id of course){const x=json('academy/'+id);await page.goto('about:blank');await open(page,'print/opener/'+id);await page.waitForSelector('#paper .p-q');const text=await page.textContent('#paper');assert(!/undefined|\{q:|Tap the/.test(text),id);assert.equal(await page.locator('#paper .p-break > ol').first().locator(':scope > li').count(),x.steps.length);
+    // The answers stay off the student's pages, and the letter in the key names the best option as it is printed.
+    const wrong=await page.evaluate(()=>{const qs=[...document.querySelectorAll('#paper > .p-q')];return [...document.querySelectorAll('.p-break > ol:first-of-type > li')].filter((li,i)=>{const o=qs[i].querySelector('.p-opts');return o&&![...o.children].some(z=>z.textContent===li.querySelector('b').textContent);}).length;});assert.equal(wrong,0,id);
+    const right=await page.$$eval('.p-break > ol:first-of-type > li',a=>a.map(z=>/^[A-F]\. /.exec(z.querySelector('b').textContent)?.[0]).filter(Boolean));assert(new Set(right).size>1,id+' has one letter for every answer');}}
+  assert.equal(await page.getAttribute('#paper','lang'),'es');await page.evaluate(()=>localStorage.clear());
+  for(const k of Object.keys(tours)){await open(page,'print/support/'+k);await page.waitForFunction(x=>document.querySelector('#paper h1')?.textContent===x,tours[k].title);assert.equal(await page.locator('.p-words tbody tr').count(),kit.support[k].words.length);}
+  await open(page,'print/opener/none');await page.waitForSelector('.t-bar');
+  // Without its file the rest of the page still opens.
+  const p2=await c.newPage();await p2.route('**/data/teaching.json',r=>r.abort());await p2.goto(base+'teachers.html');await p2.waitForSelector('.t-lesson');assert.equal(await p2.locator('#units').count(),0);await p2.close();
+ });
  await run('students and teachers have separate pages, and old links still arrive',laptop,async page=>{
   // Nothing a student sees leads to the teachers' page. The site menu is the one exception, and it is not part of the workspace.
   for(const h of ['research','cases','cases/treatment','board','assignments']){await open(page,h);await page.waitForFunction(()=>document.querySelector('#desk-content').children.length);assert.equal(await page.locator('main a[href*="teachers.html"],main a[href*="#teach"]').count(),0,h);assert(!/for teachers|teach this history/i.test(await page.textContent('main')),h);}
@@ -133,8 +159,8 @@ try{
   for(const [from,to] of [['workspace.html#teach','teachers.html'],['workspace.html#teach/build','teachers.html#build'],['workspace.html#print/guide/us','teachers.html#print/guide/us'],['teachers.html#cases/tonkin','workspace.html#cases/tonkin'],['teachers.html#board','workspace.html#board']]){await page.goto('about:blank');await page.goto(base+from);await page.waitForURL(base+to);}
   // Families are sent to the records, never to the guide or its answers.
   await open(page,'print/home/us');assert(!/teachers\.html|print\/guide/.test(await page.textContent('#paper')));
-  // Every lesson has a page with its own picture, five things to print and a way back from each.
-  for(const k of Object.keys(tours)){await open(page,'lesson/'+k);await page.waitForFunction(t=>document.querySelector('#desk-title').textContent===t,tours[k].title);assert.equal(await page.locator('.sheet').count(),5);assert.equal(await page.locator('.t-reads li').count(),room.guides[k].core.length);assert(await page.locator('.t-photo img').evaluate(i=>i.decode().then(()=>i.naturalWidth>300)));assert(!/undefined|\[object/.test(await page.textContent('main')),k);}
+  // Every lesson has a page with its own picture, six things to print and a way back from each.
+  for(const k of Object.keys(tours)){await open(page,'lesson/'+k);await page.waitForFunction(t=>document.querySelector('#desk-title').textContent===t,tours[k].title);assert.equal(await page.locator('.sheet').count(),6);assert.equal(await page.locator('.t-reads li').count(),room.guides[k].core.length);assert(await page.locator('.t-photo img').evaluate(i=>i.decode().then(()=>i.naturalWidth>300)));assert(!/undefined|\[object/.test(await page.textContent('main')),k);}
   await open(page,'lesson/us');await page.click('.sheet a[href$="print/quiz/us"]');await page.waitForSelector('#paper');await page.click('.paper-bar a');await page.waitForSelector('.t-plan');
  });
  await run('the evidence board from record to outline',laptop,async(page,c)=>{

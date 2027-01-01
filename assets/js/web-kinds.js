@@ -18,7 +18,7 @@
     outcome: '<path d="M4 12.5l5.5 5.5L20 6.5"/>',
     unknown: '<path d="M8.2 9.2a3.9 3.9 0 1 1 5.6 3.5c-1.2.7-1.8 1.4-1.8 2.9M12 19.2v.1"/>'
   };
-  // Name, meaning, what it does not show, color. The first eight are Joshua's own definitions. The last two are for what those eight cannot say:
+  // Name, meaning, what it does not show, color. The first eight are the editor's own definitions. The last two are for what those eight cannot say:
   // that a court, an inquiry or a record names someone as responsible, and that someone was hurt.
   var means = {
     directed: ['Directed', 'Exercised documented authority', 'It does not show what they knew beyond the words quoted here.', '#e8b84f'],

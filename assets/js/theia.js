@@ -761,7 +761,7 @@
 
   /* ---------- Interface ---------- */
   // On the Atlas, Theia searches the globe itself: markers filter as the reader types and nothing opens over the map.
-  // Reading results as a list is the Library's job (Joshua, Dec 21).
+  // Reading results as a list is the Library's job (the editor, Dec 21).
   var box, input, timer, asked = '';
   function searchGlobe(commit) {
     clearTimeout(timer);
@@ -990,7 +990,7 @@
     var e = top.e, kind = / (?:how many|death toll|body count|number of (?:deaths|people|victims)) /.test(q) ? 'killed' : /^ (?:when|what year|what date) /.test(q) ? 'when' : /^ where /.test(q) ? 'where' : /^ who (?:was responsible|were responsible|is responsible|did|committed|carried out|ordered|caused|perpetrated) /.test(q) ? 'who' : /^ what (?:is|are|was|were|happened|did) /.test(q) ? 'what' : '';
     if (!kind) return null;
     var out = { kind: kind, id: e.id, title: e.title, status: e.status, strength: e.evidence_strength }, k = (e.scale || {}).killed;
-    if (kind === 'killed') { if (!k || k.low == null) return null; out.low = k.low; out.high = k.high; out.note = uncite(k.note || ''); }
+    if (kind === 'killed') { if (!k || k.low == null) return null; out.low = k.low; out.high = k.high; out.covers = k.covers || ''; out.note = uncite(k.note || ''); }
     if (kind === 'when') out.text = (e.date || {}).display || '';
     if (kind === 'where') out.text = [(e.location || {}).name, (e.location || {}).country].filter(function (t, i, l) { return t && l.indexOf(t) === i && !(i && norm(l[0]).indexOf(norm(t)) !== -1); }).join(', ');
     if (kind === 'who') out.text = (e.responsible || []).filter(function (x) { return x.party; }).map(function (x) { return x.party + (x.unit ? ' (' + x.unit + ')' : ''); }).join('; ');

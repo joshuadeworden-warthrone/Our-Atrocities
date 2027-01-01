@@ -895,7 +895,7 @@
     return el;
   }
   // Keep a marker's popup label fully on screen and inside the map area (never under the header,
-  // the story panel or off the edge), shifting it sideways or flipping it below the marker (Joshua, Dec 18).
+  // the story panel or off the edge), shifting it sideways or flipping it below the marker (the editor, Dec 18).
   var labelHover = null, labelLoop = 0;
   function fitLabel(a) {
     var l = a && a.querySelector('.node-label'); if (!l) return;
@@ -1614,7 +1614,7 @@
     ['Unproven Theories', function (e) { return e.evidence_strength === 'unproven'; }],
     ['Disproven Theories', function (e) { return e.evidence_strength === 'disproven'; }]
   ];
-  // Featured files (Joshua, Dec 17). Matched on id or title so new entries slot in by name.
+  // Featured files (the editor, Dec 17). Matched on id or title so new entries slot in by name.
   // Six declassified files, then three disproven theories, so readers see real secrets beside myths.
   var FEATURED = [[/mkultra/i], [/cointelpro/i], [/northwoods/i], [/tonkin/i], [/ajax/i], [/prism/i, /nsa-mass/i], [/moon-landing/i], [/nine-eleven-inside-job/i], [/rothschild/i]];
   function featuredList(pool) {
