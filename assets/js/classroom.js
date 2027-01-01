@@ -128,7 +128,7 @@
   var shown = '';
   // Teacher pages and student pages have their own addresses. A link to the wrong one moves over, so old links keep working.
   var TEACH = document.body.classList.contains('teachers'), T;
-  var FOR_STUDENTS = ['research', 'cases', 'board', 'assignments', 'assignment'], STUDENT_PAPER = ['case', 'outline', 'work', 'research'];
+  var FOR_STUDENTS = ['research', 'project', 'cases', 'board', 'assignments', 'assignment'], STUDENT_PAPER = ['case', 'outline', 'work', 'research', 'project'];
   function elsewhere(first, p) {
     var student = first === 'print' ? STUDENT_PAPER.indexOf(p[1]) >= 0 : FOR_STUDENTS.indexOf(first) >= 0;
     if (TEACH ? !student : first !== 'teach' && (first !== 'print' || student)) return false;
@@ -139,12 +139,15 @@
     var out = R.ids('record').concat(R.ids('source').map(function (k) { return k.split(':')[0]; })), b = boards(), w = map(KEY.work), k = K.all(), add = /&add=([^&]+)/.exec(h), one = /^assignment=(.+)$/.exec(h), a;
     Object.keys(b).forEach(function (id) { out = out.concat(list(b[id].records), list(b[id].cards).map(function (c) { return c && c.record; })); });
     Object.keys(w).map(function (id) { return String(w[id] && w[id].code || ''); }).concat(one ? one[1] : []).forEach(function (c) { if ((a = decode(c))) out = out.concat(a.r); });
-    Object.keys(D.cases).forEach(function (id) { if (k[id] || /^(print\/)?cases?(\/|$)/.test(h)) out.push(D.cases[id].record); }); if (add) out.push(add[1]); return out;
+    Object.keys(D.cases).forEach(function (id) { if (k[id] || /^(print\/)?cases?(\/|$)/.test(h)) out.push(D.cases[id].record); }); if (add) out.push(add[1]);
+    // An open project: what is in it, and the records its evidence came from.
+    var open = /^(?:print\/)?project\/([^/]+)/.exec(h), pr = open && window.OAProjects && OAProjects.get(open[1]); if (pr) out = out.concat(pr.items.concat(list(pr.evidence).map(function (x) { return x.source || ''; })).filter(function (x) { return /^(record|source):/.test(x); }).map(function (x) { return x.split(':')[1]; }));
+    return out;
   }
   function route(ev) {
     var h = decodeURIComponent(location.hash.slice(1)), p = h.split('/'), slot = $('rooms'), first = p[0].split('&')[0].split('=')[0];
     if (elsewhere(first, p)) return;
-    var here = location.hash, wait = ctx.whole && ctx.whole(needs(h)); if (wait) { wait.then(function () { if (location.hash === here) route(ev); }); return; }
+    var here = location.hash, wait = ctx.whole && ctx.whole(needs(h)) || ctx.fetchRoom && ctx.fetchRoom(p); if (wait) { wait.then(function () { if (location.hash === here) route(ev); }); return; }
     document.body.classList.remove('is-paper', 'is-case', 'has-cover'); document.querySelectorAll('.case-cover').forEach(function (x) { x.remove(); }); eyebrow();
     if (TEACH) {
       slot.innerHTML = ''; root.className = 'room-teach'; var jumped = false;
@@ -154,10 +157,11 @@
       if (ev && !jumped) { window.scrollTo(0, 0); if (first !== 'print') { $('desk-title').tabIndex = -1; $('desk-title').focus({ preventScroll: true }); } }
       return;
     }
-    var room = first === 'assignment' ? 'assignments' : ROOMS.some(function (r) { return r[0] === first; }) ? first : first === 'print' ? '' : 'research';
-    document.documentElement.dataset.deskRoom = room || 'print'; slot.innerHTML = room ? rooms(room) : ''; root.className = room ? 'room-' + room : 'room-paper'; shown = room || 'print';
+    var room = first === 'assignment' ? 'assignments' : first === 'project' && ctx.room() ? 'project' : ROOMS.some(function (r) { return r[0] === first; }) ? first : first === 'print' ? '' : 'research';
+    document.documentElement.dataset.deskRoom = room || 'print'; slot.innerHTML = room ? rooms(room === 'project' ? 'research' : room) : ''; root.className = room ? 'room-' + room : 'room-paper'; shown = room || 'print';
     if (first === 'print') paper(p.slice(1));
     else if (room === 'board') { var add = /&add=([^&]+)/.exec(h); boardView(add && add[1]); }
+    else if (room === 'project') ctx.room().view(p[1], p[2]);
     else if (room === 'cases') p[1] ? K.view(p[1]) : K.list();
     else if (first === 'assignment') openAssignment(location.hash.slice('#assignment='.length));
     else if (room === 'assignments') assignmentList();
@@ -542,6 +546,7 @@
     else if (kind === 'case' && K.has(id)) { html = K.report(id); back = 'cases/' + id; }
     else if (kind === 'assignment') { html = assignmentPaper(draft()); back = 'build'; }
     else if (kind === 'research' && ctx.paper) { html = ctx.paper(id || '', style); back = 'research'; cites = true; }
+    else if (kind === 'project' && ctx.room && ctx.room()) { html = ctx.room().paper(id, style); back = 'project/' + id + '/report'; cites = true; }
     else if (kind === 'outline') { html = outline(current(), style); back = 'board'; cites = true; }
     else if (kind === 'work' && (w = map(KEY.work)[id]) && decode(String(w.code))) { html = workPaper(w, decode(w.code), style); back = 'assignment=' + w.code; cites = !!w.board; }
     else if (TEACH) html = T.paper(kind, id) || '';
@@ -551,7 +556,7 @@
     var title = C.plain((/<h1>(.*?)<\/h1>/.exec(html) || ['', ''])[1]);
     head(title, ''); document.body.classList.add('is-paper');
     root.innerHTML = '<div class="paper-bar"><a class="btn" href="' + (TEACH ? 'teachers' : 'workspace') + '.html#' + back + '">← ' + tr('Back', 'Volver') + '</a><div class="desk-actions">' + (kind === 'standards' || kind === 'guide' ? '<label class="paper-style">' + tr('Grades', 'Grados') + '<select id="paper-band"><option value="9">9, 10</option><option value="11"' + (band() === '11' ? ' selected' : '') + '>11, 12</option></select></label>' : '') + (cites ? '<label class="paper-style">' + tr('Citation style', 'Estilo de cita') + '<select id="paper-style">' + C.styles.map(function (s) { return '<option value="' + s[0] + '"' + (s[0] === style ? ' selected' : '') + '>' + s[1] + '</option>'; }).join('') + '</select></label>' : '') +
-      '<button type="button" class="btn" data-room="copy-paper">' + tr('Copy for a document', 'Copiar para un documento') + '</button><button type="button" class="btn primary" data-room="print">' + tr('Print or save as PDF', 'Imprimir o guardar en PDF') + '</button></div></div><article class="paper" lang="' + (kind === 'research' ? R.lang() : TEACH ? T.paperLang(kind) : 'en') + '" id="paper">' + html + '<p class="p-site">Our Atrocities · ' + esc(pageUrl('')) + '</p></article>';
+      '<button type="button" class="btn" data-room="copy-paper">' + tr('Copy for a document', 'Copiar para un documento') + '</button><button type="button" class="btn primary" data-room="print">' + tr('Print or save as PDF', 'Imprimir o guardar en PDF') + '</button></div></div><article class="paper" lang="' + (kind === 'research' || kind === 'project' ? R.lang() : TEACH ? T.paperLang(kind) : 'en') + '" id="paper">' + html + '<p class="p-site">Our Atrocities · ' + esc(pageUrl('')) + '</p></article>';
     if ($('paper-band')) $('paper-band').addEventListener('change', function () { R.write('oa-grade-band', this.value); paper(p); });
     if ($('paper-style')) $('paper-style').addEventListener('change', function () { R.write('oa-cite-style', this.value); paper(p); });
     // A phone reads a code easily only while the link is short enough.
@@ -629,7 +634,7 @@
     return out.sort(function (x, y) { return y.at - x.at; });
   }
   function ask(question, records) { var all = boards(), id = Object.keys(all).find(function (x) { return all[x].question === question; }); if (id) show(id); else newBoard(question, records); picked = ''; go('board'); }
-  function refreshRooms() { if (!TEACH && shown && shown !== 'print') $('rooms').innerHTML = rooms(shown); }
+  function refreshRooms() { if (!TEACH && shown && shown !== 'print') $('rooms').innerHTML = rooms(shown === 'project' ? 'research' : shown); }
 
   /* ---------- The same page open in two tabs ---------- */
   // Each tab shows what the other one saved, so neither writes old words over new ones. Nothing is written here.

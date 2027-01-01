@@ -4,6 +4,7 @@
    The questions, the marked document and the case pictures are in data/workspace.json. Nothing here leaves the browser. */
 (function () {
   'use strict';
+  var OWN = document.currentScript.src;
   window.OAWorkspace = { create: function (c) {
     var R = window.OAResearch, C = window.OACite, P = window.OAProjects, A = window.OAClassroom, V = window.OADesk, esc = R.esc, tr = R.tr, root = c.root, W = c.data || {};
     var $ = function (id) { return document.getElementById(id); };
@@ -68,7 +69,7 @@
       if (!x.length && !shelved().length) { el.innerHTML = ''; return; }
       el.innerHTML = '<div class="w-pick">' + (x.length ? '<label>' + tr('Show', 'Mostrar') + ' <select id="w-project"><option value="">' + tr('Everything I saved', 'Todo lo guardado') + '</option>' + x.map(function (y) { return '<option value="' + y.id + '"' + (y.id === opened ? ' selected' : '') + '>' + esc(y.name || tr('Untitled project', 'Proyecto sin nombre')) + '</option>'; }).join('') + '</select></label>' : '<p>' + tr('Working on more than one thing? Keep each in its own project.', '¿Trabaja en más de un tema? Guarde cada uno en su propio proyecto.') + '</p>') +
         (naming ? '<form id="w-new"><label><span class="oa-sr">' + tr('Name of the project', 'Nombre del proyecto') + '</span><input id="w-new-name" maxlength="120" required placeholder="' + tr('Name of the project', 'Nombre del proyecto') + '"></label><button class="btn primary">' + tr('Create', 'Crear') + '</button><button type="button" class="btn" data-w="unname">' + tr('Cancel', 'Cancelar') + '</button></form>' : '<button type="button" class="btn" data-w="name">' + tr('New project', 'Nuevo proyecto') + '</button>') + '</div>' +
-        (p ? '<div class="w-project"><label>' + tr('Name', 'Nombre') + '<input id="w-p-name" maxlength="120" value="' + esc(p.name) + '"></label><label>' + tr('What are you trying to find out?', '¿Qué quiere averiguar?') + '<textarea id="w-p-about" rows="2" maxlength="5000">' + esc(p.about) + '</textarea></label>' + addMany(p) + '<p>' + tr('What you save from the search above goes into this project while it is open.', 'Lo que guarde desde el buscador de arriba entra en este proyecto mientras esté abierto.') + ' <button type="button" class="room-link" data-w="drop-project">' + tr('Delete this project', 'Eliminar este proyecto') + '</button></p></div>' : '');
+        (p ? '<div class="w-project"><p><a class="btn primary" href="workspace.html#project/' + p.id + '">' + tr('Open the project', 'Abrir el proyecto') + '</a> ' + tr('Its question, evidence, claims and report.', 'Su pregunta, evidencia, afirmaciones e informe.') + '</p><label>' + tr('Name', 'Nombre') + '<input id="w-p-name" maxlength="120" value="' + esc(p.name) + '"></label><label>' + tr('What are you trying to find out?', '¿Qué quiere averiguar?') + '<textarea id="w-p-about" rows="2" maxlength="5000">' + esc(p.about) + '</textarea></label>' + addMany(p) + '<p>' + tr('What you save from the search above goes into this project while it is open.', 'Lo que guarde desde el buscador de arriba entra en este proyecto mientras esté abierto.') + ' <button type="button" class="room-link" data-w="drop-project">' + tr('Delete this project', 'Eliminar este proyecto') + '</button></p></div>' : '');
     }
     function addMany(p) {
       var rest = shelved().filter(function (x) { return p.items.indexOf(x[0]) < 0; }); if (!rest.length) return '';
@@ -100,7 +101,7 @@
     function back() { return !!(Object.keys(work()).length || V.papers().length); }
     function entry(y) { return '<a href="' + esc(y.href) + '"' + (y.board ? ' data-w-board="' + esc(y.board) + '"' : '') + (y.project ? ' data-w-open="' + esc(y.project) + '"' : '') + '>'; }
     function again() {
-      var own = P.list().sort(function (a, b) { return b.at - a.at; }), entries = own.map(function (p) { return { kind: tr('Project', 'Proyecto'), title: nameOf(p), line: asks(p) || many(p.items.length, tr('thing in it', 'elemento'), tr('things in it', 'elementos')), asks: asks(p), href: 'workspace.html#research', project: p.id, at: p.at }; });
+      var own = P.list().sort(function (a, b) { return b.at - a.at; }), entries = own.map(function (p) { return { kind: tr('Project', 'Proyecto'), title: nameOf(p), line: asks(p) || many(p.items.length, tr('thing in it', 'elemento'), tr('things in it', 'elementos')), asks: asks(p), href: 'workspace.html#project/' + p.id, project: p.id, at: p.at }; });
       var x = A.recent().concat(entries).sort(function (a, b) { return b.at - a.at; }), go = x.slice(0, 3), saved = R.ids('record').reverse().map(function (id) { return byId[id]; }).filter(Boolean).slice(0, 3);
       var part = function (id, title, rows, more) { return rows.length ? '<section data-part="' + id + '"><h3>' + title + '</h3><ul>' + rows.map(function (r) { return '<li>' + r[0] + '<b>' + esc(r[1]) + '</b>' + (r[2] ? '<small>' + esc(r[2]) + '</small>' : '') + '</a></li>'; }).join('') + '</ul>' + (more || '') + '</section>' : ''; };
       var seen = V.papers().map(function (d) { return papers.find(function (p) { return p.id === d.id; }); }).filter(Boolean).slice(0, 3);
@@ -342,6 +343,33 @@
       $('w-shelf-bar').querySelector('[aria-pressed="true"]').focus({ preventScroll: true });
     }
     function changed() { A.refreshRooms(); if (here()) { projects(); shelf(); preview(); } }
+    /* ---------- The inside of a project ---------- */
+    // project-room.js and its styles are fetched the first time a project is opened, so the front of the workspace stays light.
+    var inside = null, tried = false;
+    function room() { return inside; }
+    // Answers null when there is nothing to wait for. p: the parts of the address.
+    function fetchRoom(p) {
+      if (inside || tried || (p[0] === 'print' ? p[1] : p[0]) !== 'project') { tried = false; return null; }
+      var add = function (tag, o, on) { return new Promise(function (done, fail) { var el = document.createElement(tag); el.onload = done; el.onerror = function () { el.remove(); fail(); }; Object.assign(el, o); on.appendChild(el); }); }, at = function (x) { return OWN.replace('js/workspace.js', x); };
+      return Promise.all([add('link', { rel: 'stylesheet', href: at('css/project-room.css') }, document.head), add('script', { src: at('js/project-room.js') }, document.body)]).then(function () {
+        inside = inside || OAProjectRoom.create({ R: R, C: C, P: P, A: A, root: root, msg: c.msg, whole: c.whole, shelved: shelved, thing: thing, cite: citeOf, record: function (id) { return byId[id]; }, source: function (id, s) { return (c.sources.get(R.sourceId(id, s)) || {}).source; },
+          recordOf: function (k) { var id = /^(record|source):/.test(k) ? k.split(':')[1] : ''; return byId[id] ? id : ''; }, save: function (id) { R.toggle('record', id); A.refreshRooms(); } });
+      }).catch(function () { tried = true; c.msg(tr('The project could not be loaded. Check your connection and refresh the page.', 'No se pudo cargar el proyecto. Revise su conexión y actualice la página.')); });
+    }
+    // What a key in a project stands for: its title, its page here, its kind and one line about it.
+    function thing(key) {
+      var kind = key.split(':')[0], id = key.slice(kind.length + 1), x;
+      if (kind === 'record') return (x = byId[id]) && { title: x.title, url: R.recordURL(id), kind: tr('Record', 'Registro'), line: when(x) };
+      if (kind === 'source') return (x = c.sources.get(id)) && { title: x.source.title || tr('Untitled source', 'Fuente sin título'), url: R.sourceURL(x.record.id, x.source.id), kind: tr('Source', 'Fuente'), line: x.source.publisher || x.record.title };
+      if (kind === 'person') return (x = P.people().find(function (y) { return y.id === id; })) && { title: x.name, url: personURL(id), kind: tr('Person', 'Persona'), line: x.role };
+      if (kind === 'collection') return (x = c.collections.find(function (y) { return y.id === id; })) && { title: x.title, url: 'collections.html?collection=' + encodeURIComponent(id), kind: tr('Collection', 'Colección'), line: '' };
+      return (x = OAWebSave.list().find(function (y) { return y.href === id; })) && { title: x.title, url: x.href, kind: tr('Investigation', 'Investigación'), line: x.line };
+    }
+    // The same key as an item for cite.js.
+    function citeOf(key) {
+      var id = key.slice(key.indexOf(':') + 1), e = /^record:/.test(key) && byId[id], s = /^source:/.test(key) && (c.sources.get(id) || {}).source, log = e ? list(e.changelog) : [];
+      return e ? { kind: 'page', title: e.title, date: log.length ? log[log.length - 1].date : '', url: C.siteUrl(R.recordURL(id)) } : s ? { kind: 'source', title: s.title, by: s.publisher, url: R.safeURL(s.url) } : null;
+    }
     var clear; new MutationObserver(function () { clearTimeout(clear); if ($('desk-status').textContent) clear = setTimeout(function () { $('desk-status').textContent = ''; }, 10000); }).observe($('desk-status'), { childList: true, characterData: true, subtree: true });
     var here = function () { return A.shown() === 'research'; };
     function render() {
@@ -375,7 +403,7 @@
       if ((b = ev.target.closest('[data-desk-tab]'))) { tab = b.dataset.deskTab; limit = 12; shelf(); $('w-shelf-bar').querySelector('[data-desk-tab="' + tab + '"]').focus(); }
       else if ((b = ev.target.closest('[data-desk-action]'))) carryOut(b.dataset.deskAction);
       else if ((b = ev.target.closest('[data-w-drop]'))) dropped(b.dataset.wDrop, b.dataset.id);
-      else if ((b = ev.target.closest('[data-w-open]'))) { ev.preventDefault(); openProject(b.dataset.wOpen); show(root.querySelector('.w-shelf'), $('w-project')); }
+      else if ((b = ev.target.closest('[data-w-open]'))) { openProject(b.dataset.wOpen); }
       else if ((b = ev.target.closest('[data-w-board]'))) { ev.preventDefault(); A.openBoard(b.dataset.wBoard); }
       else if ((b = ev.target.closest('[data-w-q]'))) showQuestion(+b.dataset.wQ);
       else if ((b = ev.target.closest('[data-w-ask]'))) { var q = W.questions[+b.dataset.wAsk]; A.ask(es(q, 'q'), q.records.filter(function (id) { return byId[id]; })); }
@@ -433,6 +461,6 @@
       document.dispatchEvent(new CustomEvent('oa-workspace-change', { detail: { kind: 'person', id: p.id, on: on } }));
     });
     if (q.value.trim()) hits(q.value.trim());
-    return { render: render, paper: paper, work: work };
+    return { render: render, paper: paper, work: work, room: room, fetchRoom: fetchRoom };
   } };
 })();

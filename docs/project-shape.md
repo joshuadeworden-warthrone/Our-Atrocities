@@ -2,7 +2,7 @@
 
 Phase 1 of the Research Workstation. Every view of a project reads and writes this one shape. The code is `assets/js/project-shape.js` (the shape and what a change is) and `assets/js/projects.js` (where it is kept).
 
-Visitors see today only a project's name, its few words and its list. The other parts are ready for the next phases, and nothing on the site shows them yet.
+The inside of a project ([project-room.md](project-room.md)) shows these parts. Connections of the kinds `derived`, `references`, `corroborates`, `verify` and `related` wait for the Evidence Board.
 
 ## The parts
 
@@ -12,6 +12,7 @@ Visitors see today only a project's name, its few words and its list. The other 
 | `name`, `about` | Its name, and a few words |
 | `items` | Saved things in it: `record:<id>`, `source:<id>`, `person:<id>`, `collection:<id>`, `web:<address>` |
 | `scope` | What the project covers |
+| `template` | What kind of investigation it is: `event`, `claim`, `source` or `open`. It only decides which parts are shown |
 | `questions` | Each wording of the question: `text`, `why` it changed, `at`. The last one is the question now |
 | `hypotheses` | `text`, `why`, `state` (`open`, `supported`, `weakened`, `set-aside`), `at` |
 | `sources` | The inbox: `key`, `state` (`waiting`, `examined`), `note`, `at` |

@@ -38,7 +38,7 @@ try{await Promise.all([
   assert.equal(await p.locator('[data-part=documents] li').count(),1,'an unknown document is left out');assert.equal(await p.getAttribute('[data-part=documents] a','href'),'documents/annie-davis-letter.html');
   const q=await p.textContent('[data-part=questions]');assert.match(q,/Who paid\?/);assert(!/Settled already/.test(q),'a question with an answer is not unresolved');
   assert.equal(await p.locator('#w-again i').count(),0,'saved words are never markup');
-  await first.click();assert.equal(await p.inputValue('#w-project'),'p1abc');await p.waitForFunction(()=>{const r=document.querySelector('#w-project').getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight;}); // the project comes onto the screen
+  await first.click();await p.waitForSelector('.pr-main h2');assert.match(p.url(),/#project\/p1abc$/);assert.equal(await p.textContent('#desk-title'),'Medicine');
  })),
  run('a returning visitor can still start something new',{},SAVED,async p=>{
   await open(p);await ready(p);await p.click('[data-w=new]');assert.equal(await p.locator('#w-ways li:visible').count(),3);assert.equal(await p.getAttribute('[data-w=new]','aria-expanded'),'true');
