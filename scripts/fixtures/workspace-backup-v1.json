@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "saved": {
+    "record": [
+      "holocaust",
+      "watergate-cover-up"
+    ],
+    "collection": [],
+    "source": []
+  },
+  "people": [
+    {
+      "id": "anne-frank",
+      "name": "Anne Frank",
+      "role": "Diarist",
+      "life": "1929–1945",
+      "status": "published"
+    }
+  ],
+  "projects": {
+    "pmyb84ar9cybt": {
+      "id": "pmyb84ar9cybt",
+      "name": "Watergate, who knew",
+      "about": "When did the cover-up begin?",
+      "items": [
+        "record:watergate-cover-up"
+      ],
+      "at": 1798700976119
+    },
+    "pmyb84bs4be8v": {
+      "id": "pmyb84bs4be8v",
+      "name": "Juicio a las Juntas: ¿qué se probó?",
+      "about": "Dos líneas\ncon “comillas” y ñ",
+      "items": [],
+      "at": 1798700976339
+    }
+  },
+  "investigations": [],
+  "notes": {},
+  "classroom": {
+    "boards": {},
+    "work": {},
+    "cases": {},
+    "kept": {},
+    "draft": {
+      "v": 1,
+      "t": "",
+      "n": "",
+      "d": "",
+      "r": [],
+      "q": [],
+      "c": "",
+      "k": 0,
+      "s": [],
+      "b": 0
+    }
+  }
+}
