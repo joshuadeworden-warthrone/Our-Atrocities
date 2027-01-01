@@ -110,7 +110,7 @@ async function globe() {
   const until = async (what, ok) => { const end = Date.now() + 20000; let v; do { v = await what(); if (ok(v)) return v; await page.waitForTimeout(200); } while (Date.now() < end); return v; };
   const names = await until(shown, l => l.some(t => /records in this area/.test(t)));
   assert.ok(names.some(t => /records in this area/.test(t)), 'pointing at a group shows its name: ' + JSON.stringify(names));
-  // Joshua, Dec 30: a long name stays inside its box, and the box stays between the header and the open panels.
+  // the editor, Dec 30: a long name stays inside its box, and the box stays between the header and the open panels.
   const spilled = () => page.evaluate(async () => {
     const bad = [], floor = () => Math.min(innerHeight, ...['#timeline', '#discover', '.oa-mapbar'].map(q => document.querySelector(q)).filter(e => e && e.checkVisibility()).map(e => e.getBoundingClientRect().top));
     for (const group of document.querySelectorAll('.oa-cluster-anchor:not(.behind)')) {

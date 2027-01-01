@@ -1,6 +1,6 @@
 # Political Instability Task Force: genocide and politicide list
 
-Research note, December 17, 2026. Requested in Joshua's research doc.
+Research note, December 17, 2026. Requested in the editor's research doc.
 
 ## What the PITF is
 

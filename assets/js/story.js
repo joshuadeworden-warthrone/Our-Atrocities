@@ -33,7 +33,7 @@
   var COURT_STAGES = { investigation: 'Under investigation', warrant: 'Arrest warrant', trial: 'On trial', verdict: 'Verdict', appeal: 'On appeal', closed: 'Closed' };
   var NOW_STATUS = { ongoing: 'Ongoing', 'in-court': 'In court', recent: 'Recent' };
   var THEORY_LEVELS = ['unproven', 'disproven'];
-  // The five evidence labels, used per allegation on claim cards (Joshua, Dec 18).
+  // The five evidence labels, used per allegation on claim cards (the editor, Dec 18).
   // record.inquiry.independent: whether someone with no stake in the claim has checked the facts the assessment rests on.
   var CHECKED = {
     yes: ['Checked independently.', 'Someone with no stake in the claim has confirmed the main facts.'],
@@ -81,7 +81,7 @@
   TYPES.forEach(function (t) { typeInfo[t[0]] = { label: t[1], color: t[2] }; });
   var evidenceLabel = {};
   EVIDENCE.forEach(function (e) { evidenceLabel[e[0]] = e[1]; });
-  // How the United States relates to each event (Joshua, Dec 17: make the US-first lens explicit).
+  // How the United States relates to each event (the editor, Dec 17: make the US-first lens explicit).
   var US_ROLES = [
     ['perpetrated', 'Perpetrated by the U.S.', 'The United States (or colonial powers on what is now U.S. soil) carried it out.'],
     ['backed', 'U.S.-backed or complicit', 'The United States supported those responsible: coups, funding, arms, training or diplomatic cover.'],
@@ -101,9 +101,11 @@
   function killedText(e) {
     var k = e.scale && e.scale.killed;
     if (!k || (k.low == null && k.high == null)) return 'Not estimated';
-    if (k.high == null) return 'At least ' + fmt(k.low);
-    if (k.low == null) return 'Up to ' + fmt(k.high);
-    return k.low === k.high ? fmt(k.low) : fmt(k.low) + ' to ' + fmt(k.high);
+    // A total that leaves people out says so beside the number, wherever the number is shown.
+    var covers = k.covers ? ' (' + k.covers + ')' : '';
+    if (k.high == null) return 'At least ' + fmt(k.low) + covers;
+    if (k.low == null) return 'Up to ' + fmt(k.high) + covers;
+    return (k.low === k.high ? fmt(k.low) : fmt(k.low) + ' to ' + fmt(k.high)) + covers;
   }
   function amountText(a) {
     if (a == null) return '';
@@ -290,7 +292,7 @@
       h += '<p class="meta">' + esc(e.date.display) + ' · ' + esc(e.location.name) + '</p>';
       if(window.OAResearch){var prec=window.OAResearch.precision(e);h+='<p class="oa-location-precision"><span class="'+(prec.exact?'exact':'uncertain')+'">'+esc(prec.label)+'</span> · <a href="glossary.html">What location precision means</a></p>';}
       h += '<p class="meta">' + (good ? 'Done by: ' : 'Responsible: ') + esc((e.responsible || []).map(function (r) { return r.party + (r.unit ? ' (' + r.unit + ')' : ''); }).join('; ')) + '</p>';
-      // The death toll sits beside the type tags, near the top, for every event (Joshua, Dec 18). Acts of Humanity shows people helped.
+      // The death toll sits beside the type tags, near the top, for every event (the editor, Dec 18). Acts of Humanity shows people helped.
       var toll;
       if (good) { var helped = amountText(e.scale && e.scale.affected); toll = helped ? '<span class="tag oa-toll good"><small>Helped</small> ' + esc(helped) + '</span>' : ''; }
       else { var kt = killedText(e); toll = '<span class="tag oa-toll' + (kt === 'Not estimated' ? ' none' : '') + '"><small>Killed</small> ' + esc(kt) + '</span>'; }
@@ -533,7 +535,7 @@
     function killedShort(e) {
       var k = e.scale.killed, round = function (n) { return n == null || (n >= 1e6 && n % 1e5 === 0); }, m = function (n) { return String(n / 1e6); };
       if (!round(k.low) || !round(k.high)) return killedText(e);
-      return (k.high == null ? 'At least ' + m(k.low) : k.low == null ? 'Up to ' + m(k.high) : k.low === k.high ? m(k.low) : m(k.low) + ' to ' + m(k.high)) + ' million';
+      return (k.high == null ? 'At least ' + m(k.low) : k.low == null ? 'Up to ' + m(k.high) : k.low === k.high ? m(k.low) : m(k.low) + ' to ' + m(k.high)) + ' million' + (k.covers ? ' (' + k.covers + ')' : '');
     }
     // The facts on a share card. share-cards.js draws them. The words come from the entry itself, never from a generic blurb.
     // A card names what was done, from the documented misconduct, and falls back to the subject type.

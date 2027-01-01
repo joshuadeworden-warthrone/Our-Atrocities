@@ -23,7 +23,7 @@ def light(ev):
     out["sections"] = {"what_happened": lead[:LEAD]}
     out["responsible"] = [{k: r[k] for k in ("party", "unit") if k in r} for r in ev.get("responsible", [])]
     if ev.get("us_role"): out["us_role"] = {"bucket": ev["us_role"].get("bucket")}
-    if (ev.get("scale") or {}).get("killed"): out["scale"] = {"killed": {k: ev["scale"]["killed"][k] for k in ("low", "high") if k in ev["scale"]["killed"]}}
+    if (ev.get("scale") or {}).get("killed"): out["scale"] = {"killed": {k: ev["scale"]["killed"][k] for k in ("low", "high", "covers") if k in ev["scale"]["killed"]}}
     # Counts and filters ask only which tier a source has and whether a copy is kept.
     out["sources"] = [{"id": s.get("id"), "tier": s.get("tier"), **({"archived_url": 1} if s.get("archived_url") else {})} for s in ev.get("sources", [])]
     if ev.get("claims"): out["claims"] = [{"label": c.get("label")} for c in ev["claims"]]

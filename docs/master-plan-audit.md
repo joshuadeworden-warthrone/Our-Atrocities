@@ -47,7 +47,7 @@
 
 ## Dependencies
 
-- Joshua: approval of merges, the Actions setting above, a custom domain, and any paid service.
+- The editor: approval of merges, the Actions setting above, a custom domain, and any paid service.
 - Historical borders need a dataset whose licence allows redistribution.
 - Testimony and photographs of victims need archive permission and, where known, the family's wishes.
 - Full translations need human reviewers.
