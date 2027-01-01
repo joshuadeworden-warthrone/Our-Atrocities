@@ -535,13 +535,14 @@
     else if (kind === 'research' && ctx.paper) { html = ctx.paper(id || '', style); back = 'research'; cites = true; }
     else if (kind === 'outline') { html = outline(current(), style); back = 'board'; cites = true; }
     else if (kind === 'work' && (w = map(KEY.work)[id]) && decode(String(w.code))) { html = workPaper(w, decode(w.code), style); back = 'assignment=' + w.code; cites = !!w.board; }
+    else if (TEACH) html = T.paper(kind, id) || '';
     if (!html) { go(TEACH ? 'lessons' : 'research'); return; }
     if (TEACH) T.plain('', '');
-    if (!back && TEACH) back = { guide: 1, quiz: 1, preview: 1, home: 1, standards: 1 }[kind] && own(D.class.guides) ? 'lesson/' + id : kind === 'standards' && !id ? 'standards' : id === D.class.start.case ? 'start' : K.has(id) || id === 'cases' ? 'investigate' : 'handouts';
+    if (!back && TEACH) back = kind === 'opener' ? 'openers' : { guide: 1, quiz: 1, preview: 1, home: 1, standards: 1, support: 1 }[kind] && own(D.class.guides) ? 'lesson/' + id : kind === 'standards' && !id ? 'standards' : id === D.class.start.case ? 'start' : K.has(id) || id === 'cases' ? 'investigate' : 'handouts';
     var title = C.plain((/<h1>(.*?)<\/h1>/.exec(html) || ['', ''])[1]);
     head(title, ''); document.body.classList.add('is-paper');
     root.innerHTML = '<div class="paper-bar"><a class="btn" href="' + (TEACH ? 'teachers' : 'workspace') + '.html#' + back + '">← ' + tr('Back', 'Volver') + '</a><div class="desk-actions">' + (kind === 'standards' || kind === 'guide' ? '<label class="paper-style">' + tr('Grades', 'Grados') + '<select id="paper-band"><option value="9">9, 10</option><option value="11"' + (band() === '11' ? ' selected' : '') + '>11, 12</option></select></label>' : '') + (cites ? '<label class="paper-style">' + tr('Citation style', 'Estilo de cita') + '<select id="paper-style">' + C.styles.map(function (s) { return '<option value="' + s[0] + '"' + (s[0] === style ? ' selected' : '') + '>' + s[1] + '</option>'; }).join('') + '</select></label>' : '') +
-      '<button type="button" class="btn" data-room="copy-paper">' + tr('Copy for a document', 'Copiar para un documento') + '</button><button type="button" class="btn primary" data-room="print">' + tr('Print or save as PDF', 'Imprimir o guardar en PDF') + '</button></div></div><article class="paper" lang="' + (kind === 'research' ? R.lang() : 'en') + '" id="paper">' + html + '<p class="p-site">Our Atrocities · ' + esc(pageUrl('')) + '</p></article>';
+      '<button type="button" class="btn" data-room="copy-paper">' + tr('Copy for a document', 'Copiar para un documento') + '</button><button type="button" class="btn primary" data-room="print">' + tr('Print or save as PDF', 'Imprimir o guardar en PDF') + '</button></div></div><article class="paper" lang="' + (kind === 'research' ? R.lang() : TEACH ? T.paperLang(kind) : 'en') + '" id="paper">' + html + '<p class="p-site">Our Atrocities · ' + esc(pageUrl('')) + '</p></article>';
     if ($('paper-band')) $('paper-band').addEventListener('change', function () { R.write('oa-grade-band', this.value); paper(p); });
     if ($('paper-style')) $('paper-style').addEventListener('change', function () { R.write('oa-cite-style', this.value); paper(p); });
     // A phone reads a code easily only while the link is short enough.
@@ -576,6 +577,12 @@
     'kept-drop': function (b) { confirmFirst(b, 'kept' + b.dataset.id, function () { drop(KEY.kept, b.dataset.id); keptBox(); }); },
     'gentler': function (b) { var d = draft(), make = function () { fromLesson(b.dataset.id, gentle(b.dataset.id).map(function (e) { return e.id; })); say(tr('Gentler version ready. It leaves out the records with the hardest topics.', 'Versión más suave lista. Deja fuera los registros más duros.')); }; if (d.r.length || d.q.length || d.n || d.c) confirmFirst(b, 'gentle' + b.dataset.id, make); else make(); if (sure) b.textContent = tr('Replace my draft?', '¿Reemplazar mi borrador?'); },
     'from-case': function (b) { var c = D.cases[b.dataset.id], d = draft(), make = function () { put(clean({ t: c.title, c: b.dataset.id, q: ['Which document changed your mind, or came closest? Explain why.', 'What document would you still want to find? Who might have it?'] })); go('build'); }; if (d.r.length || d.q.length || d.n || d.c) confirmFirst(b, 'case' + b.dataset.id, make); else make(); if (sure) b.textContent = tr('Replace my draft?', '¿Reemplazar mi borrador?'); },
+    'from-unit': function (b) {
+      var r = [].map.call(root.querySelectorAll('[data-unit-record]:checked'), function (x) { return x.dataset.unitRecord; }), d = draft(), u = T.unit(b.dataset.id);
+      if (!r.length) { say(tr('Tick at least one record first.', 'Marque primero al menos un registro.')); return; }
+      var make = function () { put(clean({ t: u.title, r: r, q: [u.question], b: 1 })); go('build'); };
+      if (d.r.length || d.q.length || d.n || d.c) confirmFirst(b, 'unit' + b.dataset.id + r.join(), make); else make(); if (sure) b.textContent = tr('Replace my draft?', '¿Reemplazar mi borrador?');
+    },
     'b-reset': function (b) { confirmFirst(b, 'reset', function () { put(clean({})); buildView(); }); },
     'copy-link': function () { var l = linkOf(draft()); (navigator.clipboard ? navigator.clipboard.writeText(l) : Promise.reject()).then(function () { say(tr('Student link copied.', 'Enlace copiado.')); }, function () { $('b-qr').innerHTML = '<textarea readonly rows="4" aria-label="' + tr('Student link', 'Enlace para estudiantes') + '">' + esc(l) + '</textarea>'; $('b-qr').firstChild.select(); }); },
     'qr': function () { var l = linkOf(draft()); if (l.length > 2300) { $('b-qr').innerHTML = '<p class="small">' + tr('This assignment is too long for a code that phones can read. Share the link instead, or shorten the instructions.', 'La tarea es demasiado larga para un código legible. Comparta el enlace o acorte las instrucciones.') + '</p>'; return; } qr(l).then(function (svg) { $('b-qr').innerHTML = '<div class="qr">' + svg + '</div>'; }, function () { say(tr('The code could not be drawn.', 'No se pudo crear el código.')); }); },
@@ -658,12 +665,14 @@
   }
 
   function start(c) {
+    // The teachers' page waits for its units and openers too. They were asked for when its scripts ran.
+    if (TEACH && c.kit === undefined) { (window.OATeachKit ? window.OATeachKit.ready : Promise.resolve(null)).then(function (k) { c.kit = k; start(c); }); return; }
     ctx = c; root = c.root; c.records.forEach(function (e) { byId[e.id] = e; });
     D.tours = c.tours || {}; D.learning = (c.learning || {}).events || {}; D.class = c.classroom || D.class;
     D.cases = (c.cases || {}).cases || {}; D.media = (c.media || {}).events || {}; D.slides = c.slides || {}; Object.keys(D.cases).forEach(function (id) { if (!byId[D.cases[id].record]) delete D.cases[id]; });
     K = window.OACases.create({ tr: tr, esc: esc, $: $, root: root, list: list, map: map, keep: keep, take: take, write: R.write, say: say, go: go, head: head, src: src, lines: lines, nameRow: nameRow, confirm: confirmFirst, safeURL: R.safeURL, sourceURL: R.sourceURL, cases: function () { return D.cases; }, card: function (id) { var x = c.workspace && c.workspace.cards || {}; return x[id]; }, photo: function (id, i) { return list(D.media[id])[i]; }, record: function (id) { return byId[id]; },
       board: function (question, claim, record, cards) { var b = newBoard(question, [record]); b.claim = claim; b.cards = cards.map(function (x) { return Object.assign({ id: uid(), col: 'for', record: record }, x); }); store(b); picked = record; go('board'); say(tr('Your evidence is on a new board. Sort each card into the right column.', 'Su evidencia está en un tablero nuevo. Ordene cada tarjeta en su columna.')); } });
-    if (TEACH) T = window.OATeachers.create({ tr: tr, esc: esc, $: $, root: root, list: list, data: D, lang: R.lang(), go: go, head: head, safeURL: R.safeURL, records: ctx.records, record: function (id) { return byId[id]; }, recordLink: recordLink,
+    if (TEACH) T = window.OATeachers.create({ kit: c.kit, lines: lines, pageUrl: pageUrl, code: function (x) { return code(x, band()); }, tr: tr, esc: esc, $: $, root: root, list: list, data: D, lang: R.lang(), go: go, head: head, safeURL: R.safeURL, records: ctx.records, record: function (id) { return byId[id]; }, recordLink: recordLink,
       lessonKeys: lessonKeys, coreOf: coreOf, gentle: gentle, mentions: mentions, mentionsOf: mentionsOf, minutes: minutes, grade: grade, chartData: chartData, families: function (fn) { return inFamilies(shownIn(Object.keys(D.class.standards)), fn); },
       papers: { guide: guidePaper, preview: previewPaper, quiz: quizPaper, home: homePaper, standards: lessonStandards, packet: packetPaper, said: saidPaper, source: SHEETS.source, organizer: SHEETS.organizer, letter: letterPaper, casefile: K.file, team: K.team } });
     K.listen(root); listen(); route();

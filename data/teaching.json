@@ -1,0 +1,1631 @@
+{
+ "_note": "The page for teachers: units, openers and support sheets, shown by assets/js/teach-kit.js. docs/classroom.md says how each part works; scripts/test_classroom.mjs checks that every id exists and is published, and that every word is in the core records of its lesson.",
+ "units": [
+  {
+   "id": "colonies",
+   "group": "us",
+   "when": {
+    "en": "1492–1763",
+    "es": "1492–1763"
+   },
+   "title": {
+    "en": "Colonies and conquest",
+    "es": "Colonias y conquista"
+   },
+   "question": {
+    "en": "Who already lived here, and what did colonization cost them?",
+    "es": "¿Quién vivía ya aquí y qué le costó la colonización?"
+   },
+   "lessons": [
+    "native-nations",
+    "slavery-race"
+   ],
+   "cases": [],
+   "openers": [
+    "whose-voice-is-missing"
+   ],
+   "records": [
+    "colonization-of-the-americas",
+    "columbus-hispaniola",
+    "pequot-war-mystic-massacre",
+    "king-philips-war",
+    "atlantic-slave-trade-ouidah",
+    "salem-witch-trials"
+   ],
+   "people": [
+    {
+     "id": "tituba",
+     "name": "Tituba"
+    },
+    {
+     "id": "rebecca-nurse",
+     "name": "Rebecca Nurse"
+    }
+   ],
+   "pages": []
+  },
+  {
+   "id": "new-nation",
+   "group": "us",
+   "when": {
+    "en": "1763–1820",
+    "es": "1763–1820"
+   },
+   "title": {
+    "en": "Revolution and a new nation",
+    "es": "La Revolución y una nación nueva"
+   },
+   "question": {
+    "en": "Whose freedom did the new country protect, and whose did it leave out?",
+    "es": "¿La libertad de quién protegió el nuevo país, y la de quién dejó fuera?"
+   },
+   "lessons": [
+    "native-nations",
+    "whistleblowers"
+   ],
+   "cases": [],
+   "openers": [
+    "read-the-exact-words"
+   ],
+   "records": [
+    "american-revolutionary-war",
+    "gnadenhutten-massacre",
+    "northwest-ordinance",
+    "bill-of-rights",
+    "slave-trade-ban-1807",
+    "war-of-1812"
+   ],
+   "people": [],
+   "pages": []
+  },
+  {
+   "id": "expansion",
+   "group": "us",
+   "when": {
+    "en": "1820–1861",
+    "es": "1820–1861"
+   },
+   "title": {
+    "en": "Slavery, removal and expansion",
+    "es": "Esclavitud, expulsión y expansión"
+   },
+   "question": {
+    "en": "How did the country grow, and who paid for it?",
+    "es": "¿Cómo creció el país y quién lo pagó?"
+   },
+   "lessons": [
+    "native-nations",
+    "slavery-race"
+   ],
+   "cases": [
+    "removal"
+   ],
+   "openers": [
+    "whose-voice-is-missing"
+   ],
+   "records": [
+    "trail-of-tears",
+    "slavery-united-states",
+    "mexican-american-war",
+    "california-genocide",
+    "seneca-falls-convention"
+   ],
+   "people": [
+    {
+     "id": "harriet-jacobs",
+     "name": "Harriet Jacobs"
+    }
+   ],
+   "pages": [],
+   "cover": "slavery-race"
+  },
+  {
+   "id": "civil-war",
+   "group": "us",
+   "when": {
+    "en": "1861–1877",
+    "es": "1861–1877"
+   },
+   "title": {
+    "en": "Civil War and Reconstruction",
+    "es": "Guerra Civil y Reconstrucción"
+   },
+   "question": {
+    "en": "What did freedom mean in law, and what did it mean in daily life?",
+    "es": "¿Qué significó la libertad en la ley y qué significó en la vida diaria?"
+   },
+   "lessons": [
+    "slavery-race"
+   ],
+   "cases": [],
+   "openers": [
+    "read-the-exact-words"
+   ],
+   "records": [
+    "american-civil-war",
+    "emancipation-proclamation",
+    "freedmens-bureau",
+    "reconstruction-amendments",
+    "colfax-massacre",
+    "convict-leasing"
+   ],
+   "people": [],
+   "pages": []
+  },
+  {
+   "id": "west",
+   "group": "us",
+   "when": {
+    "en": "1862–1924",
+    "es": "1862–1924"
+   },
+   "title": {
+    "en": "War in the West and the boarding schools",
+    "es": "La guerra en el Oeste y los internados"
+   },
+   "question": {
+    "en": "How did war, law and schools each work to take land and culture?",
+    "es": "¿Cómo sirvieron la guerra, la ley y la escuela para quitar tierras y cultura?"
+   },
+   "lessons": [
+    "native-nations"
+   ],
+   "cases": [],
+   "openers": [
+    "do-the-accounts-agree"
+   ],
+   "records": [
+    "dakota-1862-execution-expulsion",
+    "sand-creek-massacre",
+    "navajo-long-walk",
+    "wounded-knee-massacre",
+    "dawes-act-allotment",
+    "federal-indian-boarding-schools",
+    "indian-citizenship-act"
+   ],
+   "people": [
+    {
+     "id": "zitkala-sa",
+     "name": "Zitkála-Šá"
+    }
+   ],
+   "pages": []
+  },
+  {
+   "id": "industry",
+   "group": "us",
+   "when": {
+    "en": "1870–1920",
+    "es": "1870–1920"
+   },
+   "title": {
+    "en": "Industry, immigration and reform",
+    "es": "Industria, inmigración y reforma"
+   },
+   "question": {
+    "en": "Who was protected as the country industrialized, and who had to fight for it?",
+    "es": "¿A quién se protegió durante la industrialización y quién tuvo que luchar por ello?"
+   },
+   "lessons": [],
+   "cases": [],
+   "openers": [
+    "who-is-speaking"
+   ],
+   "records": [
+    "chinese-exclusion-act",
+    "rock-springs-massacre",
+    "haymarket-affair",
+    "ludlow-massacre",
+    "pure-food-and-drug-act",
+    "nineteenth-amendment"
+   ],
+   "people": [],
+   "pages": []
+  },
+  {
+   "id": "empire",
+   "group": "us",
+   "when": {
+    "en": "1893–1934",
+    "es": "1893–1934"
+   },
+   "title": {
+    "en": "The United States overseas",
+    "es": "Estados Unidos en ultramar"
+   },
+   "question": {
+    "en": "Can a republic hold other peoples without their consent?",
+    "es": "¿Puede una república gobernar a otros pueblos sin su consentimiento?"
+   },
+   "lessons": [
+    "empire-abroad"
+   ],
+   "cases": [],
+   "openers": [
+    "do-the-accounts-agree"
+   ],
+   "records": [
+    "overthrow-of-hawaii",
+    "spanish-american-war",
+    "philippine-american-war",
+    "samar-campaign-1901",
+    "bud-dajo-massacre",
+    "us-occupation-of-haiti"
+   ],
+   "people": [],
+   "pages": []
+  },
+  {
+   "id": "jim-crow",
+   "group": "us",
+   "when": {
+    "en": "1877–1945",
+    "es": "1877–1945"
+   },
+   "title": {
+    "en": "Jim Crow and racial violence",
+    "es": "Jim Crow y la violencia racial"
+   },
+   "question": {
+    "en": "How was segregation kept in place, and who resisted it?",
+    "es": "¿Cómo se mantuvo la segregación y quién se resistió?"
+   },
+   "lessons": [
+    "slavery-race"
+   ],
+   "cases": [
+    "treatment"
+   ],
+   "openers": [
+    "whose-voice-is-missing"
+   ],
+   "records": [
+    "jim-crow-segregation",
+    "racial-terror-lynching",
+    "wilmington-coup-1898",
+    "red-summer-1919",
+    "tulsa-race-massacre",
+    "eugenic-forced-sterilization",
+    "tuskegee-syphilis-study"
+   ],
+   "people": [
+    {
+     "id": "mary-turner",
+     "name": "Mary Turner"
+    },
+    {
+     "id": "viola-fletcher",
+     "name": "Viola Ford Fletcher"
+    },
+    {
+     "id": "carrie-buck",
+     "name": "Carrie Buck"
+    },
+    {
+     "id": "charles-pollard",
+     "name": "Charles Pollard"
+    }
+   ],
+   "pages": [],
+   "cover": "us"
+  },
+  {
+   "id": "ww2-us",
+   "group": "us",
+   "when": {
+    "en": "1939–1945",
+    "es": "1939–1945"
+   },
+   "title": {
+    "en": "World War II at home and in the Pacific",
+    "es": "La Segunda Guerra Mundial en casa y en el Pacífico"
+   },
+   "question": {
+    "en": "What did the country do in the name of necessity, and was it necessary?",
+    "es": "¿Qué hizo el país en nombre de la necesidad, y era necesario?"
+   },
+   "lessons": [
+    "empire-abroad",
+    "us"
+   ],
+   "cases": [
+    "necessity"
+   ],
+   "openers": [
+    "read-the-exact-words"
+   ],
+   "records": [
+    "ms-st-louis-refugees",
+    "japanese-american-incarceration",
+    "executive-order-8802",
+    "bataan-death-march",
+    "hiroshima-nagasaki"
+   ],
+   "people": [
+    {
+     "id": "fred-korematsu",
+     "name": "Fred Korematsu"
+    },
+    {
+     "id": "sadako-sasaki",
+     "name": "Sadako Sasaki"
+    }
+   ],
+   "pages": [],
+   "cover": "hero"
+  },
+  {
+   "id": "cold-war",
+   "group": "us",
+   "when": {
+    "en": "1945–1975",
+    "es": "1945–1975"
+   },
+   "title": {
+    "en": "The Cold War, Korea and Vietnam",
+    "es": "La Guerra Fría, Corea y Vietnam"
+   },
+   "question": {
+    "en": "What was the public told about these wars, and what was kept from it?",
+    "es": "¿Qué se le dijo al público sobre estas guerras y qué se le ocultó?"
+   },
+   "lessons": [
+    "empire-abroad",
+    "secrets",
+    "whistleblowers"
+   ],
+   "cases": [
+    "tonkin",
+    "village"
+   ],
+   "openers": [
+    "what-else-was-happening",
+    "how-a-false-story-spreads"
+   ],
+   "records": [
+    "korean-war",
+    "no-gun-ri-massacre",
+    "vietnam-war",
+    "gulf-of-tonkin-incident",
+    "my-lai-massacre",
+    "pentagon-papers",
+    "mkultra",
+    "kent-state-shootings"
+   ],
+   "people": [
+    {
+     "id": "kim-phuc",
+     "name": "Kim Phuc Phan Thi"
+    },
+    {
+     "id": "frank-olson",
+     "name": "Frank Olson"
+    }
+   ],
+   "pages": [],
+   "cover": "empire-abroad"
+  },
+  {
+   "id": "civil-rights",
+   "group": "us",
+   "when": {
+    "en": "1954–1971",
+    "es": "1954–1971"
+   },
+   "title": {
+    "en": "The civil rights movement",
+    "es": "El movimiento por los derechos civiles"
+   },
+   "question": {
+    "en": "How did people without much power change the law?",
+    "es": "¿Cómo cambiaron la ley personas con poco poder?"
+   },
+   "lessons": [
+    "slavery-race",
+    "secret-programs-home"
+   ],
+   "cases": [
+    "treatment"
+   ],
+   "openers": [
+    "who-is-speaking"
+   ],
+   "records": [
+    "brown-v-board-and-little-rock",
+    "montgomery-bus-boycott",
+    "march-on-washington-and-selma",
+    "civil-rights-act-1964",
+    "voting-rights-act-1965",
+    "loving-v-virginia",
+    "cointelpro"
+   ],
+   "people": [
+    {
+     "id": "claudette-colvin",
+     "name": "Claudette Colvin"
+    },
+    {
+     "id": "fred-hampton",
+     "name": "Fred Hampton"
+    }
+   ],
+   "pages": []
+  },
+  {
+   "id": "watergate",
+   "group": "us",
+   "when": {
+    "en": "1971–1987",
+    "es": "1971–1987"
+   },
+   "title": {
+    "en": "Watergate and trust in government",
+    "es": "Watergate y la confianza en el gobierno"
+   },
+   "question": {
+    "en": "Who can hold a president or a secret agency to account?",
+    "es": "¿Quién puede pedir cuentas a un presidente o a una agencia secreta?"
+   },
+   "lessons": [
+    "secrets",
+    "secret-programs-home",
+    "whistleblowers"
+   ],
+   "cases": [
+    "president"
+   ],
+   "openers": [
+    "how-sure-can-we-be"
+   ],
+   "records": [
+    "pentagon-papers",
+    "watergate-cover-up",
+    "freedom-of-information-act",
+    "church-committee-and-fisa",
+    "iran-contra-affair"
+   ],
+   "people": [],
+   "pages": [
+    "government",
+    "cia"
+   ],
+   "cover": "whistleblowers"
+  },
+  {
+   "id": "after-911",
+   "group": "us",
+   "when": {
+    "en": "2001–2015",
+    "es": "2001–2015"
+   },
+   "title": {
+    "en": "September 11 and the war on terror",
+    "es": "El 11 de septiembre y la guerra contra el terrorismo"
+   },
+   "question": {
+    "en": "What did fear change, and what did it cost?",
+    "es": "¿Qué cambió el miedo y cuánto costó?"
+   },
+   "lessons": [
+    "secrets",
+    "empire-abroad",
+    "secret-programs-home"
+   ],
+   "cases": [
+    "weapons",
+    "apples"
+   ],
+   "openers": [
+    "how-sure-can-we-be"
+   ],
+   "records": [
+    "september-11-attacks",
+    "afghanistan-war",
+    "iraq-wmd-claims",
+    "iraq-war",
+    "guantanamo-detention",
+    "cia-detention-interrogation",
+    "abu-ghraib",
+    "nisour-square-shooting",
+    "nsa-mass-surveillance-2013"
+   ],
+   "people": [
+    {
+     "id": "mohamedou-slahi",
+     "name": "Mohamedou Ould Slahi"
+    },
+    {
+     "id": "khaled-el-masri",
+     "name": "Khaled El-Masri"
+    },
+    {
+     "id": "salah-al-ejaili",
+     "name": "Salah Al-Ejaili"
+    },
+    {
+     "id": "ali-kinani",
+     "name": "Ali Kinani"
+    }
+   ],
+   "pages": [
+    "cia",
+    "dhs"
+   ],
+   "cover": "secret-programs-home"
+  },
+  {
+   "id": "middle-ages",
+   "group": "world",
+   "when": {
+    "en": "1000–1650",
+    "es": "1000–1650"
+   },
+   "title": {
+    "en": "Crusades, conquest and religious war",
+    "es": "Cruzadas, conquistas y guerras de religión"
+   },
+   "question": {
+    "en": "How did rulers and religious leaders justify mass killing?",
+    "es": "¿Cómo justificaron los gobernantes y los líderes religiosos las matanzas?"
+   },
+   "lessons": [],
+   "cases": [],
+   "openers": [
+    "how-hatred-is-taught"
+   ],
+   "records": [
+    "crusader-massacres-jerusalem-acre",
+    "rhineland-and-black-death-pogroms",
+    "mongol-conquests",
+    "timur-conquests",
+    "european-witch-trials",
+    "st-bartholomews-day-massacre",
+    "thirty-years-war"
+   ],
+   "people": [
+    {
+     "id": "johannes-junius",
+     "name": "Johannes Junius"
+    }
+   ],
+   "pages": []
+  },
+  {
+   "id": "atlantic",
+   "group": "world",
+   "when": {
+    "en": "1492–1888",
+    "es": "1492–1888"
+   },
+   "title": {
+    "en": "Conquest of the Americas and Atlantic slavery",
+    "es": "La conquista de América y la esclavitud atlántica"
+   },
+   "question": {
+    "en": "How was a whole ocean organized around taking land and people?",
+    "es": "¿Cómo se organizó todo un océano en torno a quitar tierras y personas?"
+   },
+   "lessons": [
+    "slavery-race"
+   ],
+   "cases": [],
+   "openers": [
+    "whose-voice-is-missing"
+   ],
+   "records": [
+    "columbus-hispaniola",
+    "conquest-of-mexico",
+    "spanish-conquest-of-the-inca",
+    "atlantic-slave-trade-ouidah",
+    "slavery-in-brazil",
+    "haiti-massacre-1804"
+   ],
+   "people": [],
+   "pages": []
+  },
+  {
+   "id": "revolutions",
+   "group": "world",
+   "when": {
+    "en": "1789–1850",
+    "es": "1789–1850"
+   },
+   "title": {
+    "en": "Revolution, famine and reform",
+    "es": "Revolución, hambre y reforma"
+   },
+   "question": {
+    "en": "What did people ask of their governments, and how did governments answer?",
+    "es": "¿Qué pidió la gente a sus gobiernos y cómo respondieron estos?"
+   },
+   "lessons": [],
+   "cases": [],
+   "openers": [
+    "who-is-speaking"
+   ],
+   "records": [
+    "reign-of-terror",
+    "war-in-the-vendee",
+    "haiti-massacre-1804",
+    "chartist-movement",
+    "great-irish-famine"
+   ],
+   "people": [],
+   "pages": []
+  },
+  {
+   "id": "imperialism",
+   "group": "world",
+   "when": {
+    "en": "1788–1914",
+    "es": "1788–1914"
+   },
+   "title": {
+    "en": "Imperialism in Africa, Asia and Australia",
+    "es": "Imperialismo en África, Asia y Australia"
+   },
+   "question": {
+    "en": "How did empires explain what they did, and what do the records show?",
+    "es": "¿Cómo explicaron los imperios lo que hacían y qué muestran los registros?"
+   },
+   "lessons": [
+    "empire-abroad"
+   ],
+   "cases": [],
+   "openers": [
+    "whose-voice-is-missing"
+   ],
+   "records": [
+    "frontier-wars-australia",
+    "myall-creek-massacre",
+    "french-conquest-of-algeria",
+    "opium-wars",
+    "great-famine-1876-1878",
+    "congo-free-state",
+    "herero-nama-genocide",
+    "stolen-generations"
+   ],
+   "people": [
+    {
+     "id": "lorna-cubillo",
+     "name": "Lorna Cubillo"
+    }
+   ],
+   "pages": []
+  },
+  {
+   "id": "ww1",
+   "group": "world",
+   "when": {
+    "en": "1914–1923",
+    "es": "1914–1923"
+   },
+   "title": {
+    "en": "World War I and the Armenian genocide",
+    "es": "La Primera Guerra Mundial y el genocidio armenio"
+   },
+   "question": {
+    "en": "What did the world know in 1915, and what did it do?",
+    "es": "¿Qué sabía el mundo en 1915 y qué hizo?"
+   },
+   "lessons": [
+    "genocide-world",
+    "genocide-law"
+   ],
+   "cases": [],
+   "openers": [
+    "read-the-exact-words"
+   ],
+   "records": [
+    "world-war-i",
+    "armenian-genocide",
+    "assyrian-greek-genocides",
+    "amritsar-massacre-1919",
+    "russian-famine-1921"
+   ],
+   "people": [
+    {
+     "id": "aurora-mardiganian",
+     "name": "Aurora Mardiganian"
+    }
+   ],
+   "pages": [],
+   "cover": "genocide-world"
+  },
+  {
+   "id": "stalin",
+   "group": "world",
+   "when": {
+    "en": "1929–1953",
+    "es": "1929–1953"
+   },
+   "title": {
+    "en": "Stalin’s Soviet Union",
+    "es": "La Unión Soviética de Stalin"
+   },
+   "question": {
+    "en": "What did Stalin’s government do to its own people, and how did the truth come out?",
+    "es": "¿Qué hizo el gobierno de Stalin a su propia gente y cómo salió a la luz la verdad?"
+   },
+   "lessons": [],
+   "cases": [],
+   "openers": [
+    "how-propaganda-works"
+   ],
+   "records": [
+    "holodomor",
+    "kazakh-famine",
+    "great-terror",
+    "gulag",
+    "soviet-deportation-of-peoples",
+    "katyn-massacre"
+   ],
+   "people": [],
+   "pages": []
+  },
+  {
+   "id": "ww2-world",
+   "group": "world",
+   "when": {
+    "en": "1933–1946",
+    "es": "1933–1946"
+   },
+   "title": {
+    "en": "World War II and the Holocaust",
+    "es": "La Segunda Guerra Mundial y el Holocausto"
+   },
+   "question": {
+    "en": "How was mass murder organized, hidden and finally judged?",
+    "es": "¿Cómo se organizó, se ocultó y al final se juzgó el asesinato masivo?"
+   },
+   "lessons": [
+    "genocide-world",
+    "genocide-law"
+   ],
+   "cases": [],
+   "openers": [
+    "how-propaganda-works"
+   ],
+   "records": [
+    "world-war-ii",
+    "holocaust",
+    "roma-sinti-genocide",
+    "nazi-forced-labor",
+    "nanjing-massacre",
+    "unit-731",
+    "comfort-women-system",
+    "nuremberg-trials"
+   ],
+   "people": [
+    {
+     "id": "anne-frank",
+     "name": "Anne Frank"
+    },
+    {
+     "id": "settela-steinbach",
+     "name": "Settela Steinbach"
+    },
+    {
+     "id": "xia-shuqin",
+     "name": "Xia Shuqin"
+    },
+    {
+     "id": "kim-hak-sun",
+     "name": "Kim Hak-sun"
+    }
+   ],
+   "pages": []
+  },
+  {
+   "id": "decolonization",
+   "group": "world",
+   "when": {
+    "en": "1919–1994",
+    "es": "1919–1994"
+   },
+   "title": {
+    "en": "The end of empires",
+    "es": "El fin de los imperios"
+   },
+   "question": {
+    "en": "How did people win independence, and what did empires do to stop them?",
+    "es": "¿Cómo ganaron los pueblos la independencia y qué hicieron los imperios para impedirlo?"
+   },
+   "lessons": [],
+   "cases": [],
+   "openers": [
+    "who-is-speaking"
+   ],
+   "records": [
+    "salt-march",
+    "partition-of-india-violence",
+    "mau-mau-emergency",
+    "algerian-war-torture",
+    "anti-apartheid-protests",
+    "bloody-sunday-1972"
+   ],
+   "people": [
+    {
+     "id": "jane-muthoni-mara",
+     "name": "Jane Muthoni Mara"
+    },
+    {
+     "id": "jackie-duddy",
+     "name": "Jackie Duddy"
+    }
+   ],
+   "pages": []
+  },
+  {
+   "id": "cold-war-world",
+   "group": "world",
+   "when": {
+    "en": "1945–1989",
+    "es": "1945–1989"
+   },
+   "title": {
+    "en": "The Cold War around the world",
+    "es": "La Guerra Fría en el mundo"
+   },
+   "question": {
+    "en": "What did ordinary people live through while two superpowers competed?",
+    "es": "¿Qué vivió la gente común mientras competían dos superpotencias?"
+   },
+   "lessons": [
+    "genocide-world",
+    "secrets"
+   ],
+   "cases": [],
+   "openers": [
+    "what-else-was-happening"
+   ],
+   "records": [
+    "great-leap-forward-famine",
+    "cultural-revolution",
+    "operation-ajax-iran-1953",
+    "indonesia-mass-killings-1965",
+    "chile-coup-1973",
+    "argentina-dirty-war",
+    "cambodia-khmer-rouge",
+    "guatemala-maya-genocide",
+    "tiananmen-square-protests"
+   ],
+   "people": [
+    {
+     "id": "victor-jara",
+     "name": "Víctor Jara"
+    },
+    {
+     "id": "azucena-villaflor",
+     "name": "Azucena Villaflor"
+    },
+    {
+     "id": "vann-nath",
+     "name": "Vann Nath"
+    },
+    {
+     "id": "rigoberta-menchu",
+     "name": "Rigoberta Menchú Tum"
+    },
+    {
+     "id": "jiang-jielian",
+     "name": "Jiang Jielian"
+    }
+   ],
+   "pages": []
+  },
+  {
+   "id": "human-rights",
+   "group": "world",
+   "when": {
+    "en": "1948 to today",
+    "es": "1948 a hoy"
+   },
+   "title": {
+    "en": "Genocide and human rights after 1945",
+    "es": "Genocidio y derechos humanos después de 1945"
+   },
+   "question": {
+    "en": "Why did “never again” happen again?",
+    "es": "¿Por qué volvió a pasar lo que no debía pasar «nunca más»?"
+   },
+   "lessons": [
+    "genocide-world",
+    "genocide-law"
+   ],
+   "cases": [],
+   "openers": [
+    "how-hatred-is-taught"
+   ],
+   "records": [
+    "universal-declaration-of-human-rights",
+    "rwanda-genocide-tutsi",
+    "srebrenica-genocide",
+    "ictr",
+    "darfur-genocide",
+    "yazidi-genocide",
+    "rohingya-genocide"
+   ],
+   "people": [
+    {
+     "id": "consolee-nishimwe",
+     "name": "Consolee Nishimwe"
+    },
+    {
+     "id": "hatidza-mehmedovic",
+     "name": "Hatidža Mehmedović"
+    },
+    {
+     "id": "nadia-murad",
+     "name": "Nadia Murad"
+    }
+   ],
+   "pages": [],
+   "cover": "genocide-law"
+  },
+  {
+   "id": "civics",
+   "group": "skills",
+   "when": {
+    "en": "Any time",
+    "es": "Todo el curso"
+   },
+   "title": {
+    "en": "How government power is checked",
+    "es": "Cómo se controla el poder del gobierno"
+   },
+   "question": {
+    "en": "What stops a government from doing wrong in secret?",
+    "es": "¿Qué impide que un gobierno obre mal en secreto?"
+   },
+   "lessons": [
+    "secrets",
+    "secret-programs-home",
+    "whistleblowers"
+   ],
+   "cases": [
+    "president"
+   ],
+   "openers": [
+    "who-is-speaking"
+   ],
+   "records": [
+    "bill-of-rights",
+    "freedom-of-information-act",
+    "church-committee-and-fisa",
+    "inspector-general-and-whistleblower-acts",
+    "watergate-cover-up",
+    "nsa-mass-surveillance-2013"
+   ],
+   "people": [],
+   "pages": [
+    "government",
+    "cia",
+    "dhs"
+   ]
+  },
+  {
+   "id": "media",
+   "group": "skills",
+   "when": {
+    "en": "Any time",
+    "es": "Todo el curso"
+   },
+   "title": {
+    "en": "Judging claims, rumors and propaganda",
+    "es": "Juzgar afirmaciones, rumores y propaganda"
+   },
+   "question": {
+    "en": "How can you tell when a story is not true?",
+    "es": "¿Cómo se sabe que una historia no es verdad?"
+   },
+   "lessons": [
+    "secrets"
+   ],
+   "cases": [
+    "tonkin",
+    "weapons"
+   ],
+   "openers": [
+    "how-a-false-story-spreads",
+    "how-propaganda-works",
+    "how-hatred-is-taught",
+    "how-sure-can-we-be"
+   ],
+   "records": [
+    "rothschild-conspiracy-myth",
+    "pizzagate",
+    "climate-hoax-claims",
+    "flat-earth",
+    "big-tobacco-concealment",
+    "gulf-of-tonkin-incident",
+    "iraq-wmd-claims"
+   ],
+   "people": [],
+   "pages": [],
+   "cover": "secrets"
+  },
+  {
+   "id": "industry-harm",
+   "group": "skills",
+   "when": {
+    "en": "Any time",
+    "es": "Todo el curso"
+   },
+   "title": {
+    "en": "Business, science and responsibility",
+    "es": "Empresas, ciencia y responsabilidad"
+   },
+   "question": {
+    "en": "Who should know when a product or a test is dangerous?",
+    "es": "¿Quién debe saber que un producto o un ensayo es peligroso?"
+   },
+   "lessons": [
+    "whistleblowers"
+   ],
+   "cases": [
+    "treatment"
+   ],
+   "openers": [
+    "what-else-was-happening"
+   ],
+   "records": [
+    "big-tobacco-concealment",
+    "dupont-pfoa",
+    "minamata-disease",
+    "bhopal-gas-disaster",
+    "purdue-pharma-oxycontin",
+    "flint-water-crisis",
+    "us-human-radiation-experiments"
+   ],
+   "people": [
+    {
+     "id": "shinobu-sakamoto",
+     "name": "Shinobu Sakamoto"
+    },
+    {
+     "id": "rashida-bee",
+     "name": "Rashida Bee"
+    },
+    {
+     "id": "ebb-cade",
+     "name": "Ebb Cade"
+    }
+   ],
+   "pages": []
+  }
+ ],
+ "openers": {
+  "who-is-speaking": {
+   "standards": [
+    "D2.His.11.9-12",
+    "RH.11-12.6"
+   ],
+   "exit": {
+    "en": "Name one official statement you have heard lately. Who made it, how did they know, and what did they have to lose?",
+    "es": "Nombra una declaración oficial que hayas oído hace poco. ¿Quién la hizo, cómo lo sabía y qué podía perder?"
+   }
+  },
+  "do-the-accounts-agree": {
+   "standards": [
+    "RH.11-12.6",
+    "RH.11-12.9"
+   ],
+   "exit": {
+    "en": "Two people tell you the same story. What would you ask to find out whether that is one source or two?",
+    "es": "Dos personas te cuentan la misma historia. ¿Qué preguntarías para saber si es una fuente o son dos?"
+   }
+  },
+  "what-else-was-happening": {
+   "standards": [
+    "D2.His.1.9-12",
+    "D2.His.4.9-12"
+   ],
+   "exit": {
+    "en": "What is the difference between explaining why people did something and excusing it?",
+    "es": "¿Qué diferencia hay entre explicar por qué alguien hizo algo y disculparlo?"
+   }
+  },
+  "read-the-exact-words": {
+   "standards": [
+    "RH.11-12.1",
+    "D2.His.11.9-12"
+   ],
+   "exit": {
+    "en": "Copy one soft phrase from today’s documents. Rewrite it so it says who did what to whom.",
+    "es": "Copia una expresión suave de los documentos de hoy. Escríbela de nuevo para que diga quién hizo qué a quién."
+   }
+  },
+  "whose-voice-is-missing": {
+   "standards": [
+    "D2.His.10.9-12",
+    "D2.His.11.9-12"
+   ],
+   "exit": {
+    "en": "Whose words did you not hear today, and where might someone look for them?",
+    "es": "¿Las palabras de quién no oíste hoy, y dónde se podrían buscar?"
+   }
+  },
+  "how-propaganda-works": {
+   "standards": [
+    "D2.His.11.9-12",
+    "RH.11-12.8"
+   ],
+   "exit": {
+    "en": "What one thing would have tested what the visitors were shown?",
+    "es": "¿Qué cosa habría puesto a prueba lo que se mostró a los visitantes?"
+   }
+  },
+  "how-hatred-is-taught": {
+   "standards": [
+    "D2.His.11.9-12",
+    "RH.11-12.1"
+   ],
+   "exit": {
+    "en": "Which one step you saw today would you want people to notice early, and why?",
+    "es": "¿Qué paso de los que viste hoy querrías que la gente notara pronto, y por qué?"
+   }
+  },
+  "how-a-false-story-spreads": {
+   "standards": [
+    "D2.His.11.9-12",
+    "RH.11-12.8"
+   ],
+   "exit": {
+    "en": "At what point did doubt drop out of the story? What could someone have asked just then?",
+    "es": "¿En qué momento desapareció la duda de la historia? ¿Qué se podría haber preguntado justo entonces?"
+   }
+  },
+  "how-sure-can-we-be": {
+   "standards": [
+    "RH.11-12.3",
+    "RH.11-12.8"
+   ],
+   "exit": {
+    "en": "Finish this sentence about one claim from today: “I would change my mind if…”",
+    "es": "Termina esta frase sobre una afirmación de hoy: «Cambiaría de opinión si…»"
+   }
+  }
+ },
+ "words": {
+  "treaty": {
+   "means": "A written agreement between nations",
+   "es": "tratado"
+  },
+  "removal": {
+   "means": "Forcing people to leave their land",
+   "es": "expulsión"
+  },
+  "militia": {
+   "means": "Armed citizens called up to fight, not full-time soldiers",
+   "es": "milicia"
+  },
+  "ratified": {
+   "means": "Made official by a formal vote",
+   "es": "ratificado"
+  },
+  "massacre": {
+   "means": "The killing of many people who cannot defend themselves",
+   "es": "masacre"
+  },
+  "civilians": {
+   "means": "People who are not soldiers or fighters",
+   "es": "civiles"
+  },
+  "detainees": {
+   "means": "People held by police or soldiers, often without a trial",
+   "es": "personas detenidas"
+  },
+  "convicted": {
+   "means": "Found guilty by a court",
+   "es": "condenado"
+  },
+  "cover-up": {
+   "means": "Hiding the truth about something wrong",
+   "es": "encubrimiento"
+  },
+  "inquiry": {
+   "means": "An official search for what happened",
+   "es": "investigación oficial"
+  },
+  "commission": {
+   "means": "A group chosen to study a problem and report on it",
+   "es": "comisión"
+  },
+  "cavalry": {
+   "means": "Soldiers on horses",
+   "es": "caballería"
+  },
+  "genocide": {
+   "means": "Acts meant to destroy a national, ethnic, racial or religious group, in whole or in part",
+   "es": "genocidio"
+  },
+  "forced labor": {
+   "means": "Work people are made to do under threat",
+   "es": "trabajo forzado"
+  },
+  "vigilante": {
+   "means": "Someone who punishes others with no legal power to do it",
+   "es": "justiciero por su cuenta"
+  },
+  "Confederate": {
+   "means": "On the side of the states that left the Union in 1860 and 1861",
+   "es": "confederado"
+  },
+  "amendment": {
+   "means": "A change added to a constitution or law",
+   "es": "enmienda"
+  },
+  "deputized": {
+   "means": "Given police powers for a time",
+   "es": "nombrado agente"
+  },
+  "consent": {
+   "means": "Agreeing to something after being told the truth about it",
+   "es": "consentimiento"
+  },
+  "penicillin": {
+   "means": "A drug that cures infections such as syphilis",
+   "es": "penicilina"
+  },
+  "informant": {
+   "means": "A person who secretly passes information to the police",
+   "es": "informante"
+  },
+  "reparations": {
+   "means": "Payment or other action to repair a wrong",
+   "es": "reparaciones"
+  },
+  "surrender": {
+   "means": "To stop fighting and give up",
+   "es": "rendirse"
+  },
+  "guerrilla": {
+   "means": "A fighter in small groups that attack and then hide",
+   "es": "guerrillero"
+  },
+  "refugees": {
+   "means": "People who flee their home to escape danger",
+   "es": "personas refugiadas"
+  },
+  "court-martial": {
+   "means": "A trial in a military court",
+   "es": "consejo de guerra"
+  },
+  "radiation": {
+   "means": "Energy from nuclear material that can harm the body",
+   "es": "radiación"
+  },
+  "declassified": {
+   "means": "No longer kept secret by the government",
+   "es": "desclasificado"
+  },
+  "resolution": {
+   "means": "A formal decision voted on by a group such as Congress",
+   "es": "resolución"
+  },
+  "pardon": {
+   "means": "Official forgiveness that ends punishment for a crime",
+   "es": "indulto"
+  },
+  "indicted": {
+   "means": "Formally charged with a crime",
+   "es": "acusado formalmente"
+  },
+  "subpoena": {
+   "means": "An order to give evidence or appear in court",
+   "es": "citación judicial"
+  },
+  "testimony": {
+   "means": "What a witness says, often under oath",
+   "es": "testimonio"
+  },
+  "impeachment": {
+   "means": "Charges brought by lawmakers against a high official",
+   "es": "juicio político"
+  },
+  "deported": {
+   "means": "Forced out of a home or country",
+   "es": "deportado"
+  },
+  "ghetto": {
+   "means": "A closed part of a city where people are forced to live",
+   "es": "gueto"
+  },
+  "tribunal": {
+   "means": "A court set up to judge certain cases",
+   "es": "tribunal"
+  },
+  "persecution": {
+   "means": "Cruel treatment of people for who they are or what they believe",
+   "es": "persecución"
+  },
+  "regime": {
+   "means": "A government, often one that rules by force",
+   "es": "régimen"
+  },
+  "enclave": {
+   "means": "An area surrounded by land under someone else’s control",
+   "es": "enclave"
+  },
+  "crimes against humanity": {
+   "means": "Murder, slavery, deportation and other cruel acts done to civilians on a large scale",
+   "es": "crímenes de lesa humanidad"
+  },
+  "surveillance": {
+   "means": "Watching people closely, often in secret",
+   "es": "vigilancia"
+  },
+  "warrant": {
+   "means": "A judge’s written permission to search or arrest",
+   "es": "orden judicial"
+  },
+  "inspector general": {
+   "means": "An official who checks an agency from the inside",
+   "es": "inspector general"
+  },
+  "oversight": {
+   "means": "Checking that people with power follow the rules",
+   "es": "supervisión"
+  },
+  "whistleblower": {
+   "means": "A person who reveals wrongdoing inside their own group",
+   "es": "denunciante"
+  },
+  "declaration": {
+   "means": "A formal public statement",
+   "es": "declaración"
+  },
+  "charter": {
+   "means": "A document that sets up an organization and its rules",
+   "es": "carta fundacional"
+  }
+ },
+ "support": {
+  "us": {
+   "words": [
+    "treaty",
+    "removal",
+    "ratified",
+    "massacre",
+    "civilians",
+    "convicted",
+    "inquiry",
+    "detainees"
+   ],
+   "exit": {
+    "en": "Which event took the longest to be admitted? Give one reason from a record.",
+    "es": "¿Qué hecho tardó más en admitirse? Da una razón de un registro."
+   }
+  },
+  "native-nations": {
+   "words": [
+    "treaty",
+    "removal",
+    "militia",
+    "cavalry",
+    "ratified",
+    "massacre",
+    "genocide",
+    "forced labor",
+    "vigilante"
+   ],
+   "exit": {
+    "en": "Did law stop the taking of land, or help it? Give one example.",
+    "es": "¿La ley frenó la toma de tierras o la ayudó? Da un ejemplo."
+   }
+  },
+  "slavery-race": {
+   "words": [
+    "Confederate",
+    "amendment",
+    "deputized",
+    "consent",
+    "penicillin",
+    "informant",
+    "reparations",
+    "surrender"
+   ],
+   "exit": {
+    "en": "Name one thing that ended in 1865 and one that did not.",
+    "es": "Nombra una cosa que terminó en 1865 y una que no."
+   }
+  },
+  "empire-abroad": {
+   "words": [
+    "surrender",
+    "guerrilla",
+    "refugees",
+    "civilians",
+    "court-martial",
+    "massacre",
+    "radiation",
+    "detainees"
+   ],
+   "exit": {
+    "en": "What record would you still want to see, and what could it prove?",
+    "es": "¿Qué registro te gustaría ver todavía y qué podría probar?"
+   }
+  },
+  "secrets": {
+   "words": [
+    "declassified",
+    "resolution",
+    "testimony",
+    "subpoena",
+    "indicted",
+    "pardon",
+    "impeachment",
+    "commission"
+   ],
+   "exit": {
+    "en": "How could someone at the time have checked what officials said?",
+    "es": "¿Cómo se podría haber comprobado entonces lo que decían los funcionarios?"
+   }
+  },
+  "genocide-world": {
+   "words": [
+    "genocide",
+    "deported",
+    "ghetto",
+    "persecution",
+    "regime",
+    "enclave",
+    "tribunal",
+    "convicted",
+    "refugees"
+   ],
+   "exit": {
+    "en": "Name one person or group who knew. What did they do with what they knew?",
+    "es": "Nombra una persona o un grupo que lo sabía. ¿Qué hizo con lo que sabía?"
+   }
+  },
+  "secret-programs-home": {
+   "words": [
+    "surveillance",
+    "warrant",
+    "informant",
+    "oversight",
+    "testimony",
+    "inspector general",
+    "commission",
+    "amendment"
+   ],
+   "exit": {
+    "en": "Which safeguard do you trust most: courts, Congress, the press or people inside? Why?",
+    "es": "¿En qué protección confías más: los tribunales, el Congreso, la prensa o la gente de dentro? ¿Por qué?"
+   }
+  },
+  "whistleblowers": {
+   "words": [
+    "whistleblower",
+    "inspector general",
+    "declassified",
+    "consent",
+    "inquiry",
+    "cover-up",
+    "testimony",
+    "oversight"
+   ],
+   "exit": {
+    "en": "What did one person in these records risk by speaking, and what changed?",
+    "es": "¿Qué arriesgó una persona de estos registros al hablar y qué cambió?"
+   }
+  },
+  "genocide-law": {
+   "words": [
+    "genocide",
+    "deported",
+    "ghetto",
+    "tribunal",
+    "charter",
+    "declaration",
+    "persecution",
+    "crimes against humanity",
+    "convicted"
+   ],
+   "exit": {
+    "en": "What can a law against genocide do, and what can it not do?",
+    "es": "¿Qué puede hacer una ley contra el genocidio y qué no puede hacer?"
+   }
+  }
+ },
+ "starters": [
+  [
+   {
+    "en": "To make a claim",
+    "es": "Para afirmar algo"
+   },
+   [
+    {
+     "en": "The records show that … because …",
+     "es": "Los registros muestran que … porque …"
+    },
+    {
+     "en": "The main reason … happened was …",
+     "es": "La razón principal por la que ocurrió … fue …"
+    }
+   ]
+  ],
+  [
+   {
+    "en": "To use evidence",
+    "es": "Para usar pruebas"
+   },
+   [
+    {
+     "en": "According to …, “…”",
+     "es": "Según …, «…»"
+    },
+    {
+     "en": "This matters because …",
+     "es": "Esto importa porque …"
+    }
+   ]
+  ],
+  [
+   {
+    "en": "To weigh a source",
+    "es": "Para valorar una fuente"
+   },
+   [
+    {
+     "en": "… made this source in order to …, so …",
+     "es": "… hizo esta fuente para …, así que …"
+    },
+    {
+     "en": "This source cannot tell us …",
+     "es": "Esta fuente no puede decirnos …"
+    }
+   ]
+  ],
+  [
+   {
+    "en": "To compare",
+    "es": "Para comparar"
+   },
+   [
+    {
+     "en": "Both … and …, but only …",
+     "es": "Tanto … como …, pero solo …"
+    },
+    {
+     "en": "These accounts disagree about …",
+     "es": "Estos relatos no coinciden en …"
+    }
+   ]
+  ],
+  [
+   {
+    "en": "To disagree with care",
+    "es": "Para discrepar con respeto"
+   },
+   [
+    {
+     "en": "I read that differently, because …",
+     "es": "Yo lo leí de otra manera, porque …"
+    },
+    {
+     "en": "What evidence would change your mind about …?",
+     "es": "¿Qué prueba te haría cambiar de opinión sobre …?"
+    }
+   ]
+  ],
+  [
+   {
+    "en": "To say what is not known",
+    "es": "Para decir lo que no se sabe"
+   },
+   [
+    {
+     "en": "We still do not know … because …",
+     "es": "Todavía no sabemos … porque …"
+    },
+    {
+     "en": "I would be more sure if …",
+     "es": "Estaría más seguro si …"
+    }
+   ]
+  ]
+ ]
+}
