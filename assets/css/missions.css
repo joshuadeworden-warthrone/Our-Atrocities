@@ -1,0 +1,43 @@
+/* Preservation Missions: missions.html and missions/*.html (scripts/build_missions.py), and the science projects on observatory.html. On the first two it is loaded after academy.css.
+   Practice and real never look alike: practice carries a red stamp and a dashed edge, a real project a gold line and the name of whoever runs it. */
+.ms-stamp{display:inline-block;margin:0;padding:5px 12px 4px;border:2px solid #d98b86;border-radius:3px;color:#eaa9a4;font:700 13px/1.2 var(--sans);letter-spacing:.16em;text-transform:uppercase;transform:rotate(-2deg)}
+.ms-kind{margin:0;color:#dcbf8c;font:600 13px/1.4 var(--sans)}
+.ms-list{list-style:none;display:grid;gap:0;margin:26px 0;padding:0}
+.ms-real{display:block;padding:30px 0 30px 26px;border-left:2px solid #a5824c;margin:0 0 26px!important}
+.ms-real h3{margin:6px 0 2px;font:500 clamp(25px,2.4vw,34px)/1.15 var(--serif)}
+.ms-real>p{max-width:46rem}.ms-real>p:not([class]){font-size:18px}.ms-real .ms-by{color:#bab1a3}
+.ms-facts{display:grid;gap:0;margin:20px 0}
+.ms-facts>div{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr);gap:4px 24px;padding:11px 0;border-top:1px solid #3a342b}
+.ms-facts dt{color:#bab1a3;font-size:15px;line-height:1.55}.ms-facts dd{margin:0;max-width:40rem;line-height:1.55}
+.ms-real .ms-go a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+.ms-read{color:#bab1a3;font-size:14px}.ms-read a{display:inline-block;padding:3px 6px}
+.ms-science h2{margin-bottom:10px}.ms-science>p{max-width:46rem}
+
+.ms section{padding-block:clamp(34px,4vw,64px)}
+.aca .ms-list{margin-block:30px}.ms .learned{margin-bottom:14px}
+.aca .ms-two{display:grid;grid-template-columns:1fr 1fr;gap:24px}.ms-two>div{padding:24px 26px}.ms-two p+p{margin-top:14px;max-width:34em}
+.is-practice{border:2px dashed #8d504c;border-radius:8px}.is-real{border:1px solid #a5824c;border-radius:8px}
+.aca .ms-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;margin-block:28px 30px}
+.ms-card>a{display:block;color:var(--text);text-decoration:none}.ms-card>a:hover h3{text-decoration:underline;text-underline-offset:5px}
+.ms-thumb{display:block;height:230px;overflow:hidden;border:2px dashed #8d504c;border-radius:8px;background:#d9d2c3}.ms-thumb img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+.ms-card .ms-stamp{position:relative;margin:-17px 0 0 14px;background:#17130f}.ms-card h3{margin:14px 0 8px;font:500 clamp(23px,2vw,29px)/1.2 var(--serif)}.ms-card p+p{margin-top:8px}.ms-card .aca-done{display:block;margin-top:8px}
+
+.ms-top{padding-block:clamp(30px,4vw,60px) clamp(24px,3vw,40px);border-bottom:1px solid var(--rule)}
+.ms-top h1{margin:20px 0 16px;font-size:clamp(38px,5vw,74px);line-height:1.03;letter-spacing:-.035em}.ms-not{margin-top:18px!important;color:#eaa9a4}
+.ms-brief{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px clamp(30px,5vw,80px)}.ms-brief .ms-facts{margin:0}.ms-brief .ms-facts>div{grid-template-columns:minmax(0,9.5em) minmax(0,1fr)}
+.ms h2{font-size:clamp(25px,2.4vw,34px);letter-spacing:-.02em;margin:0 0 14px}
+.aca .ms-steps{counter-reset:s;display:grid;gap:14px}.ms-steps li{counter-increment:s;position:relative;padding-left:38px;line-height:1.6}.ms-steps li::before{content:counter(s);position:absolute;left:0;top:-3px;font:500 26px/1.2 var(--serif);color:var(--accent)}
+.ms-desk{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,3vw,48px);align-items:start;border-top:1px solid var(--rule)}
+.ms-scan figure{margin:0 0 22px}.ms-scan img{display:block;width:100%;height:auto;border-radius:4px}.ms-scan figcaption{margin-top:7px;color:var(--muted);font-size:14px}
+.ms-work{position:sticky;top:var(--under,90px)}
+.ms-field{display:block;margin-bottom:16px}.ms-field>span{display:block;margin-bottom:6px;font-weight:600}
+.ms-field :is(textarea,input){display:block;width:100%;padding:12px 14px;border:1px solid #6d6455;border-radius:6px;background:#0f0d0b;color:var(--text);font:400 18px/1.6 var(--serif)}.ms-field textarea{resize:vertical}
+.ms-checks{margin:20px 0;padding:16px 18px;border:1px solid var(--rule);border-radius:6px}.ms-checks legend{padding:0 6px;font-weight:600}.ms-checks label{display:flex;gap:11px;align-items:flex-start;padding:7px 0;line-height:1.5}.ms-checks input{flex:none;width:20px;height:20px;margin:2px 0 0;accent-color:#d9b36c}
+.ms-do{display:flex;flex-wrap:wrap;gap:12px}.ms-say:empty{display:none}.ms-say{margin-top:12px!important;color:#eaa9a4}
+.ms-ours{border-top:1px solid var(--rule);scroll-margin-top:90px}.ms-ours>p{max-width:46rem}.ms-told{margin-bottom:22px!important;font-size:18px}
+.ms-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 36px;padding:20px 0;border-top:1px solid var(--rule)}.ms-pair h3{grid-column:1/-1;margin:0;font:600 16px/1.4 var(--sans)}.ms-pair b{color:var(--muted);font-size:14px;font-weight:600}
+.ms-pair .ms-words{margin-top:4px;font:400 19px/1.6 var(--serif);white-space:pre-line;overflow-wrap:anywhere}.ms-words mark{padding:0 3px;border-radius:2px;background:#6b4a1c;color:#fff3dc}.ms-note{grid-column:1/-1;max-width:46rem;color:#d1c9bd}
+.aca .ms-slips{display:grid;gap:8px;margin:4px 0 20px}.ms-slips li[hidden]{display:none}.ms-end{display:grid;gap:16px;margin-top:26px}
+.ms-next{border-top:1px solid var(--rule)}.ms-next p+p{margin-top:12px}.ms-next .learned{margin-top:26px}.ms-cite{color:var(--muted);font-size:14px;max-width:46rem}
+@media(max-width:900px){.aca .ms-two,.ms-brief,.ms-desk,.ms-pair,.aca .ms-cards{grid-template-columns:minmax(0,1fr)}.ms-work{position:static}.ms-desk{gap:0}.ms-desk section{padding-block:24px}}
+@media(max-width:560px){.ms-facts>div,.ms-brief .ms-facts>div{grid-template-columns:minmax(0,1fr)}.ms-real{padding-left:18px}}

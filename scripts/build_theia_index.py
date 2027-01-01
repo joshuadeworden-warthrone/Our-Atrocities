@@ -108,6 +108,8 @@ def pages():
     put("Who Runs the U.S. Government", "government.html", "page", government(), "Quién dirige el gobierno de Estados Unidos", DESCRIPTION)
     put("The CIA", "cia.html", "page", "central intelligence agency covert action oversight inspector general director ratcliffe spies agencia central de inteligencia espias", "La CIA", "What it is, who it answers to and its documented record.")
     put("Homeland Security and ICE", "dhs.html", "page", "dhs ice cbp border patrol immigration detention deportation mullin noem homan venturella bond hearing raid warrant 287g seguridad nacional inmigracion patrulla fronteriza detencion deportacion redada migra", "Seguridad Nacional e ICE", "Who gives the orders, how many people they hold, and who can stop them.")
+    put("Preservation Missions", "missions.html", "page", "volunteer transcribe transcription archive catalog describe alt text citizen archivist smithsonian library of congress help practice voluntario transcribir archivo describir catalogar practicar ayudar", "Misiones de conservación", "Practice the work of an archive, then join a real project.")
+    put("Real science projects", "observatory.html#real-science", "page", "citizen science nasa comet aurora inaturalist volunteer planet ciencia ciudadana cometa voluntario planeta", "Proyectos reales de ciencia", "NASA and nature projects that need your help, run by others.")
     (DATA / "theia-pages.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     return len(out)
 
