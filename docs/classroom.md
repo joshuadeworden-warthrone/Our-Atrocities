@@ -4,6 +4,9 @@ Students and teachers have separate pages.
 
 - `workspace.html` is for students and anyone else doing research. Its four rooms are My research, Investigate, Evidence board and Assignments. The address after `#` picks the room. Nothing in it may link to the teachers' page or name it.
 - **The front of the workspace** (`#research`, `assets/js/workspace.js`, `assets/css/workspace.css`) has the search, questions to start from, unfinished work, the shelf of saved records and saved investigations from the Historical Web (`#investigations`), a marked document, citations and the backup file. Its own content is `data/workspace.json`:
+  - **Two openings.** A new visitor sees the photo, the introduction and three ways to begin. Someone with work here (`back()` in `workspace.js`) sees that work instead: what was open last, recent documents, unresolved questions, projects and saved evidence. A question is unresolved while its board has no claim or its project has no conclusion. The Academy does not remember lessons, so no current lesson is shown.
+  - **Preferences** are in `assets/js/workspace-prefs.js`: the room to open first, what the front page shows, spacing, layout, reading and keyboard shortcuts (`oa-desk-prefs`). Text size, motion and contrast are in `oa-prefs`, shared with the Atlas and the records. The script in the head of `workspace.html` applies the same choices before the first paint: change both together. An address that names a room always wins over the room to open first.
+  - **Recent documents** (`oa-recent-documents`) are the last twelve opened in the document reader, kept in this browser only. Turning the preference off forgets them. A backup carries preferences and recent documents, and opening one never replaces choices already made.
   - `questions` open an evidence board with four records. Name published records only, ask a question the records can answer more than one way, and never word it so it gives the answer.
   - `read` is one real document with six marked places. Each `box` is left, top, width and height as percentages of the scan. Every note must be true of the page shown or of its record.
   - `cards` are pictures for case cards. A picture must not give the case away or show someone being harmed. The My Lai and Abu Ghraib cases have none for that reason.
@@ -36,4 +39,4 @@ Students and teachers have separate pages.
 - **Handouts** open as a white page at `#print/...` and print alone. Answer keys start on their own page.
 - **Cite this page** is `assets/js/cite.js`. A button needs `data-cite-title`, `data-cite-path` and `data-cite-date`. The date is the last entry in the record's change log, not the day it was last checked.
 
-Test: `python3 -m http.server 8765`, then `node scripts/test_classroom.mjs`, `node scripts/test_workspace.mjs` and `node scripts/test_workspace_saves.mjs`.
+Test: `python3 -m http.server 8765`, then `node scripts/test_classroom.mjs`, `node scripts/test_workspace.mjs`, `node scripts/test_workspace_front.mjs` and `node scripts/test_workspace_saves.mjs`.
