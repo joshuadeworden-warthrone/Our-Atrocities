@@ -165,6 +165,7 @@ jobs:
           python -m http.server 8765 --bind 127.0.0.1 >/tmp/oa-server-6.log 2>&1 &
           sleep 1
           node scripts/test_workspace.mjs
+          node scripts/test_workspace_front.mjs
           node scripts/test_workspace_saves.mjs
           node scripts/test_projects.mjs
       - name: Check Country Histories

@@ -134,3 +134,14 @@
 @media(max-width:800px) and (max-height:520px){.is-ready .rd-scan{position:static}}
 @media(prefers-reduced-motion:reduce){.is-gliding .rd-sheet,.rd-lamp,.rd-thumb img{transition:none}}
 @media print{.rd-bar,.rd-tabs,.rd-show,.rd-tools,.rd-help{display:none!important}.rd-line,.rd-means{color:#000;background:none}}
+
+/* The light page: the words beside the scan on paper, for those who read better that way. The visitor turns it on here or in the Research Workspace. */
+.rd-paper{display:block;margin:0 0 10px auto;min-height:36px}
+.rd-side.is-paper{--text:#1d1b17;--soft:#3f382c;--muted:#5b4f3d;--rule:#cfc3aa;--lamp:#74430c;--accent:#8a5a1c;padding:14px clamp(16px,2.4vw,34px) clamp(30px,5vh,60px);border-radius:4px;background:#f6f0e2;color:var(--text);color-scheme:light}
+.is-paper :is(h2,h3,.rd-line,.rd-link,.rd-field span){color:var(--text)}
+.is-paper :is(.rd-line:hover,.rd-means,.rd-show){background:#ebe2cd}
+.is-paper .rd-means:hover{background:#e3d8bf}.is-paper .rd-show button[aria-pressed=true]{background:#fffaf0}
+.is-paper :is(.rd-line.is-lit,.rd-means.is-lit){background:#f1cd85;color:#17130d}
+.is-paper .rd-ask i{background:#e3d8bf}.is-paper .rd-ask.is-lit i{color:#fff}
+.is-paper textarea{background:#fffdf7;border-color:#8d7f66}
+.is-paper .btn:not(.primary){background:#fffaf0;border-color:#8d7f66;color:var(--text)}

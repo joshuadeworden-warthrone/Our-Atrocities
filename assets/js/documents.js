@@ -256,6 +256,15 @@
     else if (b.id === 'rd-copy') navigator.clipboard.writeText($('rd-cite').textContent).then(function () { b.textContent = tr('Copied', 'Copiada'); setTimeout(function () { b.textContent = tr('Copy the citation', 'Copiar la cita'); }, 2500); }, function () { getSelection().selectAllChildren($('rd-cite')); });
   });
 
+  /* The visitor's preferences, chosen in the Research Workspace (workspace-prefs.js): a light page for the words, and whether to remember that this document was opened. */
+  function choices() { var x = R.read('oa-desk-prefs', {}); return x && typeof x === 'object' && !Array.isArray(x) ? x : {}; }
+  (function () {
+    var side = document.querySelector('.rd-side'), b = document.createElement('button'), paint = function () { var on = choices().paper === true; side.classList.toggle('is-paper', on); b.setAttribute('aria-pressed', String(on)); };
+    b.type = 'button'; b.className = 'rd-link rd-paper'; b.dataset.do = 'paper'; b.textContent = tr('Light page', 'Página clara'); side.prepend(b); paint();
+    b.addEventListener('click', function (ev) { ev.stopPropagation(); var x = choices(); x.paper = x.paper !== true; if (!R.write('oa-desk-prefs', x)) say(tr('This browser could not save the change.', 'Este navegador no pudo guardar el cambio.')); paint(); });
+    if (choices().recent !== false) { var old = R.read('oa-recent-documents', []); R.write('oa-recent-documents', [{ id: doc, at: Date.now() }].concat((Array.isArray(old) ? old : []).filter(function (p) { return p && p.id !== doc; })).slice(0, 12)); }
+  })();
+
   /* Begin */
   sheets.forEach(function (s) { var l = document.createElement('i'); l.className = 'rd-lamp'; l.setAttribute('aria-hidden', 'true'); s.appendChild(l); });
   main.classList.add('is-ready'); stage.tabIndex = 0; stage.setAttribute('role', 'group');
