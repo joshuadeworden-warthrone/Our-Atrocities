@@ -1,0 +1,24 @@
+/* Our standards: standards.html (scripts/build_standards.py). Loaded after academy.css.
+   The state of a rule is a word with a mark of its own shape, never a colour alone: a full disc is met, a half disc is in part, a ring is not yet. */
+.st{--yes:#a9cbb5;--part:#dcbf8c;--no:#eaa9a4}
+.st .is-yes{--mine:var(--yes)}.st .is-part{--mine:var(--part)}.st .is-no{--mine:var(--no)}
+.st>section{padding-block:clamp(44px,5.5vw,88px);border-bottom:1px solid var(--rule)}.st>section:last-child{border-bottom:0}
+.st h2{font-size:clamp(30px,3.4vw,48px);line-height:1.1;letter-spacing:-.025em;margin:0 0 14px}
+.st :is(section,.st-rule,#kinds){scroll-margin-top:calc(var(--under,76px) + 16px)}
+.aca .st-state{display:inline-flex;align-items:center;gap:9px;color:var(--mine);font:600 14px/1.4 var(--sans)}
+.st-state::before{content:"";flex:none;width:13px;height:13px;border:2px solid var(--mine);border-radius:50%}.is-yes .st-state::before{background:var(--mine)}.is-part .st-state::before{background:linear-gradient(90deg,var(--mine) 50%,transparent 50%)}
+.st-tally{display:grid;gap:0;margin:clamp(30px,4vw,52px) 0 0}.st-tally>div{display:grid;grid-template-columns:11.5rem minmax(0,1fr);gap:4px 28px;align-items:baseline;padding:14px 0;border-top:1px solid var(--rule)}
+.st-tally dt{display:flex;align-items:baseline;gap:14px}.st-tally b{min-width:1.3em;font:500 34px/1 var(--serif);font-variant-numeric:tabular-nums}.st-tally .st-state::before{align-self:center}
+.st-tally dd{margin:0;color:var(--muted);line-height:1.9}.st-tally a{color:var(--text);text-underline-offset:4px;text-decoration-color:#6b6152}
+.st-nav{padding-block:20px;border-bottom:1px solid var(--rule)}.st-nav ul{display:flex;flex-wrap:wrap;gap:4px 30px}.st-nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:none}.st-nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.st-example{max-width:54rem;margin-top:34px;padding:4px 0 4px 26px;border-left:2px solid var(--accent)}.st-example h3{margin:0 0 8px;font:500 24px/1.25 var(--serif)}.st-example>p:not([class]){font-size:18px;color:#dcd4c9}
+.st .st-group{margin:46px 0 0;font:500 clamp(23px,2.1vw,30px)/1.2 var(--serif);color:var(--accent)}
+.aca .st-rules,.aca .st-levels{margin-top:26px}.st-rule,.st-levels>li{display:grid;grid-template-columns:minmax(0,18rem) minmax(0,46rem);gap:10px clamp(24px,4vw,64px);padding:28px 0;border-top:1px solid var(--rule)}
+.st h4{margin:0 0 9px;font:500 22px/1.25 var(--serif)}.aca .st-ask{font-size:19px;color:var(--text)}
+.st-rule dl{display:grid;gap:12px;margin:16px 0 0}.st-rule dl>div{display:grid;grid-template-columns:10rem minmax(0,1fr);gap:2px 20px}.st-rule dt{color:var(--muted);font-size:14px;line-height:1.7}.st-rule dd{margin:0;line-height:1.6;color:#d1c9bd}.st-lack dt{color:var(--mine)}.st-lack dd{color:var(--text)}
+.st-more a{text-decoration:none;display:inline-flex;align-items:center;min-height:44px;font-weight:600}.st-rule .st-more{margin-top:6px}
+.aca .st-level{display:flex;align-items:center;gap:12px;color:var(--muted);font-weight:600;font-size:14px}.st-dots{display:flex;gap:4px}.st-dots i{width:16px;height:8px;border:1px solid #8a7f6d;border-radius:2px}.st-dots .on{background:var(--accent);border-color:var(--accent)}
+.aca .st-next{margin-top:8px;color:var(--muted)}.st-next b{color:var(--text)}.aca .st-note{max-width:46rem;margin-top:10px;padding-top:24px;border-top:1px solid var(--rule);color:var(--muted)}
+.st-formats{max-width:54rem;margin-top:44px}.st-formats h3{margin:0 0 8px;font:500 clamp(23px,2.1vw,30px)/1.2 var(--serif)}.st-formats table{width:100%;margin-top:18px;border-collapse:collapse}.st-formats :is(th,td){padding:11px 0;border-top:1px solid var(--rule);background:none;text-align:left;font-weight:400;line-height:1.5}.st-formats thead th{border-top:0;color:var(--muted);font-size:14px}.st-formats :is(td,th:last-child:not([scope=row])){padding-left:24px;text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:800px){.st-rule,.st-levels>li{grid-template-columns:minmax(0,1fr)}.st-rule>div:first-child{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px}.st-rule h4{margin:0}.st-rule dl>div,.st-tally>div{grid-template-columns:minmax(0,1fr)}.st-nav ul{display:grid}}
+.st-more a:hover{text-decoration:underline;text-underline-offset:5px}
