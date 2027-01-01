@@ -353,7 +353,7 @@
     function fetchRoom(p) {
       if (inside || tried || (p[0] === 'print' ? p[1] : p[0]) !== 'project') { tried = false; return null; }
       return Promise.all([add('link', { rel: 'stylesheet', href: at('css/project-room.css') }, document.head), add('script', { src: at('js/project-room.js') }, document.body)]).then(function () {
-        inside = inside || OAProjectRoom.create({ R: R, C: C, P: P, A: A, root: root, msg: c.msg, whole: c.whole, fetchBoard: function () { return window.OAProjectBoard ? Promise.resolve() : add('script', { src: at('js/project-board.js') }, document.body); }, shelved: shelved, thing: thing, cite: citeOf, record: function (id) { return byId[id]; }, source: function (id, s) { return (c.sources.get(R.sourceId(id, s)) || {}).source; },
+        inside = inside || OAProjectRoom.create({ R: R, C: C, P: P, A: A, root: root, msg: c.msg, whole: c.whole, fetchBoard: function () { return window.OAProjectBoard ? Promise.resolve() : add('script', { src: at('js/project-board.js') }, document.body); }, fetchCanvas: function () { return window.OAProjectCanvas ? Promise.resolve() : add('script', { src: at('js/project-canvas.js') }, document.body); }, shelved: shelved, thing: thing, cite: citeOf, record: function (id) { return byId[id]; }, source: function (id, s) { return (c.sources.get(R.sourceId(id, s)) || {}).source; },
           recordOf: function (k) { var id = /^(record|source):/.test(k) ? k.split(':')[1] : ''; return byId[id] ? id : ''; }, save: function (id) { R.toggle('record', id); A.refreshRooms(); } });
       }).catch(function () { tried = true; c.msg(tr('The project could not be loaded. Check your connection and refresh the page.', 'No se pudo cargar el proyecto. Revise su conexión y actualice la página.')); });
     }

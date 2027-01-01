@@ -11,7 +11,7 @@ const BOARD={b1abc:{id:'b1abc',question:'Who paid?',claim:'The state paid.',at:T
 const browser=await chromium.launch({args:['--no-sandbox']});
 const run=async(name,opts,seed,fn)=>{
  const c=await browser.newContext({viewport:{width:1440,height:900},...opts});c.setDefaultTimeout(15000);
- await c.addInitScript(s=>{if(location.protocol!=='about:'&&!localStorage['oa-seeded']){localStorage['oa-seeded']=1;for(const k in s)localStorage[k]=JSON.stringify(s[k]);}},seed);
+ await c.addInitScript(s=>{if(location.protocol!=='about:'&&!localStorage['oa-seeded']){localStorage['oa-seeded']=1;for(const k in s)localStorage[k]=JSON.stringify(s[k]);}},{'oa-board-view':'outline',...seed});
  const p=await c.newPage(),errors=[];p.on('pageerror',e=>errors.push(e.message));
  try{await fn(p);assert.deepEqual(errors,[]);console.log('Passed '+name);}catch(e){e.message=name+': '+e.message;throw e;}finally{await c.close();}
 };
