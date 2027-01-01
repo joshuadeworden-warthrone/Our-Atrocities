@@ -6,8 +6,9 @@
   'use strict';
   window.OATeachers = { create: function (h) {
     var tr = h.tr, esc = h.esc, D = h.data, $ = h.$, root = h.root, h1 = $('desk-title'), NAME = tr(h1.textContent, h1.dataset.es), LEAD = $('desk-lead').textContent;
+    var kit = h.kit ? window.OATeachKit.create(Object.assign({ bar: function (on) { return bar(on); }, classes: function (k) { return classes(k); } }, h), h.kit) : null;
     var avoid = {}, skill = '';
-    var SECTIONS = [['begin', tr('Start here', 'Empiece aquí')], ['lessons', tr('Lessons', 'Lecciones')], ['investigate', tr('Cases', 'Casos')], ['slides', tr('Slides', 'Diapositivas')], ['standards', tr('Standards', 'Estándares')], ['handouts', tr('Handouts', 'Hojas')], ['care', tr('Care', 'Cuidado')]];
+    var SECTIONS = [['begin', tr('Start here', 'Empiece aquí')], ['units', tr('Units', 'Unidades')], ['lessons', tr('Lessons', 'Lecciones')], ['openers', tr('Openers', 'Inicios')], ['investigate', tr('Cases', 'Casos')], ['slides', tr('Slides', 'Diapositivas')], ['standards', tr('Standards', 'Estándares')], ['handouts', tr('Handouts', 'Hojas')], ['care', tr('Care', 'Cuidado')]].filter(function (s) { return kit || ['units', 'openers'].indexOf(s[0]) < 0; });
     var guide = function (k) { return D.class.guides[k]; }, coverOf = function (k) { return guide(k).cover; };
     var small = function (p) { return esc(p.src.replace(/\.webp$/, '-small.webp')); };
     var spot = function (p) { return (p.at ? 'object-position:' + esc(p.at) + ';' : '') + (p.zoom ? 'transform:scale(' + (+p.zoom) + ');transform-origin:' + esc(p.at || 'center') + ';' : ''); };
@@ -141,10 +142,11 @@
       hero(D.class.hero, NAME, tr(LEAD, 'Lecciones listas, casos para resolver y tareas que se envían con un enlace. Gratis y sin cuentas para estudiantes.'));
       var n = Object.keys(D.cases).length, way = function (hash, time, title, text) { return '<a href="' + link(hash) + '"><span>' + time + '</span><b>' + title + '</b><small>' + text + '</small></a>'; };
       root.innerHTML = '<nav class="t-ways" aria-label="' + tr('Choose by time', 'Elija según el tiempo') + '">' +
+        (kit ? way('openers', tr('Twelve minutes', 'Doce minutos'), tr('Open the class', 'Empezar la clase'), tr(kit.count + ' openers, on screen or on paper', kit.count + ' inicios, en pantalla o en papel')) : '') +
         way('investigate', tr('One class', 'Una clase'), tr('Solve a case', 'Resolver un caso'), tr(n + ' cases, on screen or on paper', n + ' casos, en pantalla o en papel')) +
         way('lessons', tr('Two or three classes', 'Dos o tres clases'), tr('Teach a lesson', 'Dar una lección'), tr(h.lessonKeys().length + ' lessons, planned step by step', h.lessonKeys().length + ' lecciones, planificadas paso a paso')) +
-        way('build', tr('Homework', 'Para casa'), tr('Make an assignment', 'Crear una tarea'), tr('Pick records and questions, send one link', 'Elija registros y preguntas y envíe un enlace')) + '</nav>' + bar(section) + begin() +
-        (h.lang === 'es' ? '<p class="room-notice">Las guías y los registros están en inglés por ahora.</p>' : '') + lessons() + museum() + cases() + slides() + standards() + handouts() + care() + feedback() +
+        way('build', tr('Homework', 'Para casa'), tr('Make an assignment', 'Crear una tarea'), tr('Pick records and questions, send one link', 'Elija registros y preguntas y envíe un enlace')) + '</nav>' + bar(section) + begin() + (kit ? kit.units() : '') +
+        (h.lang === 'es' ? '<p class="room-notice">Las guías y los registros están en inglés por ahora.</p>' : '') + lessons() + museum() + (kit ? kit.openers() : '') + cases() + slides() + standards() + handouts() + care() + feedback() +
         '<p class="t-students">' + tr('This page has answer keys. If you are a student, your work is in the', 'Esta página tiene respuestas. Si es estudiante, su trabajo está en el') + ' <a href="workspace.html">' + tr('Research Workspace', 'Espacio de investigación') + '</a>.</p>';
       if (section) jump(section);
     }
@@ -162,7 +164,8 @@
           sheet('print/preview/' + k, tr('The hardest parts', 'Lo más duro'), tr('Read this before your class does', 'Léalo antes que su clase'), h.papers.preview(k)) +
           sheet('print/quiz/' + k, tr('Quiz and answers', 'Cuestionario y respuestas'), tr('Answers on their own page', 'Respuestas en página aparte'), h.papers.quiz(k)) +
           sheet('print/home/' + k, tr('Note home', 'Nota a casa'), tr('Tells families what is coming', 'Avisa a las familias'), h.papers.home(k)) +
-          sheet('print/standards/' + k, tr('Standards', 'Estándares'), tr('Copy them into your plan', 'Cópielos en su plan'), h.papers.standards(k)) + '</div></section>' +
+          sheet('print/standards/' + k, tr('Standards', 'Estándares'), tr('Copy them into your plan', 'Cópielos en su plan'), h.papers.standards(k)) +
+          (kit ? sheet('print/support/' + k, tr('Support sheet', 'Hoja de apoyo'), tr('Hard words, sentence starters and an exit question', 'Palabras difíciles, inicios de frase y pregunta final'), kit.support(k)) : '') + '</div></section>' +
         '<section class="t-part"><header><h2>' + tr('What students read', 'Lo que lee el alumnado') + '</h2><p>' + tr('The times are for reading the whole record.', 'Los tiempos son para leer el registro completo.') + '</p></header><ul class="t-reads">' + recs.map(function (e) { var m = h.mentions(e); return '<li><div><b>' + h.recordLink(e) + '</b><span>' + esc((e.date || {}).display || '') + '</span></div><span>' + (m.length ? tr('Mentions ', 'Menciona ') + esc(m.join(', ')) : '') + '</span><span>' + h.minutes(e) + ' min</span><a href="' + link('print/packet/' + e.id) + '">' + tr('Paper copy', 'Copia en papel') + '<span class="oa-sr">: ' + esc(e.title) + '</span></a></li>'; }).join('') + '</ul></section>' +
         '<section class="t-part"><header><h2>' + tr('What students practice', 'Lo que practica el alumnado') + '</h2></header><ul class="t-skills">' + h.families(function (f, codes) { return codes.filter(function (c) { return g.standards[c]; }).map(function (c) { return '<li class="is-' + f[0] + '"><b>' + esc(D.class.standards[c].plain) + '</b><span>' + esc(g.standards[c]) + '</span></li>'; }).join(''); }) + '</ul></section>' +
         told() + '<nav class="t-next"><a href="' + link('lessons') + '">← ' + tr('All lessons', 'Todas las lecciones') + '</a><a href="atlas.html#lesson=' + k + '" target="_blank" rel="noopener">' + tr('See the interactive lesson', 'Ver la lección interactiva') + '</a><a href="' + link('lesson/' + next) + '">' + tr('Next: ', 'Siguiente: ') + esc(D.tours[next].title) + ' →</a></nav>';
@@ -173,10 +176,17 @@
     root.addEventListener('change', function (ev) { if (ev.target.name === 'may_quote') $('t-as').hidden = !ev.target.checked; });
     root.addEventListener('click', function (ev) { var f = ev.target.closest('[data-frame]'); if (!f) return; $('film-big').src = f.dataset.frame; $('film-big').alt = f.querySelector('img').alt.replace(tr('Show slide preview', 'Mostrar vista previa'), tr('Slide preview', 'Vista previa')); root.querySelectorAll('[data-frame]').forEach(function (x) { x.setAttribute('aria-pressed', x === f); }); });
     root.addEventListener('click', function (ev) { var b = ev.target.closest('[data-skill]'); if (!b) return; skill = b.dataset.skill; $('t-skill').value = skill; $('lesson-grid').innerHTML = lessonCards(); if (location.hash === '#lessons') jump('lessons'); else h.go('lessons'); });
+    function unit(u) {
+      hero(u.cover === 'hero' ? Object.assign({}, D.class.hero) : u.cover ? coverOf(u.cover) : null, kit.text(u.title), kit.text(u.question));
+      root.innerHTML = kit.unitPage(u);
+    }
     return {
+      paper: function (kind, id) { return kit && kit.paper(kind, id); }, paperLang: function (kind) { return kit ? kit.languageOf(kind) : 'en'; },
+      unit: function (id) { var u = kit.unit(id); return { title: kit.text(u.title), question: kit.text(u.question) }; },
       bar: bar, plain: function (title, lead) { hero(null, title, lead); },
       view: function (p) {
         if (p[0] === 'lesson' && Object.prototype.hasOwnProperty.call(D.class.guides, p[1])) { lesson(p[1]); return 'lesson'; }
+        if (p[0] === 'unit' && kit && kit.unit(p[1])) { unit(kit.unit(p[1])); return 'lesson'; }
         if (p[0] === 'start') { start(); return 'lesson'; }
         var s = p[0] === 'feedback' || SECTIONS.some(function (x) { return x[0] === p[0]; }) ? p[0] : '';
         // Already on the front page: only move, so nothing the teacher chose is lost.

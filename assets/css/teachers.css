@@ -141,3 +141,30 @@ html:has(.teachers){overflow-x:clip}
 .t-inside .t-photo[data-first]{display:none}
 /* The footer waits below the screen until the page is filled in, so it does not jump. */
 #desk-content:has(>p:only-child){min-height:100vh}
+
+/* Units: three lists by year, then one page for each unit (assets/js/teach-kit.js) */
+.t-units{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 72px}.t-units ul{list-style:none;margin:0;padding:0}.t-units>div>div+div{margin-top:36px}
+.teachers #desk-content .t-units h3{font:560 25px/1.2 var(--serif);margin:0 0 10px;color:var(--gold-text)}
+.t-units a{display:grid;grid-template-columns:108px minmax(0,1fr);gap:4px 18px;align-items:baseline;padding:13px 0;border-top:1px solid var(--line);color:var(--text);text-decoration:none}
+.t-units span{font-size:14.5px;color:var(--soft);font-variant-numeric:tabular-nums}.t-units b{font:500 20px/1.3 var(--serif)}
+.t-units a:hover b,.t-fit a:hover b{color:var(--gold-text);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.t-fit{list-style:none;margin:0;padding:0}.t-fit a{display:grid;grid-template-columns:120px minmax(0,1fr) minmax(0,1.2fr);gap:4px 28px;align-items:baseline;padding:18px 0;border-top:1px solid var(--line);color:var(--text);text-decoration:none}
+.t-fit span{font-weight:600;font-size:14.5px;color:var(--gold-text)}.t-fit b{font:500 23px/1.25 var(--serif)}.t-fit small{font-size:15px;line-height:1.5;color:var(--soft)}
+.teachers #desk-content .t-reads.is-pick li{grid-template-columns:44px minmax(0,1.3fr) minmax(0,1.4fr) 70px 100px}
+.teachers #desk-content .is-pick label{display:grid;place-items:center;min-width:44px;min-height:44px;margin:0 0 0 -12px;cursor:pointer}.teachers #desk-content .is-pick input{width:20px;height:20px;margin:0}
+.is-pick+.t-note{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}.is-pick+.t-note .btn{margin:0}
+.t-people{display:flex;flex-wrap:wrap;gap:10px 34px;list-style:none;margin:0;padding:0}.t-people a{display:inline-block;padding:8px 0;font:500 23px/1.25 var(--serif);color:var(--text);text-underline-offset:5px;text-decoration-thickness:1px}.t-people a:hover{color:var(--gold-text)}
+
+/* Openers */
+.t-openers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 44px;list-style:none;margin:0;padding:0}.t-openers li{display:flex;flex-direction:column;padding-top:16px;border-top:2px solid var(--gold)}
+.t-openers span:not(.oa-sr){font-size:14.5px;font-weight:600;color:var(--gold-text)}.teachers #desk-content .t-openers h3{font:540 27px/1.15 var(--serif);margin:6px 0 8px}.t-openers p{margin:0 0 14px;font-size:15.5px;line-height:1.55;color:var(--soft)}
+.t-openers div{display:flex;flex-wrap:wrap;gap:2px 22px;margin-top:auto}.t-openers a{padding:10px 0;font-weight:600;font-size:15px}
+
+/* Four ways in, and six sheets for a lesson */
+.t-ways:has(a:nth-child(4)){grid-template-columns:repeat(4,minmax(0,1fr))}.t-ways:has(a:nth-child(4)) a{align-content:start;padding-inline:24px 18px}.t-ways:has(a:nth-child(4)) a:first-child{padding-left:0}.t-ways:has(a:nth-child(4)) b{font-size:26px}.t-sheets:has(.sheet:nth-child(6)){grid-template-columns:repeat(6,minmax(0,1fr));gap:22px}
+.paper .p-words td:nth-child(1){width:26%}.paper .p-words td:nth-child(3){width:34%;border-left:1px solid #ddd6ca}.paper .p-words td{padding-block:10px;padding-left:0}.paper .p-words td:nth-child(3){padding-left:10px}.paper .p-starters th{width:30%;font:inherit}
+.paper .p-break .p-name{margin-top:14px}
+@media(max-width:1180px){.t-sheets:has(.sheet:nth-child(6)){grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 24px}.t-openers{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1000px){.t-ways:has(a:nth-child(4)){grid-template-columns:repeat(2,minmax(0,1fr))}.t-ways:has(a:nth-child(4)) a:nth-child(3){border-left:0;padding-left:0}}
+@media(max-width:760px){.t-units,.t-openers{grid-template-columns:minmax(0,1fr)}.t-ways:has(a:nth-child(4)){grid-template-columns:minmax(0,1fr)}.t-sheets:has(.sheet:nth-child(6)){grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 16px}.t-fit a{grid-template-columns:minmax(0,1fr)}.t-units a{grid-template-columns:92px minmax(0,1fr)}
+ .teachers #desk-content .t-reads.is-pick li{grid-template-columns:44px minmax(0,1fr)}.teachers #desk-content .is-pick li>:not(label){grid-column:2}.teachers #desk-content .is-pick li{gap:4px 8px;align-items:start}.teachers #desk-content .is-pick label{margin-top:-8px}.t-ways:has(a:nth-child(4)) a{padding:17px 0}}
