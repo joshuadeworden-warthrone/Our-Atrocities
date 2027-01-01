@@ -5,7 +5,7 @@
 (function () {
   'use strict';
   window.OAProjectBoard = { create: function (t) {
-    var tr = t.tr, esc = t.esc, list = t.list, root = t.root, picked = '', only = '', words = '', loose = false, canvas = null, WAY = 'oa-board-view', $ = function (id) { return document.getElementById(id); };
+    var tr = t.tr, esc = t.esc, list = t.list, root = t.root, picked = '', only = '', words = '', loose = false, canvas = null, views = null, WAY = 'oa-board-view', $ = function (id) { return document.getElementById(id); };
     // The ten kinds of card, in the order the outline shows them.
     var KINDS = [['question', tr('Question', 'Pregunta'), tr('Questions', 'Preguntas')], ['hypothesis', tr('Possible answer', 'Respuesta posible'), tr('Possible answers', 'Respuestas posibles')], ['claim', tr('Claim', 'Afirmación'), tr('Claims', 'Afirmaciones')], ['finding', tr('Conclusion', 'Conclusión'), tr('Conclusions', 'Conclusiones')], ['quotation', tr('Quotation', 'Cita'), tr('Quotations', 'Citas')],
       ['document', tr('Document', 'Documento'), tr('Documents', 'Documentos')], ['event', tr('Event', 'Hecho'), tr('Events', 'Hechos')], ['person', tr('Person', 'Persona'), tr('People', 'Personas')], ['institution', tr('Institution', 'Institución'), tr('Institutions', 'Instituciones')], ['location', tr('Place', 'Lugar'), tr('Places', 'Lugares')]];
@@ -31,7 +31,7 @@
     var button = function (x, far) { return '<button type="button" class="pb-name" data-pb="' + (far ? 'go' : 'open') + '" data-id="' + esc(x.id) + '"' + (far ? '' : ' aria-expanded="' + (picked === x.id) + '"') + '>' + esc(t.short(x.text, far ? 110 : 240)) + (far ? ' <small>(' + nameOf(x.kind)[1].toLowerCase() + ')</small>' : '') + '</button>'; };
     function inside(p, x, all, laid) {
       var rest = all.filter(function (y) { return y.id !== x.id; }), mine = all.filter(function (y) { return y.l === x.l && (x.l !== 'things' || y.kind === x.kind); }), at = mine.indexOf(x), own = OWN[x.kind];
-      return '<div class="pb-in">' + (x.l === 'things' ? t.area('things:' + x.id + ':text', nameOf(x.kind)[1], x.row.text, 1, 500) + t.area('things:' + x.id + ':note', tr('What matters about it here', 'Qué importa aquí'), x.row.note, 2, 5000) : '') +
+      return '<div class="pb-in">' + (x.l === 'things' ? t.area('things:' + x.id + ':text', nameOf(x.kind)[1], x.row.text, 1, 500) + (x.kind === 'event' || x.kind === 'document' ? t.area('things:' + x.id + ':date', tr('Date', 'Fecha'), x.row.date, 1, 120) : '') + t.area('things:' + x.id + ':note', tr('What matters about it here', 'Qué importa aquí'), x.row.note, 2, 5000) : '') +
         (rest.length ? '<form class="pb-tie" data-pb-tie="' + esc(x.id) + '"><p>' + tr('Connect this card', 'Conectar esta tarjeta') + '</p><label class="pr-field"><span>' + tr('How', 'Cómo') + '</span>' + t.choose('name="kind"', Object.keys(t.KIND).map(function (k) { return [k, t.KIND[k][1]]; }), 'supports') + '</label><label class="pr-field"><span>' + tr('To which card', 'Con qué tarjeta') + '</span><select name="to">' + KINDS.map(function (k) { var r = rest.filter(function (y) { return y.kind === k[0]; }); return r.length ? '<optgroup label="' + k[2] + '">' + r.map(function (y) { return '<option value="' + esc(y.id) + '">' + esc(t.short(y.text, 90)) + '</option>'; }).join('') + '</optgroup>' : ''; }).join('') + '</select></label><label class="pr-field"><span>' + tr('Why (optional)', 'Por qué (opcional)') + '</span><input name="note" maxlength="5000"></label><button class="btn">' + tr('Connect', 'Conectar') + '</button></form>' : '') +
         '<div class="pr-do">' + (at > 0 && !laid ? t.small('none', tr('Move up', 'Subir'), ' data-pb="up" data-id="' + esc(x.id) + '"') : '') + (at < mine.length - 1 && at >= 0 && !laid ? t.small('none', tr('Move down', 'Bajar'), ' data-pb="down" data-id="' + esc(x.id) + '"') : '') + (own ? t.small('go', tr('Edit it under ', 'Editarla en ') + t.partName(own[1]), ' data-to="' + own[1] + '"') : x.url ? '<a href="' + esc(x.url) + '">' + tr('Open it', 'Abrir') + '</a>' : x.l === 'things' ? t.off('things', x.id, x.text) : '') + '</div></div>';
     }
@@ -43,15 +43,24 @@
         var rows = hit.filter(function (x) { return x.kind === k[0]; }); return rows.length ? '<section><h3 class="pr-h">' + k[2] + ' (' + rows.length + ')</h3><ul class="pb-cards">' + rows.map(function (x) { var l = ties(p, x.id); return '<li class="pb-card" data-card="' + esc(x.id) + '" data-of="' + x.kind + '">' + button(x) + (x.line ? '<p class="pr-meta">' + esc(t.short(x.line, 200)) + '</p>' : '') + (l.length ? '<ul class="pb-ties">' + l.map(function (y) { return line(y, all); }).join('') + '</ul>' : '') + (picked === x.id ? inside(p, x, all) : '') + '</li>'; }).join('') + '</ul></section>' : '';
       }).join('');
     }
-    // The outline, or the canvas, which a wide screen starts with. What the reader chose is kept for every project.
-    function laid() { var x = t.read(WAY, ''); return x === 'canvas' || x !== 'outline' && matchMedia('(min-width:1001px)').matches; }
+    // The ways to see the board. The first two hold the cards themselves, and a card pressed in another way opens in one of these.
+    var WAYS = [['canvas', tr('Canvas', 'Lienzo')], ['outline', tr('Outline', 'Esquema')], ['argument', tr('Argument', 'Argumento')], ['table', tr('Evidence table', 'Tabla de evidencia')], ['timeline', tr('Timeline', 'Cronología')], ['map', tr('Map', 'Mapa')]], home = '';
+    // A wide screen starts with the canvas and a narrow one with the outline. What the reader chose is kept for every project.
+    function start() { return home || (matchMedia('(min-width:1001px)').matches ? 'canvas' : 'outline'); }
+    function way() { var x = t.read(WAY, ''); return WAYS.some(function (y) { return y[0] === x; }) ? x : start(); }
+    function fetchViews() {
+      t.fetchViews().then(function () { views = views || OAProjectViews.create(t, { cards: cards, ties: ties, kind: function (k) { return nameOf(k)[1]; } }); if (t.on()) t.draw(); }, failed);
+      return t.none(tr('Opening…', 'Abriendo…'));
+    }
+    function failed() { if (!t.on()) return; t.write(WAY, 'outline'); t.draw(); t.msg(tr('That view could not be loaded, so this is the outline. Check your connection and try again.', 'No se pudo cargar esa vista, así que este es el esquema. Revise su conexión e inténtelo otra vez.')); }
     function fetchCanvas() {
-      t.fetchCanvas().then(function () { canvas = canvas || OAProjectCanvas.create(t, { cards: cards, ties: ties, ends: ends, line: line, inside: inside, kind: function (k) { return nameOf(k)[1]; }, pick: function (id) { picked = id; } }); if (t.on() && laid()) t.draw(); }, function () { if (!t.on()) return; t.write(WAY, 'outline'); t.draw(); t.msg(tr('The canvas could not be loaded, so this is the outline. Check your connection and try again.', 'No se pudo cargar el lienzo, así que este es el esquema. Revise su conexión e inténtelo otra vez.')); });
+      t.fetchCanvas().then(function () { canvas = canvas || OAProjectCanvas.create(t, { cards: cards, ties: ties, ends: ends, line: line, inside: inside, kind: function (k) { return nameOf(k)[1]; }, pick: function (id) { picked = id; } }); if (t.on() && way() === 'canvas') { t.draw(); if (picked) canvas.show(picked); } }, failed);
       return t.none(tr('Opening the canvas…', 'Abriendo el lienzo…'));
     }
     function view(p) {
-      var big = laid(), way = function (k, text) { return '<button type="button" class="btn" data-pb="' + k + '" aria-pressed="' + ((k === 'canvas') === big) + '">' + text + '</button>'; };
-      return '<div class="pb-ways" role="group" aria-label="' + tr('How to see the board', 'Cómo ver el tablero') + '">' + way('canvas', tr('Canvas', 'Lienzo')) + way('outline', tr('Outline', 'Esquema')) + '</div><form class="pr-new pb-add" data-pb-add><label class="pr-field"><span>' + tr('New card', 'Tarjeta nueva') + '</span>' + t.choose('name="kind"', KINDS.filter(function (k) { return k[0] !== 'question'; }).map(function (k) { return [k[0], k[1]]; }), 'person') + '</label><label class="pr-field"><span>' + tr('Name or words', 'Nombre o palabras') + '</span><input name="text" required maxlength="500"></label><button class="btn primary">' + tr('Add it', 'Añadirla') + '</button></form>' + (big ? canvas ? canvas.view() : fetchCanvas() :
+      var now = way(), big = now === 'canvas', bar = '<div class="pb-ways" role="group" aria-label="' + tr('How to see the board', 'Cómo ver el tablero') + '">' + WAYS.map(function (x) { return '<button type="button" class="btn" data-pb-way="' + x[0] + '" aria-pressed="' + (x[0] === now) + '">' + x[1] + '</button>'; }).join('') + '</div>';
+      if (big || now === 'outline') home = now; else return bar + (views ? views.view(now, p) : fetchViews());
+      return bar + '<form class="pr-new pb-add" data-pb-add><label class="pr-field"><span>' + tr('New card', 'Tarjeta nueva') + '</span>' + t.choose('name="kind"', KINDS.filter(function (k) { return k[0] !== 'question'; }).map(function (k) { return [k[0], k[1]]; }), 'person') + '</label><label class="pr-field"><span>' + tr('Name or words', 'Nombre o palabras') + '</span><input name="text" required maxlength="500"></label><button class="btn primary">' + tr('Add it', 'Añadirla') + '</button></form>' + (big ? canvas ? canvas.view() : fetchCanvas() :
         '<div class="pb-sift"><label class="pr-field"><span>' + tr('Show', 'Mostrar') + '</span>' + t.choose('id="pb-only"', [['', tr('Every kind of card', 'Todas las tarjetas')]].concat(KINDS.map(function (k) { return [k[0], k[2]]; })), only) + '</label><label class="pr-field"><span>' + tr('Search the board', 'Buscar en el tablero') + '</span><input type="search" id="pb-find" value="' + esc(words) + '"></label><label class="pr-tick"><input type="checkbox" id="pb-loose"' + (loose ? ' checked' : '') + '> ' + tr('Only cards with no connection', 'Solo tarjetas sin conexión') + '</label></div><div id="pb-list">' + outline(p) + '</div>');
     }
     function again(focus) { if (!$('pb-list')) { if (canvas) canvas.show(picked); return; } $('pb-list').innerHTML = outline(t.now()); var el = focus && $('pb-list').querySelector(focus); if (el) { el.focus({ preventScroll: true }); el.scrollIntoView({ block: 'nearest' }); } }
@@ -70,8 +79,8 @@
       again(card(id, '[data-pb=' + (by < 0 ? 'up' : 'down') + ']')); if (document.activeElement === document.body) again(card(id));
     }
     root.addEventListener('click', function (ev) {
-      var b = ev.target.closest('[data-pb]'); if (!b || !t.on()) return; var id = b.dataset.id, d = b.dataset.pb;
-      if (d === 'canvas' || d === 'outline') { t.write(WAY, d); t.draw('[data-pb=' + d + ']'); if (d === 'canvas' && picked && canvas) canvas.show(picked); } else if (d === 'open') { picked = picked === id ? '' : id; again(card(id)); } else if (d === 'go') { only = words = ''; loose = false; picked = id; t.draw(); again(card(id)); } else if (d === 'up' || d === 'down') move(id, d === 'up' ? -1 : 1);
+      var b = ev.target.closest('[data-pb]'), w = ev.target.closest('[data-pb-way]'); if (!t.on()) return; if (w) { w = w.dataset.pbWay; t.write(WAY, w); t.draw('[data-pb-way=' + w + ']'); if (w === 'canvas' && picked && canvas) canvas.show(picked); return; } if (!b) return; var id = b.dataset.id, d = b.dataset.pb;
+      if (d === 'open') { picked = picked === id ? '' : id; again(card(id)); } else if (d === 'go') { only = words = ''; loose = false; picked = id; if (['canvas', 'outline'].indexOf(way()) < 0) t.write(WAY, start()); t.draw(); again(card(id)); } else if (d === 'up' || d === 'down') move(id, d === 'up' ? -1 : 1);
     });
     root.addEventListener('submit', function (ev) {
       var f = ev.target, e = f.elements; if (!t.on()) return;

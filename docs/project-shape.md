@@ -19,7 +19,7 @@ The inside of a project ([project-room.md](project-room.md)) shows these parts. 
 | `evidence` | `source`, `title`, `author`, `date`, `page`, `words` (exact), `translation`, `link`, `reading` (the researcher's own), `rights`, `at` |
 | `claims` | `text`, `at` |
 | `connections` | `from`, `to`, `kind`, `note`, `at` |
-| `things` | Cards kept for the board: `kind` (`document`, `person`, `institution`, `event`, `location`), `text`, `note`, `at` |
+| `things` | Cards kept for the board: `kind` (`document`, `person`, `institution`, `event`, `location`), `text`, `date` (as it was typed), `note`, `at` |
 | `places` | Where a card lies on the canvas: `card` (its id, or the key of something saved), `x`, `y`, `group` |
 | `groups` | Named groups on the canvas: `text` |
 | `board` | The id of the older evidence board it was made from, if any |
@@ -57,7 +57,7 @@ The inside of a project ([project-room.md](project-room.md)) shows these parts. 
 
 ## Backup files
 
-- A file says its `version`. Version 1 is from before the move; version 2 carries every part of a project; version 3 adds the cards of its board; version 4 adds where they lie. The history is not in the file.
+- A file says its `version`. Version 1 is from before the move; version 2 carries every part of a project; version 3 adds the cards of its board; version 4 adds where they lie; version 5 adds their dates. The history is not in the file.
 - Version 1 files open for good. They change only a project's name, words and list.
 - A file with a higher version than the site knows is refused, with the reason, and nothing changes.
 - When a file needs a new part, raise `backup` in `projects.js`, keep the older versions opening, and add a file saved by the site as it is now to `scripts/fixtures/`. Never change the fixtures that are there.
