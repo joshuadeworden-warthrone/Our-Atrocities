@@ -45,8 +45,9 @@ html:has(.workspace){overflow-x:clip}
 .w-do .btn{padding:6px 12px;min-height:34px;font-size:13px}
 
 /* Rooms: one line of tabs under the opening, each with what is in it. */
-.workspace .rooms{display:flex;gap:0;margin:0 0 10px;border-bottom:1px solid var(--rule)}
-.workspace .rooms a{display:flex;align-items:center;gap:9px;padding:17px 20px 15px;border:0;border-bottom:2px solid #0000;border-radius:0;background:none;white-space:nowrap}
+.workspace .rooms{display:flex;gap:0;overflow-x:auto;scrollbar-width:none;margin:0 0 10px;border-bottom:1px solid var(--rule)}
+.workspace .rooms a{flex:none;display:flex;align-items:center;gap:9px;padding:17px 20px 15px;border:0;border-bottom:2px solid #0000;border-radius:0;background:none;white-space:nowrap}
+.workspace .rooms a:focus-visible{outline-offset:-3px}
 .workspace .rooms a:first-child{padding-left:0}
 .workspace .rooms a b{font:600 15px/1.4 var(--sans)}
 .workspace .rooms a>span{display:inline-block;min-width:22px;padding:1px 6px;border-radius:11px;background:#292621;color:#d1c9bd;font-size:12px;line-height:20px;text-align:center;font-variant-numeric:tabular-nums}
@@ -237,6 +238,7 @@ html:has(.workspace){overflow-x:clip}
  .workspace .case-grid .lesson,.workspace .case-grid .lesson:nth-child(-n+3):not(.has-photo),.workspace .case-grid .lesson:not(.has-photo):not(.has-pic){grid-column:1/-1}
  .w-next{grid-template-columns:minmax(0,1fr)}
 }
+@media(max-width:900px){.workspace .rooms a{padding-inline:13px}}
 @media(max-width:700px){
  [data-desk-room=research] .workspace .desk-hero{display:block;min-height:0;padding-top:0;padding-bottom:30px}
  [data-desk-room=research] .workspace .w-photo{position:relative;inset:auto;width:auto;margin:0 calc(0px - var(--in))}
@@ -303,7 +305,7 @@ html:has(.workspace){overflow-x:clip}
 /* Preferences (assets/js/workspace-prefs.js) */
 /* Its place is kept until the script shows it, so nothing moves. */
 #desk-prefs{float:right;margin-top:9px}#desk-prefs[hidden]{display:block;visibility:hidden}
-@media(max-width:700px){#desk-prefs{float:none;display:block;margin:0 0 0 auto}}
+@media(max-width:900px){#desk-prefs{float:none;display:block;margin:0 0 0 auto}}
 [data-desk-hide~=questions] #w-questions,[data-desk-hide~=academy] #w-academy,[data-desk-hide~=laboratory] #w-laboratory,[data-desk-hide~=read] #w-read,[data-desk-hide~=documents] #w-documents{display:none}
 [data-desk-layout=stack] :is(.w-go,.w-parts){grid-template-columns:minmax(0,1fr)}
 [data-desk-spacing=compact] .w-questions{padding:26px 0 30px}[data-desk-spacing=compact] .w-academy{padding-bottom:30px}
