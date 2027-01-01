@@ -16,6 +16,15 @@ This is the rule the whole part is built on, and `scripts/test_missions.mjs` che
 - The portfolio lists it under "Practice missions" and repeats it.
 - A real project is always labelled "Real project, run by others", names who runs it and leads to its own site.
 
+## A real contribution
+
+`missions/prepare.html` (`assets/js/prepare.js`, the `prepare` part of the data) prepares a correction, a source, a transcription or a translation and saves it as a plain text file. The visitor sends it. The page never sends anything and never says that something was sent.
+
+- The list "Still open" names every unanswered question, a link that is not complete, unconfirmed rights, a translation nobody could check, and an email address in the text. The file can be saved all the same, and then carries that list.
+- The file says "Nobody has reviewed this yet". It holds no name unless the visitor types one.
+- `?kind=translation` chooses the kind. `?page=events/x.html&title=X` fills in the page, and only a page of this site is accepted. The link to the report form then carries it on.
+- What is written stays in the tab (`oa-prepare` in `sessionStorage`).
+
 ## What is kept
 
 What a visitor writes stays in the tab (`sessionStorage`, `oa-mission-<id>`) until it is closed. That a mission was finished, with the date, goes in the list of finished lessons (`assets/js/learned.js`, `mission:<id>`), so the switch, the portfolio and the backup file already cover it. Nothing is sent.
