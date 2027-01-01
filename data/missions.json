@@ -1,0 +1,142 @@
+{
+ "_note": "Preservation Missions: missions.html, missions/<id>.html and the section 'Do real science' of observatory.html. Written by scripts/build_missions.py; docs/missions.md says how each part works. 'practice' uses documents and pictures this archive already holds. 'history' and 'science' are projects run by others: 'checked' is the day their own page was read, and 'pages' are the pages that were read.",
+ "practice": [
+  {
+   "id": "copy-a-letter",
+   "kind": "transcribe",
+   "document": "annie-davis-letter",
+   "minutes": 15,
+   "title": {"en": "Copy a letter, word for word", "es": "Copia una carta, palabra por palabra"},
+   "line": {"en": "Annie Davis wrote to President Lincoln in 1864 to ask if she was free. Turn her handwriting into text that anyone can search.", "es": "Annie Davis escribió al presidente Lincoln en 1864 para preguntar si era libre. Convierte su letra en un texto en el que cualquiera pueda buscar."},
+   "why": {"en": "A computer cannot search a picture of handwriting, and a screen reader cannot read it aloud. Once someone types the words, both can.", "es": "Una computadora no puede buscar en la imagen de un manuscrito, y un lector de pantalla no puede leerla en voz alta. Cuando alguien escribe las palabras, ambas cosas son posibles."},
+   "goal": {"en": "Type the front of the letter exactly as she wrote it.", "es": "Escribe el frente de la carta exactamente como ella lo escribió."},
+   "skills": {"en": "Reading old handwriting, and copying without correcting", "es": "Leer letra antigua y copiar sin corregir"},
+   "result": {"en": "A full copy of one page, set beside the copy this archive made", "es": "Una copia completa de una página, junto a la que hizo este archivo"},
+   "steps": [
+    {"en": "Read the whole page once before you type. A letter you cannot read in one word is often clear in another.", "es": "Lee toda la página antes de escribir. Una letra que no se entiende en una palabra suele verse clara en otra."},
+    {"en": "Copy every word as it stands. Keep her spelling, her capitals and her full stops.", "es": "Copia cada palabra tal como está. Conserva su ortografía, sus mayúsculas y sus puntos."},
+    {"en": "Start a new line where she does.", "es": "Cambia de línea donde ella lo hace."},
+    {"en": "Write [illegible] for a word you cannot read. Never fill a gap with a guess.", "es": "Escribe [illegible] (ilegible) donde no puedas leer una palabra. Nunca llenes un hueco con una suposición."}
+   ],
+   "fields": [{"id": "text", "rows": 14, "label": {"en": "Your copy", "es": "Tu copia"}}],
+   "checks": [
+    {"en": "I kept her spelling, even where it looks wrong.", "es": "Conservé su ortografía, aunque parezca equivocada."},
+    {"en": "I marked what I could not read.", "es": "Marqué lo que no pude leer."},
+    {"en": "I read my copy against the page once more.", "es": "Volví a leer mi copia junto a la página."}
+   ],
+   "slips": [
+    {"ours": "wont", "theirs": "won't", "en": "She wrote “wont”, with no apostrophe.", "es": "Ella escribió «wont», sin apóstrofo."},
+    {"ours": "oblidge", "theirs": "oblige", "en": "She wrote “oblidge”. A copy keeps it.", "es": "Ella escribió «oblidge». La copia lo conserva."}
+   ],
+   "after": {"en": "Two careful people can read the same ink differently, and ours is only one reading. That is why many projects ask a second person to check every page.", "es": "Dos personas cuidadosas pueden leer de manera distinta la misma tinta, y la nuestra es solo una lectura. Por eso muchos proyectos piden que otra persona revise cada página."}
+  },
+  {
+   "id": "describe-a-document",
+   "kind": "catalog",
+   "document": "executive-order-9066",
+   "minutes": 10,
+   "title": {"en": "Write a catalog entry", "es": "Escribe una ficha de catálogo"},
+   "line": {"en": "An archive that cannot describe a paper cannot find it again. Describe one typed order from 1942 so that a stranger could.", "es": "Un archivo que no puede describir un papel no puede volver a encontrarlo. Describe una orden mecanografiada de 1942 para que un desconocido la encuentre."},
+   "why": {"en": "Most papers in an archive are found through a few lines that someone wrote about them. What those lines leave out stays hidden.", "es": "La mayoría de los papeles de un archivo se encuentran gracias a unas pocas líneas que alguien escribió sobre ellos. Lo que esas líneas omiten queda oculto."},
+   "goal": {"en": "Fill in five lines from the three pages alone, without looking anything up.", "es": "Completa cinco líneas usando solo las tres páginas, sin consultar nada más."},
+   "skills": {"en": "Finding who, when and what, and keeping fact apart from opinion", "es": "Encontrar quién, cuándo y qué, y separar los hechos de las opiniones"},
+   "result": {"en": "A short catalog entry, set beside ours", "es": "Una ficha breve, junto a la nuestra"},
+   "steps": [
+    {"en": "Look at all three pages. The first and the last hold different facts.", "es": "Mira las tres páginas. La primera y la última contienen datos distintos."},
+    {"en": "Write down only what the pages show. If they do not say, write “not stated”.", "es": "Anota solo lo que muestran las páginas. Si no lo dicen, escribe «no consta»."},
+    {"en": "Say what the paper does in one plain sentence, with no praise and no blame.", "es": "Di en una frase sencilla qué hace el documento, sin elogios ni reproches."}
+   ],
+   "fields": [
+    {"id": "kind", "label": {"en": "What kind of paper is it?", "es": "¿Qué tipo de documento es?"}, "ours": {"en": "A typed executive order, three pages, signed", "es": "Una orden ejecutiva mecanografiada, de tres páginas y firmada"}},
+    {"id": "title", "label": {"en": "What is its title?", "es": "¿Cuál es su título?"}, "ours": {"en": "Authorizing the Secretary of War to Prescribe Military Areas", "es": "Authorizing the Secretary of War to Prescribe Military Areas (Se autoriza al secretario de Guerra a establecer zonas militares)"}, "note": {"en": "A title is copied from the paper, not made up. It stands at the top of page 1.", "es": "El título se copia del documento, no se inventa. Está al principio de la página 1."}},
+    {"id": "who", "label": {"en": "Who made it?", "es": "¿Quién lo hizo?"}, "ours": {"en": "President Franklin D. Roosevelt", "es": "El presidente Franklin D. Roosevelt"}, "note": {"en": "His signature is on page 3.", "es": "Su firma está en la página 3."}},
+    {"id": "date", "label": {"en": "When was it made?", "es": "¿Cuándo se hizo?"}, "ours": {"en": "February 19, 1942", "es": "19 de febrero de 1942"}, "note": {"en": "Page 3 has two dates. February 19 is the day it was signed. The stamp of February 21 is the day it was filed.", "es": "La página 3 tiene dos fechas. El 19 de febrero es el día en que se firmó. El sello del 21 de febrero es el día en que se registró."}},
+    {"id": "what", "rows": 4, "label": {"en": "What does it do? One sentence.", "es": "¿Qué hace? Una frase."}, "ours": {"en": "It lets the Secretary of War and his commanders mark out military areas and keep any or all persons out of them.", "es": "Permite al secretario de Guerra y a sus comandantes delimitar zonas militares y excluir de ellas a cualquier persona o a todas."}, "note": {"en": "The order never says who will be removed. About 120,000 people of Japanese ancestry were. That belongs in the entry too, but as a note with its own source, because the pages do not say it.", "es": "La orden nunca dice a quién se expulsará. Fueron unas 120 000 personas de ascendencia japonesa. Eso también debe constar en la ficha, pero como nota con su propia fuente, porque las páginas no lo dicen."}}
+   ],
+   "checks": [
+    {"en": "Every line can be pointed to on a page.", "es": "Cada línea puede señalarse en una página."},
+    {"en": "I wrote “not stated” instead of guessing.", "es": "Escribí «no consta» en lugar de suponer."},
+    {"en": "My sentence says what the paper does, not what I think of it.", "es": "Mi frase dice qué hace el documento, no lo que pienso de él."}
+   ],
+   "after": {"en": "Other wordings are just as good. The test is whether a stranger could find this paper from your five lines and not expect something it does not say.", "es": "Otras redacciones son igual de buenas. Lo importante es que un desconocido pueda encontrar este documento con tus cinco líneas y no espere algo que no dice."}
+  },
+  {
+   "id": "describe-a-picture",
+   "kind": "describe",
+   "photo": "fdic-deposit-insurance",
+   "minutes": 10,
+   "title": {"en": "Describe a picture in words", "es": "Describe una imagen con palabras"},
+   "line": {"en": "Someone who cannot see a photograph should still know what it shows. Write the words a screen reader will say.", "es": "Quien no puede ver una fotografía también debe saber qué muestra. Escribe las palabras que dirá un lector de pantalla."},
+   "why": {"en": "Without a description, a blind visitor meets a picture as silence. A careless one is worse, because it can say things the picture does not show.", "es": "Sin descripción, para una persona ciega la imagen es silencio. Una descripción descuidada es peor, porque puede decir cosas que la imagen no muestra."},
+   "goal": {"en": "Describe the photograph in one to three sentences.", "es": "Describe la fotografía en una a tres frases."},
+   "skills": {"en": "Looking closely, and telling what you see from what you were told", "es": "Mirar con atención y distinguir lo que ves de lo que te han contado"},
+   "result": {"en": "A description, set beside ours", "es": "Una descripción, junto a la nuestra"},
+   "steps": [
+    {"en": "Look for a full minute. Start with the whole scene, then the people, then any words in the picture.", "es": "Mira durante un minuto entero. Empieza por la escena, sigue con las personas y termina con las palabras que aparezcan en la imagen."},
+    {"en": "Say the most important thing first.", "es": "Di primero lo más importante."},
+    {"en": "Leave out what you only suppose, such as what people feel or what happened next.", "es": "No incluyas lo que solo supones, como lo que siente la gente o lo que pasó después."}
+   ],
+   "fields": [{"id": "text", "rows": 6, "label": {"en": "Your description", "es": "Tu descripción"}, "ours": {"en": "Men and women in hats and winter coats stand packed together beside a tall iron gate. Three policemen in peaked caps stand among them, and the nearest one seems to be speaking. Behind them, next to a stone column, a dark sign shows part of a name: “The Bowery Savin”.", "es": "Hombres y mujeres con sombreros y abrigos de invierno se agolpan junto a una alta reja de hierro. Entre ellos hay tres policías con gorra de plato, y el más cercano parece estar hablando. Detrás, al lado de una columna de piedra, un letrero oscuro muestra parte de un nombre: «The Bowery Savin»."}}],
+   "checks": [
+    {"en": "The most important thing comes first.", "es": "Lo más importante va primero."},
+    {"en": "It makes sense to someone who cannot see the picture.", "es": "La entiende quien no puede ver la imagen."},
+    {"en": "I left out what the picture does not show.", "es": "Dejé fuera lo que la imagen no muestra."}
+   ],
+   "after": {"en": "The photographer’s caption says the police are telling depositors that their bank is closed, in 1933. The picture alone does not show that. So it belongs in the caption, with its source, and not in the description.", "es": "El pie de foto del fotógrafo dice que los policías avisan a los clientes de que su banco está cerrado, en 1933. La imagen sola no lo muestra. Por eso va en el pie de foto, con su fuente, y no en la descripción."}
+  }
+ ],
+ "history": [
+  {
+   "id": "smithsonian", "name": "Smithsonian Transcription Center", "by": {"en": "Smithsonian Institution", "es": "Institución Smithsoniana"}, "url": "https://transcription.si.edu/", "checked": "2026-12-28",
+   "do": {"en": "Type out diaries, letters, field notes and labels from the Smithsonian’s museums and archives.", "es": "Transcribe diarios, cartas, notas de campo y etiquetas de los museos y archivos del Smithsonian."},
+   "account": {"en": "None to transcribe. You need one to review other people’s pages, and must be 14 or older to open it.", "es": "No hace falta para transcribir. Se necesita para revisar páginas de otras personas, y hay que tener 14 años o más para abrirla."},
+   "then": {"en": "Other volunteers review each page before it is published. Then its words can be searched.", "es": "Otros voluntarios revisan cada página antes de publicarla. Después se puede buscar en sus palabras."},
+   "terms": {"en": "The Smithsonian may use what you share for noncommercial, educational or promotional purposes.", "es": "El Smithsonian puede usar lo que compartas con fines no comerciales, educativos o promocionales."},
+   "mark": {"en": "Here an unreadable word is written [[?]], not [illegible].", "es": "Aquí una palabra ilegible se escribe [[?]], no [illegible]."},
+   "pages": ["https://transcription.si.edu/faqs", "https://transcription.si.edu/instructions/transcribe", "https://www.si.edu/termsofuse"]
+  },
+  {
+   "id": "national-archives", "name": "Citizen Archivist", "by": {"en": "U.S. National Archives", "es": "Archivos Nacionales de EE. UU."}, "url": "https://www.archives.gov/citizen-archivist", "checked": "2026-12-26",
+   "do": {"en": "Transcribe and tag records in the National Archives Catalog, the home of Annie Davis’s letter.", "es": "Transcribe y etiqueta documentos del catálogo de los Archivos Nacionales, donde está la carta de Annie Davis."},
+   "account": {"en": "You need a free Catalog account, opened through Login.gov. The page gives no minimum age.", "es": "Se necesita una cuenta gratuita del catálogo, que se abre con Login.gov. La página no indica una edad mínima."},
+   "then": {"en": "Your text goes into the Catalog and can be searched. Nobody has to approve it first, and any other volunteer can correct it.", "es": "Tu texto entra en el catálogo y se puede buscar en él. Nadie tiene que aprobarlo antes, y cualquier otro voluntario puede corregirlo."},
+   "terms": {"en": "The questions page does not say who owns what you type.", "es": "La página de preguntas no dice a quién pertenece lo que escribes."},
+   "mark": {"en": "Here an unreadable word is written [illegible], as in our practice mission.", "es": "Aquí una palabra ilegible se escribe [illegible], como en nuestra misión de práctica."},
+   "pages": ["https://www.archives.gov/citizen-archivist/faqs", "https://www.archives.gov/citizen-archivist/get-started-transcribing"]
+  },
+  {
+   "id": "by-the-people", "name": "By the People", "by": {"en": "Library of Congress", "es": "Biblioteca del Congreso de EE. UU."}, "url": "https://crowd.loc.gov/", "checked": "2027-01-01",
+   "do": {"en": "Transcribe, review and tag papers from the Library’s collections.", "es": "Transcribe, revisa y etiqueta documentos de las colecciones de la Biblioteca."},
+   "account": {"en": "None to transcribe. You need one to review and to tag. The pages we read give no minimum age.", "es": "No hace falta para transcribir. Se necesita para revisar y etiquetar. Las páginas que leímos no indican una edad mínima."},
+   "then": {"en": "Volunteers with an account review each page. Finished text is published on the Library’s website.", "es": "Voluntarios con cuenta revisan cada página. El texto terminado se publica en el sitio de la Biblioteca."},
+   "terms": {"en": "The pages we read do not say who owns what you type.", "es": "Las páginas que leímos no dicen a quién pertenece lo que escribes."},
+   "pages": ["https://crowd.loc.gov/help-center", "https://ask.loc.gov/crowd/faq/401448"]
+  }
+ ],
+ "science": [
+  {
+   "id": "backyard-worlds", "name": "Backyard Worlds: Planet 9", "by": {"en": "NASA", "es": "NASA"}, "url": "https://science.nasa.gov/citizen-science/backyard-worlds-planet-9/", "checked": "2027-01-01",
+   "do": {"en": "Watch short loops of sky images and look for something that moves: a dim star nearby, or a planet no one has found.", "es": "Mira breves secuencias de imágenes del cielo y busca algo que se mueva: una estrella tenue y cercana o un planeta que nadie ha encontrado."},
+   "account": {"en": "Anyone. A computer or a phone, and about 15 minutes of training.", "es": "Cualquier persona. Una computadora o un teléfono y unos 15 minutos de preparación."},
+   "pages": ["https://science.nasa.gov/citizen-science/backyard-worlds-planet-9/"]
+  },
+  {
+   "id": "sungrazer", "name": "The Sungrazer Project", "by": {"en": "NASA", "es": "NASA"}, "url": "https://science.nasa.gov/citizen-science/the-sungrazer-project/", "checked": "2027-01-01",
+   "do": {"en": "Search images from two solar spacecraft missions for comets that pass very close to the sun.", "es": "Busca en imágenes de dos misiones solares cometas que pasan muy cerca del Sol."},
+   "account": {"en": "Anyone with a laptop or desktop computer. It takes patience.", "es": "Cualquier persona con una computadora. Requiere paciencia."},
+   "pages": ["https://science.nasa.gov/citizen-science/the-sungrazer-project/"]
+  },
+  {
+   "id": "aurorasaurus", "name": "Aurorasaurus", "by": {"en": "NASA", "es": "NASA"}, "url": "https://science.nasa.gov/citizen-science/aurorasaurus/", "checked": "2026-12-09",
+   "do": {"en": "Report the northern or southern lights when you see them. Checked reports help scientists model how the solar wind meets the earth.", "es": "Informa cuando veas una aurora boreal o austral. Los informes comprobados ayudan a los científicos a modelar cómo el viento solar llega a la Tierra."},
+   "account": {"en": "Anyone. A report takes about 5 minutes. Auroras are seldom seen near the equator.", "es": "Cualquier persona. Un informe lleva unos 5 minutos. Cerca del ecuador rara vez se ven auroras."},
+   "pages": ["https://science.nasa.gov/citizen-science/aurorasaurus/"]
+  },
+  {
+   "id": "inaturalist", "name": "iNaturalist", "by": {"en": "iNaturalist", "es": "iNaturalist"}, "url": "https://www.inaturalist.org/", "checked": "2026-12-31",
+   "do": {"en": "Photograph a wild plant or animal and help others work out what it is.", "es": "Fotografía una planta o un animal silvestre y ayuda a otros a averiguar qué es."},
+   "account": {"en": "Needs an account, for people aged 13 or older, or with a parent’s permission. Anyone can see what you post, and others may reuse it for noncommercial purposes unless you choose otherwise.", "es": "Requiere una cuenta, para mayores de 13 años o con permiso de sus padres. Cualquiera puede ver lo que publicas, y otros pueden reutilizarlo con fines no comerciales salvo que elijas otra cosa."},
+   "pages": ["https://www.inaturalist.org/terms", "https://help.inaturalist.org/en/support/solutions/articles/151000170805"]
+  }
+ ]
+}

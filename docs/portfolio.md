@@ -17,3 +17,7 @@
 - Museum films, the Sky Laboratory and the Sanctuary are not listed. The Sanctuary is private and stays out.
 
 Test: `python3 -m http.server 8765`, then `node scripts/test_portfolio.mjs`.
+
+## Practice missions
+
+The portfolio also lists the [Preservation Missions](missions.md) a visitor practiced. They come from the same list as the lessons (`mission:<id>` in `oa-learned`) and are always called practice.

@@ -1,8 +1,8 @@
-/* The lessons a visitor finished: in the Historical Literacy Academy (academy.js), in Sky Lessons (observatory/sky-lessons.js) and in the portfolio (portfolio.js).
+/* The lessons a visitor finished: in the Historical Literacy Academy (academy.js), in Sky Lessons (sky-learned.js), the practice missions (missions.js, 'mission:<id>') and in the portfolio (portfolio.js).
    Only the lesson and two dates are kept, in this browser and in the workspace's backup file; never an answer. The visitor can turn it off and delete the list. docs/academy.md explains it. */
 (function () {
   'use strict';
-  var KEY = 'oa-learned', LESSON = /^(academy|sky):[a-z0-9-]{1,60}$/, R = window.OAResearch, tr = function (en, es) { return R.lang() === 'es' ? es : en; };
+  var KEY = 'oa-learned', LESSON = /^(academy|sky|mission):[a-z0-9-]{1,60}$/, R = window.OAResearch, tr = function (en, es) { return R.lang() === 'es' ? es : en; };
   var plain = function (x) { return x && typeof x === 'object' && !Array.isArray(x) ? x : {}; };
   // {off: true while nothing new is to be remembered, done: {'academy:who-is-speaking': {first, at}}}. What is stored may have been changed by hand or come from a file.
   function clean(x) {
@@ -24,7 +24,7 @@
   // The switch, in whatever holds it. changed() is called after every change.
   function panel(box, changed) {
     var x = all(), n = Object.keys(x.done).length; box.classList.add('learned');
-    box.innerHTML = '<label><input type="checkbox" data-learned="switch"' + (x.off ? '' : ' checked') + '> <span>' + tr('Remember the lessons I finish', 'Recordar las lecciones que termino') + '</span></label><p>' + (x.off ? tr('Nothing new is kept.', 'No se guarda nada nuevo.') : tr('Only the lesson and the date are kept, in this browser. Your answers are not, and nothing is sent.', 'Solo se guardan la lección y la fecha, en este navegador. Las respuestas no, y no se envía nada.')) + '</p>' +
+    box.innerHTML = '<label><input type="checkbox" data-learned="switch"' + (x.off ? '' : ' checked') + '> <span>' + tr('Remember the lessons and practice missions I finish', 'Recordar las lecciones y las misiones de práctica que termino') + '</span></label><p>' + (x.off ? tr('Nothing new is kept.', 'No se guarda nada nuevo.') : tr('Only the name and the date are kept, in this browser. Your answers are not, and nothing is sent.', 'Solo se guardan el nombre y la fecha, en este navegador. Las respuestas no, y no se envía nada.')) + '</p>' +
       (n ? '<button type="button" data-learned="forget">' + tr('Delete the list', 'Borrar la lista') + ' (' + n + ')</button>' : '') + '<p role="status"></p>';
     if (box.dataset.learnedOn) return; box.dataset.learnedOn = '1';
     var say = function (t) { box.querySelector('[role=status]').textContent = t; }, no = tr('This browser could not save the change.', 'Este navegador no pudo guardar el cambio.');
