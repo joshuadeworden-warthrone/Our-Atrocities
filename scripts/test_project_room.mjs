@@ -69,11 +69,11 @@ const jobs=[
  }],
  ['a room that could not be fetched leaves the visitor at the shelf',{},SAVED,async p=>{await p.route('**/project-room.js*',r=>r.abort());await p.goto(base+'workspace.html#project/p1abc');await p.waitForSelector('#w-shelf-bar button');assert.match(await p.textContent('#desk-status'),/could not be loaded/);}],
  ['a kind of investigation shows only the parts it needs, and never hides work',{},SAVED,async p=>{
-  const parts=()=>p.$$eval('#pr-parts a',x=>x.map(y=>y.dataset.prPart));await open(p,'#project/p1abc');assert.equal((await parts()).length,11);assert.equal(await p.locator('[data-pr=kind]').count(),4);await shot(p,'kinds');
-  await p.click('[data-pr=kind][data-kind=claim]');assert.deepEqual(await parts(),['question','sources','evidence','claims','conclusions','board','tasks','report','history']);let x=await get(p);assert.equal(x.template,'claim');assert.equal(x.tasks.length,4);assert.equal(await p.locator('#pr-stands li').count(),7,'a part that is not shown is not counted');
+  const parts=()=>p.$$eval('#pr-parts a',x=>x.map(y=>y.dataset.prPart));await open(p,'#project/p1abc');assert.equal((await parts()).length,12);assert.equal(await p.locator('[data-pr=kind]').count(),4);await shot(p,'kinds');
+  await p.click('[data-pr=kind][data-kind=claim]');assert.deepEqual(await parts(),['question','sources','evidence','claims','conclusions','board','theia','tasks','report','history']);let x=await get(p);assert.equal(x.template,'claim');assert.equal(x.tasks.length,4);assert.equal(await p.locator('#pr-stands li').count(),7,'a part that is not shown is not counted');
   await p.selectOption('[data-pr-kind]','source');x=await get(p);assert.equal(x.template,'source');assert.equal(x.tasks.length,4,'the steps are given once');assert((await parts()).includes('journal'));
   await p.evaluate(()=>{OAProjects.change('p1abc',y=>{y.hypotheses=[{id:'h111',text:'Mine'}];});return OAProjects.saved();});await open(p,'#project/p1abc');assert((await parts()).includes('ideas'),'a part with work in it stays');
-  await p.selectOption('[data-pr-kind]','open');assert.equal((await parts()).length,11);await open(p,'#project/p1abc/ideas');assert.equal(await p.textContent('.pr-main h2'),'Possible answers');
+  await p.selectOption('[data-pr-kind]','open');assert.equal((await parts()).length,12);await open(p,'#project/p1abc/ideas');assert.equal(await p.textContent('.pr-main h2'),'Possible answers');
  }],
  ['the side panels resize, fold away and are remembered, and the middle stays the widest',{},SAVED,async p=>{
   const w=()=>p.$$eval('.pr-nav,.pr-main,.pr-side',x=>x.map(y=>Math.round(y.getBoundingClientRect().width)));await open(p,'#project/p1abc');const a=await w(),g=await p.locator('[data-pr-grip=left]').boundingBox();

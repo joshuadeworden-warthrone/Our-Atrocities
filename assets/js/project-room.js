@@ -7,7 +7,7 @@
     var R = c.R, C = c.C, P = c.P, A = c.A, root = c.root, esc = R.esc, tr = R.tr, pid = '', part = 'question', from = '', $ = function (id) { return document.getElementById(id); };
     var list = function (x) { return Array.isArray(x) ? x : []; }, uid = function () { return Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }, now = function () { return P.get(pid); };
     var day = function (t) { return t ? new Date(t).toLocaleDateString(tr('en-US', 'es'), { dateStyle: 'long' }) : ''; }, lines = function (t) { return esc(t).replace(/\n/g, '<br>'); }, short = function (t, n) { t = String(t || '').replace(/\s+/g, ' ').trim(); return t.length > n ? t.slice(0, n - 1) + '…' : t; };
-    var PARTS = [['question', tr('Question', 'Pregunta')], ['ideas', tr('Possible answers', 'Respuestas posibles')], ['sources', tr('Sources', 'Fuentes')], ['evidence', tr('Evidence', 'Evidencia')], ['claims', tr('Claims', 'Afirmaciones')], ['conclusions', tr('Conclusions', 'Conclusiones')], ['board', tr('Board', 'Tablero')], ['tasks', tr('Tasks', 'Tareas')], ['journal', tr('Journal', 'Diario')], ['report', tr('Report', 'Informe')], ['history', tr('Earlier versions', 'Versiones anteriores')]];
+    var PARTS = [['question', tr('Question', 'Pregunta')], ['ideas', tr('Possible answers', 'Respuestas posibles')], ['sources', tr('Sources', 'Fuentes')], ['evidence', tr('Evidence', 'Evidencia')], ['claims', tr('Claims', 'Afirmaciones')], ['conclusions', tr('Conclusions', 'Conclusiones')], ['board', tr('Board', 'Tablero')], ['theia', tr('Ask Theia', 'Preguntar a Theia')], ['tasks', tr('Tasks', 'Tareas')], ['journal', tr('Journal', 'Diario')], ['report', tr('Report', 'Informe')], ['history', tr('Earlier versions', 'Versiones anteriores')]];
     var STATE = { open: tr('Still open', 'Sigue abierta'), supported: tr('Supported so far', 'Respaldada por ahora'), weakened: tr('Weakened', 'Debilitada'), 'set-aside': tr('Set aside', 'Descartada') };
     // The nine connections: what evidence does for a claim, and how the board says it from either end.
     var KIND = {
@@ -64,6 +64,9 @@
     }
     function walk(way) { P[way](pid).then(function (did) { if (A.shown() !== 'project') return; draw(); c.msg(did ? way === 'undo' ? tr('Undone.', 'Deshecho.') : tr('Done again.', 'Rehecho.') : way === 'undo' ? tr('There is nothing to undo.', 'No hay nada que deshacer.') : tr('There is nothing to do again.', 'No hay nada que rehacer.')); }); }
     function source(key, o) { set(function (p) { var s = list(p.sources).find(function (x) { return x.key === key; }); if (s) Object.assign(s, o); else p.sources = list(p.sources).concat(Object.assign({ id: uid(), key: key, state: 'waiting', at: Date.now() }, o)); }); }
+
+    // A record found while working: into the project, and onto the shelf.
+    function take(id) { if (R.ids('record').indexOf(id) < 0) c.save(id); return P.put(pid, 'record:' + id, true); }
 
     /* ---------- Pieces of the page ---------- */
     var btn = function (act, text, more, main) { return '<button type="button" class="btn' + (main ? ' primary' : '') + '" data-pr="' + act + '"' + (more || '') + '>' + text + '</button>'; };
@@ -131,6 +134,11 @@
         c.fetchBoard().then(function () { board = board || OAProjectBoard.create({ tr: tr, esc: esc, list: list, uid: uid, short: short, root: root, now: now, set: set, add: add, draw: draw, around: around, area: area, off: off, small: small, choose: choose, none: none, stated: stated, thing: thing, msg: c.msg, walk: walk, fetchCanvas: c.fetchCanvas, fetchViews: c.fetchViews, fetchLand: c.fetchLand, record: c.record, recordOf: c.recordOf, read: R.read, write: R.write, room: function () { var x = panels(); x.off = x.off.length ? [] : ['left', 'right']; arrange(x); }, KIND: KIND, UNSURE: UNSURE, partName: partName, on: function () { return on() && part === 'board'; } }); if (on() && part === 'board') draw('h2'); }, function () { if (on() && part === 'board') $('pr-main').querySelector('.pr-none').textContent = tr('The board could not be loaded. Check your connection and open it again.', 'No se pudo cargar el tablero. Revise su conexión y ábralo otra vez.'); });
         return none(tr('Opening the board…', 'Abriendo el tablero…'));
       },
+      theia: function (p) {
+        if (theia) return theia.view(p);
+        c.fetchTheia().then(function () { theia = theia || OAProjectTheia.create({ R: R, tr: tr, esc: esc, list: list, uid: uid, short: short, root: root, now: now, set: set, add: add, draw: draw, around: around, small: small, stated: stated, thing: thing, tied: tied, known: known, bears: bears, examined: examined, take: take, msg: c.msg, whole: c.whole, record: c.record, recordOf: c.recordOf, read: R.read, write: R.write, KIND: KIND, UNSURE: UNSURE, STATE: STATE, on: function () { return on() && part === 'theia'; } }); if (on() && part === 'theia') draw('h2'); }).catch(function () { if (on() && part === 'theia') $('pr-main').querySelector('.pr-none').textContent = tr('Theia could not be loaded. Check your connection and open this again.', 'No se pudo cargar a Theia. Revise su conexión y abra esto otra vez.'); });
+        return none(tr('Calling Theia…', 'Llamando a Theia…'));
+      },
       tasks: function (p) {
         var t = list(p.tasks), row = function (x) { return '<li><input type="checkbox" data-pr-done="' + x.id + '"' + (x.done ? ' checked' : '') + ' aria-label="' + esc(tr('Done', 'Hecha') + ': ' + short(x.text, 80)) + '"><input data-pr-f="tasks:' + x.id + ':text" maxlength="2000" aria-label="' + tr('Task', 'Tarea') + '" value="' + esc(x.text || '') + '">' + off('tasks', x.id, x.text) + '</li>'; };
         return '<form class="pr-new is-line" data-pr-add="tasks"><label class="pr-field"><span>' + tr('Something to do', 'Algo por hacer') + '</span><input name="text" required maxlength="2000" placeholder="' + tr('Find the original letter', 'Encontrar la carta original') + '"></label><button class="btn primary">' + tr('Add it', 'Añadirla') + '</button></form>' + (t.length ? '<ul class="pr-tasks">' + t.filter(function (x) { return !x.done; }).concat(t.filter(function (x) { return x.done; })).map(row).join('') + '</ul>' : none(tr('No tasks yet.', 'Aún no hay tareas.')));
@@ -145,7 +153,7 @@
       },
       history: function () { return '<p>' + tr('Every change is kept here, in this browser. You can read the project as it was, or bring that version back.', 'Todos los cambios se guardan aquí, en este navegador. Puede leer el proyecto como estaba o recuperar esa versión.') + '</p><div id="pr-past"></div><ol class="pr-log" id="pr-log"></ol>'; }
     };
-    var board = null, partName = function (x) { return PARTS.find(function (y) { return y[0] === x; })[1]; };
+    var board = null, theia = null, partName = function (x) { return PARTS.find(function (y) { return y[0] === x; })[1]; };
     function doubt(p, x) { return list(x.claims).length ? tr('One of its claims has no supporting evidence, or has evidence against it', 'Una de sus afirmaciones no tiene evidencia a favor, o la tiene en contra') : tr('It rests on no claim yet', 'Aún no se apoya en ninguna afirmación'); }
 
     /* ---------- Passages from a record ---------- */
@@ -273,7 +281,7 @@
       else if (d.pr === 'go') open(d.to); else if (d.pr === 'drop') drop(d.l, d.id); else if (d.pr === 'undo' || d.pr === 'redo') walk(d.pr);
       else if (d.pr === 'out') { set(function (p) { p.items = p.items.filter(function (k) { return k !== d.key; }); var gone = list(p.sources).filter(function (s) { return s.key === d.key; }).map(function (s) { return s.id; }); p.sources = list(p.sources).filter(function (s) { return s.key !== d.key; }); p.connections = list(p.connections).filter(function (x) { return gone.indexOf(x.from) < 0 && gone.indexOf(x.to) < 0; }); }); draw('h2'); c.msg(tr('Taken out of this project. It is still on your shelf.', 'Fuera de este proyecto. Sigue en su estante.')); }
       else if (d.pr === 'take') { var id = c.recordOf(d.key); open('evidence'); choice(id); }
-      else if (d.pr === 'find') { if (R.ids('record').indexOf(d.id) < 0) c.save(d.id); P.put(pid, 'record:' + d.id, true); var q = $('pr-find').value; draw(); $('pr-find').value = q; hits(q.trim()); $('pr-find').focus({ preventScroll: true }); c.msg(tr('Added to the project and to your shelf.', 'Añadido al proyecto y a su estante.')); }
+      else if (d.pr === 'find') { take(d.id); var q = $('pr-find').value; draw(); $('pr-find').value = q; hits(q.trim()); $('pr-find').focus({ preventScroll: true }); c.msg(tr('Added to the project and to your shelf.', 'Añadido al proyecto y a su estante.')); }
       else if (d.pr === 'pick') { var x = A.passages(c.record(from))[+d.i], top = $('pr-lines').scrollTop; add('evidence', card(x, from)); draw(); $('pr-lines').scrollTop = top; $('pr-lines').focus({ preventScroll: true }); c.msg(tr('Added to your evidence.', 'Añadido a su evidencia.')); }
       else if (d.pr === 'see') see(+d.n, b.parentNode.querySelector('small').textContent); else if (d.pr === 'back') back(+d.n); else if (d.pr === 'close') { $('pr-past').innerHTML = ''; $('pr-main').querySelector('h2').focus({ preventScroll: true }); }
     });
