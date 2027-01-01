@@ -69,11 +69,11 @@ const jobs=[
  }],
  ['a room that could not be fetched leaves the visitor at the shelf',{},SAVED,async p=>{await p.route('**/project-room.js*',r=>r.abort());await p.goto(base+'workspace.html#project/p1abc');await p.waitForSelector('#w-shelf-bar button');assert.match(await p.textContent('#desk-status'),/could not be loaded/);}],
  ['a kind of investigation shows only the parts it needs, and never hides work',{},SAVED,async p=>{
-  const parts=()=>p.$$eval('#pr-parts a',x=>x.map(y=>y.dataset.prPart));await open(p,'#project/p1abc');assert.equal((await parts()).length,10);assert.equal(await p.locator('[data-pr=kind]').count(),4);await shot(p,'kinds');
-  await p.click('[data-pr=kind][data-kind=claim]');assert.deepEqual(await parts(),['question','sources','evidence','claims','conclusions','tasks','report','history']);let x=await get(p);assert.equal(x.template,'claim');assert.equal(x.tasks.length,4);assert.equal(await p.locator('#pr-stands li').count(),7,'a part that is not shown is not counted');
+  const parts=()=>p.$$eval('#pr-parts a',x=>x.map(y=>y.dataset.prPart));await open(p,'#project/p1abc');assert.equal((await parts()).length,11);assert.equal(await p.locator('[data-pr=kind]').count(),4);await shot(p,'kinds');
+  await p.click('[data-pr=kind][data-kind=claim]');assert.deepEqual(await parts(),['question','sources','evidence','claims','conclusions','board','tasks','report','history']);let x=await get(p);assert.equal(x.template,'claim');assert.equal(x.tasks.length,4);assert.equal(await p.locator('#pr-stands li').count(),7,'a part that is not shown is not counted');
   await p.selectOption('[data-pr-kind]','source');x=await get(p);assert.equal(x.template,'source');assert.equal(x.tasks.length,4,'the steps are given once');assert((await parts()).includes('journal'));
   await p.evaluate(()=>{OAProjects.change('p1abc',y=>{y.hypotheses=[{id:'h111',text:'Mine'}];});return OAProjects.saved();});await open(p,'#project/p1abc');assert((await parts()).includes('ideas'),'a part with work in it stays');
-  await p.selectOption('[data-pr-kind]','open');assert.equal((await parts()).length,10);await open(p,'#project/p1abc/ideas');assert.equal(await p.textContent('.pr-main h2'),'Possible answers');
+  await p.selectOption('[data-pr-kind]','open');assert.equal((await parts()).length,11);await open(p,'#project/p1abc/ideas');assert.equal(await p.textContent('.pr-main h2'),'Possible answers');
  }],
  ['the side panels resize, fold away and are remembered, and the middle stays the widest',{},SAVED,async p=>{
   const w=()=>p.$$eval('.pr-nav,.pr-main,.pr-side',x=>x.map(y=>Math.round(y.getBoundingClientRect().width)));await open(p,'#project/p1abc');const a=await w(),g=await p.locator('[data-pr-grip=left]').boundingBox();
@@ -84,7 +84,7 @@ const jobs=[
   await open(p,'#project/p1abc');assert(await p.locator('#pr-parts').isHidden());await p.click('[data-pr=fold][data-side=left]');await p.click('[data-pr=fold][data-side=right]');assert(await p.locator('#pr-parts').isVisible());assert(await p.locator('#pr-stands').isVisible());
  }],
  ['Spanish, a keyboard, and every width',{},{...SAVED,'oa-research-language':'es'},async p=>{
-  await open(p,'#project/p1abc');await full(p);for(const x of ['question','ideas','sources','evidence','claims','conclusions','tasks','journal','report','history']){
+  await open(p,'#project/p1abc');await full(p);for(const x of ['question','ideas','sources','evidence','claims','conclusions','board','tasks','journal','report','history']){
    await open(p,'#project/p1abc/'+x);const t=await p.innerText('.pr');assert(!/\b(Question|Claims?|Evidence|Undo|Remove|Sources|waiting|Report)\b/.test(t),x+': '+t.slice(0,300));for(const w of [320,390,768,1001,1920]){await p.setViewportSize({width:w,height:800});assert(await wide(p)<=0,x+' at '+w);}
    assert.deepEqual(await p.$$eval('.pr :is(input,textarea,select)',e=>e.filter(y=>!y.labels?.length&&!y.getAttribute('aria-label')).map(y=>y.outerHTML)),[],x+': every box has a name');}
   await open(p,'#project/p1abc/tasks');await p.focus('#pr-parts a >> nth=4');await p.keyboard.press('Enter');assert.equal(await p.evaluate(()=>document.activeElement.textContent),'Afirmaciones');

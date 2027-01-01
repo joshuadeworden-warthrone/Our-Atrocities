@@ -93,13 +93,14 @@ const T=[
  await p.click('#undo-import');await p.waitForFunction(n=>OAProjects.list().some(x=>x.name===n),old[W].name);assert.equal((await all(p))[W].scope,'kept');
 }],
 ['a backup says its version, and carries every part of a project',async({desk,context})=>{
- const p=await desk();await edit(p,W,{scope:'1972',journal:[{id:'aaaa',text:'Day one',at:3}]});const [d]=await Promise.all([p.waitForEvent('download'),p.click('.w-backup [data-desk-action="backup"]')]),t=readFileSync(await d.path(),'utf8');assert.equal(JSON.parse(t).version,2);const want=await all(p);
+ const p=await desk();await edit(p,W,{scope:'1972',journal:[{id:'aaaa',text:'Day one',at:3}]});const [d]=await Promise.all([p.waitForEvent('download'),p.click('.w-backup [data-desk-action="backup"]')]),t=readFileSync(await d.path(),'utf8');assert.equal(JSON.parse(t).version,3);const want=await all(p);
  const c=await browser.newContext(),q=await c.newPage();await q.goto(base+'workspace.html');await q.waitForSelector('#desk-import',{state:'attached'});await backup(q,t);await said(q);assert.deepEqual(await all(q),want);await c.close();
 }],
 ['a save that failed earlier does not spoil a backup opened later',async({desk})=>{
  const p=await desk();await p.evaluate(async id=>{const f=IDBObjectStore.prototype.put;IDBObjectStore.prototype.put=function(){const r=f.apply(this,arguments);this.transaction.abort();return r;};OAProjects.change(id,x=>{x.name='Lost';});await new Promise(r=>OAProjects.listen(x=>x.failed&&r()));IDBObjectStore.prototype.put=f;},W);
  const f=JSON.parse(fixture('workspace-backup-v1.json'));await backup(p,f);assert.match(await said(p),/Backup merged/);
 }],
+['a backup from before the board was added opens with every part',async({desk})=>{const p=await desk(),f=fixture('workspace-backup-v2.json');await backup(p,f);assert.match(await said(p),/Backup merged/);assert.deepEqual((await all(p)).p1abc,JSON.parse(f).projects.p1abc);}],
 ['a backup from a later version of the site is refused with the reason',async({desk})=>{const p=await desk(),f=JSON.parse(fixture('workspace-backup-v1.json'));f.version=99;f.projects={};await backup(p,f);assert.match(await said(p),/newer version/);assert.deepEqual(await all(p),old);}],
 ['the menu still offers the last project',async({open,blank,context})=>{
  let p=await open();await edit(p,J,{name:'Newest work'});await p.close();p=await context.newPage();await p.goto(base+'about.html');const last=()=>p.evaluate(()=>JSON.parse(localStorage['oa-project-last']));assert.equal((await last()).name,'Newest work');

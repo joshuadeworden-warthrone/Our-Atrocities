@@ -24,6 +24,7 @@
     evidence: { source: key, title: text(500), author: text(300), date: text(120), page: text(120), words: text(20000), translation: text(20000), link: link, reading: text(10000), rights: text(1000), at: time },
     claims: { text: text(5000), at: time },
     connections: { from: id, to: id, kind: one(LINKS), note: text(5000), at: time },
+    things: { kind: one(['document', 'person', 'institution', 'event', 'location']), text: text(500), note: text(5000), at: time },
     tasks: { text: text(2000), done: yes, at: time },
     journal: { text: text(20000), at: time },
     conclusions: { text: text(10000), claims: ids, at: time }
@@ -39,7 +40,7 @@
   function clean(pid, x) {
     if (!/^[a-z0-9]{4,30}$/.test(pid) || !x || typeof x !== 'object') return null;
     var out = { id: pid, name: text(120)(x.name) || '', about: text(5000)(x.about) || '', items: (Array.isArray(x.items) ? x.items : []).filter(function (k, i, l) { return key(k) && l.indexOf(k) === i; }).slice(0, 1000), at: +x.at || 0 };
-    var scope = text(5000)(x.scope), template = one(TEMPLATES)(x.template); if (scope) out.scope = scope; if (template) out.template = template;
+    var scope = text(5000)(x.scope), template = one(TEMPLATES)(x.template); if (scope) out.scope = scope; if (template) out.template = template; if (id(x.board)) out.board = x.board;
     Object.keys(LISTS).forEach(function (l) {
       var seen = {}, rows = (Array.isArray(x[l]) ? x[l] : []).map(function (r) { return row(r, LISTS[l]); }).filter(function (r) { return r && !seen[r.id] && (seen[r.id] = 1); }).slice(0, ROWS);
       if (rows.length) out[l] = rows;
@@ -64,7 +65,7 @@
   function apply(p, steps) { p = copy(p); steps.forEach(function (s) { step(p, s); }); return p; }
   function diff(a, b) {
     var out = [], now = copy(a);
-    ['name', 'about', 'scope', 'template'].forEach(function (f) { if (a[f] !== b[f]) out.push({ f: f, was: a[f], now: b[f] }); });
+    ['name', 'about', 'scope', 'template', 'board'].forEach(function (f) { if (a[f] !== b[f]) out.push({ f: f, was: a[f], now: b[f] }); });
     ['items'].concat(Object.keys(LISTS)).forEach(function (l) {
       var x = a[l] || [], y = b[l] || [], find = function (rows, n) { return rows.find(function (r) { return nameOf(r) === n; }); }, add = function (s) { out.push(s); step(now, s); }, order = function (rows) { return (rows || []).map(nameOf); };
       x.slice().reverse().forEach(function (r) { if (find(y, nameOf(r)) === undefined) add({ l: l, was: r, i: x.indexOf(r) }); });

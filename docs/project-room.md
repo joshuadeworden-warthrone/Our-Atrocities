@@ -14,11 +14,12 @@ Everything reads and writes the one shape in [project-shape.md](project-shape.md
 | Evidence | Picks sentences from a record, or writes down words from somewhere else. Their own reading is a separate field |
 | Claims | Links each claim to evidence that supports, contradicts, limits or gives background to it |
 | Conclusions | Says which claims each one rests on |
+| Board | Sees every card of the project and connects them ([project-board.md](project-board.md)) |
 | Tasks, Journal | Short lists |
 | Report | Opens `#print/project/<id>`, the page that is printed or copied |
 | Earlier versions | Reads the project as it was, and brings a version back. That is a change too, so Undo returns |
 
-The board, the timeline and the geographic view are phase 4. They are not shown until they work.
+The canvas, the timeline and the geographic view come later in phase 4. They are not shown until they work.
 
 ## Kinds of investigation
 
