@@ -11,6 +11,7 @@
 .sk-lights .is-named{background-image:url(../img/candle-mid.webp)}
 .sk-lights .is-lit{background-image:url(../img/candle.webp);filter:brightness(1.12) drop-shadow(0 0 calc(var(--w)*.17) #ffab4a99)}
 .sk-hero .now-intro{max-width:min(54%,760px);padding-block:clamp(34px,5.5vh,64px) 0;z-index:2}
+@media(min-width:901px) and (max-width:1060px){.now-page>.sk-hero{min-height:clamp(860px,calc(100svh - 74px),900px)}}
 .sk-page h1{font-size:clamp(62px,8.2vw,136px);line-height:.88;letter-spacing:-.035em}
 .sk-page h1 small{display:block;margin:.8em 0 0 3px;font:500 clamp(21px,2vw,31px)/1.22 var(--serif);letter-spacing:0;color:#f0cf93;text-wrap:balance}
 .sk-page .now-intro .now-note{margin-top:14px;max-width:35em;font-size:15px;color:#cbc2b6}

@@ -11,7 +11,9 @@
   {"id": "accounts", "met": false, "en": "Bookkeeping can track a gift made for one purpose until it is spent on it.", "es": "La contabilidad puede seguir una aportación con destino concreto hasta que se gasta en él."},
   {"id": "cancel", "met": false, "en": "Receipts, refunds and cancelling a monthly gift have been tested from start to finish.", "es": "Se han probado de principio a fin los recibos, los reembolsos y la cancelación de aportaciones mensuales."}
  ],
- "suggested": {"once": [10, 25, 50, 100, 250], "monthly": [5, 15, 30, 75, 150], "start": {"once": 25, "monthly": 15}},
+ "suggested": [5, 10, 25, 50, 100],
+ "start": 5,
+ "slider": {"singles": 20, "step": 5, "to": 100},
  "purposes": [
   {"id": "general", "en": "General Operating Fund", "es": "Fondo operativo general", "en_note": "Used where the archive needs it most.", "es_note": "Se usa donde el archivo más lo necesita."},
   {"id": "truth", "en": "Preserve the Truth", "es": "Preservar la verdad", "en_note": "Research, records and saved copies of sources.", "es_note": "Investigación, registros y copias de las fuentes."},
