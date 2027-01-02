@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import {chromium} from 'playwright';
 const base=process.env.OA_BASE||'http://localhost:8765/';
 const MAIN=['Evidence Vault','Atlas of Humanity'],ROW=[...MAIN,'Historical Web','Virtual Museum','Sanctuary','Now'],TRUST=['Methodology','Transparency'];
-const GRID=['Research workspace','Research sources','Claims Observatory','Secrets Exposed','Now','Historical Web','Power and Accountability','Atlas of Humanity','Teach This History','Celestial Observatory','Belief & Power','Sanctuary','Virtual Museum','Acts of Humanity','Human Cost','Stolen Lives','Eternal Flame','Our Mission'];
+const GRID=['Research workspace','Research sources','Claims Observatory','Secrets Exposed','Now','Atlas of Humanity','Historical Web','Acts of Humanity','Power and Accountability','Teach This History','Celestial Observatory','Belief & Power','Sanctuary','Virtual Museum','Human Cost','Stolen Lives','Our Mission'];
 const LESS=['Start Here','Glossary','Corrections','Report a mistake'];
 const person=JSON.parse(fs.readFileSync('data/people.json','utf8')).people[0].id;
 const pages=[...fs.readdirSync('.').filter(f=>f.endsWith('.html')&&!['library.html','remembrance.html'].includes(f)),'people/index.html','people/names.html',`people/${person}.html`,'serial-killers/zodiac.html','belief/christianity.html','museum/origins-of-belief.html','museum/galileo.html','history/index.html','history/china.html','events/index.html','events/my-lai-massacre.html'];

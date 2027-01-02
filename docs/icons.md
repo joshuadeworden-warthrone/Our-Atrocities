@@ -8,7 +8,8 @@ There are two families, both from the owner's approved sheets. **Emblems** (scul
 - `verified` has a checkmark. It may stand only beside evidence that has been verified.
 - `atlas` is the owner's Earth set in the heavier gold ring of his `now` emblem, lifted a little so that the sea does not sink into the dark menu. It is shown as large as `now` (`fill` in the registry).
 - `mission` is the owner's own mark, the eye, Earth and flame of the logo (`assets/img/logo-still.webp`).
-- Do not draw new emblems without a sheet from the owner. The one exception is the Guardians of History insignia, which their specification asked for: `docs/support.md`.
+- `web` is an orb web with a bead where the threads meet. The owner asked for it on January 2, 2027, in place of the five joined balls. It was modeled in 3D in the gold of the sheets; the scene is `scripts/emblem_web.html`.
+- Do not draw new emblems without a sheet from the owner. The exceptions are `web` and the Guardians of History insignia, which their specification asked for: `docs/support.md`.
 
 ## Line icons
 

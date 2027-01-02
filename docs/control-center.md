@@ -13,11 +13,11 @@ Without JavaScript the menu still opens and reaches every place.
 
 ## What leads
 - `MAIN` is Evidence Vault and Atlas, by the owner's wish the only links beside the button on a computer. The Atlas stands in Education as well, and Human Cost only in Remembrance. Where the header has no room they stand largest in the menu. `TRUST` stands under the groups, outside the part that scrolls, so that it is always in sight. `SAYS` holds the few words under each name; computers show them (1000 px and wider) and phones do not. `ASKS` holds the questions under Theia's line; each opens the Vault on her answer.
-- On a phone `fold()` in shared-navigation.js folds the four groups and the foot, so the menu fits one screen. One is open at a time, and the group of the current page starts open. Without JavaScript they all stand open.
+- On a phone every place stands open in one sheet that scrolls, so each is one tap away. Until January 2, 2027 the groups were folded; that took two taps and hid what the site has. A group with an odd number shows its first place across the whole line, with its few words, so no row ends in a hole. The day's suggestions wait under the places, and pins stay above them.
 - The button reads Close while the menu is open. Its emblem turns and its four panels step apart, so the gaps between them form a cross; closing plays it backwards. Without motion it changes at once. On a phone a swipe down from the top closes it too.
 - Pressing and holding a place for half a second pins it, or unpins a pinned one, with Undo. Customize does the same for the keyboard and screen readers.
 
-- The order inside each group is the owner's. Timelines are kept in the Historical Web (`front.timelines` in `data/topic-webs.json`), not at the foot of the menu. The Eternal Flame is reached from the menu and from records and life stories, and not from inside the Sanctuary.
+- The order inside each group is the owner's. Timelines are kept in the Historical Web (`front.timelines` in `data/topic-webs.json`), not at the foot of the menu. The Eternal Flame is reached from Stolen Lives (`#eternal-flame` in `scripts/build_killers.py`) and from records and life stories, not from the menu or from inside the Sanctuary. Whoever entered from Stolen Lives goes back there on leaving.
 
 ## Language
 The menu is the one place to change the language, by the owner's wish: pages, the film settings and the Atlas settings carry no selector of their own. The Sanctuary still shows one. Tests change it with `scripts/menu_language.mjs`.

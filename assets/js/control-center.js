@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   const nav = window.OANavigation, base = nav.base, es = nav.spanish, tr = (a, b) => es ? b : a, cc = document.querySelector('.cc'), panel = cc.querySelector('.cc-panel');
-  const body = panel.querySelector('.cc-body'), own = panel.querySelector('.cc-own'), ask = panel.querySelector('.cc-ask'), input = ask.querySelector('input'), less = panel.querySelector('.cc-less');
+  const body = panel.querySelector('.cc-body'), own = panel.querySelector('.cc-own'), groups = panel.querySelector('.cc-groups'), ask = panel.querySelector('.cc-ask'), input = ask.querySelector('input'), less = panel.querySelector('.cc-less');
   const KEY = 'oa-control-center', MOST = 12, read = (k, other) => { try { return JSON.parse(localStorage.getItem(k)) ?? other; } catch { return other; } };
   const has = k => { try { return localStorage.getItem(k) !== null; } catch { return false; } };
   const at = h => new URL(h, base).href, here = location.href.split('#')[0], DATA = { places: [], films: {}, lessons: {}, days: {}, changed: {} };
@@ -93,7 +93,7 @@
       pins.length && part(tr('Pinned', 'Fijados'), el('div', { class: 'cc-line' }, ...pins.map(chip))),
       now.length && part(tr('On this page', 'En esta página'), el('div', { class: 'cc-line' }, ...now.map(chip))),
       again.length && part(tr('For you', 'Para ti'), el('div', { class: 'cc-quick' }, ...again.map(x => el('a', { class: 'cc-go', href: x.href, onclick: x.done }, ico(x.icon), el('span', {}, el('b', {}, x.name), el('small', {}, x.note)))))),
-    ].filter(Boolean)); own.hidden = !own.children.length; hint.hidden = pins.length > 0;
+    ].filter(Boolean)); own.hidden = !own.children.length; if (matchMedia('(max-width:650px)').matches && !own.querySelector('.cc-chip')) groups.after(own); else groups.before(own);  /* On a phone the day's suggestions wait under the places */ hint.hidden = pins.length > 0;
   }
 
   /* ---------- Theia's line ---------- */

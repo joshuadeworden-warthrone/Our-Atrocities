@@ -56,7 +56,7 @@
 .cc-group{display:flex;flex-direction:column;gap:2px;min-width:0}
 .cc-group .cc-h{margin:0 8px 6px;padding:0 0 8px;color:var(--cc-bright);font:600 21px/1.2 var(--cc-serif);border-bottom:1px solid;border-image:linear-gradient(90deg,#deb363,#deb36300) 1}
 /* The four titles are lit from above, like the emblems under them. */
-@supports (-webkit-background-clip:text) or (background-clip:text){@media(forced-colors:none){.cc-group .cc-h,.cc-group .cc-fold b{background:linear-gradient(#fbeccb,#e8c37a 60%,#cf9c48) text;-webkit-background-clip:text;-webkit-text-fill-color:transparent}.cc-group .cc-h:has(.cc-fold){background:none}}}
+@supports (-webkit-background-clip:text) or (background-clip:text){@media(forced-colors:none){.cc-group .cc-h{background:linear-gradient(#fbeccb,#e8c37a 60%,#cf9c48) text;-webkit-background-clip:text;-webkit-text-fill-color:transparent}}}
 .cc-tile{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:8px;min-height:86px;padding:12px 6px 8px;border-radius:10px;color:var(--cc-text);font-weight:500;text-align:center;overflow-wrap:break-word;transition:background-color .15s,color .15s}
 .cc-tile .ico{width:30px;height:30px;color:var(--cc-gold);transition:color .15s}
 /* The sculpted emblem, or the line icon in the compact size. */
@@ -188,39 +188,32 @@
  .cc-body{padding:10px 10px 0}
  .cc-ask kbd{display:none}
  .cc-main,.cc-groups{grid-template-columns:1fr}
- .cc-main{grid-template-columns:repeat(12,minmax(0,1fr));margin-bottom:8px;padding-bottom:8px}
- /* Two folded groups to a row. What is in an open one takes the full width under its row. */
- .cc-folds .cc-groups{grid-template-columns:1fr 1fr;gap:6px}.cc-folds .cc-group{display:contents}
- .cc-group:nth-child(-n+2)>.cc-h{order:1}.cc-group:nth-child(-n+2)>a{order:2}.cc-group:nth-child(n+3)>.cc-h{order:3}.cc-group:nth-child(n+3)>a{order:4}
- .cc-groups{gap:8px}
+ .cc-main{grid-template-columns:repeat(12,minmax(0,1fr));margin-bottom:14px;padding-bottom:14px}
+ /* Every place stands open, so each is one tap away and nothing on the sheet moves. Where a group has an odd number, its first place takes the whole line and says what it is, so no row ends in a hole. */
+ .cc-group{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}.cc-group .cc-h{grid-column:1/-1;margin:0 4px 2px;padding:0 0 6px;font-size:20px}
+ .cc-panel .cc-group .cc-tile:nth-of-type(1):nth-last-of-type(odd){grid-column:1/-1;display:grid;grid-template-columns:44px minmax(0,1fr);gap:1px 12px;align-content:center;background:linear-gradient(90deg,#2a241a,#1b181499)}
+ .cc-panel .cc-group .cc-tile:nth-of-type(1):nth-last-of-type(odd)>:is(.cc-gem,.ico){grid-row:1/3;align-self:center}.cc-panel:not(.cc-icons) .cc-group .cc-tile:nth-of-type(1):nth-last-of-type(odd) small{display:block;margin:0;font-size:12.5px}
+ .cc-panel .cc-group .cc-tile:nth-of-type(1):nth-last-of-type(odd)>span{align-self:end;font-weight:600;font-size:15px}
+ .cc-groups{gap:20px}
  .cc-own{gap:6px;margin-bottom:8px;padding-bottom:8px}.cc-own>:only-child:has(.cc-quick)>.cc-h{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.cc-ask input{height:48px}
- .cc-panel .cc-fold{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:44px;padding:0 13px;border-radius:9px;background:var(--cc-raised);text-align:left}
- .cc-fold b{color:var(--cc-text);font-size:14px;font-weight:600}.cc-group .cc-fold b{font:600 18px/1.2 var(--cc-serif)}
- .cc-fold::after{content:"";flex:none;width:7px;height:7px;margin-top:-4px;border:solid var(--cc-gold);border-width:0 2px 2px 0;transform:rotate(45deg)}
- .cc-panel .cc-fold[aria-expanded=true]{background:#deb3631c}.cc-fold[aria-expanded=true] b{color:var(--cc-bright)}.cc-fold[aria-expanded=true]::after{transform:rotate(225deg);margin-top:4px}
- .cc-folds :is(.cc-groups,.cc-less) .cc-h{padding:0;grid-column:auto}.cc-folds .cc-go:nth-child(n+3){display:none}
- /* The foot is one row: More, the language and Customize. */
- .cc-panel.cc-folds .cc-less{display:flex;padding:8px 10px max(8px,env(safe-area-inset-bottom));gap:0 6px;margin-top:10px}
- .cc-folds .cc-less .cc-h{order:1}.cc-folds .cc-less .cc-fold{width:auto}.cc-folds .cc-less .cc-tools{order:2;width:auto;flex:1;border:0}
- .cc-folds .cc-less>a{order:3}.cc-folds .cc-hint{order:4;width:100%;justify-content:center;min-height:36px}
- .cc-folds :is(.cc-group,.cc-less):not(.cc-shown)>a{display:none}
- .cc-group{display:grid;grid-template-columns:1fr 1fr;gap:2px 4px}
- .cc-group .cc-h{grid-column:1/-1}.cc-folds .cc-group .cc-h{margin:0;border:0}
- .cc-how{gap:6px;padding:6px 10px 0;border:0}.cc-panel .cc-trust{grid-template-columns:22px minmax(0,1fr);gap:0 10px;min-height:46px;padding:6px 12px}.cc-panel .cc-trust .ico{grid-row:auto;width:22px;height:22px}
- .cc-panel :is(.cc-tile,.cc-compact .cc-tile){flex-direction:row;justify-content:flex-start;gap:11px;min-height:50px;padding:6px 8px;font-size:14px;text-align:left}
+ /* It stays at the foot of the screen while the places scroll: the owner wants people to see these two. */
+ .cc-how{position:sticky;bottom:0;z-index:1;gap:8px;margin-top:14px;padding:9px 10px max(9px,env(safe-area-inset-bottom));background:var(--cc-ground);box-shadow:0 -10px 16px -8px #000a}.cc-panel .cc-trust{grid-template-columns:22px minmax(0,1fr);gap:0 10px;min-height:48px;padding:6px 12px}.cc-panel .cc-trust .ico{grid-row:auto;width:22px;height:22px}
+ .cc-panel :is(.cc-tile,.cc-compact .cc-tile){flex-direction:row;justify-content:flex-start;gap:11px;min-height:56px;padding:6px 8px;font-size:14px;line-height:1.25;text-align:left}
  .cc-tile>span{margin-top:0}
- .cc-panel :is(.cc-copy,.cc-compact .cc-copy){flex-direction:column;justify-content:center;gap:4px;min-height:70px;padding:5px 3px;font-size:12.5px;line-height:1.2;text-align:center}
- .cc-panel :is(.cc-top,.cc-compact .cc-top){min-height:100px;padding:8px 6px;font-size:14px}
+ .cc-panel :is(.cc-copy,.cc-compact .cc-copy){flex-direction:column;justify-content:center;gap:4px;min-height:96px;padding:8px 6px;font-size:14px;line-height:1.2;text-align:center}
  .cc-tile .ico,.cc-compact .cc-tile .ico{width:25px;height:25px}
- .cc-gem{width:40px;height:40px}.cc-copy .cc-gem{width:36px;height:36px}.cc-top .cc-gem{width:54px;height:54px}
+ .cc-gem{width:44px;height:44px}.cc-top .cc-gem{width:54px;height:54px}
  .cc-compact .cc-tile{min-height:44px}
  .cc-icons .cc-group{grid-template-columns:repeat(4,1fr)}.cc-panel.cc-icons .cc-tile{justify-content:center}
  .cc-chip,.cc-pick label{min-height:44px}
  .cc-quick{grid-template-columns:1fr}
- .cc-less{padding:6px 10px max(8px,env(safe-area-inset-bottom));gap:0}
- .cc-less :is(a,button){min-height:40px;font-size:13px}
+ /* What a visitor pinned leads. The day's suggestions wait under the places (control-center.js moves them). */
+ .cc-groups~.cc-own{margin:16px 0 0;padding:10px 0 0;border:0;border-top:1px solid var(--cc-line)}
+ .cc-less{display:grid;grid-template-columns:1fr 1fr;padding:6px 10px max(10px,env(safe-area-inset-bottom));gap:0 8px}
+ .cc-less :is(a,button){min-height:44px;font-size:14px}.cc-hint{grid-column:1/-1;justify-content:center;min-height:36px}
+ @media(max-width:359px){.cc-panel .cc-group .cc-tile{gap:8px;padding-inline:4px}.cc-panel .cc-trust{gap:0 7px;padding-inline:8px;font-size:13px}}
  .cc-grip{display:block;width:38px;height:4px;margin:7px auto 0;border-radius:2px;background:#5a5143}
- .cc-tools{width:100%;margin:0;border-top:1px solid var(--cc-line);justify-content:space-between}
+ .cc-tools{grid-column:1/-1;margin:0;border-top:1px solid var(--cc-line);justify-content:space-between}
  .cc-body::after{content:"";display:block}
  /* Only html: with the body locked too, the header would stop sticking and the sheet would open far above a page that has been scrolled. */
  html.cc-lock{overflow:hidden!important}

@@ -37,13 +37,13 @@ try{
  assert.equal(await page.locator('.sk-spans li').count(),21);
  await page.setViewportSize({width:390,height:844});assert((await page.locator('.sk-rows>li:visible dt').first().boundingBox()).width>20,'on a phone each number says what it is');await page.setViewportSize({width:1366,height:900});
  assert.equal((await page.locator('h1').textContent()).trim(),'Stolen Lives Serial Killers and the People They Killed');
- assert.deepEqual((await page.locator('main h2').allTextContents()).slice(0,4),['Names Before Killers','The cases','Unheard','The Warnings Missed']);
+ assert.deepEqual((await page.locator('main h2').allTextContents()).slice(0,5),['Names Before Killers','The Eternal Flame','The cases','Unheard','The Warnings Missed']);
  assert.equal(await page.locator('.sk-unheard li').count(),6);assert.equal(await page.locator('.sk-unheard li .sk-ref').count()>5,true,'every quote has its source');
  for(const row of await page.locator('.sk-went>ol>li').all()){const n=+await row.locator('b').textContent();assert.equal(await row.locator('.is-on').count(),n);assert(n>0);}
  const sorts=await page.locator('#now-sort option').allTextContents();assert.deepEqual(sorts,['Earliest first','Latest first','Name A\u2013Z'],'no ranking by number of victims');
  const starts=await page.locator('.sk-card').evaluateAll(l=>l.map(c=>c.dataset.id));
  await page.selectOption('#now-sort','latest');assert.equal(await page.locator('.sk-card').first().getAttribute('data-id'),starts.at(-1));
- assert.equal(await page.locator('.sk-page main img,.sk-card img').count(),0,'no portraits of killers');
+ assert.equal(await page.locator('.sk-page main img,.sk-card img').count(),0,'no portraits of killers');assert.equal(await page.locator('.sk-page img').count(),1,'the one picture is the hall of the Eternal Flame');assert.equal(await page.locator('.sk-page a[href="sanctuary.html#flame"]').count(),2,'the way into the Eternal Flame is here');
  for(const c of cases){
   await page.setViewportSize({width:c.start%2?1366:360,height:850});
   await page.goto(base+`serial-killers/${c.id}.html`);assert(await wide(page),c.id+' fits');
