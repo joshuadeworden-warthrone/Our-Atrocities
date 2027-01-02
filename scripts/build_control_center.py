@@ -42,13 +42,13 @@ GROUPS = [  # The four panels of the launcher
         ("stolen", "serial-killers.html", "Stolen Lives", "Vidas robadas", "stolen", "serial killers murder victims asesinos"),
         ("about", "about.html", "Our Mission", "Nuestra misión", "mission", "about mission who we are guardians acerca guardianes")]),
 ]
-INSIDE = [  # The pages inside Our Mission. They are listed there; here they can be pinned and asked for
+INSIDE = [  # The pages inside Our Mission. They are listed there; here they can be asked for
     ("support", "support.html", "Support Our Mission", "Apoyar nuestra misión", "mission", "donate donation contribute give money fund donar donacion contribuir apoyo"),
     ("guardians", "guardians.html", "Guardians of History", "Guardianes de la Historia", "mission", "community join member card emblem comunidad unirse tarjeta"),
     ("giving", "give-to-humanity.html", "Give to Humanity", "Dar a la humanidad", "mission", "charity charities check caridad organizaciones ayuda"),
     ("funding", "funding.html", "Funding and Independence", "Financiación e independencia", "mission", "money financial transparency policy editorial dinero finanzas politica"),
 ]
-OWN = [  # A visitor's own things. They can be pinned and asked for; the Sanctuary's page offers them too
+OWN = [  # A visitor's own things. They can be asked for; the Sanctuary's page offers them too
     ("altar", "sanctuary.html#inside=altar", "My altar", "Mi altar", "altar", "altar personal candles velas"),
     ("journal", "sanctuary.html#inside=journal", "My journal", "Mi diario", "journal", "diary writing personal journal escribir"),
     ("calendar", "sanctuary.html#inside=calendar", "My sacred calendar", "Mi calendario sagrado", "calendar", "holy days moon festivals dias santos luna"),
@@ -65,7 +65,7 @@ LESS = [  # The quiet row at the foot
     ("corrections", "corrections.html", "Corrections", "Correcciones", "edit", "changes errors cambios errores"),
     ("report", "report.html", "Report a mistake", "Informar de un error", "contested", "error wrong contact contacto"),
 ]
-QUIET = [  # Views inside a page of the menu, and pages reached from one: the Eternal Flame from Stolen Lives, the country histories and the themes from the Vault, timelines from the Historical Web. Not listed in it, but Theia's line opens them, and a visitor who pinned one keeps the pin
+QUIET = [  # Views inside a page of the menu, and pages reached from one: the Eternal Flame from Stolen Lives, the country histories and the themes from the Vault, timelines from the Historical Web. Not listed in it, but Theia's line opens them
     ("flame", "sanctuary.html#flame", "Eternal Flame", "Llama eterna", "flame", "candle light vela"),
     ("histories", "history/index.html", "Country histories", "Historias por país", "histories", "nations countries paises"),
     ("collections", "index.html#themes", "Thematic collections", "Colecciones temáticas", "collections", "themes temas"),
@@ -141,7 +141,7 @@ def data(events):
             m = re.fullmatch(r"(\d{4})-(\d\d-\d\d)", when)
             if m and not (kind == "ended" and start == end): days.setdefault(m[2], []).append([ev["id"], ev["title"], int(m[1]), kind])
     films = sorted((load(f"museum/{p.name}") for p in (ROOT / "data" / "museum").glob("*.json")), key=lambda f: f.get("order", 0))
-    return {"places": [dict(zip(("id", "href", "en", "es", "icon", "find"), p)) | ({"quiet": True} if p in QUIET else {}) for p in ALL],
+    return {"places": [dict(zip(("id", "href", "en", "es", "icon", "find"), p)) for p in ALL],
             "films": {f["id"]: [f["title"]["en"], f["title"]["es"]] for f in films},
             "lessons": {k: t["title"] for k, t in load("tours.json").items() if isinstance(t, dict) and t.get("title")},
             "days": {k: sorted(v, key=lambda x: x[2]) for k, v in sorted(days.items())}, "changed": changed}
