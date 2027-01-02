@@ -62,7 +62,7 @@ Each step is one pull request that works by itself.
 ## Step 2: the Tray and the Apothecary (Dec 30 2026)
 
 - **Files:** `apothecary.js` (both panels, fetched when first opened), `sanctuary-apothecary.css`, `data/sanctuary-apothecary.json` (shelves and 18 profiles in both languages), `STUFF` in `state.js` (which model a material is), test part `tray`.
-- **A thing is on the tray or on the altar, never on both.** Each thing of a tray has a key (`kit`). While an altar thing carries the same key, the tray shows its place as empty. So whatever takes it off the altar (the visitor, clearing it, opening a saved altar), it is on its tray again.
+- **A thing is on the tray or on the altar, never on both.** Each thing of a tray has a key (`kit`). While an altar thing carries the same key, it is not on the tray at all: not in the list, not in the count, and it takes no room there. So whatever takes it off the altar (the visitor, clearing it, opening a saved altar), it is on its tray again.
 - **Room:** the tray is 51 cm wide and each thing takes the space it takes on the altar. A tray goes to the altar as it is laid out if there is room for that somewhere; if not, each thing gets the nearest free place. Nothing that stands there is moved. What does not fit stays on the tray and is named.
 - **What a practice needs** is read from its steps (`needs()`), never kept as a second list. Something else can take the place of a thing (`as`), and `practice.js` then uses that.
 - **To add a material:** open its sources and read them, write the profile, add the line in `STUFF`, draw its picture (`node scripts/draw_sanctuary_things.mjs stuff-<id>`), rebuild. The build stops if a material has no source, picture or Spanish.
@@ -168,3 +168,16 @@ All eight steps are built. These points of the brief are not, or not fully:
 - **A step that takes a thing away** cannot be repeated or undone (part 13).
 - **Manuscripts:** the reading room holds three printed books and one handwritten page, no whole manuscript yet (part 19). Work on more old books is on hold.
 - **Never tried** on a real phone, in Safari or Firefox, on a real graphics card, or with a screen reader. No one from the traditions has read our texts.
+
+## The Ritual Studio as one path (Jan 2 2027)
+
+What was wrong: a thing that stood on the altar was still listed on its tray, greyed out, as a reminder of its place. That was built on purpose and read as a fault. The studio was a list of eight doors, and nothing said which came first.
+
+- **One path** (`prepare.js`, part of the same late download as `apothecary.js`): choose, gather, set the altar, begin. There is one main button at a time, and under it a list of the ritual's things that says where each one is. Nothing new is saved for it. The ritual is the one the open tray is for (`of`), and the step is read from where the things are (`where()`).
+- **Gather** is over when everything a step needs is there, or after "Gather everything". Something put back on the shelf after that is not asked for again. Whoever skips it loses nothing: a step still sets out what it needs.
+- **"Place everything on the altar"** uses `plan()` and `send()`, so nothing that stands there is moved. Then the visitor stands at the altar, with "Begin the ritual" beside it. Undo brings everything back to the workbench.
+- **The tray** is only what is being carried. It is hidden on the bar while it is empty, and in the studio, where it lies on the bench.
+- **Kits** are the trays someone keeps. They are all still there, folded under the tray and under "More in the studio". The first ritual someone chooses takes over the loose "My tray", so what they had gathered comes along.
+- **The workbench in the room** (`studio()` in `circle.js`): the tray in the middle, a gold ring where each missing thing will lie (a touch brings it), and a page with the ritual's name and a tick for each thing that is here. The quill opens the builder.
+- **For someone new:** "Start a simple ritual" begins Three thanks with its own altar set out. The visitor's altar comes back at the end.
+- **Still open:** not tried on a real phone, in Safari or Firefox, or with a screen reader.

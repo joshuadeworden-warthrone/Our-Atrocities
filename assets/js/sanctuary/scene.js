@@ -241,7 +241,7 @@ export class Room {
     if (!this.bench) { this.posts = all; this.bench = all.desk; for (const [name, p] of Object.entries(all)) { const [x, z] = POSTS[name].at, g = p.group; g.position.set(x, 0, z); g.rotation.y = -POSTS[name].side; g.visible = !this.at?.hall; this.scene.add(g); g.updateMatrixWorld(true); p.box = new T.Box3().setFromObject(g); for (const o of p.items) o.userData.at = o.getWorldPosition(new T.Vector3()); } this.settle(); this.changed(true); }
     this.bench.bind(...say.mine);
   }
-  lay(things) { if (this.posts.studio?.lay(things)) this.changed(true); }  // What lies on the tray in the Ritual Studio
+  lay(things, plan) { if (this.posts.studio?.lay(things, plan)) this.changed(true); }  // What lies on the workbench of the Ritual Studio, and what is still missing there
   asks(kind) { if (this.posts.signs?.lay(kind)) this.changed(true); }  // What the table for divination is laid with
   heading() { return this.eye ? ((-this.eye.turn * 180 / Math.PI) % 360 + 360) % 360 : 0; }  // Which way the visitor looks: 0 is the altar, 90 to the right of it
   // A drag or an arrow key. At a station the visitor moves around what stands there; in the middle it is the head that turns, and the world follows the hand.
