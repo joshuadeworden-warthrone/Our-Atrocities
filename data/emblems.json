@@ -2,7 +2,7 @@
   "control": {"for": "The Control Center"},
   "vault": {"for": "Evidence Vault"},
   "atlas": {"for": "Atlas of Humanity", "fill": 0.68},
-  "web": {"for": "Historical Web"},
+  "web": {"for": "Historical Web", "fill": 0.66},
   "people": {"for": "Human Cost", "quality": 80},
   "museum": {"for": "Virtual Museum"},
   "sanctuary": {"for": "Sanctuary"},

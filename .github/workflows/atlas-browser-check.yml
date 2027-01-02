@@ -210,9 +210,10 @@ jobs:
           path: claim-evidence-screens
           if-no-files-found: ignore
   # The Sanctuary draws 3D rooms without a graphics card, which is slow, so it runs beside the other tests.
+  # The altar alone takes 7 minutes on a fast machine and more than 15 on a slow one.
   sanctuary:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

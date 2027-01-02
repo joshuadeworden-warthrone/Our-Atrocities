@@ -1,0 +1,23 @@
+<!-- The scene behind the Historical Web emblem (docs/icons.md). Serve the repo, open scripts/emblem_web.html and save the picture with a clear ground; crop it, make it 400 pixels wide, lift it a little (gamma .78, then times 1.08) and save it as assets/img/emblems/masters/web.png. -->
+<body style="margin:0"><script type="importmap">{"imports":{"three":"/assets/vendor/three/three.module.min.js"}}</script><script type="module">
+import * as T from 'three';
+const q=new URLSearchParams(location.search),N=+q.get('n')||8,R=(q.get('r')||'.38,.69,1').split(',').map(Number),thick=+q.get('t')||.057,sag=+q.get('s')||.26;
+const r=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});r.setSize(1600,1600);r.setClearColor(0,0);r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.12;document.body.append(r.domElement);
+// A studio of soft boxes: bright above left, a dim floor, so the gold runs from pale yellow to deep brown like the other emblems.
+const EX=+q.get("e")||1.4;const room=new T.Scene();room.background=new T.Color(0x3c3322);const box=(c,i,w,h,x,y,z)=>{const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({color:new T.Color(c).multiplyScalar(i*EX),side:2}));m.position.set(x,y,z);m.lookAt(0,0,0);room.add(m);};
+box(0xfff1cf,9,5,3,-4,6,5);box(0xfff0cc,2.2,6,5,5,3,5);box(0xffe2a8,1.6,9,4,0,-6,4);box(0xffe9bd,1.5,3,7,-7,0,3);box(0xffffff,1.2,2.4,1.2,.6,1.8,8);
+const env=new T.PMREMGenerator(r).fromScene(room,.025).texture,s=new T.Scene();s.environment=env;
+const gold=new T.MeshStandardMaterial({color:0xd6a544,metalness:1,roughness:.3}),key=new T.DirectionalLight(0xfff0cc,2.4);key.position.set(-3,5,5);key.castShadow=true;key.shadow.mapSize.set(2048,2048);Object.assign(key.shadow.camera,{left:-2,right:2,top:2,bottom:-2});key.shadow.radius=4;key.shadow.bias=-.0015;r.shadowMap.enabled=true;s.add(key);
+const g=new T.Group(),put=(geo,x=0,y=0,z=0)=>{const m=new T.Mesh(geo,gold);m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;g.add(m);return m;};
+const a0=Math.PI/2,at=(i,d)=>[Math.cos(a0+i*2*Math.PI/N)*d,Math.sin(a0+i*2*Math.PI/N)*d],dome=d=>.22*(1-d*d),P=(i,d)=>{const[x,y]=at(i,d);return new T.Vector3(x,y,dome(d));};
+const tip=+q.get('tip')||1.2,B2=+q.get('b')||0;
+// A thread that narrows toward its end
+const taper=(pts,f)=>{const c=new T.CatmullRomCurve3(pts),n=90,g2=new T.TubeGeometry(c,n,1,24),pos=g2.attributes.position,v=new T.Vector3();for(let a=0;a<=n;a++){const o=c.getPointAt(a/n),w=f(a/n);for(let b=0;b<=24;b++){const h=a*25+b;v.fromBufferAttribute(pos,h).sub(o).multiplyScalar(w).add(o);pos.setXYZ(h,v.x,v.y,v.z);}}g2.computeVertexNormals();return g2;};
+for(let i=0;i<N;i++){
+ put(taper([0,.25,.5,.75,1,tip].map(d=>P(i,d)),u=>thick*(u<.78?1.2:Math.max(.3,1.2*(1-(u-.78)/.3)))));
+ if(B2){const e=P(i,tip);put(new T.SphereGeometry(B2,48,32),e.x,e.y,e.z);}
+ R.forEach((d,k)=>{const A=P(i,d),B=P(i+1,d),M=A.clone().add(B).multiplyScalar(.5);M.multiplyScalar(1-sag);M.z=(A.z+B.z)/2;put(new T.TubeGeometry(new T.QuadraticBezierCurve3(A,M,B),50,thick*(.86+.07*k),20));put(new T.SphereGeometry(thick*(1.55+.2*k),40,28),A.x,A.y,A.z);});
+}
+put(new T.SphereGeometry(+q.get('h')||.14,64,48),0,0,.24);
+s.add(g);const c=new T.PerspectiveCamera(20,1,.1,50);c.position.set(0,0,7.6);c.lookAt(0,0,0);r.render(s,c);document.title='done';
+</script>

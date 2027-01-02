@@ -86,8 +86,8 @@ for(const [name,re] of [['no script arrives',/\.m?js(\?|$)/],['the starting scri
   const ok=await page.waitForFunction(()=>{const l=document.querySelector('#oa-atlas-loading');return l&&l.offsetHeight&&!l.querySelector('.oa-loader-ring')&&/unavailable|did not/i.test(l.textContent)&&l.querySelector('a[href="index.html"]')&&l.querySelector('a[href="events/index.html"]');},null,{timeout:12000}).then(()=>true,()=>false);
   check(ok,`${name}: the Atlas says so and links to the Vault and the event list`);
   // The menu opens at once, but where the globe is still starting a slow machine draws nothing for five seconds or more, so this waits as long as the check above.
-  await page.click('.cc-launch');await page.waitForSelector('.cc[open]',{timeout:12000});// Where the menu's own script arrived its groups are folded, and a tap opens one; where it did not, everything stands open.
-  const web=await page.waitForFunction(()=>{const a=document.querySelector('.cc-panel a[href="web.html"]');if(a.offsetHeight)return true;a.closest('.cc-group').querySelector('.cc-fold')?.click();return false;},null,{timeout:12000,polling:300}).then(()=>true,()=>false);check(web&&await page.isVisible('.cc-panel .cc-copy[href="atlas.html"]'),`${name}: the phone menu still reaches every section`);
+  await page.click('.cc-launch');await page.waitForSelector('.cc[open]',{timeout:12000});// Every place stands open, with or without the menu's own script.
+  const web=await page.waitForFunction(()=>{const a=document.querySelector('.cc-panel a[href="web.html"]');return a.offsetHeight>0;},null,{timeout:12000,polling:300}).then(()=>true,()=>false);check(web&&await page.isVisible('.cc-panel .cc-copy[href="atlas.html"]'),`${name}: the phone menu still reaches every section`);
   await context.close();});
 jobs.push(async()=>{const context=await browser.newContext({javaScriptEnabled:false}),page=await context.newPage();
   await page.goto(base+`people/${person.id}.html`);check(await page.locator('.pf-part p').first().isVisible()&&!await page.locator('#ack').isVisible(),'JavaScript off: the story is readable, with no button that does nothing');await context.close();});
