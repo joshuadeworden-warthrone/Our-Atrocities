@@ -13,12 +13,12 @@ VERSION = hashlib.sha1((ROOT / "data" / "icons.json").read_bytes()).hexdigest()[
 TEACHERS = "teachers.html" if (ROOT / "teachers.html").exists() else "workspace.html#teach"
 
 # id, address, name, Spanish name, icon, other words Theia should know it by.
-MAIN = [  # The three places a newcomer should see first: in the header on a computer, and the largest in the menu where the header has no room
+ATLAS = ("atlas", "atlas.html", "Atlas of Humanity", "Atlas de la Humanidad", "atlas", "map globe world mapa globo mundo")
+MAIN = [  # The two places a newcomer should see first: in the header on a computer, and the largest in the menu where the header has no room. The Atlas stands in Education too, by the owner's wish
     ("vault", "index.html", "Evidence Vault", "Bóveda de evidencias", "vault", "home inicio historical records archive documents search all events by era timeline chronology registros archivo hechos por epoca cronologia"),
-    ("atlas", "atlas.html", "Atlas of Humanity", "Atlas de la Humanidad", "atlas", "map globe world mapa globo mundo"),
-    ("people", "people/index.html", "Human Cost", "El costo humano", "people", "victims survivors stories lives victimas sobrevivientes historias personas"),
+    ATLAS,
 ]
-ROW = ("vault", "atlas", "people", "web", "museum", "sanctuary", "now")  # The row under the header on a phone, which slides sideways
+ROW = ("vault", "atlas", "web", "museum", "sanctuary", "now")  # The row under the header on a phone, which slides sideways
 GROUPS = [  # The four panels of the launcher
     ("Research", "Investigar", [
         ("workspace", "workspace.html", "Research workspace", "Espacio de investigación", "workspace", "saved records research notes projects boards saved collections guardados notas proyectos"),
@@ -27,20 +27,20 @@ GROUPS = [  # The four panels of the launcher
         ("secrets", "index.html?category=covert", "Secrets Exposed", "Secretos revelados", "secrets", "covert cover-ups declassified encubiertas desclasificados"),
         ("now", "now.html", "Now", "Ahora", "now", "current ongoing today news developing court actualidad")]),
     ("Education", "Aprender", [
-        ("teachers", TEACHERS, "Teach This History", "Enseñar esta historia", "education", "education teachers lessons classroom students maestros lecciones clase"),
-        ("histories", "history/index.html", "Country histories", "Historias por país", "histories", "nations countries paises"),
         ("web", "web.html", "Historical Web", "Red histórica", "web", "connections links network conexiones"),
-        ("collections", "index.html#themes", "Thematic collections", "Colecciones temáticas", "collections", "themes temas"),
-        ("accountability", "power.html", "Power and Accountability", "Poder y rendición de cuentas", "accountability", "leaders presidents officials justices lideres presidentes")]),
+        ("accountability", "power.html", "Power and Accountability", "Poder y rendición de cuentas", "accountability", "leaders presidents officials justices lideres presidentes"),
+        ATLAS,
+        ("teachers", TEACHERS, "Teach This History", "Enseñar esta historia", "education", "education teachers lessons classroom students maestros lecciones clase")]),
     ("Exploration", "Explorar", [
         ("observatory", "observatory.html", "Celestial Observatory", "Observatorio celeste", "observatory", "sky stars planets astronomy moon night cielo estrellas planetas luna"),
+        ("belief", "belief.html", "Belief & Power", "Creencia y poder", "belief", "religion religions faith traditions religiones tradiciones"),
         ("sanctuary", "sanctuary.html", "Sanctuary", "Santuario", "sanctuary", "reflect reflection quiet religion rezar reflexion"),
-        ("museum", "museum.html", "Virtual Museum", "Museo Virtual", "museum", "exhibitions documentary documentaries film films exposiciones documental peliculas"),
-        ("belief", "belief.html", "Belief & Power", "Creencia y poder", "belief", "religion religions faith traditions religiones tradiciones")]),
+        ("museum", "museum.html", "Virtual Museum", "Museo Virtual", "museum", "exhibitions documentary documentaries film films exposiciones documental peliculas")]),
     ("Remembrance", "Recordar", [
-        ("flame", "sanctuary.html#flame", "Eternal Flame", "Llama eterna", "flame", "candle light vela"),
-        ("stolen", "serial-killers.html", "Stolen Lives", "Vidas robadas", "stolen", "serial killers murder victims asesinos"),
         ("humanity", "progress.html", "Acts of Humanity", "Actos de humanidad", "humanity", "progress repair good progreso reparacion"),
+        ("people", "people/index.html", "Human Cost", "El costo humano", "people", "victims survivors stories lives victimas sobrevivientes historias personas"),
+        ("stolen", "serial-killers.html", "Stolen Lives", "Vidas robadas", "stolen", "serial killers murder victims asesinos"),
+        ("flame", "sanctuary.html#flame", "Eternal Flame", "Llama eterna", "flame", "candle light vela"),
         ("about", "about.html", "Our Mission", "Nuestra misión", "mission", "about mission who we are guardians acerca guardianes")]),
 ]
 INSIDE = [  # The pages inside Our Mission. They are listed there; here they can be pinned and asked for
@@ -62,12 +62,14 @@ TRUST = [  # How we work, in a place of its own under the groups: the owner want
 ]
 LESS = [  # The quiet row at the foot
     ("start", "start.html", "Start Here", "Empiece aquí", "lens", "welcome introduction beginner new visitor first visit tour guide how it works bienvenida introduccion principiante primera visita guia"),
-    ("gaza", "gaza-timeline.html", "Gaza timeline", "Cronología de Gaza", "today", "palestine israel palestina"),
     ("glossary", "glossary.html", "Glossary", "Glosario", "glossary", "terms words definitions terminos definiciones"),
     ("corrections", "corrections.html", "Corrections", "Correcciones", "edit", "changes errors cambios errores"),
     ("report", "report.html", "Report a mistake", "Informar de un error", "contested", "error wrong contact contacto"),
 ]
-QUIET = [  # Views inside a page of the menu. Not listed in it, but Theia's line opens them, and a visitor who pinned one keeps the pin
+QUIET = [  # Views inside a page of the menu, and pages reached from one: the country histories and the themes from the Vault, timelines from the Historical Web. Not listed in it, but Theia's line opens them, and a visitor who pinned one keeps the pin
+    ("histories", "history/index.html", "Country histories", "Historias por país", "histories", "nations countries paises"),
+    ("collections", "index.html#themes", "Thematic collections", "Colecciones temáticas", "collections", "themes temas"),
+    ("gaza", "gaza-timeline.html", "Gaza timeline", "Cronología de Gaza", "today", "palestine israel palestina"),
     ("wall", "people/names.html", "Wall of names", "Muro de nombres", "wall", "remembrance wall memorial names human cost muro del recuerdo nombres"),
     ("biographies", "biographies/index.html", "Biographies", "Biografías", "people", "biography scientists inventors famous people nikola tesla albert einstein thomas edison biografia cientificos inventores"),
     ("academy", "academy.html", "Historical Literacy Academy", "Academia de Alfabetización Histórica", "education", "learn lessons course source evaluation sourcing bias propaganda misinformation critical thinking who is speaking aprender lecciones curso fuentes sesgo propaganda desinformacion pensamiento critico"),
@@ -94,7 +96,7 @@ SAYS = {
     "methodology": ("The standard every record must meet", "La norma que cumple todo registro"), "transparency": ("What is checked, and what is missing", "Qué se ha comprobado y qué falta"),
     "about": ("Why we exist, and how to help", "Por qué existimos y cómo ayudar"),
 }
-ALL = MAIN + [p for g in GROUPS for p in g[2]] + INSIDE + OWN + TRUST + LESS + QUIET
+ALL = MAIN + [p for g in GROUPS for p in g[2] if p not in MAIN] + INSIDE + OWN + TRUST + LESS + QUIET
 MAIN_NAMES, GRID_NAMES, LESS_NAMES = [p[2] for p in MAIN], [p[2] for g in GROUPS for p in g[2]], [p[2] for p in LESS]
 
 ico = lambda name, root: icon(name, root, VERSION, "ico ico-now" if name == "now" else "ico")

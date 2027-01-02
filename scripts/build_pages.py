@@ -42,7 +42,7 @@ def check_came_out(events):
     bad += [f"vault-tags: {rid}: unknown record or topic" for rid, tags in vault.get("topic", {}).items() if rid not in known or not set(tags) <= TOPICS]
     if bad: raise SystemExit("\n".join(bad))
 
-ASSET_V = "20270402b"
+ASSET_V = "20270405a"
 e_ = lambda s: html.escape(str(s if s is not None else ""))
 US_ROLES = {"perpetrated": "Perpetrated by the U.S.", "backed": "U.S.-backed or complicit",
             "response": "U.S. witness, relief or response", "none": "Little or no U.S. role"}
@@ -186,7 +186,7 @@ def write_timeline(base):
     title = "From the occupation to October 7 to Gaza"
     desc = "One timeline, a year-by-year map of the West Bank and a chart of settler attacks since 2006, with the source and last-checked date for every number."
     seo = seo_head(base, title, desc, "gaza-timeline.html", og_image(base, "west-bank-settler-violence"))
-    return build_timeline.build(site_header(""), seo, ASSET_V)
+    return build_timeline.build(site_header("", "web.html"), seo, ASSET_V)
 
 FOOTER = '<footer class="footer"><span>Our Atrocities · Independent, evidence-led public archive</span><nav aria-label="Footer"><a href="methodology.html">Methodology</a><a href="transparency.html">Transparency</a><a href="research.html">Research sources</a><a href="support.html">Support</a><a href="report.html">Report a mistake</a><a href="corrections.html">Corrections</a></nav></footer>'
 
@@ -496,7 +496,7 @@ def vault_kept(events):
     both = lambda en, sp: f'<span data-es="{e_(sp)}">{e_(en)}</span>'
     eras = "".join(f'<li><a href="index.html?period={k}" data-era="{k}">{both(en, sp)}<small>{sum(lo <= year(e) <= hi for e in events)}</small></a></li>' for k, lo, hi, en, sp in PERIODS)
     return (f'<section class="vault-kept" id="eras" aria-labelledby="eras-h"><h3 id="eras-h">{both("By era", "Por época")}</h3><ul class="vault-eras">{eras}</ul>'
-        f'<p class="vault-eras-all"><a class="btn" href="events/index.html">{both("Every record in one plain list", "Todos los registros en una lista simple")}</a></p></section>')
+        f'<p class="vault-eras-all"><a class="btn" href="events/index.html">{both("Every record in one plain list", "Todos los registros en una lista simple")}</a> <a class="btn" href="history/index.html">{both("Country histories", "Historias por país")}</a></p></section>')
 
 def index_body(events):
     """All events grouped by era, then by how the U.S. relates to them; good actions listed last."""
