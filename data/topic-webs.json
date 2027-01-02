@@ -18646,6 +18646,22 @@
     "ask": "Who tried to stop the civil rights movement?"
    }
   ],
+  "timelines": [
+   {
+    "page": "gaza-timeline.html",
+    "title": "From the occupation to October 7 to Gaza",
+    "when": "1929 to 2026",
+    "says": "One timeline with a year-by-year map of the West Bank and a chart of settler attacks.",
+    "photo": "west-bank-settler-violence"
+   },
+   {
+    "page": "belief/timeline.html",
+    "title": "The timeline of belief",
+    "when": "Ancient times to today",
+    "says": "Many traditions on one line of time: beginnings, texts, reform, freedom and dark chapters side by side.",
+    "photo": "siege-of-jerusalem-70"
+   }
+  ],
   "groups": [
    {
     "id": "money",

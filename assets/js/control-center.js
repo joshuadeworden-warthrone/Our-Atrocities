@@ -22,10 +22,10 @@
   // where: what each starting layout puts first when there is more to pick up again than there is room for.
   const LAYOUTS = {
     standard: { name: ['Standard', 'Estándar'], pins: [], density: 'comfortable', where: '' },
-    researcher: { name: ['Researcher', 'Investigador'], pins: ['workspace', 'sources', 'collections', 'claims'], density: 'compact', where: 'research' },
-    explorer: { name: ['Explorer', 'Explorador'], pins: ['observatory', 'histories', 'belief', 'secrets'], density: 'comfortable', where: 'explore' },
+    researcher: { name: ['Researcher', 'Investigador'], pins: ['workspace', 'sources', 'web', 'claims'], density: 'compact', where: 'research' },
+    explorer: { name: ['Explorer', 'Explorador'], pins: ['observatory', 'atlas', 'belief', 'secrets'], density: 'comfortable', where: 'explore' },
     sanctuary: { name: ['Sanctuary', 'Santuario'], pins: ['altar', 'practice', 'journal', 'calendar', 'flame'], density: 'comfortable', where: 'sanctuary' },
-    student: { name: ['Student', 'Estudiante'], pins: ['teachers', 'histories', 'collections', 'glossary'], density: 'comfortable', where: 'learn' },
+    student: { name: ['Student', 'Estudiante'], pins: ['teachers', 'web', 'academy', 'glossary'], density: 'comfortable', where: 'learn' },
   };
   // The only way in: saved choices and opened files both pass through here.
   function clean(x) {
