@@ -215,14 +215,15 @@
 }
 @media(min-width:1101px){.sk-rows .sk-count dt{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 @media(max-width:900px){
- .now-page>.sk-hero{min-height:860px}
+ /* The candles' height is kept free under the words, so a longer name or a wider font makes the opening taller and never touches them */
+ .now-page>.sk-hero{min-height:860px;padding-bottom:392px}
  .sk-hero .now-intro{max-width:none}.sk-page h1{font-size:clamp(66px,17vw,120px)}
  .now-page #sk-name{position:relative;right:auto;top:auto;width:auto;text-align:left;margin-top:24px;min-height:84px}
- .sk-lights{inset:auto 0 0;height:min(48%,430px);--w:112px}
+ .sk-lights{inset:auto 0 0;height:412px;--w:112px}
  .sk-text>section{grid-template-columns:minmax(0,1fr)}.sk-text p,.sk-text ol,.sk-reason{grid-column:1}.sk-text h2{grid-row:auto}
 }
 @media(max-width:650px){
- .now-page>.sk-hero{min-height:810px;background:linear-gradient(#070707 0,#0e0d0c 42%,#171614 55%,#2b1c16 62%,#17100e 70%,#0a0807 100%)}
+ .now-page>.sk-hero{min-height:810px;padding-bottom:280px;background:linear-gradient(#070707 0,#0e0d0c 42%,#171614 55%,#2b1c16 62%,#17100e 70%,#0a0807 100%)}
  .sk-lights{height:300px;--w:96px}
  .sk-counts{grid-template-columns:repeat(2,minmax(0,1fr))}
  .sk-went>ol,.sk-myths>ul,.sk-lists>ul{grid-template-columns:minmax(0,1fr)}
