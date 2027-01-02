@@ -100,12 +100,12 @@
       lines.forEach(function (x) { if (x === current) x[0].setAttribute('aria-current', 'location'); else x[0].removeAttribute('aria-current'); });
     }
     // Where the reader stopped, so the Control Center can offer to go on. One record, in this browser only, and nothing at all when they
-    // turned those suggestions off. Reading to the end clears it.
+    // turned that line off or asked the site not to remember their visit. Reading to the end clears it.
     var LAST = 'oa-last-read', kept = '';
     function keepPlace(at, pct) {
       if (!at || kept === (pct > 97 ? 'done' : at)) return;
       var own = R.read('oa-control-center', {}), was = R.read(LAST, null);
-      if (own && own.suggest === false) return;
+      if (own && own.resume === false || root.classList.contains('oa-no-trace')) return;
       if (pct > 97) { kept = 'done'; if (was && was.id === id) try { localStorage.removeItem(LAST); } catch (e) {} return; }
       kept = at; R.write(LAST, { id: id, title: data.card.title, at: at, when: Date.now() });
     }

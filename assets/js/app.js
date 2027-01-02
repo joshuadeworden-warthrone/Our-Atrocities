@@ -2201,9 +2201,10 @@
     catch (e) { return { i: -1 }; }
   }
   function saveProgress() {
+    if (document.documentElement.classList.contains('oa-no-trace')) return;
     var old = loadProgress(tour.name);
     var done = !!old.done || tour.i >= tour.steps.length;
-    try { localStorage.setItem('oa-tour-' + tour.name + '-pos', JSON.stringify({ i: Math.min(tour.i, tour.steps.length - 1), done: done })); } catch (e) {}
+    try { localStorage.setItem('oa-tour-' + tour.name + '-pos', JSON.stringify({ i: Math.min(tour.i, tour.steps.length - 1), done: done, when: Date.now() })); } catch (e) {}
   }
   /* While a lesson runs, the globe, the 2D map and the list hold only that lesson's stops. The reader's own
      filters are left untouched in `state`, so ending the lesson brings their view back exactly as it was. */

@@ -126,7 +126,13 @@
 .cc-note{margin:0;padding:8px 10px;color:var(--cc-soft)}
 
 /* Making it your own */
-.cc-mine{display:grid;gap:18px;padding:0 6px}
+.cc-mine{display:grid;gap:14px;padding:0 6px}
+.cc-part{break-inside:avoid;margin-bottom:22px;display:grid;align-content:start;gap:12px;min-width:0;padding-top:14px;border-top:1px solid var(--cc-line)}
+@media(min-width:800px){.cc-parts{columns:2;column-gap:34px}}
+.cc-part h3{margin:0;font:600 15px/1.3 var(--cc-font);letter-spacing:0;text-transform:none;color:var(--cc-gold)}.cc-part>p:empty{display:none}.cc-part>p{margin:0;max-width:60ch;color:var(--cc-soft);line-height:1.5}
+.cc-wipe{padding:14px 16px;border:1px solid #a8553f;border-radius:10px;background:#1f1411}.cc-wipe[hidden]{display:none}.cc-wipe h4{margin:0 0 8px;font:600 15px/1.35 var(--cc-font);letter-spacing:0;color:#fff}.cc-wipe :is(h4,p):focus,.cc-mine p:focus{outline:0}
+.cc-wipe ul{margin:0 0 10px;padding:0 0 0 18px;line-height:1.5}.cc-wipe p{margin:0 0 12px;line-height:1.5}.cc-wipe a{display:inline;color:var(--cc-bright);text-decoration:underline}.cc-danger{background:#8e2f20!important;color:#fff!important}.cc-gone{margin:0;font:600 17px/1.2 var(--cc-font);letter-spacing:0;color:var(--cc-text)}
+.cc-resume{margin:0 0 10px}.cc-resume[hidden]{display:none}.cc-resume a{display:flex;align-items:center;gap:12px;min-height:46px;padding:0 14px;border-radius:10px;background:var(--cc-raised);color:var(--cc-text)}.cc-resume .ico{flex:none;width:22px;height:22px;color:var(--cc-gold)}.cc-resume b{flex:none;font-weight:600}.cc-resume span{min-width:0;overflow:hidden;color:var(--cc-soft);text-overflow:ellipsis;white-space:nowrap}.cc-resume a:hover{background:#2a2620}
 .cc-mine-top{display:flex;align-items:center;gap:8px}
 .cc-mine-top h2{margin:0;font:600 17px/1.2 var(--cc-font);letter-spacing:0;color:var(--cc-text)}
 .cc-mine-top button{display:grid;place-items:center;width:36px;height:36px;border-radius:8px}
@@ -211,3 +217,30 @@
 .oa-contrast{--cc-line:#8f8778;--cc-soft:#ece6da;--cc-gold:#ffda94}
 @media(forced-colors:active){.cc-panel{border:1px solid CanvasText}.cc-found [aria-selected=true]{outline:2px solid Highlight}}
 @media print{.cc,.main-row{display:none!important}}
+
+/* ---------- What Customize changes on the page itself ----------
+   The short script in the menu (LOOK in scripts/build_control_center.py) puts these names on <html> before the page is drawn, on every page. */
+/* Text size. Records, the Atlas and the Research Workspace have their own rules, beside their own layouts. A picture that is drawn or turned (a canvas) keeps its size, and the words round it grow. Where bands run from edge to edge of the screen only the words themselves grow. */
+.oa-text-large:not(.oa-institution) body:not(.workspace,.teachers)>main:not(.ob,.mu,.cx,.kn,.web-main,.s-page),.oa-text-large:not(.oa-institution) main:is(.ob,.mu,.cx,.kn,.web-main,.s-page)>:not(:has(canvas,svg[data-stage]),canvas,script,dialog,[hidden],.mu-screen,.ob-stage,.web-hero,.mu-modes),.oa-text-large:not(.oa-institution) .wf-intro,.oa-text-large:not(.oa-institution) .teachers main :is(p,summary,label,dt,dd,td,figcaption,li:not(:has(p,a,img))):not(:is(p,li,td,label,summary,dd,figcaption) *){zoom:1.12}
+.oa-text-xl:not(.oa-institution) body:not(.workspace,.teachers)>main:not(.ob,.mu,.cx,.kn,.web-main,.s-page),.oa-text-xl:not(.oa-institution) main:is(.ob,.mu,.cx,.kn,.web-main,.s-page)>:not(:has(canvas,svg[data-stage]),canvas,script,dialog,[hidden],.mu-screen,.ob-stage,.web-hero,.mu-modes),.oa-text-xl:not(.oa-institution) .wf-intro,.oa-text-xl:not(.oa-institution) .teachers main :is(p,summary,label,dt,dd,td,figcaption,li:not(:has(p,a,img))):not(:is(p,li,td,label,summary,dd,figcaption) *){zoom:1.26}
+@media(max-width:650px){.oa-text-xl .cx>*{zoom:1.12!important}}
+/* Stronger contrast: the page's own names for quiet text, lines and gold. */
+html.oa-contrast:not(.oa-institution){--oa-ink:#fff;--oa-muted:#f5efe5;--oa-border:#9b9285;--oa-line:#9b9285;--oa-gold:#ffda94;--text:#fff;--muted:#f5efe5;--line:#9b9285;--border:#9b9285;--accent:#ffda94}
+.oa-contrast body.observatory{--dim:#f5efe5;--ivory:#fff;--bronze:#d9b071;--bronze-lit:#ffda94}.oa-contrast main:is(.aca,.rd,.pl,.cmp){--rule:#9b9285;--soft:#f5efe5}
+.oa-contrast main :is(p,li,dd,figcaption) a:not([class]){text-decoration:underline;text-underline-offset:.2em}
+html.oa-reduce-motion :is(*,*::before,*::after){animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+/* Graphic pictures (care.js). Until the list has come every photo waits behind the blur, so that none is seen by accident. */
+.oa-blur:not(.oa-care-ready) img:is([src*="/photos/"],[src*="/cards/"]),.oa-blur img.care-hard:not(.care-seen){filter:blur(20px) saturate(.5)!important;clip-path:inset(0)}
+.oa-blur img.care-hard:not(.care-seen)[data-care]{cursor:pointer}
+html:not(.oa-blur) .care-show{display:none}
+.care-show{display:flex;align-items:center;width:max-content;min-height:40px;margin:0 0 8px;padding:0 14px;border:1px solid #deb363;border-radius:8px;background:#121110;color:#f2d9a6;font:600 14px/1.2 Inter,system-ui,sans-serif;text-shadow:none;cursor:pointer}
+@media(min-width:901px){.record-head.has-photo .care-show{margin-left:auto}}.care-show:hover{background:#2a2620}.care-show:focus-visible{outline:2px solid #f2d9a6;outline-offset:2px}
+/* The warning before the hardest pages. The page waits for the list, four seconds at most, and opens without it if it does not come. */
+.oa-warn:not(.oa-care-ready,.oa-care-failed) main{animation:care-wait 4s steps(1) both!important}@keyframes care-wait{0%{visibility:hidden}100%{visibility:visible}}
+.care-note{width:min(520px,calc(100vw - 32px));margin:auto;padding:26px 28px 24px;border:1px solid #5a4a2c;border-radius:14px;background:#121110;color:#f1ebdf;font:400 16px/1.55 Inter,system-ui,sans-serif}
+.care-note::backdrop{background:#0b0b0af2}
+.care-note h2{margin:0 0 12px;color:#fff;font:600 21px/1.3 "Source Serif 4",Georgia,serif;letter-spacing:0;text-transform:none}.care-note h2:focus{outline:0}.care-note p{margin:0 0 12px}
+.care-note div{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.care-note button{min-height:44px;padding:0 20px;border:1px solid #deb363;border-radius:8px;background:none;color:#f2d9a6;font:600 15px/1.2 Inter,system-ui,sans-serif;cursor:pointer}.care-note button:first-child{background:#deb363;color:#17130b}
+.care-note button:focus-visible{outline:2px solid #f2d9a6;outline-offset:3px}
+@media print{.care-show{display:none}}

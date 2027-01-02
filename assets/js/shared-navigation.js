@@ -6,9 +6,9 @@
  var me=document.currentScript,base=me&&me.src?new URL('../../',me.src).href:document.baseURI,version=me&&me.src?new URL(me.src).search:'',more=null;
  var spanish=false;try{spanish=window.OAPrefs?window.OAPrefs.lang()==='es':JSON.parse(localStorage.getItem('oa-research-language'))==='es';}catch(e){}
  // The emblem's turning Earth is 84 KB, so it waits until the page itself has loaded. Its first frame is already showing.
- // Nobody who asked for less motion downloads it.
+ // Nobody who asked for less motion or less data downloads it.
  function turn(){
-  if(matchMedia('(prefers-reduced-motion:reduce)').matches||document.documentElement.classList.contains('oa-reduce-motion'))return;
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches||/\boa-(reduce-motion|less-data)\b/.test(document.documentElement.className))return;
   var strip=new Image();strip.fetchPriority='low';strip.src=base+'assets/img/logo-earth.webp';
   (strip.decode?strip.decode():Promise.reject()).then(function(){document.documentElement.classList.add('oa-turning');},function(){});
  }

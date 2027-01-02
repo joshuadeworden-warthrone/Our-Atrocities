@@ -42,7 +42,7 @@ def check_came_out(events):
     bad += [f"vault-tags: {rid}: unknown record or topic" for rid, tags in vault.get("topic", {}).items() if rid not in known or not set(tags) <= TOPICS]
     if bad: raise SystemExit("\n".join(bad))
 
-ASSET_V = "20270406a"
+ASSET_V = "20270407a"
 e_ = lambda s: html.escape(str(s if s is not None else ""))
 US_ROLES = {"perpetrated": "Perpetrated by the U.S.", "backed": "U.S.-backed or complicit",
             "response": "U.S. witness, relief or response", "none": "Little or no U.S. role"}
@@ -60,6 +60,7 @@ def cited(ev, text):
 # The header menu for every page. The destinations are written in scripts/build_control_center.py: change a name or the order there, then run this script.
 sys.path.insert(0, str(ROOT / "scripts"))
 import build_control_center as menu
+menu.ASSETS = ASSET_V
 
 def site_nav(root="", current=""):
     return menu.nav("site-nav", "Main navigation", root, current)
@@ -736,7 +737,8 @@ def main():
     people_path = ROOT / "data" / "people.json"
     people = json.loads(people_path.read_text(encoding="utf-8")).get("people", []) if people_path.exists() else []
     base = site_url()
-    import build_icons
+    import build_care, build_icons
+    print("Wrote data/care.json: %d graphic pictures, %d hardest pages" % build_care.write(events))
     build_icons.write(); print(f"Wrote data/control-center.json: {menu.write(events)} destinations")
     stamp_menus()
     stamp_moving()

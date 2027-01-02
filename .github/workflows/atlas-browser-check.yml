@@ -150,6 +150,7 @@ jobs:
           python -m http.server 8765 --bind 127.0.0.1 >/tmp/oa-server-cc.log 2>&1 &
           sleep 1
           node scripts/test_control_center.mjs
+          node scripts/test_customize.mjs
       - name: Check page width, headers, Theia bars and Atlas controls
         run: |
           python -m http.server 8765 --bind 127.0.0.1 >/tmp/oa-server-10.log 2>&1 &

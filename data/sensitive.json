@@ -1,0 +1,351 @@
+{
+ "about": "What counts as graphic or hardest, for the two choices under Sensitive content in the Control Center. Chosen by hand; scripts/build_care.py checks it and writes data/care.json. The rule stands in docs/control-center.md.",
+ "pictures_rule": "A photo, painting or drawing that shows the dead, human remains, or a person being killed, tortured or starved. Ruins, weapons, memorials, graves and portraits do not count.",
+ "pictures": {
+  "dead": [
+   "assets/photos/a-scene-in-nanjing-just-after-fall-1-1937-okamot-e8392f.webp",
+   "assets/photos/armenia22hamidian-eadd2f.webp",
+   "assets/photos/attica-prison-riot-1971-4e7483.webp",
+   "assets/photos/bud-dajo-massacre-trench-on-jolo-island-c1906-6a698c.webp",
+   "assets/photos/burial-of-the-dead-at-the-battle-of-wounded-knee-b71efb.webp",
+   "assets/photos/katyn-massacre-2-4bb1fb.webp"
+  ],
+  "remains": [
+   "assets/photos/bones-of-victims-of-1971-genocide-liberation-war-515a0a.webp",
+   "assets/photos/exhumation-site-in-cancari-valley-9d8d2a.webp",
+   "assets/photos/mummy-um-e-smith-ba422a.webp",
+   "assets/photos/ntrama-church-remains-and-clothing-ed7c09.webp",
+   "assets/photos/red-terror-martyrs-memorial-museum-in-addis-abeb-b4b131.webp",
+   "assets/photos/skulls-at-tuol-sleng-3c5034.webp",
+   "assets/photos/tzompantli-duran-39f295.webp",
+   "assets/photos/vue-d-une-des-parois-d-une-galerie-de-l-ossuaire-a7e5fd.webp"
+  ],
+  "suffering": [
+   "assets/photos/bengal-famine-1943-a-worried-woman-a683f1.webp",
+   "assets/photos/buchenwald-slave-laborers-liberation-0c96b6.webp",
+   "assets/photos/madras-famine-1877-dd4538.webp",
+   "assets/photos/nsala-of-wala-in-the-nsongo-district-0e2533.webp",
+   "assets/photos/skibbereen-by-james-mahony-1847-75a67a.webp"
+  ],
+  "torture": [
+   "assets/photos/abughraibabuse-standing-on-box-d67e47.webp",
+   "assets/photos/water-detail-philippines-1901-cdd5d4.webp",
+   "assets/photos/waterboarding-of-abu-zubaydah-c36b19.webp"
+  ],
+  "killing": [
+   "assets/photos/albigensian-crusade-01-6b4452.webp",
+   "assets/photos/burning-of-jews-from-hartmann-schedels-liber-chr-0ea2a0.webp",
+   "assets/photos/execution-of-marie-antoinette-gabrielli-1793-23a9a1.webp",
+   "assets/photos/execution-of-the-lincoln-assassination-conspirat-5192fd.webp",
+   "assets/photos/francois-dubois-001-9d795a.webp",
+   "assets/photos/gnadenhuttenmassacre1852-72c24d.webp",
+   "assets/photos/gov-davey-s-proclamation-edit2-eb99c8.webp",
+   "assets/photos/hanging-of-38-sioux-indians-1862-wellcome-m00085-9e1f99.webp",
+   "assets/photos/massacre-at-drogheda-928954.webp",
+   "assets/photos/massacre-de-la-saint-barthelemy-1572-estampe-a811b7.webp",
+   "assets/photos/massacre-in-the-hippodrome-of-thessaloniki-in-39-f85779.webp",
+   "assets/photos/massacre-of-the-chinese-at-rock-springs-afe1d7.webp",
+   "assets/photos/mounted-police-and-blacks-b784ac.webp",
+   "assets/photos/my-lai-massacre-woman-and-children-2b71ff.webp",
+   "assets/photos/mystic-massacre-1637-destruction-of-the-pequots-360aa7.webp",
+   "assets/photos/noyades-de-nantes-joseph-aubert-5f07f4.webp",
+   "assets/photos/yangzhou-massacre-bb1a5d.webp",
+   "assets/photos/zeitung-derenburg-1555-crop-5911d4.webp"
+  ]
+ },
+ "records_rule": "A record that tells of sexual violence, of children being killed, or of torture or mutilation, or that shows a graphic picture. Every case in Stolen Lives counts, and so does a life story told from one of these records. A number in a list of the dead is not enough on its own.",
+ "records": {
+  "abu-ghraib": [
+   "torture"
+  ],
+  "algerian-war-torture": [
+   "torture"
+  ],
+  "anfal-campaign": [
+   "children"
+  ],
+  "anti-sikh-massacres-1984": [
+   "sexual"
+  ],
+  "armenian-genocide": [
+   "children"
+  ],
+  "asiatic-vespers": [
+   "children"
+  ],
+  "bangladesh-1971": [
+   "sexual"
+  ],
+  "bear-river-massacre": [
+   "children"
+  ],
+  "brazil-dictatorship-repression": [
+   "torture"
+  ],
+  "bud-dajo-massacre": [
+   "children"
+  ],
+  "canada-residential-schools": [
+   "sexual"
+  ],
+  "canudos-war": [
+   "sexual"
+  ],
+  "cecot-deportations-2025": [
+   "sexual",
+   "torture"
+  ],
+  "cia-detention-interrogation": [
+   "torture"
+  ],
+  "colonization-of-the-americas": [
+   "torture"
+  ],
+  "columbus-hispaniola": [
+   "torture"
+  ],
+  "comfort-women-system": [
+   "sexual"
+  ],
+  "congo-free-state": [
+   "torture"
+  ],
+  "crusader-massacres-jerusalem-acre": [
+   "children",
+   "torture"
+  ],
+  "deir-yassin-massacre": [
+   "sexual",
+   "children",
+   "torture"
+  ],
+  "dzungar-genocide": [
+   "children"
+  ],
+  "el-mozote-massacre": [
+   "children"
+  ],
+  "european-witch-trials": [
+   "torture"
+  ],
+  "figueiredo-report-indigenous-abuses": [
+   "torture"
+  ],
+  "french-conquest-of-algeria": [
+   "children"
+  ],
+  "frontier-wars-australia": [
+   "children"
+  ],
+  "gnadenhutten-massacre": [
+   "children"
+  ],
+  "haditha-killings": [
+   "children"
+  ],
+  "haiti-gang-violence": [
+   "sexual"
+  ],
+  "hama-massacre-1982": [
+   "torture"
+  ],
+  "hind-rajab-killing": [
+   "children"
+  ],
+  "imjin-war": [
+   "torture"
+  ],
+  "iran-protest-crackdown-2026": [
+   "torture"
+  ],
+  "japan-war-crimes-asia": [
+   "sexual",
+   "torture"
+  ],
+  "jeffrey-epstein-case": [
+   "sexual"
+  ],
+  "jeju-uprising": [
+   "torture"
+  ],
+  "kafr-qasim-massacre": [
+   "children"
+  ],
+  "kashmir-conflict": [
+   "torture"
+  ],
+  "khmelnytsky-uprising-massacres": [
+   "children"
+  ],
+  "king-philips-war": [
+   "children"
+  ],
+  "ludlow-massacre": [
+   "children"
+  ],
+  "mali-army-fulani-killings": [
+   "torture"
+  ],
+  "manila-massacre-1945": [
+   "sexual",
+   "torture"
+  ],
+  "marias-massacre": [
+   "children"
+  ],
+  "mau-mau-emergency": [
+   "torture"
+  ],
+  "menelik-conquests": [
+   "torture"
+  ],
+  "mexican-american-war": [
+   "sexual"
+  ],
+  "minab-school-strike-2026": [
+   "children"
+  ],
+  "mongol-conquests": [
+   "children"
+  ],
+  "move-bombing-1985": [
+   "children"
+  ],
+  "mughal-maratha-wars": [
+   "torture"
+  ],
+  "my-lai-massacre": [
+   "sexual",
+   "children"
+  ],
+  "myall-creek-massacre": [
+   "children"
+  ],
+  "myanmar-election-airstrikes": [
+   "sexual",
+   "torture"
+  ],
+  "nanjing-massacre": [
+   "sexual"
+  ],
+  "nisour-square-shooting": [
+   "children"
+  ],
+  "north-korea-prison-camps": [
+   "sexual",
+   "torture"
+  ],
+  "october-7-attack": [
+   "sexual"
+  ],
+  "partition-of-india-violence": [
+   "sexual"
+  ],
+  "pequot-war-mystic-massacre": [
+   "children"
+  ],
+  "philippine-american-war": [
+   "torture"
+  ],
+  "philippines-drug-war": [
+   "sexual",
+   "torture"
+  ],
+  "qibya-massacre": [
+   "children"
+  ],
+  "racial-terror-lynching": [
+   "torture"
+  ],
+  "rhineland-and-black-death-pogroms": [
+   "torture"
+  ],
+  "rohingya-genocide": [
+   "children"
+  ],
+  "roma-sinti-genocide": [
+   "children"
+  ],
+  "rwanda-genocide-tutsi": [
+   "sexual"
+  ],
+  "sabra-and-shatila-massacre": [
+   "children"
+  ],
+  "sacks-of-rome": [
+   "sexual",
+   "torture"
+  ],
+  "samar-campaign-1901": [
+   "torture"
+  ],
+  "sand-creek-massacre": [
+   "children"
+  ],
+  "second-congo-war": [
+   "sexual"
+  ],
+  "sichuan-massacres": [
+   "sexual",
+   "torture"
+  ],
+  "siege-of-jerusalem-70": [
+   "children"
+  ],
+  "soviet-afghan-war": [
+   "torture"
+  ],
+  "sudan-rsf-genocide": [
+   "sexual"
+  ],
+  "syrian-civil-war": [
+   "sexual",
+   "torture"
+  ],
+  "thirty-years-war": [
+   "torture"
+  ],
+  "tigray-war": [
+   "sexual",
+   "torture"
+  ],
+  "timur-conquests": [
+   "children"
+  ],
+  "trans-saharan-indian-ocean-slave-trades": [
+   "torture"
+  ],
+  "unit-731": [
+   "torture"
+  ],
+  "us-occupation-dominican-republic": [
+   "sexual",
+   "torture"
+  ],
+  "uvira-occupation-2025": [
+   "sexual"
+  ],
+  "war-in-the-vendee": [
+   "sexual"
+  ],
+  "witchcraft-accusation-attacks": [
+   "torture"
+  ],
+  "woman-life-freedom-iran": [
+   "sexual",
+   "torture"
+  ],
+  "yanomami-haximu-massacre": [
+   "children"
+  ],
+  "yazidi-genocide": [
+   "sexual"
+  ],
+  "yemen-war-us-support": [
+   "children"
+  ],
+  "zanj-rebellion": [
+   "torture"
+  ]
+ }
+}

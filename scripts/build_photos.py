@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Keep the site's own copy of every photo: assets/photos/<name>.webp (and <name>-small.webp for small cards).
+"""Keep the site's own copy of every photo: assets/photos/<name>.webp (and <name>-small.webp for small cards,
+<name>-tiny.webp for visitors who chose Use less data in the Control Center).
 
 Photos are added to data/media.json, data/topics.json, data/tours.json, data/portraits.json, data/cases.json, data/classroom.json, data/sources-front.json, data/workspace.json, data/belief.json, data/dhs.json and data/people.json (documents) with the address
 they come from in "src". This script downloads each one, saves a resized copy, and changes "src" to that copy.
@@ -74,6 +75,13 @@ def file_name(url):
     return f"{OUT}/{stem}-{hashlib.sha256(key(url).encode()).hexdigest()[:6]}.webp"
 
 
+def tiny(path):
+    """360 px wide, about a third of the small copy. Made from the small copy, so nothing is fetched."""
+    im = Image.open(ROOT / path.replace(".webp", "-small.webp")).convert("RGB")
+    im.thumbnail((360, 10000), Image.LANCZOS)
+    im.save(ROOT / path.replace(".webp", "-tiny.webp"), quality=60, method=6)
+
+
 def save(raw, path):
     im = ImageOps.exif_transpose(Image.open(io.BytesIO(raw)))
     if im.mode in ("P", "LA", "RGBA"):
@@ -85,6 +93,7 @@ def save(raw, path):
     im.save(ROOT / path, quality=74, method=6)
     im.thumbnail((SMALL, SMALL * 2), Image.LANCZOS)
     im.save(ROOT / path.replace(".webp", "-small.webp"), quality=70, method=6)
+    tiny(path)
     return size
 
 
@@ -135,6 +144,8 @@ def check(manifest):
     for src in used:
         if not (ROOT / src.replace(".webp", "-small.webp")).exists():
             bad.append(f"small copy missing: {src}")
+        elif not (ROOT / src.replace(".webp", "-tiny.webp")).exists():
+            bad.append(f"tiny copy missing: {src}")
     for f in (ROOT / OUT).glob("*.webp"):
         total += f.stat().st_size
     if total > SITE_LIMIT_MB * 1e6:
@@ -176,6 +187,9 @@ def main():
         MANIFEST.write_text(json.dumps(dict(sorted(manifest.items())), indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
         if n % 25 == 0:
             print(n, "of", len(todo), flush=True)
+    for path in manifest:
+        if (ROOT / path.replace(".webp", "-small.webp")).exists() and not (ROOT / path.replace(".webp", "-tiny.webp")).exists():
+            tiny(path)
     for name in FILES:
         localize(name, copies)
     print(f"{len(todo) - len(failed)} photos copied, {len(failed)} failed")
