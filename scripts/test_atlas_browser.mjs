@@ -227,7 +227,7 @@ try{
  await page.locator('[data-facet="theme"][data-value="genocide"]').click();
  assert.equal(await page.locator('.person').count(),[...stories,...exposers].filter(p=>p.themes.includes('genocide')).length);
  assert.ok(page.url().includes('theme=genocide'));
- assert.equal(await page.evaluate(()=>{const n=document.querySelector('.site-nav'),shown=e=>getComputedStyle(e).display!=='none',primary=Array.from(n.children).filter(e=>e.tagName==='A'&&shown(e)).map(e=>e.href);return Array.from(n.querySelectorAll('details a')).filter(e=>shown(e)&&primary.includes(e.href)).length;}),0,'the Control Center has no visible primary-link duplicates');
+ assert.deepEqual(await page.evaluate(()=>{const n=document.querySelector('.site-nav'),shown=e=>getComputedStyle(e).display!=='none',primary=Array.from(n.children).filter(e=>e.tagName==='A'&&shown(e)).map(e=>e.href);return Array.from(n.querySelectorAll('details a')).filter(e=>shown(e)&&primary.includes(e.href)).map(e=>e.dataset.cc);}),['atlas'],'only the Atlas stands both in the header and in the Control Center, by the owner\'s wish');
  // Links made before the split still open the right people, with their filters.
  for(const [old,want] of [['#presidents','#presidents'],['?role=president,world&sort=bad','role=president%2Cworld'],['?filter=justices','role=justice'],['?has=portrait','has=portrait']]){
   await open('people/index.html'+old);await page.waitForURL(u=>u.pathname.endsWith('/power.html'));await visible('.now-card:not([hidden])');assert.ok(page.url().includes(want),old+' became '+page.url());

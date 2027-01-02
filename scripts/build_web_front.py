@@ -185,6 +185,15 @@ class Front:
     def group(self, id, title, sub, webs, before=""):
         return f'<section class="tw-group" aria-labelledby="tw-g-{id}"><h2 id="tw-g-{id}">{esc(title)}</h2><p class="tw-sub">{esc(sub)}</p>{before}<div class="tw-cards">{"".join(self.card(w) for w in webs)}</div></section>'
 
+    def timelines(self):
+        """The timelines that are pages of their own. They are kept here, not in the menu: a new one is one entry under "timelines"."""
+        out = []
+        for x in self.front["timelines"]:
+            self.need((ROOT / x["page"]).exists(), f"front: the timeline {x['page']} does not exist")
+            img, about = self.large(slug(x["page"].removesuffix(".html")), x["photo"], x.get("crop"))
+            out.append(f'<article class="tw-card is-photo"><figure>{img}{about}</figure><div class="tw-card-text"><small>{esc(x["when"])}</small><h3><a href="{esc(x["page"])}">{esc(x["title"])}</a></h3><p class="tw-fact">{esc(x["says"])}</p></div></article>')
+        return f'<section class="tw-group tw-timelines" id="timelines" aria-labelledby="tw-g-timelines"><h2 id="tw-g-timelines">Timelines</h2><p class="tw-sub">What happened, in order, with the source of each entry.</p><div class="tw-cards">{"".join(out)}</div></section>'
+
     def rest(self):
         wars = [s["web"] for s in self.chain["stops"] if s.get("web")]
         shown = [q["web"] for q in self.front["questions"]] + [w for g in self.front["groups"] for w in g["webs"]] + wars
@@ -199,6 +208,7 @@ class Front:
         import build_network
         subjects = "".join(f'<a href="web/{s["id"]}.html"><img src="{build_network.small(build_network.picture(s["picture"]), 320)[0]}" alt="" width="104" height="130" loading="lazy" decoding="async"><b>{esc(s["name"]["en"])}</b><span>{esc(s["lead"]["en"])}</span></a>' for s in build_network.subjects())
         return (f'<section class="tw-group" aria-labelledby="tw-g-subjects"><h2 id="tw-g-subjects">Start from one person</h2><p class="tw-sub">Life, documents and open questions on one page, read from the same records as the rest of the site.</p><div class="tw-subjects">{subjects}</div></section>'
+                + self.timelines()
                 + "".join(self.group(**g) for g in self.front["groups"])
                 + self.group("wars", self.chain["title"], self.chain["short"], wars, self.timeline())
                 + '<h2>More ways to read a web</h2><div class="tw-ways">' + "".join(f'<a href="{esc(h)}">{i}<b>{esc(t)}</b><span>{esc(s)}</span></a>' for h, t, s, i in ways) + "</div>"

@@ -21,7 +21,7 @@
 .cc-launch::-webkit-details-marker{display:none}.cc-launch::marker{content:""}
 .cc-launch:hover,.cc[open] .cc-launch{background:#deb3631c;color:var(--cc-bright)}
 .cc-launch:active{background:#deb3632e}
-.cc:has(:is(.cc-tile:not(.cc-copy),.cc-less a)[aria-current]) .cc-launch{color:var(--cc-bright);background:#deb3631c;box-shadow:inset 0 -2px 0 var(--cc-gold)}
+.cc:has(:is(.cc-tile:not(.cc-copy,[data-cc=atlas]),.cc-less a)[aria-current]) .cc-launch{color:var(--cc-bright);background:#deb3631c;box-shadow:inset 0 -2px 0 var(--cc-gold)}
 .cc-symbol{position:relative;flex:none;width:32px;height:32px;transition:transform .45s cubic-bezier(.2,.8,.3,1),filter .2s}.cc-launch:hover .cc-symbol{filter:brightness(1.12)}
 .cc-symbol img{position:absolute;inset:0;width:32px;height:32px;transition:transform .45s cubic-bezier(.2,.8,.3,1)}
 .cc-symbol img:nth-child(1){clip-path:inset(0 50% 50% 0);--out:-1.5px,-1.5px}.cc-symbol img:nth-child(2){clip-path:inset(0 0 50% 50%);--out:1.5px,-1.5px}
@@ -83,9 +83,9 @@
 .cc-panel .cc-trust{display:grid;grid-template-columns:28px minmax(0,1fr);align-content:center;align-items:center;gap:1px 12px;min-height:54px;padding:8px 14px;background:var(--cc-raised);box-shadow:inset 0 0 0 1px #6b553066;text-align:left}
 .cc-panel .cc-trust .ico{grid-row:1/3;width:26px;height:26px}.cc-panel .cc-trust>span{margin:0;font-weight:600}.cc-panel .cc-trust small{margin:0}
 .cc-panel .cc-trust:hover{background:#2a2620}
-/* Three places lead where the header has no room for them. */
+/* Two places lead where the header has no room for them. */
 .cc-main{display:none;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid var(--cc-line)}
-.cc-copy{display:none;grid-column:span 4}
+.cc-copy{display:none;grid-column:span 6}
 .cc-top{background:linear-gradient(180deg,#2a241a,#1b1814);box-shadow:inset 0 0 0 1px #6b5530;font-weight:600}
 .cc-top .cc-gem{width:64px;height:64px}.cc-top:hover{background:linear-gradient(180deg,#352c1e,#211d17)}
 /* Pages built before December 29, 2026 may still hold the questions to try, which the owner had removed. */
@@ -169,7 +169,7 @@
    Icons stand beside the names only where there is plenty. */
 @media(min-width:1760px){.site-header:not(:has(#settings-slot)) .site-nav:not(.nav-es) .cc-link .ico{display:inline-block}}
 @media(min-width:2200px){.oa-institution-nav .cc-link .ico{display:inline-block}}
-/* Less room: the launcher says Menu, then the three main pages move into it. The Atlas needs its room sooner, for its own search. */
+/* Less room: the launcher says Menu, then the main pages move into it. The Atlas needs its room sooner, for its own search. */
 @media(max-width:1099px){.cc-wide{display:none}.cc-narrow{display:inline}}
 @media(max-width:799px){.site-nav .cc-link{display:none}.site-nav .cc-main{display:grid}.site-nav .cc-copy{display:var(--cc-show,flex)}}
 @media(max-width:859px){.site-header:has(#settings-slot) .site-nav .cc-link{display:none}.site-header:has(#settings-slot) .site-nav .cc-main{display:grid}.site-header:has(#settings-slot) .site-nav .cc-copy{display:var(--cc-show,flex)}}

@@ -64,11 +64,11 @@ def tiles(events, people):
 SHOWN_ABOVE = {"vault", "atlas", "people", "web", "museum", "observatory", "workspace", "academy"}
 
 def places():
-    """The other places in the menu."""
+    """The other places in the menu, and the country histories, which the menu leaves out."""
     def item(p):
         says = menu.SAYS[p[0]]
         return f'<li><a href="{e_(p[1])}"><img src="assets/img/emblems/{p[4]}-96.webp" alt="" width="48" height="48" loading="lazy"><span><b data-es="{e_(p[3])}">{e_(p[2])}</b><small data-es="{e_(says[1])}">{e_(says[0])}</small></span></a></li>'
-    return "".join(item(p) for g in menu.GROUPS for p in g[2] if p[0] not in SHOWN_ABOVE)
+    return "".join(item(p) for p in [p for g in menu.GROUPS for p in g[2] if p[0] not in SHOWN_ABOVE] + [p for p in menu.QUIET if p[0] == "histories"])
 
 def build(header, seo, version, made, events, people):
     ev = next(e for e in events if e["id"] == SHOWN)
