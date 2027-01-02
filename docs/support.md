@@ -40,4 +40,10 @@ The site has no accounts and is not to have any. A payment company can still giv
 - Photographs are real, credited, and only resized or trimmed.
 
 ## The Guardians insignia
-`scripts/draw_guardian_emblem.py` draws the emblem into `assets/img/guardians/`. The shield and book are drawn there; the eye, Earth, cup and fire are the approved logo, kept in `assets/img/guardians/parts/`. It needs numpy, scipy and pillow, and is not part of the build. Everyone has the same insignia. The card is drawn in the visitor's browser and the name is not kept.
+`scripts/guardian/emblem.js` sculpts the whole emblem as one piece (shield, eye, fire bowl and book share one height map and one light), so nothing looks placed on top. Only the fire and the Earth are pictures, the approved logo's own, kept in `assets/img/guardians/parts/`.
+
+- `scripts/guardian/design.json` holds the chosen design: only what differs from the defaults at the top of `emblem.js`, so `{}` is the standard shield.
+- `node scripts/guardian/draw.mjs` draws it into `assets/img/guardians/` (the emblem in five sizes, and the bowl and fire for the donation form). It needs Playwright and is not part of the build. Raise `ASSET_V` afterwards.
+- `scripts/guardian/studio.html` is the private design menu. It is not on the site. Its "Copy my design" line (`Guardian shield: shape=crest, metal=gold, ...`) gives the values for `design.json`.
+
+Everyone has the same insignia. The card is drawn in the visitor's browser and the name is not kept.

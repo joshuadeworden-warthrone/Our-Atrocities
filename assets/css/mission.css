@@ -26,16 +26,16 @@
 .mis-page .mis-caption{margin-top:22px;font-size:13px;line-height:1.5;color:#bcb1a2;max-width:56em}
 .mis-caption a,.mis-page figcaption a{color:inherit}
 
-/* The form. The logo's own fire burns in its cup on the top edge. */
-.mis-give{--gold:#d9ad5f;align-self:center;padding:2px;border-radius:16px;background:linear-gradient(165deg,#f3d592,#8f682d 24%,#5b4120 50%,#c99f58 78%,#7a5826);box-shadow:0 30px 90px #000c;scroll-margin-top:170px}
+/* The form. The logo's own fire burns in the Guardians' bowl on the top edge: bowl, fire, then the bowl's front again, so the fire stands inside it. */
+.mis-give{--gold:#d9ad5f;align-self:center;margin-top:28px;padding:2px;border-radius:16px;background:linear-gradient(165deg,#f3d592,#8f682d 24%,#5b4120 50%,#c99f58 78%,#7a5826);box-shadow:0 30px 90px #000c;scroll-margin-top:170px}
 .mis-give form{border-radius:14px;padding:30px clamp(20px,2vw,30px) 16px;background:radial-gradient(ellipse 72% 200px at 50% 0,#64200d,#2a110a 52%,#15110e00),#15110e}
-.mis-fire{position:absolute;left:50%;bottom:calc(100% - 14px);width:108px;margin-left:-54px;pointer-events:none}
-.mis-fire::before{content:"";position:absolute;inset:-40px -60px -60px;background:radial-gradient(closest-side,#ff5a1e66,#ff5a1e00)}
-.mis-fire img{position:relative;display:block;margin:auto;height:auto}
-.mis-fire img:first-of-type{width:92px;margin-bottom:-9px;transform-origin:50% 100%;animation:mis-sway 4s ease-in-out infinite}
-.mis-fire img:last-of-type{width:84px}
+.mis-fire{position:absolute;left:50%;bottom:calc(100% - 3px);width:96px;margin-left:-48px;pointer-events:none}
+.mis-fire::before{content:"";position:absolute;inset:-130px -60px -60px;background:radial-gradient(closest-side,#ff5a1e66,#ff5a1e00)}
+.mis-fire img{position:relative;display:block;width:100%;height:auto}
+.mis-fire img:nth-of-type(2){position:absolute;left:9.75%;bottom:72%;width:80.5%;transform-origin:50% 100%;animation:mis-sway 4s ease-in-out infinite}
+.mis-fire img:last-of-type{position:absolute;left:0;bottom:0}
 @keyframes mis-sway{0%,50%,100%{transform:none}25%{transform:skewX(-2.6deg) scaleY(1.02)}75%{transform:skewX(2.6deg)}}
-@media(prefers-reduced-motion:reduce){.mis-fire img:first-of-type{animation:none}}
+@media(prefers-reduced-motion:reduce){.mis-fire img:nth-of-type(2){animation:none}}
 .mis-page .mis-give h2{font-size:27px;line-height:1.2;text-align:center;color:#f3e6cf;margin-bottom:12px}
 .mis-give fieldset{border:0;margin:0;padding:0;min-width:0}
 .mis-give :is(input,summary,button,a):focus-visible{outline:3px solid #ffe2a6;outline-offset:3px}
@@ -62,8 +62,8 @@
 .mis-slide input{--at:0;--lit:linear-gradient(90deg,#8e1b12,#f0641e 60%,#ffc75e) 0/calc(17px + (100% - 34px)*var(--at)) 100% no-repeat,#3a2f24;-webkit-appearance:none;appearance:none;display:block;width:100%;height:44px;margin:0;background:none;cursor:pointer}
 .mis-slide input::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:var(--lit)}
 .mis-slide input::-moz-range-track{height:8px;border-radius:4px;background:var(--lit)}
-.mis-slide input::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:38px;margin-top:-24px;border:0;background:url(../img/guardians/fire.webp) 50% 100%/34px auto no-repeat;filter:drop-shadow(0 0 7px #ff6a20)}
-.mis-slide input::-moz-range-thumb{width:34px;height:38px;border:0;border-radius:0;transform:translateY(-10px);background:url(../img/guardians/fire.webp) 50% 100%/34px auto no-repeat;filter:drop-shadow(0 0 7px #ff6a20)}
+.mis-slide input::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:38px;margin-top:-24px;border:0;border-radius:0 0 50% 50%/0 0 30% 30%;background:url(../img/guardians/fire.webp) 50% 100%/34px auto no-repeat;filter:drop-shadow(0 0 7px #ff6a20)}
+.mis-slide input::-moz-range-thumb{width:34px;height:38px;border:0;border-radius:0 0 50% 50%/0 0 30% 30%;transform:translateY(-10px);background:url(../img/guardians/fire.webp) 50% 100%/34px auto no-repeat;filter:drop-shadow(0 0 7px #ff6a20)}
 .mis-amounts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:14px}
 .mis-amounts button{min-height:50px;padding:0;border:1px solid #80612f;border-radius:9px;background:#21190f;color:#f1e6d2;font:500 20px/1 var(--serif);font-variant-numeric:lining-nums;cursor:pointer}
 .mis-amounts button:hover{border-color:#ffe2a6}
