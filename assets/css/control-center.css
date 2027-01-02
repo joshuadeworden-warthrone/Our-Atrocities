@@ -211,7 +211,7 @@
  .cc-groups~.cc-own{margin:16px 0 0;padding:10px 0 0;border:0;border-top:1px solid var(--cc-line)}
  .cc-less{display:grid;grid-template-columns:1fr 1fr;padding:6px 10px max(10px,env(safe-area-inset-bottom));gap:0 8px}
  .cc-less :is(a,button){min-height:44px;font-size:14px}.cc-hint{grid-column:1/-1;justify-content:center;min-height:36px}
- @media(max-width:359px){.cc-panel .cc-group .cc-tile{gap:8px;padding-inline:4px}.cc-panel .cc-trust{gap:0 7px;padding-inline:8px;font-size:13px}}
+ @media(max-width:359px){.cc-panel .cc-group .cc-tile{gap:8px;padding-inline:4px}.cc-panel .cc-how .cc-tile.cc-trust{gap:0 7px;padding-inline:8px;font-size:13px}}
  .cc-grip{display:block;width:38px;height:4px;margin:7px auto 0;border-radius:2px;background:#5a5143}
  .cc-tools{grid-column:1/-1;margin:0;border-top:1px solid var(--cc-line);justify-content:space-between}
  .cc-body::after{content:"";display:block}
