@@ -6,7 +6,7 @@ const say = (en, es) => lang === 'es' ? es : en;
 export function begun(s) {
   const out = waiting(s).filter(w => w.what !== 'aside').map(w => [w.what, w.text, w.name, w.post]), day = x => x ? new Date(x + 'T12:00').toLocaleDateString(lang, { dateStyle: 'medium' }) : '', count = (n, a, b, c, d) => `${n} ${n === 1 ? say(a, c) : say(b, d)}`;
   if (!s.session) out.unshift(...s.aside.map(a => ['aside', say('A practice you set aside', 'Una práctica que dejaste a medias'), a.session.ritual.title || say('Without a name', 'Sin nombre'), a.key]));
-  if (tray(s)?.things.length) out.push(['tray', say('Your tray', 'Tu bandeja'), trayOf(s)]);
+  if (tray(s).length) out.push(['tray', say('Your tray', 'Tu bandeja'), trayOf(s)]);
   const e = [...s.entries].sort((a, b) => (b.when || '').localeCompare(a.when || ''))[0]; if (e) out.push(['journal', say('Your journal', 'Tu diario'), [e.title || say('Your last page', 'Tu última página'), day(e.when)].filter(Boolean).join(', ')]);
   if (s.book.last[0]) out.push(['page', say('My Grimoire', 'Mi Grimorio'), say('The page you had open last', 'La última página que tuviste abierta'), s.book.last[0]]);
   if (s.learn.last) out.push(['lesson', say('A lesson', 'Una lección'), say('The one you had open last', 'La última que tuviste abierta'), s.learn.last]);
