@@ -3,38 +3,53 @@
 'use strict';
 var R=window.OAResearch,tr=R.tr,$=function(id){return document.getElementById(id);};
 
+if(R.lang&&R.lang()==='es'||document.documentElement.lang==='es')document.querySelectorAll('main [data-es-label],.mis-bar[data-es-label]').forEach(function(e){e.setAttribute('aria-label',e.dataset.esLabel);});
+
 var form=$('give');
 if(form){
- var picked=function(name){var e=form.querySelector('input[name="'+name+'"]:checked');return e?e.value:'';};
+ var box=$('amount'),slide=$('slide'),picked=function(name){var e=form.querySelector('input[name="'+name+'"]:checked');return e?e.value:'';};
  var words=function(e){var l=e.closest('label');return (l.querySelector('b')||l.querySelector('span')).textContent;};
  var clean=function(s){return s.replace(/\s+/g,' ').trim();};
- var amount=function(when){
-  var v=picked(when);if(v!=='other')return Number(v);
-  var t=$('other').value.replace(/[$\s]/g,'');if(!t)return null;
+ // The slider moves one dollar at a time at first, then in wider steps. Any other amount can be typed, or reached with the two buttons.
+ var singles=+slide.dataset.singles,step=+slide.dataset.step;
+ var dollars=function(at){return at<singles?+at+1:singles+(at-singles+1)*step;};
+ var place=function(n){return Math.min(slide.max,Math.max(0,n<=singles?Math.round(n)-1:singles-1+Math.round((n-singles)/step)));};
+ var money=function(n){return '$'+n.toLocaleString('en-US',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});};
+ var amount=function(){
+  var t=box.value.replace(/[$\s]/g,'');if(!t)return null;
   // 1,000 and 1,000.50 are thousands; 12,50 is how many languages write 12.50
   if(/^\d{1,3}(,\d{3})+(\.\d{1,2})?$/.test(t))t=t.replace(/,/g,'');else if(/^\d+,\d{1,2}$/.test(t))t=t.replace(',','.');
   return /^\d+(\.\d{1,2})?$/.test(t)&&Number(t)>=1&&Number(t)<=100000?Number(t):NaN;
  };
  var show=function(){
-  var when=picked('when'),monthly=when==='monthly',own=picked(when)==='other',n;
-  $('set-once').hidden=$('set-once').disabled=monthly;$('set-monthly').hidden=$('set-monthly').disabled=!monthly;
-  $('other-row').hidden=!own;n=amount(when);
-  $('other-error').textContent=own&&n!==null&&isNaN(n)?tr('Write an amount between 1 and 100,000, such as 40.','Escriba una cantidad entre 1 y 100 000, como 40.'):'';
-  $('other').setAttribute('aria-invalid',String(own&&n!==null&&isNaN(n)));
-  $('sum-total').textContent=n?'$'+n.toLocaleString('en-US',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2}):'$ –';
-  $('sum-when').textContent=monthly?tr('every month, until you stop it','cada mes, hasta que usted lo detenga'):tr('one time','una sola vez');
+  var monthly=picked('when')==='monthly',n=amount(),wrong=n!==null&&isNaN(n);
+  box.style.width=Math.max(1,box.value.length)+.15+'ch';form.classList.toggle('is-long',box.value.length>5);
+  $('amount-error').textContent=wrong?tr('Write an amount between 1 and 100,000, such as 40.','Escriba una cantidad entre 1 y 100 000, como 40.'):'';
+  box.setAttribute('aria-invalid',String(wrong));
+  if(n){slide.value=place(n);slide.setAttribute('aria-valuetext',money(n));}
+  slide.style.setProperty('--at',slide.value/slide.max);
+  $('less').disabled=!n||n<=1;
+  form.querySelectorAll('.mis-amounts button').forEach(function(b){b.setAttribute('aria-pressed',String(+b.value===n));});
+  $('sum-total').textContent=n?money(n)+' '+(monthly?tr('every month, until you stop it','cada mes, hasta que usted lo detenga'):tr('one time','una sola vez')):'–';
   $('sum-for').textContent=words(form.querySelector('input[name=purpose]:checked'));
-  var kind=picked('tribute'),name=clean($('tribute-name').value);$('tribute-row').hidden=!kind;
+  var kind=picked('tribute'),name=clean($('tribute-name').value);$('tribute-row').hidden=$('sum-tribute').parentNode.hidden=!kind;
   $('sum-tribute').textContent=!kind?tr('None','Ninguno'):words(form.querySelector('input[name=tribute]:checked'))+' '+(name||'…');
-  var open=picked('public')==='yes';$('public-row').hidden=!open;
+  var open=picked('public')==='yes';$('public-row').hidden=$('sum-name').parentNode.hidden=!open;
   $('sum-name').textContent=open?clean($('public-name').value)||tr('By name','Por su nombre'):tr('Private','Privada');
  };
+ var set=function(n){box.value=String(Math.round(n*100)/100);show();};
+ slide.addEventListener('input',function(){box.value=String(dollars(+slide.value));});
  form.addEventListener('input',show);form.addEventListener('change',show);form.addEventListener('submit',function(e){e.preventDefault();});
- document.querySelectorAll('.mis-pick').forEach(function(l){l.addEventListener('click',function(){form.querySelector('input[name=purpose][value="'+l.dataset.purpose+'"]').checked=true;show();});});
+ box.addEventListener('focus',function(){box.select();});
+ form.querySelectorAll('.mis-amounts button').forEach(function(b){b.addEventListener('click',function(){set(+b.value);});});
+ [['less',-1],['more',1]].forEach(function(b){$(b[0]).addEventListener('click',function(){set(Math.min(100000,Math.max(1,(amount()||0)+b[1])));});});
+ document.querySelectorAll('.mis-duty [data-purpose]').forEach(function(l){l.addEventListener('click',function(){form.querySelector('input[name=purpose][value="'+l.dataset.purpose+'"]').checked=true;show();});});
+ document.querySelectorAll('[data-amount]').forEach(function(l){l.addEventListener('click',function(){set(+l.dataset.amount);});});
  show();
+ // Three amounts stay within reach all the way down the page. They step aside while the form or the foot of the page is on screen.
  var bar=document.querySelector('.mis-bar'),seen={};
  if(window.IntersectionObserver){var io=new IntersectionObserver(function(list){list.forEach(function(x){seen[x.target.className]=x.isIntersecting;});bar.hidden=Object.keys(seen).some(function(k){return seen[k];});});
-  document.querySelectorAll('.mis-hero,.mis-give,.mis-family').forEach(function(s){io.observe(s);});}
+  document.querySelectorAll('.mis-hero,.mis-family').forEach(function(s){io.observe(s);});}
 }
 
 var art=$('card-art');
