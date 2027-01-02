@@ -482,7 +482,8 @@
     document.getElementById('settings-close').addEventListener('click', close);
     document.getElementById('settings-done').addEventListener('click', close);
     document.getElementById('settings-reset').addEventListener('click', function () {
-      var needReload = prefs.quality !== DEFAULTS.quality, fresh = Object.assign({}, DEFAULTS, { lang: prefs.lang }); // the menu holds the language
+      var needReload = prefs.quality !== DEFAULTS.quality, fresh = Object.assign({}, DEFAULTS, { lang: prefs.lang }); // the menu holds the language, and the choices this window does not show
+      ['blur', 'warn', 'remember'].forEach(function (k) { if (k in prefs) fresh[k] = prefs[k]; });
       try { localStorage.setItem(KEY, JSON.stringify(fresh)); } catch (e) {}
       if (needReload) { location.reload(); return; }
       prefs = fresh; apply();
@@ -499,6 +500,11 @@
   }
 
   window.OAPrefs = {
+    // The Control Center changes the same settings (control-custom.js).
+    set: function (k, v) {
+      prefs[k] = v; save(); apply(); var i = document.querySelector('#settings input[name="set-' + k + '"][value="' + v + '"]'); if (i) i.checked = true;
+      document.dispatchEvent(new CustomEvent('oa-prefs', { detail: { key: k, value: v } }));
+    },
     get: function (k) { return prefs[k]; },
     lang: function () { return prefs.lang; },
     t: function (s) { return prefs.lang === 'es' ? tr(s) : s; },

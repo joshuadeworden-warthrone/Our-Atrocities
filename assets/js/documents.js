@@ -262,7 +262,7 @@
     var side = document.querySelector('.rd-side'), b = document.createElement('button'), paint = function () { var on = choices().paper === true; side.classList.toggle('is-paper', on); b.setAttribute('aria-pressed', String(on)); };
     b.type = 'button'; b.className = 'rd-link rd-paper'; b.dataset.do = 'paper'; b.textContent = tr('Light page', 'Página clara'); side.prepend(b); paint();
     b.addEventListener('click', function (ev) { ev.stopPropagation(); var x = choices(); x.paper = x.paper !== true; if (!R.write('oa-desk-prefs', x)) say(tr('This browser could not save the change.', 'Este navegador no pudo guardar el cambio.')); paint(); });
-    if (choices().recent !== false) { var old = R.read('oa-recent-documents', []); R.write('oa-recent-documents', [{ id: doc, at: Date.now() }].concat((Array.isArray(old) ? old : []).filter(function (p) { return p && p.id !== doc; })).slice(0, 12)); }
+    if (choices().recent !== false && !document.documentElement.classList.contains('oa-no-trace')) { var old = R.read('oa-recent-documents', []); R.write('oa-recent-documents', [{ id: doc, at: Date.now() }].concat((Array.isArray(old) ? old : []).filter(function (p) { return p && p.id !== doc; })).slice(0, 12)); }
   })();
 
   /* Begin */

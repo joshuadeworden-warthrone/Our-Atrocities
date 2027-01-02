@@ -15,7 +15,7 @@
   var OUT = function (u) { return /^https/.test(u) ? ' target="_blank" rel="noopener"' : ''; };
   var Y = function (y) { return y < 0 ? -y + S(' BCE', ' a. e. c.') : String(y); }, N = function (n) { return n.toLocaleString(spanish() ? 'es' : 'en'); };
   var km = function (n) { return S('about ', 'unos ') + (n >= 1e6 ? (n / 1e6).toLocaleString(spanish() ? 'es' : 'en') + S(' million', n >= 2e6 ? ' millones de' : ' millón de') : N(n)) + ' km²'; };
-  function saved(id, n) { try { if (n == null) return +localStorage.getItem('oa-expedition-' + id) || 0; localStorage.setItem('oa-expedition-' + id, n); } catch (e) { return 0; } }
+  function saved(id, n) { try { if (n == null) return +localStorage.getItem('oa-expedition-' + id) || 0; if (!document.documentElement.classList.contains('oa-no-trace')) localStorage.setItem('oa-expedition-' + id, n); } catch (e) { return 0; } }
 
   /* ---------- The way between two stops ---------- */
   function vec(p) { var c = Math.cos(p.lat * RAD); return [c * Math.cos(p.lng * RAD), c * Math.sin(p.lng * RAD), Math.sin(p.lat * RAD)]; }

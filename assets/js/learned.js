@@ -11,7 +11,7 @@
   }
   function all() { return clean(R.read(KEY, {})); }
   function put(x) { return R.write(KEY, x); }
-  function finish(k) { var x = all(), now = Date.now(); if (x.off || !LESSON.test(k)) return false; x.done[k] = { first: x.done[k] ? x.done[k].first : now, at: now }; return put(x); }
+  function finish(k) { var x = all(), now = Date.now(); if (x.off || document.documentElement.classList.contains('oa-no-trace') || !LESSON.test(k)) return false; x.done[k] = { first: x.done[k] ? x.done[k].first : now, at: now }; return put(x); }
   function turn(on) { var x = all(); if (on) delete x.off; else x.off = true; return put(x); }
   function forget() { var x = all(); x.done = {}; return put(x); }
   var day = function (t) { return new Date(t).toLocaleDateString(tr('en-US', 'es'), { dateStyle: 'long' }); };

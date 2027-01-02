@@ -24,7 +24,7 @@
   function clean(x) {
     x = x && typeof x === 'object' ? x : {}; const layout = Object.hasOwn(FIRST, x.layout) ? x.layout : 'standard', seen = {};
     if (x.seen && typeof x.seen === 'object') for (const [k, v] of Object.entries(x.seen).slice(0, 500)) if (/^[a-z0-9-]{1,120}$/.test(k) && /^\d{4}-\d\d-\d\d$/.test(v)) seen[k] = v;
-    return { version: 1, layout, density: ['compact', 'comfortable'].includes(x.density) ? x.density : 'comfortable', words: x.words !== false, suggest: x.suggest !== false, seen };
+    return { version: 1, layout, density: ['compact', 'comfortable'].includes(x.density) ? x.density : 'comfortable', words: x.words !== false, suggest: x.suggest !== false, resume: (x.resume ?? x.suggest) !== false, seen };
   }
   let mine = clean({});
   function keep() { try { localStorage.setItem(KEY, JSON.stringify(mine)); return true; } catch { say(tr('This browser is not keeping changes, so they last until you leave.', 'Este navegador no guarda los cambios; duran hasta que salgas.')); return false; } }
@@ -33,19 +33,25 @@
   const say = t => { live.textContent = ''; setTimeout(() => { live.textContent = t; }, 30); };
 
   /* ---------- Picking up again ---------- */
+  // The one line at the top: the record or the lesson that was being read last. Turned off under Customize.
+  function resume() {
+    if (!mine.resume) return null; const out = [], last = read('oa-last-read', null);
+    if (last && typeof last.title === 'string' && /^[a-z0-9-]+$/.test(last.id) && /^[a-z0-9-]+$/.test(last.at)) out.push({ icon: 'vault', note: last.title, href: at(`events/${last.id}.html#${last.at}`), when: +last.when || 0 });
+    for (const k of Object.keys(DATA.lessons)) { const p = read(`oa-tour-${k}-pos`, null); if (p && !p.done && p.i >= 0) out.push({ icon: 'education', note: DATA.lessons[k], href: at(`atlas.html#lesson=${k}`), when: +p.when || 0 }); }
+    const one = out.filter(x => x.href.split('#')[0] !== here).sort((a, b) => b.when - a.when)[0];
+    return one && { ...one, name: tr('Continue where you left off', 'Sigue donde lo dejaste') };
+  }
   // Each one is offered only when what it promises is there. of: which choice under Suggest first likes it. when: how lately it was used, if that is known.
   function shortcuts() {
     if (!mine.suggest) return [];
     const out = [], add = (icon, of, name, note, href, when, done) => out.push({ icon, of, name, note, href: at(href), when: when || 0, done });
     const films = Object.entries(read('oa-museum', {})?.films || {}).filter(([k, f]) => DATA.films[k] && f?.mark?.scene).sort((a, b) => (b[1].when || 0) - (a[1].when || 0))[0];
     if (films) add('continue', 'explore', tr('Continue the documentary', 'Seguir el documental'), tr(...DATA.films[films[0]]), `museum/${films[0]}.html#scene=${encodeURIComponent(films[1].mark.scene)}&at=${(+films[1].mark.at || 0).toFixed(2)}`, films[1].when);
-    const last = read('oa-last-read', null); if (last && typeof last.title === 'string' && /^[a-z0-9-]+$/.test(last.id) && /^[a-z0-9-]+$/.test(last.at)) add('vault', 'research', tr('Continue reading', 'Seguir leyendo'), last.title, `events/${last.id}.html#${last.at}`, last.when);
     const saved = (k => Array.isArray(k) ? k.filter(x => typeof x === 'string') : [])(read('oa-saved-records', [])), themes = read('oa-saved-collections', []), projects = [read('oa-project-last', null), ...Object.values(read('oa-projects', {}) || {})].filter(p => p && p.name); // the first is written by projects.js; the rest are from before the projects moved
     for (const id of saved) { const now = DATA.changed[id]; if (!now) continue; if (!mine.seen[id]) { mine.seen[id] = now; fresh = true; } else if (now > mine.seen[id] && !out.some(x => x.done)) add('edit', 'research', tr('A record you saved has changed', 'Un registro guardado ha cambiado'), nameOf(id), `events/${id}.html`, Date.now(), () => { mine.seen[id] = now; keep(); }); }
     if (projects[0]) add('workspace', 'research', tr('Resume your research', 'Retomar tu investigación'), String(projects[0].name), 'workspace.html', projects[0].at);
     else if (saved.length) add('saved', 'research', tr('Open your saved records', 'Abrir tus registros guardados'), `${saved.length} ${saved.length === 1 ? tr('record', 'registro') : tr('records', 'registros')}`, 'workspace.html');
     if (Array.isArray(themes) && themes.length) add('collections', 'research', tr('Open your saved collections', 'Abrir tus colecciones guardadas'), `${themes.length} ${themes.length === 1 ? tr('collection', 'colección') : tr('collections', 'colecciones')}`, 'workspace.html');
-    for (const k of Object.keys(DATA.lessons)) { const p = read(`oa-tour-${k}-pos`, null); if (p && !p.done && p.i >= 0) { add('education', 'learn', tr('Continue the lesson', 'Seguir la lección'), DATA.lessons[k], `atlas.html#lesson=${k}`); break; } }
     if (has('oa-sanctuary')) { add('altar', 'sanctuary', tr('Return to your altar', 'Volver a tu altar'), tr('As you left it', 'Como lo dejaste'), 'sanctuary.html#inside=altar'); if (mine.layout === 'sanctuary') add('practice', 'sanctuary', tr('Resume your practice', 'Retomar tu práctica'), tr('Guided practice', 'Práctica guiada'), 'sanctuary.html#inside=practice'); }
     if (has('oa-observatory')) add('observatory', 'explore', tr('Return to your sky', 'Volver a tu cielo'), tr('Celestial Observatory', 'Observatorio celeste'), 'observatory.html');
     const d = new Date(), today = DATA.days[`${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`]?.[0];
@@ -77,10 +83,11 @@
   }
 
   const chip = x => x.run ? el('button', { type: 'button', class: 'cc-chip', title: !mine.words && x.name, onclick: x.run }, ico(x.icon), el('span', {}, x.name)) : el('a', { class: 'cc-chip', href: x.href, title: !mine.words && x.name }, ico(x.icon), el('span', {}, x.name));
+  const line = el('div', { class: 'cc-resume', hidden: true }); body.prepend(line);
   const called = p => tr(p.en, p.es);
   const part = (name, box) => el('div', { role: 'group', 'aria-label': name }, el('p', { class: 'cc-h' }, name), box);
   function paint() {
-    dress(); fresh = false; const again = shortcuts(), now = tools(); if (fresh) keep();
+    dress(); fresh = false; const back = resume(); line.hidden = !back; line.replaceChildren(...back ? [el('a', { href: back.href }, ico(back.icon), el('b', {}, back.name), el('span', {}, back.note))] : []); const again = shortcuts(), now = tools(); if (fresh) keep();
     own.replaceChildren(...[
       now.length && part(tr('On this page', 'En esta página'), el('div', { class: 'cc-line' }, ...now.map(chip))),
       again.length && part(tr('For you', 'Para ti'), el('div', { class: 'cc-quick' }, ...again.map(x => el('a', { class: 'cc-go', href: x.href, onclick: x.done }, ico(x.icon), el('span', {}, el('b', {}, x.name), el('small', {}, x.note)))))),
@@ -96,11 +103,11 @@
   // Things to do, not only places to go. The words are for finding them.
   function commands() {
     const list = DATA.places.map(p => ({ name: called(p), find: `${p.en} ${p.es} ${p.find}`, icon: p.icon, href: at(p.href) }));
-    for (const s of shortcuts()) list.unshift({ name: s.name, note: s.note, find: `${s.note} ${{ continue: 'film documentary museum documental', vault: 'record registro', altar: 'altar restore restaurar', workspace: 'research saved investigacion', observatory: 'sky observatory cielo' }[s.icon] || ''}`, icon: s.icon, href: s.href, run: s.done });
+    for (const s of [resume(), ...shortcuts()].filter(Boolean)) list.unshift({ name: s.name, note: s.note, find: `${s.note} ${{ continue: 'film documentary museum documental', vault: 'record registro reading lectura', education: 'lesson leccion', altar: 'altar restore restaurar', workspace: 'research saved investigacion', observatory: 'sky observatory cielo' }[s.icon] || ''}`, icon: s.icon, href: s.href, run: s.done });
     for (const t of tools()) list.unshift({ name: t.name, note: tr('On this page', 'En esta página'), find: '', icon: t.icon, href: t.href, run: t.run });
     list.push({ name: tr('Find historical records', 'Buscar registros históricos'), find: 'evidence vault search records registros', icon: 'vault', href: at('index.html') },
       { name: tr('Cambiar a español', 'Switch to English'), find: 'language interface idioma interfaz spanish english español ingles translate', icon: 'language', run: swap },
-      { name: tr('Customize the Control Center', 'Personalizar el Centro de control'), find: 'settings preferences shortcuts layout ajustes preferencias', icon: 'customize', run: custom });
+      { name: tr('Customize the Control Center', 'Personalizar el Centro de control'), find: 'settings preferences shortcuts layout ajustes preferencias text size contrast motion privacy erase clear sensitive blur slow data letra contraste movimiento privacidad borrar sensible datos', icon: 'customize', run: custom });
     const s = document.getElementById('open-settings'); if (s) list.push({ name: tr('Reading settings', 'Ajustes de lectura'), find: 'text size contrast motion accessibility settings letra contraste movimiento accesibilidad', icon: 'accessibility', run() { nav.close(); s.click(); } });
     return list;
   }
@@ -151,26 +158,14 @@
   function swap() { const to = es ? 'en' : 'es'; try { localStorage.setItem('oa-research-language', JSON.stringify(to)); localStorage.setItem('oa-prefs', JSON.stringify({ ...read('oa-prefs', {}), lang: to })); } catch { say(tr('This browser did not keep the change.', 'Este navegador no guardó el cambio.')); return; } location.reload(); }
   let mineBox = null;
   function done() { const was = !!mineBox; mineBox?.remove(); mineBox = null; front(true); paint(); body.scrollTop = 0; if (was) tune.focus({ preventScroll: true }); }
-  function choices(name, key, list, value, set) { return el('fieldset', {}, el('legend', {}, name), el('div', { class: 'cc-pick' }, ...list.map(([v, label]) => el('label', {}, el('input', { type: 'radio', name: `cc-${key}`, value: v, checked: v === value, onchange: () => { set(v); keep(); dress(); } }), label)))); }
+  // The view itself is in control-custom.js, fetched when it is first asked for.
+  let maker = null;
   function custom(focus) {
     clear(); front(false); mineBox?.remove();
-    const file = el('input', { type: 'file', accept: '.json,application/json', hidden: true, onchange: async () => {
-      let x; try { x = JSON.parse(await file.files[0].text()); } catch { x = null; }
-      if (!x || x.kind !== 'our-atrocities-control-center') { say(''); note.textContent = tr('That is not a Control Center file. Choose one you saved here.', 'No es un archivo del Centro de control. Elige uno guardado aquí.'); return; }
-      mine = clean(x.choices); keep(); custom('cc-custom-h'); say(tr('Your choices are back.', 'Tus preferencias han vuelto.')); } });
-    const note = el('p', { class: 'cc-note', role: 'status', style: 'padding:0' });
-    mineBox = el('div', { class: 'cc-mine' },
-      el('div', { class: 'cc-mine-top' }, el('button', { type: 'button', 'aria-label': tr('Back to the Control Center', 'Volver al Centro de control'), onclick: done }, ico('back')), el('h2', { id: 'cc-custom-h', tabindex: '-1' }, tr('Customize', 'Personalizar'))),
-      choices(tr('Size', 'Tamaño'), 'density', [['comfortable', tr('Comfortable', 'Amplio')], ['compact', tr('Compact', 'Compacto')]], mine.density, v => { mine.density = v; }),
-      choices(tr('Show', 'Mostrar'), 'words', [['yes', tr('Icons and names', 'Iconos y nombres')], ['no', tr('Icons only', 'Solo iconos')]], mine.words ? 'yes' : 'no', v => { mine.words = v === 'yes'; }),
-      el('label', { class: 'cc-check' }, el('input', { type: 'checkbox', checked: mine.suggest, onchange: e => { mine.suggest = e.target.checked; if (!mine.suggest) try { localStorage.removeItem('oa-last-read'); } catch { /* nothing was kept */ } keep(); } }), el('span', {}, tr('Suggest what to pick up again', 'Sugerir qué retomar'), el('small', {}, tr('Uses only what this browser keeps. It never reads your journal, readings or altar.', 'Usa solo lo que guarda este navegador. Nunca lee tu diario, tus lecturas ni tu altar.')))),
-      choices(tr('Suggest first', 'Sugerir primero'), 'layout', Object.entries(FIRST).map(([k, v]) => [k, tr(v[0], v[1])]), mine.layout, v => { mine.layout = v; }),
-      el('div', { class: 'cc-line', style: 'padding:0' },
-        el('button', { type: 'button', class: 'cc-chip', onclick: () => { const u = URL.createObjectURL(new Blob([JSON.stringify({ kind: 'our-atrocities-control-center', choices: { ...mine, seen: undefined } }, null, 2)], { type: 'application/json' })); el('a', { href: u, download: 'our-atrocities-control-center.json' }).click(); setTimeout(() => URL.revokeObjectURL(u), 5000); } }, ico('download'), tr('Save to a file', 'Guardar en un archivo')),
-        el('button', { type: 'button', class: 'cc-chip', onclick: () => file.click() }, ico('upload'), tr('Open a file', 'Abrir un archivo')), file,
-        el('button', { type: 'button', class: 'cc-chip', onclick: () => { mine = clean({ seen: mine.seen }); keep(); custom('cc-custom-h'); say(tr('Everything is as it was at first.', 'Todo está como al principio.')); } }, ico('undo'), tr('Reset', 'Restablecer'))), note);
-    mineBox.addEventListener('keydown', e => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); done(); } });
-    body.append(mineBox); dress(); const to = typeof focus === 'string' ? panel.querySelector(`#${CSS.escape(focus)}`) : focus === undefined || focus?.type ? panel.querySelector('#cc-custom-h') : null; if (to?.id === 'cc-custom-h') body.scrollTop = 0; to?.focus({ preventScroll: to.id === 'cc-custom-h' });
+    mineBox = el('div', { class: 'cc-mine' }, el('p', { class: 'cc-note', role: 'status' }, tr('Opening…', 'Abriendo…'))); body.append(mineBox); const mineTurn = mineBox;
+    maker ||= window.OACustom ? Promise.resolve() : new Promise((ok, no) => { const s = el('script', { src: `${base}assets/js/control-custom.js${nav.version}` }); s.onload = ok; s.onerror = no; document.head.append(s); });
+    return maker.then(() => { if (mineBox !== mineTurn) return; window.OACustom({ el, ico, tr, es, base, nav, read, has, panel, body, done, keep, dress, say, clean, FIRST, custom, get mine() { return mine; }, set mine(x) { mine = x; }, box: mineBox }, focus); },
+      () => { maker = null; if (mineBox === mineTurn) mineTurn.replaceChildren(el('p', { class: 'cc-note', role: 'status' }, tr('This could not be opened. Check the connection and try again.', 'No se pudo abrir. Comprueba la conexión e inténtalo de nuevo.')), el('button', { type: 'button', class: 'cc-chip', onclick: done }, tr('Back', 'Volver'))); });
   }
   const tune = el('button', { type: 'button', onclick: () => custom() }, ico('customize'), tr('Customize', 'Personalizar'));
   less.append(el('div', { class: 'cc-tools' }, el('button', { type: 'button', lang: es ? 'en' : 'es', onclick: swap }, ico('language'), es ? 'English' : 'Español'), tune));

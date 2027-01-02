@@ -6,8 +6,9 @@ The menu on every page. It replaced "More" and is also Theia's command line.
 - `scripts/build_control_center.py` is the only list of destinations: `MAIN` (the two in the header), `ROW` (the phone's sliding row), `GROUPS` (the four columns), `TRUST` (Methodology and Transparency), `OWN` (a visitor's own things in the Sanctuary), `LESS` (the foot, for pages without an emblem of their own), `QUIET` (views inside a page, such as the wall of names in Human Cost, and the country histories, the themes and the timelines, which the owner took off the menu on January 1, 2027: not listed, but Theia's line finds them), `INSIDE` (pages reached from Our Mission: they can be found and pinned, but the menu does not list them). It writes the header and phone row into every page and `data/control-center.json` for the script. To add a page, add one line there and run `python3 scripts/build_pages.py`.
 - `assets/js/shared-navigation.js` opens and closes the menu and has the keys. It is on every page and small.
 - `assets/js/control-center.js` is everything personal. It is fetched when someone points at, focuses or opens the menu.
-- `assets/css/control-center.css` is the look, the header included. Icons: `docs/icons.md`.
-- Test: `scripts/test_control_center.mjs`, and `scripts/test_menu.mjs` for every page and width.
+- `assets/js/control-custom.js` is the Customize view, fetched when it is opened. `scripts/look.js` is written into every menu and puts the visitor's choices on `<html>` before the page is drawn.
+- `assets/css/control-center.css` is the look, the header included. Its end holds what Customize changes on the pages. Icons: `docs/icons.md`.
+- Test: `scripts/test_control_center.mjs`, `scripts/test_customize.mjs` for what Customize changes on the pages, and `scripts/test_menu.mjs` for every page and width.
 
 Without JavaScript the menu still opens and reaches every place.
 
@@ -31,13 +32,25 @@ Ctrl+K or Command+K opens it at Theia's line from any page. "/" goes to the page
 ## Theia
 There is one search. Commands and places are ranked with `Theia.rankList`, and records, people, the museum and public Sanctuary research come from the same functions the search bars use. "Open my altar" drops the verb and ranks the rest. A command that matches leaves records out.
 
+## Customize
+The owner asked for these five on January 2, 2027. Everything is off, or as it was before, until a visitor chooses it. The choices about pages are in `oa-prefs`, which the Atlas settings and the Research Workspace share.
+- **Sensitive content** (`blur`, `warn`). What counts is chosen by hand in `data/sensitive.json`; `scripts/build_care.py` checks it and writes `data/care.json`, which `assets/js/care.js` reads only for visitors who asked.
+  - A picture is graphic when it is a photo, painting or drawing that shows the dead, human remains, or a person being killed, tortured or starved. Ruins, weapons, memorials, graves and portraits are not. **Add a new photo of that kind to the list.**
+  - A page is one of the hardest when its record tells of sexual violence, of children being killed, or of torture or mutilation, or shows a graphic picture. A number in a list of the dead is not enough. Every case in Stolen Lives counts, and so does a life story with a content note that is told from such a record.
+  - The blur never covers a caption, a credit or a source. A picture inside a link stays blurred and the link works; the page it leads to has the button that opens it. The film player starts with its hard pictures hidden.
+  - The content note on 253 records is there for everyone, whatever is chosen. Answering the warning answers the note too.
+- **Continue where you left off** (`resume` in `oa-control-center`). One line, the later of `oa-last-read` and a lesson on the Atlas. Whoever had turned suggestions off does not get it.
+- **Reading comfort** (`text`, `contrast`, `motion`). On every page. Where a page is a canvas or runs in bands from edge to edge, only its words grow.
+- **Privacy** (`remember: false`, class `oa-no-trace`). Stops what a page writes down by itself: the place in records, lessons, journeys and films, finished lessons and opened documents. It erases those at once, and the view says so. It never touches what someone saved or made. A new thing that a page writes by itself must ask for `oa-no-trace` and be added to `TRAIL` in control-custom.js. "Erase everything kept here" lists what this browser holds, asks, and removes every `oa-` name and the two IndexedDB stores.
+- **Use less data** (`quality: 'lite'`, class `oa-less-data`, or a browser that asks to save data). Photos that wait their turn use the `-tiny` copy, the globe is the simple one and the emblem's Earth stands still.
+
 ## What is offered
 - **On this page**: `TOOLS` in control-center.js. A tool presses the page's own button and is listed only while that button is there, visible and enabled. Four at most.
 - **For you**: `shortcuts()`. Four at most, two on a phone. Each is offered only when what it promises exists in this browser. "On this day" follows the visitor's own date. "A record you saved has changed" compares the record's last change with the date it was first seen in this menu.
 
 ## What is kept, and what is never read
 - `oa-control-center`: layout (what to suggest first), size, words, suggestions, and the dates of saved records. Everything read back passes through `clean()`.
-- `oa-last-read`: one record and the heading reached. Written by record.js, cleared at the end of the record and when suggestions are turned off.
+- `oa-last-read`: one record and the heading reached. Written by record.js, cleared at the end of the record and when that line is turned off.
 - Of `oa-sanctuary` the menu asks only whether it exists. It is never opened, so journals, readings, practices and altars cannot be searched, shown or sent.
 - Nothing is sent anywhere.
 
